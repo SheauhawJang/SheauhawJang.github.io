@@ -299,6 +299,7 @@ function prepareInputUI(input = document.getElementById("inputText").value) {
     document.getElementById("output-pic-uras").innerHTML = tilesImage(aids[4], 2);
     document.getElementsByClassName("output-box-head")[0].style.display = "block";
     drawInputCards();
+    syncStickyHeadHeight();
 }
 function startWorkerCalculation() {
     if (worker) {
@@ -1212,6 +1213,11 @@ function processGBScore() {
         if (Number(a) === 0 && b === undefined) continue;
         setting[a] = Number(b ?? 1);
     }
+    const force = [65, 66, 67, 68, 69];
+    if (force.every((x) => !setting[x])) {
+        force.forEach((x) => (setting[x] = 1));
+        if (!setting[70] && !setting[63] && !setting[64]) setting[70] = 1;
+    }
     setting[0] = Number(document.getElementById("score-gb-setting-fan")?.value ?? 8);
     setting[37] = Number(document.getElementById("score-gb-setting-blind")?.value ?? 8);
     setting[38] = setting[38] ? Number(document.getElementById("score-gb-setting-maxfan")?.value ?? 88) : -1;
@@ -1283,7 +1289,7 @@ function processJPScore() {
 let sc_worker = null;
 let sc_worker_info;
 const SC_RADIO_MAX = 7;
-const SC_SETTING_SIZE = 15;
+const SC_SETTING_SIZE = 17;
 const updateSCOutput = debounce((text, needFix) => updateScoreDiv("output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
 const updateSCBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
 function processSCScore() {
@@ -1584,15 +1590,16 @@ function debounce(f, delay = 20, maxdelay = Infinity) {
 }
 function loadCheckbox(key, st = localStorage) {
     const cbs = document.querySelectorAll(`input[name="${key}"]`);
-    let cvs = new Set();
     const cvstorage = st.getItem(key);
     const cvrange = st.getItem("max-" + key);
-    const rangecheck = (cb) => cvrange === null || Number(cb.value) < Number(cvrange);
-    if (cvstorage !== null)
-        try {
-            cvs = new Set(JSON.parse(cvstorage));
-            cbs.forEach((cb) => (rangecheck(cb) && (cb.checked = cvs.has(cb.value)), cb.dispatchEvent(new Event("change"))));
-        } catch {}
+    if (cvstorage !== null) {
+        const cvs = new Set(JSON.parse(cvstorage));
+        const maxIdx = cvrange === null ? Infinity : Number(cvrange);
+        cbs.forEach((cb) => {
+            if (Number(cb.value.split(",")[0]) < maxIdx) cb.checked = cvs.has(cb.value);
+            cb.dispatchEvent(new Event("change"));
+        });
+    }
 
     const cf = debounce(() => {
         const cvstorage = Array.from(cbs)
@@ -1606,7 +1613,7 @@ function loadCheckbox(key, st = localStorage) {
 function loadRadio(key, st = localStorage) {
     const rds = document.querySelectorAll(`input[name="${key}"]`);
     const sv = st.getItem(key);
-    if (sv) rds.forEach((r) => ((r.checked = r.value === sv), r.dispatchEvent(new Event("change"))));
+    if (sv !== null && Array.from(rds).some((r) => r.value === sv)) rds.forEach((r) => ((r.checked = r.value === sv), r.dispatchEvent(new Event("change"))));
 
     const rf = debounce(() => {
         const s = Array.from(rds).find((r) => r.checked);
@@ -1652,7 +1659,7 @@ function loadJPStorage() {
 
     loadRadio("score-jp-global-wind", sessionStorage);
     loadRadio("score-jp-local-wind", sessionStorage);
-    loadCheckbox("score-jp-wintype", sessionStorage);
+    loadRadio("score-jp-wintype", sessionStorage);
     loadCheckbox("score-jp-wininfo", sessionStorage);
 }
 function loadSCStorage() {
@@ -1662,7 +1669,7 @@ function loadSCStorage() {
     loadInputbox("score-sc-setting-maxfan");
     loadInputbox("score-sc-setting-fan-linear");
 
-    loadCheckbox("score-sc-wintype", sessionStorage);
+    loadRadio("score-sc-wintype", sessionStorage);
     loadCheckbox("score-sc-wininfo", sessionStorage);
 }
 let customSelectDocBound = false;
@@ -2064,7 +2071,21 @@ async function playResultAudio(playList, character = "Ichihime") {
         currentAudioController = null;
     }
 }
+let stickyHeadObserver = null;
+let observedStickyHead = null;
+function syncStickyHeadHeight() {
+    const head = document.querySelector(".output-box-head");
+    const h = head ? Math.floor(head.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--sticky-head-height", `${h}px`);
+    if (head && head !== observedStickyHead && typeof ResizeObserver === "function") {
+        if (stickyHeadObserver) stickyHeadObserver.disconnect();
+        stickyHeadObserver = new ResizeObserver(syncStickyHeadHeight);
+        stickyHeadObserver.observe(head);
+        observedStickyHead = head;
+    }
+}
 function bindListener() {
+    syncStickyHeadHeight();
     const inputText = document.getElementById("inputText");
     if (inputText) {
         inputText.addEventListener("keydown", function (e) {
@@ -2133,6 +2154,7 @@ function restoreCalculatorState(snapshot, targetLang) {
     replacei18n(document, targetLang);
 
     document.getElementById("inputText").value = snapshot.inputText;
+    optionMap.clear();
     loadStorage();
     bindListener();
     prepareInputUI(snapshot.inputText);
@@ -2188,5 +2210,4 @@ function initCalculatorSpaRouter() {
     });
 }
 window.initCalculatorSpaRouter = initCalculatorSpaRouter;
-
 

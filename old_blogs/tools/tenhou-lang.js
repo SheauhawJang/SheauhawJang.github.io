@@ -6,13 +6,12 @@ const tenhou_loc_all = {
     sim_title: { cn: "{GB_FANNAME_86}模拟器", tw: "{GB_FANNAME_86}模擬器", hk: "{GB_FANNAME_86}模擬器", ja: "{GB_FANNAME_86}シミュレーター", en: "{GB_FANNAME_86} Simulator" },
     sim_badge: { cn: "蒙特卡洛模拟 · 牌山真实随机抽样", tw: "蒙特卡洛模擬 · 牌山真實隨機抽樣", hk: "蒙特卡洛模擬 · 牌山真實隨機抽樣", ja: "モンテカルロ法 · 純粋ランダム配牌シミュレーター", en: "Monte Carlo Simulation · True Random Wall Sampling" },
     sim_desc: {
-        cn: "庄家起手配牌第一巡即自摸和了称为<strong>{GB_FANNAME_86}</strong>。<br />本页面基于牌山无放回随机抽样与本站标准麻将判定逻辑进行模拟测算，拒绝预设假数据。",
-        tw: "莊家起手配牌第一巡即自摸胡牌稱為<strong>{GB_FANNAME_86}</strong>。<br />本頁面基於牌山無放回隨機抽樣與本站標準麻將判定邏輯進行模擬測算，拒絕預設假數據。",
-        hk: "莊家起手配牌第一巡即自摸食糊稱為<strong>{GB_FANNAME_86}</strong>。<br />本頁面基於牌山無放回隨機抽樣與本站標準麻雀判定邏輯進行模擬測算，拒絕預設假數據。",
+        cn: "庄家起手配牌第一巡即自摸{win}称为<strong>{GB_FANNAME_86}</strong>。<br />本页面基于牌山无放回随机抽样与本站标准麻将判定逻辑进行模拟测算，拒绝预设假数据。",
+        tw: "莊家起手配牌第一輪即自摸{win}稱為<strong>{GB_FANNAME_86}</strong>。<br />本頁面基於牌山無放回隨機抽樣與本站標準麻將判定邏輯進行模擬測算，拒絕預設假數據。",
+        hk: "莊家起手配牌第一巡即自摸{win}稱為<strong>{GB_FANNAME_86}</strong>。<br />本頁面基於牌山無放回隨機抽樣與本站標準麻雀判定邏輯進行模擬測算，拒絕預設假數據。",
         ja: "親の配牌時点で既に和了形が完成している役満を<strong>{GB_FANNAME_86}（テンホー）</strong>と呼びます。<br />本ツールは牌山の非復元抽出と標準判定ロジックによるモンテカルロ・シミュレーションです。",
         en: "A complete winning hand dealt to the dealer on the initial deal is called <strong><span class='fan'>{GB_FANNAME_86}</span></strong>.<br />Simulated via true random wall sampling and standard mahjong evaluation logic."
     },
-    sim_back: { cn: "返回主计算器", tw: "返回主計算機", hk: "返回主計算機", ja: "計算ツールに戻る", en: "Back to Calculator" },
 
     // --- Simulator Mode Tabs (Exclusive to Simulator) ---
     mode_jp4_name: { cn: "立直麻将 (四人)", tw: "立直麻將 (四人)", hk: "立直麻雀 (四人)", ja: "立直麻雀 (四人)", en: "JP Riichi (4-Player)" },
@@ -31,7 +30,7 @@ const tenhou_loc_all = {
 
     // --- Mahjong Felt Mat Rack ---
     sim_rack_deal_area: { cn: "配牌区", tw: "配牌區", hk: "配牌區", ja: "配牌エリア", en: "Hand Tiles" },
-    sim_rack_tsumo: { cn: "自摸{win}{unit}", tw: "自摸{win}{unit}", hk: "自摸{win}{unit}", ja: "{win}牌（ツモ）", en: "Winning Tile (Tsumo)" },
+    sim_rack_tsumo: { cn: "自摸牌", tw: "自摸牌", hk: "自摸牌", ja: "ツモ牌", en: "Self-Drawn Tile" },
     sim_nth_tile: { cn: "第{n}{unit}", tw: "第{n}{unit}", hk: "第{n}{unit}", ja: "{n}{unit}目", en: "tile #{n}" },
 
     // --- Actions & Controls ---
@@ -47,8 +46,6 @@ const tenhou_loc_all = {
     sim_copy_mode: { cn: "模式", tw: "規則", hk: "規則", ja: "ルール", en: "Mode" },
     sim_copy_attempts: { cn: "尝试次数", tw: "嘗試次數", hk: "嘗試次數", ja: "試行回数", en: "Attempts" },
     sim_copy_expected: { cn: "理论期望均值", tw: "理論期望均值", hk: "理論期望均值", ja: "理論期待値", en: "Expected" },
-    sim_copy_flowers: "$flowers",
-    sim_tiles_unit: "$unit",
 
     // --- Simulator Units & Time (Exclusive to Simulator) ---
     sim_unit_year: { cn: " 年", tw: " 年", hk: " 年", ja: " 年", en: " years" },
@@ -66,7 +63,6 @@ const tenhou_loc_all = {
     sim_match_label_prefix: { cn: "折算实战", tw: "折算實戰", hk: "折算實戰", ja: "実戦換算", en: "Equivalent" },
     sim_match_label_suffix: { cn: "数", tw: "數", hk: "數", ja: "数", en: "Count" },
     sim_approx: { cn: "约", tw: "約", hk: "約", ja: "約", en: "approx." },
-    sim_exclaim: { cn: "！", tw: "！", hk: "！", ja: "！", en: "! " },
     sim_eval_ratio: { cn: "期望均值的 {r} 倍", tw: "期望均值的 {r} 倍", hk: "期望均值的 {r} 倍", ja: "期待値の {r} 倍", en: "{r}× expected mean" },
 
     // --- State Hints & Badges ---
@@ -104,10 +100,10 @@ const tenhou_loc_all = {
         en: "Standard 136 {unit} wall with suits and honors. Dealer's 14 {unit} initial deal winning <span class='fan'>{GB_FANNAME_86}</span>. Supports {normal}, {pair7}, and {kokushi}. Probability with all types: approx. <strong>1 / 330,530</strong> (only {normal} approx. <strong>1 / 374,373</strong>; dynamically updated on selection)."
     },
     sim_desc_jp3: {
-        cn: "拔除 2~8 万，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。字牌与清一色密度上升，支持{normal}、{pair7}与{kokushi}。全选时理论概率约为 <strong>1 / 105,711</strong>（仅{normal}约为 <strong>1 / 130,308</strong>）。",
-        tw: "拔除 2~8 萬，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。字牌與清一色密度上升，支援{normal}、{pair7}與{kokushi}。全選時理論機率約為 <strong>1 / 105,711</strong>（僅{normal}約為 <strong>1 / 130,308</strong>）。",
-        hk: "拔除 2~8 萬，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。字牌與清一色密度上升，支援{normal}、{pair7}與{kokushi}。全選時理論幾率約為 <strong>1 / 105,711</strong>（僅{normal}約為 <strong>1 / 130,308</strong>）。",
-        ja: "二〜八萬を除外した108{unit}の牌山。字牌と染め手密度が上昇し、{normal}、{pair7}、{kokushi}に対応。全選択時の理論確率は約 <strong>1 / 105,711</strong>（{normal}のみは約 <strong>1 / 130,308</strong>）。",
+        cn: "拔除 2~8 万，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。支持{normal}、{pair7}与{kokushi}。全选时理论概率约为 <strong>1 / 105,711</strong>（仅{normal}约为 <strong>1 / 130,308</strong>）。",
+        tw: "拔除 2~8 萬，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。支援{normal}、{pair7}與{kokushi}。全選時理論機率約為 <strong>1 / 105,711</strong>（僅{normal}約為 <strong>1 / 130,308</strong>）。",
+        hk: "拔除 2~8 萬，共 108 {unit}牌山，起手 14 {unit}自摸{GB_FANNAME_86}。支援{normal}、{pair7}與{kokushi}。全選時理論幾率約為 <strong>1 / 105,711</strong>（僅{normal}約為 <strong>1 / 130,308</strong>）。",
+        ja: "二〜八萬を除外した108{unit}の牌山。{normal}、{pair7}、{kokushi}に対応。全選択時の理論確率は約 <strong>1 / 105,711</strong>（{normal}のみは約 <strong>1 / 130,308</strong>）。",
         en: "2-8 of Characters removed, 108 {unit} total. Hand size 14, winning <span class='fan'>{GB_FANNAME_86}</span>. Supports {normal}, {pair7}, and {kokushi}. Probability with all types: approx. <strong>1 / 105,711</strong> (only {normal} approx. <strong>1 / 130,308</strong>)."
     },
     sim_desc_shura: {
@@ -144,7 +140,7 @@ const tenhou_loc_all = {
         tw: "利用瀏覽器 Web Worker 與 Xoshiro128** 無偏抽樣算法。達成{GB_FANNAME_86}後可一鍵將該手牌填入主頁面計算機，定位至對應規則標籤頁展開詳盡台數與{ready}分析。",
         hk: "利用瀏覽器 Web Worker 與 Xoshiro128** 無偏抽樣算法。食{GB_FANNAME_86}後可一鍵將該手牌填入主計算機，定位至對應規則標籤頁展開詳盡番數與{ready}分析。",
         ja: "Web WorkerとXoshiro128**アルゴリズム。{GB_FANNAME_86}達成時はワンクリックで計算ツールへ送り、翻数・点数・{ready}を分析可能。",
-        en: "Utilizes Web Worker and Xoshiro128** RNG. Hands winning <span class='fan'>{GB_FANNAME_86}</span> can be loaded into the main calculator with one click for point and shanten analysis."
+        en: "Utilizes Web Worker and Xoshiro128** RNG. Hands winning <span class='fan'>{GB_FANNAME_86}</span> can be loaded into the main calculator with one click for point and {steps} analysis."
     },
 
     // --- Footer & Evaluations ---
@@ -175,17 +171,5 @@ const tenhou_loc_all = {
     eval_first_desc: { cn: "第 1 手直接达成，理论概率约为", tw: "第 1 手直接達成，理論機率約為", hk: "第 1 手直接達成，理論幾率約為", ja: "1回目で奇跡の達成！理論確率は約", en: "Direct hit on hand #1! Theoretical odds approx" },
 };
 
-// Auto-register to global loc_all if present
-if (typeof loc_all !== "undefined") {
-    Object.assign(loc_all, tenhou_loc_all);
-    if (typeof loc !== "undefined" && typeof setLoc === "function" && typeof lang !== "undefined") {
-        setLoc(lang);
-    }
-}
-
-if (typeof window !== "undefined") {
-    window.tenhou_loc_all = tenhou_loc_all;
-}
-if (typeof module !== "undefined" && module.exports) {
-    module.exports = { tenhou_loc_all };
-}
+Object.assign(loc_all, tenhou_loc_all);
+if (typeof lang !== "undefined") setLoc(lang);

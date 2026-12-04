@@ -1,4 +1,4 @@
-﻿// Multi-rule Tenhou / Tianhu Simulator Web Worker (Optimized & Mathematically Unbiased)
+// Multi-rule Tenhou / Tianhu Simulator Web Worker (Optimized & Mathematically Unbiased)
 // Uses existing mahjong.js functions without modifying Win.
 importScripts("mahjong.js?v=202611121110");
 
@@ -8,7 +8,7 @@ let wall = null;
 let handSize = 14;
 let allowedTypesSet = new Set(["normal", "pair7", "kokushi", "orphan13", "quanbukaoxing", "zuhelongxing", "niconico", "shiliubudaxing"]);
 
-const t = new Array(typeof sizeAT !== "undefined" ? sizeAT : 51).fill(0);
+const t = new Array(sizeAT).fill(0);
 
 // SplitMix64 + Xoshiro128** PRNG
 function rotl(x, k) { return (x << k) | (x >>> (32 - k)); }
@@ -47,7 +47,7 @@ const MODE_CONFIG = {
 
 function initWall(mode) {
     currentMode = mode;
-    const cfg = MODE_CONFIG[mode] || MODE_CONFIG.jp4;
+    const cfg = MODE_CONFIG[mode];
     handSize = cfg.handSize;
     wall = getMahjongWall(cfg.guse, cfg.hasFlowers);
 }
@@ -129,9 +129,9 @@ function runLoop(batchSize) {
                 yakuType = "pair7";
             } else if (allowedTypesSet.has("orphan13") && OrphanStep(t, false) === -1) {
                 yakuType = "orphan13";
-            } else if (allowedTypesSet.has("quanbukaoxing") && typeof Bukao16Count === "function" && Bukao16Count(t, true) === 14) {
+            } else if (allowedTypesSet.has("quanbukaoxing") && Bukao16Count(t, true) === 14) {
                 yakuType = "quanbukaoxing";
-            } else if (allowedTypesSet.has("zuhelongxing") && typeof WinKnitDragon === "function" && WinKnitDragon(t, 14)) {
+            } else if (allowedTypesSet.has("zuhelongxing") && WinKnitDragon(t, 14)) {
                 yakuType = "zuhelongxing";
             }
         } else if (mode === "sc") {
@@ -151,11 +151,11 @@ function runLoop(batchSize) {
             // Taiwan 16-tile: 17 tiles, standard 5 melds + 1 pair, or special hands (no wildcards)
             if (allowedTypesSet.has("normal") && Win(t, 17)) {
                 yakuType = "normal";
-            } else if (allowedTypesSet.has("niconico") && typeof WinNiconico === "function" && WinNiconico(t)) {
+            } else if (allowedTypesSet.has("niconico") && WinNiconico(t)) {
                 yakuType = "niconico";
-            } else if (allowedTypesSet.has("shiliubudaxing") && typeof Buda16Step === "function" && Buda16Step(t) === -1) {
+            } else if (allowedTypesSet.has("shiliubudaxing") && Buda16Step(t) === -1) {
                 yakuType = "shiliubudaxing";
-            } else if (allowedTypesSet.has("orphan13") && typeof WinOrphanMeld === "function" && WinOrphanMeld(t)) {
+            } else if (allowedTypesSet.has("orphan13") && WinOrphanMeld(t)) {
                 yakuType = "orphan13";
             }
         }
@@ -174,7 +174,7 @@ function runLoop(batchSize) {
                 }
             }
             if (mode === "shura") {
-                hand.unshift(typeof JokerC !== "undefined" ? JokerC : 42);
+                hand.unshift(JokerC);
             }
             self.postMessage({ type: "success", count: localCount, hand, flowers, yakuType, mode });
             return;

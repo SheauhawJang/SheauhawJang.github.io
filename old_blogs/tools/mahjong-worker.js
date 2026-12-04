@@ -25,7 +25,7 @@ function cardImage(id) {
     return `<img src="./cards/a${cardName(id)}.gif" style="vertical-align: middle;">`;
 }
 function cardImageDivide(id) {
-    return `<div class="card-div"><img src="./cards/${cardName(id)}.gif" class="no-helper"></div>`;
+    return `<div class="card-div"><img src="./cards/${cardName(id)}.gif" class="card-fixed-image no-helper"></div>`;
 }
 const maskMultiply = (result, mask) => result.map((x, i) => (mask[i] ? x : Infinity));
 const divideSpace = `<div class="card-div card-padding"></div>`;
@@ -627,7 +627,27 @@ function postDebugInfoGlobal(st, m, cm, output) {
 function debugPermutation(p, title = "Permutation") {
     console.log(title, p.nots, p.nsubots, p.nots * p.nsubots);
 }
-function GBScore(substeps, gw, mw, wt, info, setting) {
+function applyGBFans(fans) {
+    for (let i = 0; i < GBScoreArray.length; ++i) GBScoreArray[i] = fans[i] ?? undefined;
+    GBScoreArray[81] = 0.01;
+    rebuildGBStaticCatalogs();
+}
+function applyJPScores(fan0, fan1, fus, setting) {
+    if (fan0) for (let i = 0; i < JPScoreArray0.length; ++i) JPScoreArray0[i] = fan0[i] ?? 0;
+    if (fan1) for (let i = 0; i < JPScoreArray1.length; ++i) JPScoreArray1[i] = fan1[i] ?? 0;
+    if (fus) for (let i = 0; i < JPFuArray.length; ++i) JPFuArray[i] = fus[i] ?? 0;
+    if (!setting[1]) {
+        for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(-1, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(-1, JPScoreArray1[i])));
+        for (const id of [35, 37, 40, 47, 49]) JPScoreArray0[id] = JPScoreArray1[id] = 0;
+    }
+    if (!setting[46]) for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(0, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(0, JPScoreArray1[i])));
+    rebuildJPMaxYakuman();
+    if (setting[55]) loc.JP_YAKUNAME_70 = loc.JP_YAKUNAME_70_EX;
+}
+function applySCFans(fans) {
+    for (let i = 0; i < SCScoreArray.length; ++i) SCScoreArray[i] = fans[i] ?? 0;
+}
+function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     function GBFanArray(fan) {
         let fans = new Array(100).fill(0);
         for (let i = 0; i < fan.length; ++i)
@@ -646,35 +666,34 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
         return makeTable(fanopt.join(""));
     }
     let [infov, infof] = [0, []];
-    const updateInfo = (id) => ((infov += GBScoreArray[id]), infof.push(id));
-    if (info.includes(46) && wt) ((wt = 46), updateInfo(46));
+    const updateInfo = (id) => {
+        if (!(GBScoreArray[id] > 0)) return false;
+        ((infov += GBScoreArray[id]), infof.push(id));
+        return true;
+    };
+    if (info.includes(46) && wt && updateInfo(46)) wt = 46;
     if (info.includes(44))
         if (!wt) updateInfo(45);
-        else if (setting[32] || wt !== 46) ((wt = 44), updateInfo(44));
-    if (info.includes(47) && !wt) updateInfo(47);
+        else if ((setting[32] || wt !== 46) && updateInfo(44)) wt = 44;
+    if (info.includes(47) && !wt && updateInfo(47)) ;
     else if (info.includes(58)) updateInfo(58);
-    GBScoreArray[86] = [0, 88, 48, 8][setting[46]];
-    if (setting[62]) GBScoreArray[87] = [0, 88, 24, 8, 16, 64][setting[50]];
-    else setting[50] = 0;
-    GBScoreArray[88] = [0, 88, 64, 16, 8][setting[52]];
-    GBScoreArray[89] = [0, 88, 64, 24, 16, 8][setting[54]];
     if (setting[55]) loc.GB_FANNAME_89 = loc.GB_FANNAME_8A;
     else loc.GB_FANNAME_89 = loc.GB_FANNAME_88;
     if (setting[62] === 1) loc.GB_FANNAME_87 = loc.GB_FANNAME_8A;
     else if (setting[62] === 2) loc.GB_FANNAME_87 = loc.GB_FANNAME_88;
-    if (info.includes(84)) ((infov += GBScoreArray[84] = setting[60]), infof.push(84));
+    if (info.includes(84)) updateInfo(84);
     if (wt) {
-        if (mw === 27 && setting[46] && (info.includes(86) || (setting[50] && info.includes(87)))) {
+        if (mw === 27 && GBScoreArray[86] > 0 && (info.includes(86) || (setting[62] && GBScoreArray[87] > 0 && info.includes(87)))) {
             updateInfo(86);
             if (!setting[49]) wt = 86;
-        } else if (setting[54] && info.includes(86)) {
+        } else if (GBScoreArray[89] > 0 && info.includes(86)) {
             updateInfo(89);
             if (!setting[58]) wt = 89;
         }
     } else {
-        if (mw !== 27 && setting[50] && info.includes(87)) {
+        if (mw !== 27 && setting[62] && GBScoreArray[87] > 0 && info.includes(87)) {
             updateInfo(87);
-        } else if (setting[52] && info.includes(86)) {
+        } else if (GBScoreArray[88] > 0 && info.includes(86)) {
             updateInfo(88);
         }
     }
@@ -708,7 +727,7 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
     // 僅自摸(wt)且非聽牌試算(report)時才考慮 wint mode，點和時和牌張明確來自點炮張，不考慮迷惑情況
     const lastid = aids[0].at(-1)?.id;
     const firstid = aids[0].at(0)?.id;
-    const wint_mode = report && wt ? (setting[75] || 0) : 0;
+    const wint_mode = report && wt ? (wintMode ?? setting[75] ?? 0) : 0;
     let wints = [lastid];
     if (wint_mode === 3) wints = [firstid];
     else if (wint_mode === 1 || wint_mode === 2) {
@@ -761,7 +780,7 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
             if (wint !== undefined && !wt && !wintf && !bilisten && !inMelds(others, ota, otb, wint)) --cp;
             if (setting[25] && wint !== undefined && inMelds(others, ota, otb, wint)) wintf = 0;
             let info = { val: infov, fan: infof.slice() };
-            if (!must_single_listen && (listen_cnt < 2 || setting[26]) && wintf) ((info.val += GBScoreArray[wintf]), info.fan.push(wintf));
+            if (!must_single_listen && (listen_cnt < 2 || setting[26]) && wintf && GBScoreArray[wintf] > 0) ((info.val += GBScoreArray[wintf]), info.fan.push(wintf));
             let ans = f([...ots, ...subots, ...others], gans.val, aids, ck, ek, cp, gw, mw, wt, info, tiles, setting, wint);
             if (ans.val > gans.val) gans = ans;
             ++cm;
@@ -776,14 +795,19 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
             postDebugInfo();
         }
         if (substeps[2] === -1 && setting[67]) {
-            let pans = { val: GBScoreArray[7] + infov, fan: [7, ...infof] };
-            GBZimo(setting[42], wt, pans, bless);
+            let pans = { val: infov, fan: infof.slice() };
+            const has7 = Boolean(GBUpdateFan(pans, 7));
+            if (!has7) {
+                if (!GBUpdateFan(pans, 18)) GBUpdateFan(pans, 55);
+                GBUpdateFan(pans, 51);
+            }
+            GBZimo(setting[42], wt, pans, bless, true, has7);
             if (pans.val > gans.val) gans = pans;
             ++cm;
             postDebugInfo();
         }
         if (substeps[3] === -1 && setting[68]) {
-            let pans = { val: GBScoreArray[34], fan: [34] };
+            let pans = { val: 0, fan: [] };
             let tcp = getTileBuf(tiles, 0);
             let seven_stars = true;
             for (let i = 27; i < 34; ++i) {
@@ -794,8 +818,10 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
                 }
                 --tcp[rid];
             }
-            if (seven_stars) pans = { val: GBScoreArray[20], fan: [20] };
-            else
+            const has20 = Boolean(seven_stars && GBUpdateFan(pans, 20));
+            let has34 = false;
+            if (!has20) {
+                has34 = Boolean(GBUpdateFan(pans, 34));
                 for (let i = 0; i < 6; ++i) {
                     let tcp = getTileBuf(tiles, 0);
                     let win = true;
@@ -809,13 +835,20 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
                         --tcp[rid];
                     }
                     if (win) {
-                        pans.val += GBScoreArray[35];
-                        pans.fan.push(35);
+                        GBUpdateFan(pans, 35);
                         break;
                     }
                 }
+                if (!has34) {
+                    let c5 = [0, 0, 0, 0, 0];
+                    for (let t = 0; t < sizeUT; ++t) if (tiles[t]) c5[ColorArray[t]] = 1;
+                    for (const j of [43, 44, 45, 47, 48]) if (tiles[j]) c5[JokerColor[j]] = 1;
+                    const rem = Math.max(0, 3 - c5[0] - c5[1] - c5[2] - tiles[46]) + Math.max(0, 2 - c5[3] - c5[4] - tiles[49]);
+                    if (rem <= tiles[42]) GBUpdateFan(pans, 51);
+                }
+            }
             ((pans.val += infov), pans.fan.push(...infof));
-            GBZimo(setting[43], wt, pans, bless);
+            GBZimo(setting[43], wt, pans, bless, true, has20 || has34);
             if (pans.val > gans.val) gans = pans;
             ++cm;
             postDebugInfo();
@@ -825,10 +858,10 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
             const { err, itots, itsubots, ek, ck } = p[6];
             let addk = false;
             for (let i = 0; i < aids[1].length; ++i) if (getUnifiedType(aids[1][i]) > 4) addk = true;
-            if (aids[0].length === 2 && ck === 0 && !wt && nmp >= 5 && !(setting[36] && addk)) ((must_single_listen = true), (infov += GBScoreArray[52]), infof.push(52));
-            if (aids[0].length === 2 && aids[1].length === 4 && ck + ek === 4) must_single_listen = true;
+            if (aids[0].length === 2 && ck === 0 && !wt && nmp >= 5 && !(setting[36] && addk) && GBScoreArray[52] > 0) ((must_single_listen = true), (infov += GBScoreArray[52]), infof.push(52));
+            if (aids[0].length === 2 && aids[1].length === 4 && ck + ek === 4 && GBScoreArray[5] > 0) must_single_listen = true;
             itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek, GBKernel)));
-            if (gans.val === 0 && nmp >= 5) ((gans.val = GBScoreArray[43]), (gans.fan = [43]));
+            if (gans.val === 0 && nmp >= 5 && GBScoreArray[43] > 0) ((gans.val = GBScoreArray[43]), (gans.fan = [43]));
             postDebugInfo();
         }
         if (substeps[4] === -1 && setting[69])
@@ -864,7 +897,8 @@ function GBScore(substeps, gw, mw, wt, info, setting) {
     outputs = [fanreview, "\n", GBFanDiv(gans.fan), ptchange];
     return { output: outputs.join(""), brief: `${outputs[0]}${loc.brace_left}${outputs[3]}${loc.brace_right}` };
 }
-function JPScore(substeps, gw, mw, tsumo, info, setting) {
+function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
+    const [saved71, saved71_1] = [JPScoreArray0[71], JPScoreArray1[71]];
     function JPPrintName(yakuman, printname) {
         if (yakuman > 12) return `${yakuman} ${loc.times_n}${loc.yakuman}`;
         if (yakuman >= 2) return `${loc[`times_${yakuman}`]}${loc.yakuman}`;
@@ -877,6 +911,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
         if (i >= JPScoreArray.length) return `${1} ${loc.JP_FAN_unit}`;
         const s = JPScoreArray[i];
         if (s === -1) return `${loc.yakuman}`;
+        if (s < -12) return `${-s} ${loc.times_n}${loc.yakuman}`;
         if (s <= -2) return `${loc[`times_${-s}`]}${loc.yakuman}`;
         return `${s} ${loc.JP_FAN_unit}`;
     }
@@ -900,17 +935,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
         for (let i = 0; i < fan.length; ++i) if (fan[i] > 0) ++fans[fan[i]];
         return fans;
     }
-    if (!setting[1]) for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(-1, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(-1, JPScoreArray1[i])));
-    if (setting[17]) ((JPScoreArray0[48] = [0, 2, 1][setting[17]]), (JPScoreArray1[48] = 1));
-    if (setting[21]) ((JPScoreArray0[52] = [0, 2, 2, 3, 2, 3][setting[21]]), (JPScoreArray1[52] = [0, 2, 1, 2, 0, 0][setting[21]]));
-    if (setting[22]) ((JPScoreArray0[53] = [0, -1, -1, 4, 5, 6, 6][setting[22]]), (JPScoreArray1[53] = [0, -1, 0, 4, 5, 6, 5][setting[22]]));
-    if (setting[23]) loc.JP_YAKUNAME_53 = loc.JP_YAKUNAME_53_EX;
-    if (setting[40]) ((JPScoreArray0[67] = [0, 1, 2, 2, 2, 5, -1, -1][setting[40]]), (JPScoreArray1[67] = [0, 1, 2, 1, 0, 5, -1, 0][setting[40]]));
-    JPScoreArray0[29] = [3, 2, { id: 11, n: 2 }, 4][setting[47]];
-    if (setting[48] === 1) (--JPScoreArray0[31], --JPScoreArray0[28]);
-    if (setting[54]) JPScoreArray0[70] = JPScoreArray1[70] = [0, 2, 3][setting[54]];
-    if (setting[55]) loc.JP_YAKUNAME_70 = loc.JP_YAKUNAME_70_EX;
-    let base_infoans = { ...eans_jp, delete: 0 };
+    let base_infoans = { ...eans_jp, fan: [], delete: 0 };
     let riichi = false;
     function getSpecial(f) {
         let aka = 0;
@@ -925,43 +950,51 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
     const guse = setting[49] ? guse3p : guseall;
     const p = MeldsPermutation(aids, undefined, undefined, undefined, guse);
     debugPermutation(p);
-    const infoupdate = (id) => JPUpdateFan(base_infoans, setting, id);
+    const nmp = Math.ceil(aids[0].length / 3) + aids[1].length;
+    const init_mq = nmp >= 5 && p.ck === aids[1].length;
+    const infoupdate = (id) => JPUpdateFan(base_infoans, setting, id, 1, init_mq);
     let renhou = 0;
     if (info.includes(32))
         if (tsumo)
             if (mw === 27) infoupdate(32);
             else infoupdate(33);
         else {
-            const RenhouScoreArray = [0, 5, -1, 4, 6, 8];
-            renhou = JPScoreArray0[30] = JPScoreArray1[30] = RenhouScoreArray[setting[9]];
-            if (!(renhou > 0 && setting[39])) infoupdate(30);
+            renhou = JPGetFanValue(30, init_mq);
+            if (renhou && !(renhou > 0 && setting[39])) infoupdate(30);
         }
-    if (setting[38] && info.includes(16) && info.includes(13)) infoupdate(66);
-    if (setting[59] && info.includes(71) && info.includes(-71) && !tsumo) ((JPScoreArray0[71] = JPScoreArray1[71] = -1), infoupdate(71));
+    const has66 = Boolean(JPGetFanValue(66, init_mq) && info.includes(16) && info.includes(13) && infoupdate(66));
+    if (has66) riichi = true;
+    const openRiichi = JPScoreArray0[71];
+    if (openRiichi && info.includes(71) && info.includes(-71) && !tsumo) ((JPScoreArray0[71] = JPScoreArray1[71] = Math.min(-1, openRiichi)), infoupdate(71));
     function canBeFixWin(t, wint) {
         if (wint === undefined) return false;
         return [t, JokerA[t], JokerB[t], JokerC].includes(wint);
     }
     if (!base_infoans.yakuman) {
-        if (info.includes(16)) (infoupdate(16), (riichi = true), (JPScoreArray0[71] = JPScoreArray1[71] = setting[59]));
-        if (setting[59] && info.includes(71)) (infoupdate(71), (riichi = true));
+        if (info.includes(16)) ((!has66 && infoupdate(16)), (riichi = true), openRiichi > 0 && (JPScoreArray0[71] = JPScoreArray1[71] = setting[59] === 2 ? openRiichi : Math.max(0, openRiichi - Math.max(0, JPGetFanValue(1, init_mq)))));
+        if (openRiichi && info.includes(71)) (infoupdate(71), (riichi = true));
         if (!riichi && info.includes(1)) (infoupdate(1), (riichi = true));
-        if (riichi && info.includes(3)) (infoupdate(3), (base_infoans.delete += setting[13] ? 0 : 1));
+        if (riichi && info.includes(3)) {
+            const v3 = JPGetFanValue(3, init_mq);
+            if (infoupdate(3) && v3 > 0 && !setting[13]) base_infoans.delete += v3;
+        }
         if (info.includes(12) && tsumo) infoupdate(12);
-        else if (info.includes(13))
+        else if (!has66 && info.includes(13))
             if (tsumo) infoupdate(13);
             else infoupdate(14);
         if (info.includes(15) && !tsumo) infoupdate(15);
-        if (setting[32] && info.includes(60) && !tsumo) infoupdate(60);
-        if (setting[33] && info.includes(61) && !tsumo) infoupdate(61);
-        base_infoans.valfan += aka + north + nukicnt;
-        base_infoans.delete += setting[12] ? 0 : aka + north + nukicnt;
+        if (JPGetFanValue(60, init_mq) && info.includes(60) && !tsumo) infoupdate(60);
+        if (JPGetFanValue(61, init_mq) && info.includes(61) && !tsumo) infoupdate(61);
+        if (!base_infoans.yakuman) {
+            base_infoans.valfan += aka + north + nukicnt;
+            base_infoans.delete += setting[12] ? 0 : aka + north + nukicnt;
+        }
     }
     // 和牌張候選：0 = 取最右側(最後一張)，3 = 取最左側(第一張)，1 = 遍歷取最大值，2 = 遍歷取最小值(防止選手迷惑和牌張犯規)
     // 僅自摸(tsumo)且非聽牌試算(report)時才考慮 wint mode，點和時和牌張明確來自點炮張，不考慮迷惑情況
     const lastid = aids[0].at(-1)?.id;
     const firstid = aids[0].at(0)?.id;
-    const wint_mode = report && tsumo ? (setting[61] || 0) : 0;
+    const wint_mode = report && tsumo ? (wintMode ?? setting[61] ?? 0) : 0;
     let wints = [lastid];
     if (wint_mode === 3) wints = [firstid];
     else if (wint_mode === 1 || wint_mode === 2) {
@@ -969,7 +1002,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
     }
     let [cm, m] = [0, 0];
     if (substeps[0] === -1 && !setting[58]) m = p.nots * p.nsubots * wints.length;
-    let mq = aids[1].length === 0;
+    let mq = nmp >= 5 && aids[1].length === 0;
     const nukis = getTiles(aids[2]);
     let [doras, uras] = [getTiles(aids[3]), getTiles(riichi ? aids[4] : [])];
     doras = doras.map((_, i) => doras[getDoraPointer(i)]);
@@ -989,7 +1022,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
         if (!ans.yakuman && setting[11])
             if (!setting[3]) return false;
             else limit = Math.max(limit, 13);
-        return ans.yakuman || ans.valfan - (setting[12] ? 0 : ans.dora) - ans.ura - base_infoans.delete >= limit;
+        return ans.yakuman || ans.valfan - (ans.fix ? 0 : (setting[12] ? 0 : ans.dora) + ans.ura + base_infoans.delete) >= limit;
     }
     function compareJPAns(a, b, mode) {
         if (!b) return true;
@@ -1013,9 +1046,9 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
             if (a.val > b.val) return true;
             if (a.val < b.val) return false;
             if (a.yakuman > b.yakuman) return true;
-            if (a.yakuman > b.yakuman) return false;
+            if (a.yakuman < b.yakuman) return false;
             if (a.realyakuman > b.realyakuman) return true;
-            if (a.realyakuman > b.realyakuman) return false;
+            if (a.realyakuman < b.realyakuman) return false;
             if (a.valfan > b.valfan) return true;
             if (a.valfan < b.valfan) return false;
             if (a.realfus > b.realfus) return true;
@@ -1045,32 +1078,39 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
                     else --tcp[rid];
                 }
                 let kksans = { ...infoans, fan: infoans.fan.slice() };
-                JPUpdateFan(kksans, setting, listen_13 ? 37 : 36);
-                JPUpdateFan(kksans, setting, 25);
-                if (setting[40] && !setting[42] && !setting[43]) JPUpdateFan(kksans, setting, 67);
-                if (tsumo) JPUpdateFan(kksans, setting, 2);
-                let [gd, gu] = [0, 0];
-                let vaildora = nukis.slice();
-                for (let i = 0; i < Orphan13Array.length; ++i) ++vaildora[Orphan13Array[i]];
-                const head = OrphanOutput(tiles).at(-1)[0];
-                for (let i = 0; i < Orphan13Array.length; ++i) {
-                    if (!isJokerEqual(head, Orphan13Array[i])) continue;
-                    ++vaildora[Orphan13Array[i]];
-                    let [d, u] = getDoras(vaildora, doras, uras);
-                    if (d + u > gd + gu) [gd, gu] = [d, u];
-                    --vaildora[Orphan13Array[i]];
+                const hitKks = (id) => (JPGetFanValue(id, true) !== 0 ? (JPUpdateFan(kksans, setting, id), true) : false);
+                const has36 = (listen_13 && hitKks(37)) || hitKks(36);
+                if (!has36) {
+                    if (!hitKks(25)) hitKks(24);
+                    if (!setting[42] && !setting[43]) hitKks(67);
                 }
-                kksans.valfan += gd + gu;
-                updateAns(getJPAnsUnion(setting, kksans, [8], 20, 20, gd, gu));
+                if (tsumo) JPUpdateFan(kksans, setting, 2);
+                if (kksans.yakuman > 0) updateAns(getJPAnsUnion(setting, kksans, [8], 20, 20));
+                else {
+                    let [gd, gu] = [0, 0];
+                    let vaildora = nukis.slice();
+                    for (let i = 0; i < Orphan13Array.length; ++i) ++vaildora[Orphan13Array[i]];
+                    const head = OrphanOutput(tiles).at(-1)[0];
+                    for (let i = 0; i < Orphan13Array.length; ++i) {
+                        if (!isJokerEqual(head, Orphan13Array[i])) continue;
+                        ++vaildora[Orphan13Array[i]];
+                        let [d, u] = getDoras(vaildora, doras, uras);
+                        if (d + u > gd + gu) [gd, gu] = [d, u];
+                        --vaildora[Orphan13Array[i]];
+                    }
+                    kksans.valfan += gd + gu;
+                    updateAns(getJPAnsUnion(setting, kksans, [8], 20, 20, gd, gu));
+                }
             }
             if (substeps[0] === -1 && !setting[58]) {
                 const { itots, itsubots, ek, ck } = p;
-                mq = ck === aids[1].length;
+                mq = nmp >= 5 && ck === aids[1].length;
                 itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek)));
             }
         }
         function fixYakuSearch(fan, valfan, wint) {
-            let [gf, gvf, grf] = [[8], 20, 0];
+            if (substeps[1] !== -1 && (setting[58] || (substeps[0] !== -1 && substeps[2] !== -1))) return;
+            let [gf, gvf, grf] = substeps[2] === -1 && !setting[58] ? [[8], 20, 20] : [[], 0, 0];
             function calfu(ots, ota, subots, ck, ek) {
                 const mq = ots.length + subots.length >= 5 && subots.length === ck;
                 let { listen_type, bilisten, valfus, fus } = JPGetFusMain([...ots, ...subots], aids, ck, gw, mw, tsumo, tiles, ota, setting, mq, wint);
@@ -1078,39 +1118,40 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
                 ({ valfus, fus, realfus } = JPGetFusRemain(1, undefined, tsumo, fus, valfus, listen_type, bilisten, setting, mq));
                 if (realfus > grf) ((gf = fus), (gvf = valfus), (grf = realfus));
             }
-            if (substeps[0] === -1) {
+            if (substeps[0] === -1 && !setting[58]) {
                 const { err, itots, itsubots, ck, ek } = p;
                 itots((ots, ota) => itsubots((subots) => calfu(ots, ota, subots, ck, ek)));
             }
             if (substeps[1] === -1) {
-                const SevenPairsFusArray = [25, 50, 100];
-                const sf = (JPFuArray[10] = SevenPairsFusArray[setting[8]]);
-                if (sf >= gvf) ((gvf = grf = sf), (gf = [10]));
+                const sf = JPFuArray[10];
+                if (grf === 0 || sf >= gvf) ((gvf = grf = sf), (gf = [10]));
             }
             const ans = getJPAns(setting, [fan], valfan, 0, 0, gf, gvf, grf);
+            ans.fix = true;
             updateAns(ans);
         }
-        function fixWinTileSearch(t, sf, tf, svf, tvf, wint) {
-            let i = infoans.fan.findIndex((e) => e === sf);
-            if (i === -1 || i === undefined) (infoans.fan.push(tf), (infoans.valfan += tvf));
-            else ((infoans.fan[i] = tf), (infoans.valfan += tvf - svf));
-            const s = wint;
-            (--tiles[s], ++tiles[t]);
-            let idx = aids[0].findLastIndex((a) => a.id === s);
-            if (idx !== -1) aids[0][idx].id = t;
-            normalSearch(JPStep(), MeldsPermutation(aids, undefined, undefined, undefined, guse), t);
-            if (idx !== -1) aids[0][idx].id = s;
-            (++tiles[s], --tiles[t]);
-            if (i === -1 || i === undefined) (infoans.fan.pop(), (infoans.valfan -= tvf));
-            else ((infoans.fan[i] = sf), (infoans.valfan += svf - tvf));
+        function fixWinTileSearch(t, sf, tf, wint) {
+            const saved = ansCopy(infoans);
+            const i = infoans.fan.findIndex((e) => e === sf);
+            if (i !== -1) (infoans.fan.splice(i, 1), (infoans.valfan -= JPGetFanValue(sf, init_mq)));
+            if (JPUpdateFan(infoans, setting, tf, 1, init_mq)) {
+                const s = wint;
+                (--tiles[s], ++tiles[t]);
+                let idx = aids[0].findLastIndex((a) => a.id === s);
+                if (idx !== -1) aids[0][idx].id = t;
+                normalSearch(setting[49] ? JP3pStep() : JPStep(), MeldsPermutation(aids, undefined, undefined, undefined, guse), t);
+                if (idx !== -1) aids[0][idx].id = s;
+                (++tiles[s], --tiles[t]);
+            }
+            Object.assign(infoans, saved);
         }
         let searchList = [() => normalSearch(substeps, p, wint)];
         if (!tsumo && renhou > 0 && setting[39]) searchList.push(() => fixYakuSearch(30, renhou, wint));
         if (!base_infoans.yakuman) {
-            if (info.includes(12) && tsumo && setting[36] && canBeFixWin(13, wint)) searchList.push(() => fixWinTileSearch(13, 12, 64, 1, 5, wint));
-            if (info.includes(13) && tsumo && setting[34] && canBeFixWin(9, wint)) searchList.push(() => fixWinTileSearch(9, 13, 62, 1, 5, wint));
-            if (info.includes(13) && !tsumo && setting[35] && canBeFixWin(17, wint)) searchList.push(() => fixWinTileSearch(17, 14, 63, 1, 5, wint));
-            if (info.includes(15) && !tsumo && setting[37] && canBeFixWin(19, wint)) searchList.push(() => fixWinTileSearch(19, 15, 65, 1, 5, wint));
+            if (info.includes(12) && tsumo && JPGetFanValue(64, init_mq) && canBeFixWin(13, wint)) searchList.push(() => fixWinTileSearch(13, 12, 64, wint));
+            if (info.includes(13) && tsumo && JPGetFanValue(62, init_mq) && canBeFixWin(9, wint)) searchList.push(() => fixWinTileSearch(9, 13, 62, wint));
+            if (info.includes(13) && !tsumo && JPGetFanValue(63, init_mq) && canBeFixWin(17, wint)) searchList.push(() => fixWinTileSearch(17, 14, 63, wint));
+            if (info.includes(15) && !tsumo && JPGetFanValue(65, init_mq) && canBeFixWin(19, wint)) searchList.push(() => fixWinTileSearch(19, 15, 65, wint));
         }
         searchList.forEach((f) => f());
         return gans;
@@ -1121,7 +1162,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
         if (compareJPAns(ans, gans, wint_mode)) gans = ans;
     }
     if (!gans) gans = eans_jp;
-    if (gans.yakuman) aka = north = nukicnt = 0;
+    if (gans.yakuman || gans.fix) aka = north = nukicnt = 0;
     const name = JPPrintName(gans.yakuman, gans.print);
     if (setting[49]) {
         let sdebug = Array(5).fill("");
@@ -1133,7 +1174,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
     if (tsumo) exinfo = loc.brace_left + exinfo + loc.brace_right;
     const ptchange = ansYakuAri(gans) ? `+${score} ${exinfo}` : `${loc.wrong_win}`;
     const namebrace = name === "" ? name : `${loc.brace_left}${name}${loc.brace_right}`;
-    const fanfuinfo = gans.yakuman ? name : gans.valfus >= 20 ? `${gans.valfan} ${loc.JP_FAN_unit} ${gans.valfus} ${loc.JP_FU_unit}${namebrace}` : "";
+    const fanfuinfo = gans.yakuman ? name : `${gans.valfan} ${loc.JP_FAN_unit} ${gans.valfus} ${loc.JP_FU_unit}${namebrace}`;
     const fanfudiv = JPFanFuDiv(gans.fan, gans.fus, mq, gans.dora ?? 0, gans.ura ?? 0, aka, nukicnt, north);
     const opts = gans !== eans_jp ? [fanfuinfo, fanfudiv, ptchange] : [loc.wrong_win];
     const brief = gans !== eans_jp ? `${fanfuinfo}${loc.comma}${ptchange}` : loc.wrong_win;
@@ -1169,6 +1210,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting) {
     if (gans.yakuman > 6) audio.push(`JP_Y1.mp3`);
     else if (gans.yakuman > 0) audio.push(`JP_Y${gans.yakuman}.mp3`);
     else if (gans.print) audio.push(`JP_${gans.print}.mp3`);
+    ((JPScoreArray0[71] = saved71), (JPScoreArray1[71] = saved71_1));
     return { output: opts.join(""), brief, audio };
 }
 function JPScoreCal(base, sbase, spt, tsumo, oya, s3p = undefined) {
@@ -1261,7 +1303,7 @@ function SCScore(substeps, tsumo, info, setting) {
         (adj.push(loc.SC_FAN_ADJ_4), updateMainFan(4));
     } else if (gans.fan[5])
         if (gans.fan[6])
-            if (aids[1].filter((item) => item.length === 4).length >= 4) (adj.push(loc.SC_FAN_ADJ_9), updateMainFan(5, 6, 7, 7, 7, 7));
+            if (aids[1].filter((item) => item.length === 4).length >= 4) (adj.push(loc.SC_FAN_ADJ_9), updateMainFan(5, 6, ...(SCScoreArray[7] > 0 ? [7, 7, 7, 7] : [])));
             else (adj.push(loc.SC_FAN_NAME_6), updateMainFan(5, 6));
         else (adj.push(loc.SC_FAN_ADJ_5), updateMainFan(5));
     let fanopt = [];
@@ -1275,7 +1317,7 @@ function SCScore(substeps, tsumo, info, setting) {
         mfe.sort(([a], [b]) => a - b).forEach(([i, cnt]) => fanopt.push(makeTableFanLineLR(`<span style="padding-left: 1em;">* ${makeFanName(loc[`SC_FAN_NAME_${i}`])}</span>`, ...fan_times_union(SCScoreArray[i] * cnt), "font-size: small; color: #666;")));
     } else Object.entries(mfs).forEach(([x, n]) => (gans.fan[x] += n));
     for (let i = 0; i < gans.fan.length; ++i) if (gans.fan[i]) fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_${i}`]), ...fan_times_union(SCScoreArray[i] * gans.fan[i])));
-    if (tsumo && setting[11] === 1) (fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_16`]), ...fan_times_union(1))), ++gans.val);
+    if (tsumo && setting[11] === 1 && SCScoreArray[16] > 0) (fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_16`]), ...fan_times_union(SCScoreArray[16]))), (gans.val += SCScoreArray[16]));
     let opthead = "";
     let v = 1 << gans.val;
     if (gans.val >= 0) {
@@ -1310,14 +1352,14 @@ function ListenScore(f, sf, fake = true) {
 }
 self.onmessage = function (e) {
     const st = new Date();
-    if (e.data.lang) {
-        currentWorkerLang = e.data.lang;
-        setLoc(e.data.lang);
+    if (e.data.lang || !loc) {
+        currentWorkerLang = e.data.lang || currentWorkerLang;
+        setLoc(currentWorkerLang);
         for (const [key, val] of Object.entries(loc)) if (key[0] !== "_") loc[key] = `<span data-i18n="${key}">${val}</span>`;
     }
     let task = e.data.task;
     let result;
-    if (aids === undefined) {
+    if (e.data.aids !== undefined) {
         ({ aids, tiles, subtiles } = e.data);
         full_tcnt = tcnt = aids[0].length;
         if (tcnt % 3 === 1) ++full_tcnt;
@@ -1354,19 +1396,22 @@ self.onmessage = function (e) {
             break;
         }
         case "gb-score": {
-            let { substeps, gw, mw, wt, info, setting } = e.data;
-            if (full_tcnt === tcnt) result = GBScore(substeps, gw, mw, wt, info, setting);
-            else result = { output: ListenScore((substeps) => GBScore(substeps, gw, mw, wt, info, setting), GBStep), brief: "" };
+            let { substeps, gw, mw, wt, info, setting, fans, wintMode } = e.data;
+            if (fans) applyGBFans(fans);
+            if (full_tcnt === tcnt) result = GBScore(substeps, gw, mw, wt, info, setting, wintMode);
+            else result = { output: ListenScore((substeps) => GBScore(substeps, gw, mw, wt, info, setting, wintMode), GBStep), brief: "" };
             break;
         }
         case "jp-score": {
-            let { substeps, gw, mw, wt, info, setting } = e.data;
-            if (full_tcnt === tcnt) result = JPScore(substeps, gw, mw, wt, info, setting);
-            else result = { output: ListenScore((substeps) => JPScore(substeps, gw, mw, wt, info, setting), JPStep), brief: "" };
+            let { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, wintMode } = e.data;
+            applyJPScores(fan0, fan1, fus, setting);
+            if (full_tcnt === tcnt) result = JPScore(substeps, gw, mw, wt, info, setting, wintMode);
+            else result = { output: ListenScore((substeps) => JPScore(substeps, gw, mw, wt, info, setting, wintMode), setting[49] ? JP3pStep : JPStep), brief: "" };
             break;
         }
         case "sc-score": {
-            let { substeps, wt, info, setting } = e.data;
+            let { substeps, wt, info, setting, fans } = e.data;
+            if (fans) applySCFans(fans);
             if (full_tcnt === tcnt) result = SCScore(substeps, wt, info, setting);
             else result = { output: ListenScore((substeps) => SCScore(substeps, wt, info, setting), SCStep, setting[13]), brief: "" };
             break;

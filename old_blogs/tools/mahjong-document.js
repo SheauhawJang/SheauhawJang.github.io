@@ -116,7 +116,6 @@ const RIICHI_UI_TARGETS = [
     { jp: "71" },          // O: 開立直
     { jp: "3" }            // I: 一發
 ];
-
 const FLAG_UI_TARGETS = [
     { jp: "32", gb: "86", qingque: "*" }, // F: 第一巡目
     { sc: "12" },                         // A: 川麻天和
@@ -129,19 +128,14 @@ const FLAG_UI_TARGETS = [
     { gb: "87" },                         // E: 地牌和
     { jp: "60" }                          // C: 燕返
 ];
-
 const QINGQUE_WINDS = { 27: "!", 28: "@", 29: "#", 30: "$" };
-
 const QINGQUE_REV = { "!": 27, "@": 28, "#": 29, "$": 30 };
 const EQUIV_WININFO_TARGETS = [...RIICHI_UI_TARGETS, ...FLAG_UI_TARGETS];
-
 let isSyncingEquivalentUI = false;
-
 function setLock(el, locked) {
     el.disabled = locked;
     el.closest("label")?.classList.toggle("disabled", locked);
 }
-
 function setCheckbox(name, val, checked, locked) {
     const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
     if (!el) return;
@@ -151,7 +145,6 @@ function setCheckbox(name, val, checked, locked) {
     }
     if (locked !== undefined) setLock(el, locked);
 }
-
 function setRadio(name, val, locked) {
     const inputs = document.querySelectorAll(`input[name="${name}"]`);
     if (!inputs.length) return;
@@ -172,12 +165,10 @@ function setRadio(name, val, locked) {
         for (const el of inputs) setLock(el, false);
     }
 }
-
 // 统一跨规则联动：表目标 (wininfo) 与单选组 (gw, mw, wintype, winpos)
 function setEquiv(target, checked, locked) {
     for (const mode in target) setCheckbox(`score-${mode}-wininfo`, target[mode], checked, locked);
 }
-
 function syncGroup(type, val, locked) {
     if (type === "gw" || type === "mw") {
         const isGlobal = type === "gw";
@@ -200,15 +191,13 @@ function syncGroup(type, val, locked) {
         }
     }
 }
-
 // 函数 1: Command -> UI（解析指令并锁定对应控件）
 function syncCmdToUI(cmd) {
-    if (typeof document === "undefined" || !cmd) return;
+    if (!cmd) return;
     isSyncingEquivalentUI = true;
     try {
         for (const k of ["gw", "mw", "wintype", "winpos"]) syncGroup(k, cmd[k], cmd[k] !== undefined);
         setCheckbox("score-gb-dealer", "-1", cmd.dealer, cmd.dealer !== undefined);
-
         for (const [arr, targets] of [[cmd.riichi, RIICHI_UI_TARGETS], [cmd.flags, FLAG_UI_TARGETS]]) {
             for (let i = 0; i < targets.length; ++i) setEquiv(targets[i], arr?.[i], arr?.[i] !== undefined);
         }
@@ -216,7 +205,6 @@ function syncCmdToUI(cmd) {
         isSyncingEquivalentUI = false;
     }
 }
-
 // 函数 2: UI Click -> UI（人工点击选项时查表联动同步其他规则）
 function syncUIEquivalent(el) {
     if (isSyncingEquivalentUI || !el || (el.type === "radio" && !el.checked)) return;
@@ -241,9 +229,7 @@ function syncUIEquivalent(el) {
         isSyncingEquivalentUI = false;
     }
 }
-
 function bindCrossRuleSyncListener() {
-    if (typeof document === "undefined") return;
     const names = [
         ...["jp", "gb", "sc", "qingque"].map((m) => `score-${m}-wininfo`),
         ...["gb", "jp"].map((m) => `score-${m}-global-wind`),
@@ -491,7 +477,6 @@ function randomInputText(n = parseInt(document.getElementById("randomCardCount")
 function isInputListening() {
     return aids?.[0] ? aids[0].length % 3 === 1 : false;
 }
-
 function randomWinning(local, seqs = default_seqs, tris = default_tris) {
     const el = document.getElementById("randomWinningCardCount");
     const n = local !== undefined ? local : (el ? parseInt(el.value, 10) : 14);
@@ -515,13 +500,18 @@ function submitjokerhand(tiles, listen) {
     drawInputCards();
     processInput();
 }
-function submithand(hand, listen) {
+function pickWinningTile(hand, listen = false, winTile) {
     hand.sort((a, b) => a - b);
-    const j = random(hand.length);
-    const id = hand[j];
-    hand.splice(j, 1);
-    if (!listen) hand.push(id);
-    updateInput(joinHand(hand));
+    if (hand.length > 0) {
+        const j = winTile !== undefined ? hand.indexOf(winTile) : random(hand.length);
+        const id = hand[j];
+        hand.splice(j, 1);
+        if (!listen) hand.push(id);
+    }
+    return hand;
+}
+function submithand(hand, listen) {
+    updateInput(joinHand(pickWinningTile(hand, listen)));
     drawInputCards();
     processInput();
 }
@@ -584,7 +574,6 @@ function getUrlHandInput() {
     try {
         const search = window.location.search ? window.location.search.slice(1).split("#")[0] : "";
         if (!search) return null;
-
         const safeDecode = (str) => {
             try {
                 return decodeURIComponent(str.replace(/\+/g, "%20"));
@@ -592,7 +581,6 @@ function getUrlHandInput() {
                 return str;
             }
         };
-
         const keys = ["hand", "input", "q", "tiles", "cards", "h"];
         for (const key of keys) {
             const regex = new RegExp("(?:^|&)" + key + "=([^&]*)", "i");
@@ -602,7 +590,6 @@ function getUrlHandInput() {
                 if (val !== "") return val;
             }
         }
-
         if (!search.includes("=")) {
             const raw = search.split("&")[0];
             const val = safeDecode(raw).trim();
@@ -622,7 +609,6 @@ function loadInput() {
     else if (t !== null) subkey_info = e.value = t;
     else if (s !== null) subkey_info = e.value = s;
     else randomInputText();
-
     drawInputCards();
     processInput();
 }
@@ -729,13 +715,16 @@ function getCardImage(id, t = "", onclick = "") {
     if (!overlay && id.id === 31 && id.sp) overlay = getOverlay(`./cards/0z.png`, t);
     if (!overlay && id.id > JokerC && id.id <= 50) overlay = getOverlay(`./cards/${name}.png`, t);
     const mask = `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
-    if (overlay) 
-        if (overlay.includes("card-img-overlay-nikki")) return `${overlay}${mask}<img src="./nncards/${t}b.png"${onclick === "" ? "" : ` onclick="${onclick}" class="clickable card-tile-mask-nikki"`}>`; 
-        else return `${overlay}${mask}<img src="./cards/${t}5z.png"${onclick === "" ? "" : ` onclick="${onclick}" class="clickable"`}>`;
-    return `${mask}<img src="./cards/${t}${name}.png"${onclick === "" ? "" : ` onclick="${onclick}" class="clickable"`}>`;
+    const isNikki = overlay?.includes("card-img-overlay-nikki");
+    const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki"].filter(Boolean).join(" ");
+    const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
+    if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
+    return `${mask}<img src="./cards/${t}${name}.png"${fixedAttr}>`;
 }
 function outputCardImage(tids, i, width, link) {
-    return `<div class="card-div" style="width: ${width}%;">${link ? `<div class="card-overlay"></div>` : ""}${getCardHelperDiv(tids[i], width)}${getCardImage(tids[i], "", link ? `discard(${i})` : "")}</div>`;
+    const tile = typeof tids[i] === "object" ? tids[i] : { id: tids[i] };
+    const styleAttr = (width !== undefined && !isNaN(width)) ? ` style="width: ${width}%;"` : "";
+    return `<div class="card-div"${styleAttr}>${link ? `<div class="card-overlay"></div>` : ""}${getCardHelperDiv(tile, width)}${getCardImage(tile, "", link ? `discard(${i})` : "")}</div>`;
 }
 function outputCardImageRotated(id, width) {
     const w = (width * CARDSIZEWR) / CARDSIZEW;
@@ -751,7 +740,7 @@ function outputCardImageRotated(id, width) {
 }
 function outputCardImageBack(width) {
     const styleAttr = (width !== undefined && !isNaN(width)) ? ` style="width: ${width}%;"` : "";
-    return `<div class="card-div"${styleAttr}><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png"></div>`;
+    return `<div class="card-div"${styleAttr}><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" class="card-fixed-image"></div>`;
 }
 function outputCardImageEmpty(width) {
     return `<div class="card-div" style="width: ${width / 5}%;"></div>`;
@@ -861,7 +850,7 @@ function inputCardImageRotated(ids, i, j, width, unit) {
     return `<div class="card-div rotated-tile" style="width: ${w}${unit};"><div class="card-overlay"></div>${getCardHelperDiv(ids[singleIdx], width, unit, "r")}${getCardImage(ids[singleIdx], "r", `removeInput(${singleIdx}, ${j}, 1)`)}</div>`;
 }
 function inputCardImageBack(i, j, width, unit) {
-    return `<div class="card-div" style="width: ${width}${unit};"><div class="card-overlay"></div><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" onclick="removeInput(${i}, ${j}, 0)" class="clickable"></div>`;
+    return `<div class="card-div" style="width: ${width}${unit};"><div class="card-overlay"></div><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" onclick="removeInput(${i}, ${j}, 0)" class="card-fixed-image clickable"></div>`;
 }
 function inputCardImageEmpty(width, unit) {
     return `<div class="card-div" style="width: ${width / 5}${unit};"></div>`;
@@ -914,7 +903,7 @@ function drawInputCards() {
     const bids = ipids[2];
     for (let i = 0; i < bids.length; ++i) output += inputCardImage(bids, i, -2, width, unit);
     bonusd.innerHTML = output;
-    if (bids.length === 0) bonusd.innerHTML = `<div class="card-div" style="width: ${width}${unit};"><img src="./cards/e.png"></div>`;
+    if (bids.length === 0) bonusd.innerHTML = `<div class="card-div" style="width: ${width}${unit};"><img src="./cards/e.png" class="card-fixed-image"></div>`;
     output = "";
     const dorap = document.getElementById("input-pic-dorap");
     const dorapids = ipids[3];
@@ -1080,7 +1069,6 @@ function subtileInput(t, k) {
     else remakeInput(lr.right, subkey_info);
     drawInputCards();
 }
-
 function hoverSubtileInput(btn, t, isHover) {
     const allClasses = ["hover-preview-meld", "hover-preview-transfer"];
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
@@ -1089,16 +1077,13 @@ function hoverSubtileInput(btn, t, isHover) {
     document.querySelectorAll("#input-pic .ghost-tile").forEach((g) => g.remove());
     if (!isHover) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
-
     const handTiles = document.querySelectorAll("#input-pic .removable-tile");
     if (handTiles.length === 0) return;
-
     const tids = ipids[0];
     let count = 1; // 預設只高亮最後 1 張
     let ghostCount = 0; // 需要補的虛擬牌數量
     // t=0,1,2 → 副露（→）；t=3,4,5 → 轉移（↓）
     const cls = t <= 2 ? "hover-preview-meld" : "hover-preview-transfer";
-
     if (t === 0) {
         // 吃：固定抬起最後 3 張牌
         count = 3;
@@ -1119,13 +1104,10 @@ function hoverSubtileInput(btn, t, isHover) {
             ghostCount = 3;
         }
     }
-
     count = Math.min(count, handTiles.length);
-
     for (let idx = handTiles.length - 1; idx >= handTiles.length - count; --idx) {
         handTiles[idx].classList.add(cls);
     }
-
     // 補虛擬牌：複製最後一張牌，加上 ghost-tile 屬性
     if (ghostCount > 0) {
         const lastTile = handTiles[handTiles.length - 1];
@@ -1139,20 +1121,17 @@ function hoverSubtileInput(btn, t, isHover) {
         }
     }
 }
-
 function hoverDeleteInput(btn, isHover) {
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.remove("backspace-hover");
     });
     if (!isHover) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
-
     const handTiles = document.querySelectorAll("#input-pic .removable-tile");
     if (handTiles.length > 0) {
         handTiles[handTiles.length - 1].classList.add("backspace-hover");
     }
 }
-
 function hoverClearInput(btn, isHover) {
     const targets = document.querySelectorAll("#input-pic .card-div, .removable-tile");
     targets.forEach((tile) => {
@@ -1160,29 +1139,23 @@ function hoverClearInput(btn, isHover) {
     });
     if (!isHover) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
-
     targets.forEach((tile) => {
         tile.classList.add("backspace-hover");
     });
 }
-
 function hoverSortInput(btn, isHover) {
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.remove("hover-preview-sort");
     });
     if (!isHover) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
-
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.add("hover-preview-sort");
     });
 }
-
 // Score workers
 let gb_worker = null;
 let gb_worker_info;
-const GB_RADIO_MAX = 16;
-const GB_SETTING_SIZE = 76;
 const updateScoreDiv = (id, text, needFixLang) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1205,22 +1178,8 @@ function processGBScore() {
     let wt = Number(document.querySelector('input[name="score-gb-wintype"]:checked')?.value ?? 0);
     let info = Array.from(document.querySelectorAll('input[name="score-gb-wininfo"]:checked')).map((x) => Number(x.value));
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
-    let sq = Array.from(document.querySelectorAll('input[name="score-gb-setting"]:checked'));
-    for (let i = 0; i <= GB_RADIO_MAX; ++i) sq.push(...Array.from(document.querySelectorAll(`input[name="score-gb-setting-${i}"]:checked`)));
-    let setting = Array(GB_SETTING_SIZE).fill(0);
-    for (let i = 0; i < sq.length; ++i) {
-        const [a, b] = sq[i].value.split(",");
-        if (Number(a) === 0 && b === undefined) continue;
-        setting[a] = Number(b ?? 1);
-    }
-    const force = [65, 66, 67, 68, 69];
-    if (force.every((x) => !setting[x])) {
-        force.forEach((x) => (setting[x] = 1));
-        if (!setting[70] && !setting[63] && !setting[64]) setting[70] = 1;
-    }
-    setting[0] = Number(document.getElementById("score-gb-setting-fan")?.value ?? 8);
-    setting[37] = Number(document.getElementById("score-gb-setting-blind")?.value ?? 8);
-    setting[38] = setting[38] ? Number(document.getElementById("score-gb-setting-maxfan")?.value ?? 88) : -1;
+    const rule = loadActiveRule("gb");
+    const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
     gb_worker = new Worker("mahjong-worker.js?v=202611121110");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
@@ -1235,12 +1194,10 @@ function processGBScore() {
         updateGBBrief.immediate(e.data.result.brief, needFix);
         document.getElementById("time-output-score-gb").textContent = `Used ${e.data.time} ms`;
     };
-    gb_worker.postMessage({ task: "gb-score", aids, tiles, substeps: gb_worker_info, gw, mw, wt, info, lang, setting });
+    gb_worker.postMessage({ task: "gb-score", aids, tiles, substeps: gb_worker_info, gw, mw, wt, info, lang, setting: rule.setting, fans: rule.fans, wintMode });
 }
 let jp_worker = null;
 let jp_worker_info;
-const JP_RADIO_MAX = 25;
-const JP_SETTING_SIZE = 63;
 const updateJPOutput = debounce((text, needFix) => updateScoreDiv("output-score-jp", text, needFix), ui_debounce_delay, ui_debounce_delay);
 const updateJPBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-jp", text, needFix), ui_debounce_delay, ui_debounce_delay);
 let JPResult = [];
@@ -1260,14 +1217,8 @@ function processJPScore() {
     const wt = Number(document.querySelector('input[name="score-jp-wintype"]:checked').value);
     let info = document.querySelectorAll('input[name="score-jp-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
-    let sq = Array.from(document.querySelectorAll('input[name="score-jp-setting"]:checked'));
-    for (let i = 0; i <= JP_RADIO_MAX; ++i) sq.push(...Array.from(document.querySelectorAll(`input[name="score-jp-setting-${i}"]:checked`)));
-    let setting = Array(JP_SETTING_SIZE).fill(0);
-    for (let i = 0; i < sq.length; ++i) {
-        const [a, b] = sq[i].value.split(",");
-        setting[a] = Number(b ?? 1);
-    }
-    setting[0] = Number(document.getElementById("score-jp-setting-fan").value);
+    const rule = loadActiveRule("jp");
+    const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
     jp_worker = new Worker("mahjong-worker.js?v=202611121110");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
@@ -1284,12 +1235,10 @@ function processJPScore() {
         if (JPResult) sf(() => (document.getElementById("voice-button-jp").disabled = false));
         document.getElementById("time-output-score-jp").textContent = `Used ${e.data.time} ms`;
     };
-    jp_worker.postMessage({ task: "jp-score", aids, tiles, substeps: jp_worker_info, gw, mw, wt, info, setting, lang });
+    jp_worker.postMessage({ task: "jp-score", aids, tiles, substeps: jp_worker_info, gw, mw, wt, info, setting: rule.setting, fan0: rule.fan0, fan1: rule.fan1, fus: rule.fus, wintMode, lang });
 }
 let sc_worker = null;
 let sc_worker_info;
-const SC_RADIO_MAX = 7;
-const SC_SETTING_SIZE = 17;
 const updateSCOutput = debounce((text, needFix) => updateScoreDiv("output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
 const updateSCBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
 function processSCScore() {
@@ -1304,19 +1253,7 @@ function processSCScore() {
     const wt = Number(document.querySelector('input[name="score-sc-wintype"]:checked').value);
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
-    let sq = Array.from(document.querySelectorAll('input[name="score-sc-setting"]:checked'));
-    for (let i = 0; i <= SC_RADIO_MAX; ++i) {
-        const ssq = Array.from(document.querySelectorAll(`input[name="score-sc-setting-${i}"]:checked`));
-        sq.push(...ssq);
-    }
-    let setting = Array(SC_SETTING_SIZE).fill(0);
-    for (let i = 0; i < sq.length; ++i) {
-        const [a, b] = sq[i].value.split(",");
-        if (Number(a) === 0 && b === undefined) continue;
-        setting[a] = Number(b ?? 1);
-    }
-    setting[0] = Number(document.getElementById("score-sc-setting-maxfan")?.value ?? -1);
-    setting[15] = Number(document.getElementById("score-sc-setting-fan-linear")?.value ?? 0);
+    const rule = loadActiveRule("sc");
     sc_worker = new Worker("mahjong-worker.js?v=202611121110");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
@@ -1331,10 +1268,10 @@ function processSCScore() {
         updateSCBrief.immediate(e.data.result.brief, needFix);
         document.getElementById("time-output-score-sc").textContent = `Used ${e.data.time} ms`;
     };
-    sc_worker.postMessage({ task: "sc-score", aids, tiles, substeps: sc_worker_info, wt, info, lang, setting });
+    sc_worker.postMessage({ task: "sc-score", aids, tiles, substeps: sc_worker_info, wt, info, lang, setting: rule.setting, fans: rule.fans });
 }
 function getFixedImage(div) {
-    return Array.from(div.querySelectorAll(":scope > img")).find((img) => getComputedStyle(img).position !== "absolute");
+    return div.querySelector(".card-fixed-image");
 }
 function getNamedImage(div) {
     return div.querySelector(".card-img-overlay, .card-img-overlay-r") ?? getFixedImage(div);
@@ -1402,19 +1339,114 @@ function removeFanSpans(htmlString) {
     container.innerHTML = htmlString;
     return container.textContent;
 }
+const CALC_PAGE_MAP = {
+    cn: "mahjong.html",
+    tw: "mahjong-tw.html",
+    hk: "mahjong-hk.html",
+    ja: "mahjong-ja.html",
+    en: "mahjong-en.html"
+};
+const APP_LANG_ALIASES = {
+    zh: "cn", cn: "cn", sg: "cn",
+    tw: "tw",
+    hk: "hk", mo: "hk",
+    jp: "ja", ja: "ja",
+    en: "en", kr: "en", eu: "en", us: "en", vn: "en", uk: "en"
+};
+function normalizeAppLang(raw) {
+    if (!raw) return null;
+    const v = String(raw).trim().toLowerCase();
+    if (APP_LANG_ALIASES[v]) return APP_LANG_ALIASES[v];
+    if (v.startsWith("zh-tw") || v.startsWith("zh-hant")) return "tw";
+    if (v.startsWith("zh-hk") || v.startsWith("zh-mo")) return "hk";
+    if (v.startsWith("zh")) return "cn";
+    if (v.startsWith("ja")) return "ja";
+    if (v.startsWith("en")) return "en";
+    return null;
+}
+function getUrlAppLang() {
+    return normalizeAppLang(new URLSearchParams(window.location.search).get("lang"));
+}
+function getInitialAppLang(defaultLang = "cn") {
+    return getUrlAppLang() || normalizeAppLang(localStorage.getItem("mahjong-lang")) || normalizeAppLang(defaultLang) || "cn";
+}
+function updateAppUrlParams(updates = {}) {
+    const url = new URL(window.location.href);
+    Object.entries(updates).forEach(([k, v]) => {
+        if (v === null || v === undefined || v === "") url.searchParams.delete(k);
+        else url.searchParams.set(k, v);
+    });
+    window.history.replaceState({}, "", url.toString());
+}
+function getCalcPageUrl(curLang = lang) {
+    const norm = normalizeAppLang(curLang) || "cn";
+    return CALC_PAGE_MAP[norm] || "mahjong.html";
+}
+function getRulePageUrl(curLang = lang, rule = null) {
+    const norm = normalizeAppLang(curLang) || "cn";
+    const qs = [norm !== "cn" ? `lang=${norm}` : "", rule ? `rule=${rule}` : ""].filter(Boolean).join("&");
+    return qs ? `rule.html?${qs}` : "rule.html";
+}
+const APP_HTML_LANG_MAP = {
+    cn: "zh-CN",
+    tw: "zh-TW",
+    hk: "zh-HK",
+    ja: "ja-JP",
+    en: "en-US"
+};
+function syncCrossPageLinks(curLang = lang) {
+    const norm = normalizeAppLang(curLang) || "cn";
+    const langSuffix = norm === "cn" ? "" : `?lang=${norm}`;
+    document.querySelectorAll(".link-to-calc").forEach((el) => el.setAttribute("href", getCalcPageUrl(norm)));
+    document.querySelectorAll(".link-to-sim").forEach((el) => el.setAttribute("href", `tenhou.html${langSuffix}`));
+    document.querySelectorAll(".link-to-rule").forEach((el) => el.setAttribute("href", getRulePageUrl(norm, el.dataset.rule)));
+}
+function applyAppLanguage(rawLang, { updateUrl = true, syncSkin = true, onApplied = null } = {}) {
+    const norm = normalizeAppLang(rawLang) || "cn";
+    window.lang = norm;
+    localStorage.setItem("mahjong-lang", norm);
+    if (updateUrl) {
+        updateAppUrlParams({ lang: norm });
+    }
+    setLoc(norm);
+    replacei18n(document, norm);
+    document.documentElement.lang = APP_HTML_LANG_MAP[norm] || "zh-CN";
+    document.querySelectorAll(".lang-group .lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === norm);
+    });
+    syncCrossPageLinks(norm);
+    if (syncSkin) {
+        updateCardSkin(cardskin);
+    }
+    if (typeof onApplied === "function") {
+        onApplied(norm);
+    }
+    return norm;
+}
+function bindLangButtons(onSelect) {
+    document.querySelectorAll(".lang-group .lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const nextLang = btn.getAttribute("data-lang");
+            if (!nextLang) return;
+            if (typeof onSelect === "function") onSelect(nextLang, btn);
+            else applyAppLanguage(nextLang, { updateUrl: true });
+        });
+    });
+}
 function addReferenceMark() {
+    document.querySelectorAll(".reference-sup:not([data-static-ref])").forEach((sup) => sup.remove());
     const ref = document.querySelectorAll("[title]:not(.reference-sup):not([data-no-ref]), [data-title-ref]:not(.reference-sup):not([data-no-ref])");
     const box = document.getElementById("title-box");
     if (!box) return;
     let notes = [];
     const titleMap = new Map();
     ref.forEach((e) => {
-        let t = e.getAttribute("title");
         const refId = e.getAttribute("data-title-ref");
-        if (!t && refId) {
-            const target = document.getElementById(refId);
-            if (target) t = target.getAttribute("title");
-        }
+        const target = refId && document.getElementById(refId);
+        let t = target
+            ? (target.dataset.origTitle || target.getAttribute("title"))
+            : (e.dataset.origTitle || e.getAttribute("title"));
+        if (t && !target && !e.dataset.origTitle) e.dataset.origTitle = t;
         if (!t) return;
         let n;
         if (titleMap.has(t)) {
@@ -1431,22 +1463,50 @@ function addReferenceMark() {
         e.setAttribute("title", removeFanSpans(t));
     });
     box.innerHTML = notes.join("<br/>");
-    if (window.matchMedia("(width <= 512px)").matches) box.closest('details').open = true;
+    const details = box.closest("details");
+    if (details && window.matchMedia("(width <= 512px)").matches) details.open = true;
 }
 function openRuleComparison() {
     const d = document.getElementById("rule-comparison-title")?.closest("details");
     if (d) d.open = true;
+}
+const referenceTableCache = new Map();
+let referenceTableRequestToken = 0;
+async function loadReferenceTable(targetLang = lang) {
+    const norm = normalizeAppLang(targetLang) || "cn";
+    const wrappers = document.querySelectorAll(".reference-table-wrapper");
+    if (!wrappers.length) return;
+    const token = ++referenceTableRequestToken;
+    const render = (html) => {
+        if (token !== referenceTableRequestToken) return;
+        wrappers.forEach((wrapper) => {
+            wrapper.innerHTML = html;
+            replacei18n(wrapper);
+        });
+    };
+    if (referenceTableCache.has(norm)) {
+        render(referenceTableCache.get(norm));
+        return;
+    }
+    try {
+        const res = await fetch(`reference-table-${norm}.html?v=202611121110`);
+        if (!res.ok) return;
+        const html = await res.text();
+        referenceTableCache.set(norm, html);
+        render(html);
+    } catch (e) {
+        console.error("Failed to load reference table:", e);
+    }
 }
 const resolveI18nStr = (str) => {
     if (typeof str !== "string" || (str.indexOf("{") === -1 && str.indexOf("$") === -1)) return str;
     return str.replace(/(\$)?\{([A-Za-z0-9_]+)\}/g, (match, prefix, refKey) => loc[refKey] ?? match);
 };
 const stripHtml = (s) => (s || "").replace(/<[^>]*>/g, "");
-
 function translateNode(el) {
     const key = el.getAttribute("data-i18n");
     let text = loc[key];
-    if (!text) return;
+    if (typeof text !== "string") return;
     text = resolveI18nStr(text);
     switch (el.getAttribute("data-i18n-case")) {
         case "lower":
@@ -1470,42 +1530,44 @@ function translateNode(el) {
         document.title = stripHtml(text);
     }
 }
-
 function replacei18n(root = document, targetLang = lang) {
     if (root === document) {
         setLoc(targetLang);
     }
-
     if (root !== document && root.hasAttribute && root.hasAttribute("data-i18n")) {
         translateNode(root);
     }
     root.querySelectorAll("[data-i18n]").forEach(translateNode);
-
     const useFanCss = Boolean(loc?.fan_css);
     root.querySelectorAll(".fan, .fan-normal").forEach((el) => {
         el.className = useFanCss ? "fan" : "fan-normal";
     });
-
+    const hasRefBox = Boolean(document.getElementById("title-box"));
     ["title", "placeholder", "aria-label"].forEach((attr) => {
         root.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => {
             const key = el.getAttribute(`data-i18n-${attr}`);
-            if (loc[key]) el.setAttribute(attr, stripHtml(resolveI18nStr(loc[key])));
+            if (!loc[key]) return;
+            const resolved = resolveI18nStr(loc[key]);
+            if (attr === "title" && hasRefBox && !el.hasAttribute("data-no-ref")) {
+                delete el.dataset.origTitle;
+                el.setAttribute("title", resolved);
+            } else {
+                el.setAttribute(attr, stripHtml(resolved));
+            }
         });
     });
 }
 function initKeyboard() {
     const boardInput = document.getElementById("boardInput");
     if (!boardInput) return;
-
     let id = 0, rows = "";
-    const btn = (f, v) => `<div class="card-div input-card-button"><img src="./cards/${f}.png" onclick="addInput(${v})" /></div>`;
+    const btn = (f, v) => `<div class="card-div input-card-button"><img src="./cards/${f}.png" class="card-fixed-image" onclick="addInput(${v})" /></div>`;
     for (const [s, len, red] of [["m", 9, 1], ["p", 9, 1], ["s", 9, 1], ["z", 7, 1], ["h", 8, 0], ["j", 9, 0]]) {
         let cols = "", base = id;
         for (let i = 1; i <= len; i++) cols += btn(`${i}${s}`, id++);
         if (red) cols += btn(`0${s}`, `{ id: ${base + 4}, sp: 1 }`);
         rows += `\t\t<div class="input-row"><div></div>${cols}<div></div></div>\n`;
     }
-
     boardInput.innerHTML = `<div class="card-container" id="input-pic"></div>
 <div class="input-keyboard">
 	<div class="input-mainkey">
@@ -1533,20 +1595,23 @@ ${rows}\t\t<div class="card-container" id="input-pic-bonus"></div>
 </div>`;
 }
 const gboverlays = new Set(["card-img-overlay", "card-img-overlay-r", "card-tile-mask"]);
+function syncCustomSelect(select, value) {
+    if (!select || value === undefined || value === null) return;
+    const valStr = String(value);
+    const trigger = select.querySelector(".select-trigger");
+    select.dataset.value = valStr;
+    select.querySelectorAll(".select-option").forEach((opt) => {
+        const isSelected = opt.getAttribute("data-value") === valStr;
+        opt.classList.toggle("selected", isSelected);
+        if (isSelected && trigger) trigger.textContent = opt.textContent;
+    });
+}
+function syncCardSkinSelect(skin = cardskin) {
+    syncCustomSelect(document.querySelector(".custom-select:not([data-select-role])"), skin);
+}
 function updateCardSkin(skin) {
     if (skin) localStorage.setItem("cardskin", (cardskin = skin));
-    const customSelect = document.querySelector(".custom-select");
-    if (customSelect && skin) {
-        const trigger = customSelect.querySelector(".select-trigger");
-        const options = customSelect.querySelectorAll(".select-option");
-        options.forEach((opt) => {
-            const isSelected = opt.getAttribute("data-value") === skin;
-            opt.classList.toggle("selected", isSelected);
-            if (isSelected && trigger) {
-                trigger.textContent = opt.textContent;
-            }
-        });
-    }
+    syncCardSkinSelect(skin);
     const divs = document.querySelectorAll(".card-div");
     divs.forEach((div) => {
         const i = getNamedImage(div);
@@ -1554,12 +1619,13 @@ function updateCardSkin(skin) {
         let { idx, type } = getImageId(i, true);
         if (idx.id === undefined) return;
         if (div.querySelector("img.card-img-overlay-r")) type = "r";
-        const onclick = getFixedImage(div).getAttribute("onclick");
+        const fixedImg = getFixedImage(div);
+        const onclick = fixedImg.getAttribute("onclick");
         const imgs = div.querySelectorAll(":scope > *");
         imgs.forEach((img) => {
             if (Array.from(img.classList).some((cls) => gboverlays.has(cls))) div.removeChild(img);
         });
-        div.removeChild(getFixedImage(div));
+        div.removeChild(fixedImg);
         const tmpdiv = document.createElement("div");
         tmpdiv.innerHTML = getCardImage(idx, type, onclick ?? "");
         while (tmpdiv.firstChild) div.appendChild(tmpdiv.firstChild);
@@ -1600,7 +1666,6 @@ function loadCheckbox(key, st = localStorage) {
             cb.dispatchEvent(new Event("change"));
         });
     }
-
     const cf = debounce(() => {
         const cvstorage = Array.from(cbs)
             .filter((cb) => cb.checked)
@@ -1614,7 +1679,6 @@ function loadRadio(key, st = localStorage) {
     const rds = document.querySelectorAll(`input[name="${key}"]`);
     const sv = st.getItem(key);
     if (sv !== null && Array.from(rds).some((r) => r.value === sv)) rds.forEach((r) => ((r.checked = r.value === sv), r.dispatchEvent(new Event("change"))));
-
     const rf = debounce(() => {
         const s = Array.from(rds).find((r) => r.checked);
         if (s) st.setItem(key, s.value);
@@ -1628,20 +1692,11 @@ function loadInputbox(key, st = localStorage) {
     if (!e) return;
     const s = st.getItem(key);
     if (s !== null) e.value = s;
-
     e.addEventListener("change", () => st.setItem(key, e.value));
     for (let i = 0; i < document_scores_ids.length; ++i) if (key.startsWith(document_scores_ids[i])) e.addEventListener("change", (ev) => { if (ev.isTrusted) updateScoreTabUser(i); });
 }
 function loadGBStorage() {
-    if (localStorage.getItem("max-score-gb-setting") === null) localStorage.setItem("max-score-gb-setting", 45);
-    loadCheckbox("score-gb-setting");
-    for (let i = 0; i <= GB_RADIO_MAX; ++i) loadRadio(`score-gb-setting-${i}`);
-    localStorage.setItem("max-score-gb-setting", GB_SETTING_SIZE);
-
-    loadInputbox("score-gb-setting-fan");
-    loadInputbox("score-gb-setting-blind");
-    loadInputbox("score-gb-setting-maxfan");
-
+    loadRadio("score-gb-setting-16");
     loadRadio("score-gb-global-wind", sessionStorage);
     loadRadio("score-gb-local-wind", sessionStorage);
     loadRadio("score-gb-wintype", sessionStorage);
@@ -1649,26 +1704,14 @@ function loadGBStorage() {
     loadCheckbox("score-gb-wininfo", sessionStorage);
 }
 function loadJPStorage() {
-    if (localStorage.getItem("max-score-jp-setting") === null) localStorage.setItem("max-score-jp-setting", 61);
-    loadCheckbox("score-jp-setting");
-    for (let i = 0; i <= JP_RADIO_MAX; ++i) loadRadio(`score-jp-setting-${i}`);
-    localStorage.setItem("max-score-jp-setting", JP_SETTING_SIZE);
-
-    loadInputbox("score-jp-setting-fan");
+    loadRadio("score-jp-setting-25");
     loadInputbox("score-jp-voice-char");
-
     loadRadio("score-jp-global-wind", sessionStorage);
     loadRadio("score-jp-local-wind", sessionStorage);
     loadRadio("score-jp-wintype", sessionStorage);
     loadCheckbox("score-jp-wininfo", sessionStorage);
 }
 function loadSCStorage() {
-    loadCheckbox("score-sc-setting");
-    for (let i = 0; i <= SC_RADIO_MAX; ++i) loadRadio(`score-sc-setting-${i}`);
-
-    loadInputbox("score-sc-setting-maxfan");
-    loadInputbox("score-sc-setting-fan-linear");
-
     loadRadio("score-sc-wintype", sessionStorage);
     loadCheckbox("score-sc-wininfo", sessionStorage);
 }
@@ -1678,7 +1721,6 @@ function initCustomSelects() {
     customSelects.forEach((select) => {
         const trigger = select.querySelector(".select-trigger");
         const options = select.querySelectorAll(".select-option");
-
         trigger.addEventListener("click", (e) => {
             e.stopPropagation();
             document.querySelectorAll(".custom-select").forEach((other) => {
@@ -1686,17 +1728,20 @@ function initCustomSelects() {
             });
             select.classList.toggle("open");
         });
-
         options.forEach((opt) => {
             opt.addEventListener("click", (e) => {
                 e.stopPropagation();
                 const value = opt.getAttribute("data-value");
-                updateCardSkin(value);
+                if (select.hasAttribute("data-select-role")) {
+                    syncCustomSelect(select, value);
+                    select.dispatchEvent(new CustomEvent("change", { detail: { value }, bubbles: true }));
+                } else {
+                    updateCardSkin(value);
+                }
                 select.classList.remove("open");
             });
         });
     });
-
     if (!customSelectDocBound) {
         customSelectDocBound = true;
         document.addEventListener("click", () => {
@@ -1706,7 +1751,6 @@ function initCustomSelects() {
         });
     }
 }
-
 const theme_colors = { green: "#f4faf6", pink: "#fff8fa", blue: "#f6f9fc", dark: "#151826" };
 function setTheme(theme) {
     if (!Object.hasOwn(theme_colors, theme)) theme = "green";
@@ -1731,163 +1775,510 @@ function loadStorage() {
     initThemeSwitcher();
     initCustomSelects();
     updateCardSkin(localStorage.getItem("cardskin"));
-    try {
-        localStorage.setItem("mahjong-lang", lang);
-    } catch (e) {}
+    localStorage.setItem("mahjong-lang", lang);
+    syncCrossPageLinks(lang);
+    loadReferenceTable(lang);
     switchStepTab(Number(localStorage.getItem("steptab")));
     scoretab_usr = Number(localStorage.getItem("scoretab_usr") ?? -1);
     loadGBStorage();
     loadJPStorage();
     loadSCStorage();
+    syncMainPageControlsFromRuleJson();
 }
-function processGBSetting(id) {
-    let positive = [],
-        negative = [],
-        radio = [];
-    let score = [8, 8, undefined];
-    switch (id) {
-        default:
-            positive = [5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 70, ...ArraySeq(65, 70)];
-            negative = [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 59, 63, 64];
-            radio = [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0];
-            break;
-        case 1:
-            positive = [19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, 70, ...ArraySeq(65, 70)];
-            negative = [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, 63, 64];
-            radio = [undefined, 23, "24,1", 25, 0, undefined, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0];
-            break;
-        case 2:
-            positive = [5, 10, 1, 6, 7, 9, 3, 2, 4, 32, 38, 70, ...ArraySeq(65, 70)];
-            negative = [19, 41, 42, 43, 11, 12, "31,1", "31,2", 33, 39, 59, 63, 64];
-            radio = [undefined, 0, 0, undefined, undefined, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0];
-            score[2] = 88;
-            break;
-        case 3:
-            positive = [5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 45, 70, ...ArraySeq(65, 70)];
-            negative = [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59, 63, 64];
-            radio = [undefined, 0, 0, 0, 0, 0, 0, 0, "46,3", "50,3", "52,4", "54,5", 0, 0, 0, "62,1"];
-            break;
-        case 4:
-            positive = [5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 38, 49, 58, 59, 63, 64, 65, 66, 67, 71, 74, 15];
-            negative = [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 47, 48, 51, 53, 56, 57, 70, 68, 69, 72, 73];
-            radio = [undefined, 0, 0, undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"];
-            score = [0, 0, 88];
-            break;
+const RULE_STORAGE_PREFIX = "rule-active-";
+const RULE_CUSTOM_PREFIX = "rule-custom-";
+const RULE_DATA_KEYS = {
+    gb: ["setting", "fans"],
+    jp: ["setting", "fan0", "fan1", "fus"],
+    sc: ["setting", "fans"]
+};
+// prettier-ignore
+const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0];
+// prettier-ignore
+const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+// prettier-ignore
+const DEFAULT_JP_FAN1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+// 判定与和牌逻辑上强制门前清的立直麻将役种（副露番数恒为 0）
+const JP_CONCEALED_ONLY_YAKUS = [2, 17, 36, 37, 40, 46, 47, 54, 55, 56, 57, 58, 59];
+const JP_CONCEALED_ONLY_SET = new Set(JP_CONCEALED_ONLY_YAKUS);
+function sanitizeJPConcealedOpenFans(rule) {
+    for (const id of JP_CONCEALED_ONLY_YAKUS) rule.fan1[id] = 0;
+    return rule;
+}
+const DEFAULT_JP_FUS = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
+const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
+// prettier-ignore
+const GB_PRESETS = [
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MIL (0)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", 25, 0, undefined, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // WMO (1)
+    [[5, 10, 1, 6, 7, 9, 3, 2, 4, 32, 38, ...ArraySeq(65, 70)], [19, 41, 42, 43, 11, 12, "31,1", "31,2", 33, 39, 59], [undefined, 0, 0, undefined, undefined, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, 88]], // JMSA (2)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 45, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, "46,3", "50,3", "52,4", "54,5", 0, 0, 0, "62,1"], [8, 8, undefined]], // Tziakcha (3)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, 0, 0, undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], { 3: 0, 90: 16, 91: 12 }], // Infinity Nikki (4)
+];
+const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
+const JP_LOCAL_YAKU0 = Array(9).fill(0);
+// prettier-ignore
+const JP_PRESETS = [
+    [[1, 2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU (0)
+    [[3, 46], [1, 2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU 7 Stars (1)
+    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JPML (2)
+    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JPML WRC (3)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikouisen (4)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikouisen Classic (5)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // ClubNPM (6=4)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // M.League (7=4)
+    [[39, 46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // EMA (8)
+    [[1, 2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Mahjong Soul (9)
+    [[1, 2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0]], // Mahjong Soul Local Yaku (10)
+    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Tenhou (11)
+    [[46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Shinhouchi (12)
+    [[46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Mu (13=12)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // RMU (14=4)
+    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Zendanshin (15)
+    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // FF14 (16)
+    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Kenko Mahjong (17)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // GakuJanren (18=7)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikyosen (19=4)
+    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // WRC (20=3)
+    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JMF / Nihon Majan (21=17)
+    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // MONDO TV (22=4)
+];
+// prettier-ignore
+const SC_PRESETS = [
+    [[12], [1, 2, 3, 5, 16], [undefined, 2, 0, 0, 0, 0, 0, 0], 3], // MIL (0)
+    [[1, 12], [2, 3, 5, 16], [undefined, 2, 2, 5, 5, 0, 0, 0], 5], // Mahjong Soul (1)
+    [[1], [2, 3, 5, 12], [undefined, 2, 2, 5, 5, 0, 0, 0]], // Mahjong Princess (2)
+    [[12, 16], [1, 2, 3, 5], [undefined, 1, 0, 0, 0, 0, 0, 13], 3, 4], // JJ (3)
+    [[12, 1, 2], [3, 5, 10, 16], [undefined, 1, 2, 5, 5, 0, 1, 13], 8], // QQ (4)
+    [[1, 2, 3, 10, 14], [5, 12], [undefined, 1, 3, 3, 2, 1, 1, 13]], // Weile (5)
+    [[1, 2, 3, 12], [5, 10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
+];
+// prettier-ignore
+const RULE_RADIO_MAP = {
+    gb: [
+        [1, 23, ["fans", 53, [6, 8]]],
+        [2, 24, ["fans", 82, [5, 6, 5, 5]], ["setting", 24, [0, 0, 2, 3]]],
+        [3, 25], [4, 26], [5, 27], [6, 30], [7, 36],
+        [8, 46, ["fans", 86, [0, 88, 48, 8]]],
+        [9, 50, ["fans", 87, [0, 88, 24, 8, 16, 64]]],
+        [10, 52, ["fans", 88, [0, 88, 64, 16, 8]]],
+        [11, 54, ["fans", 89, [0, 88, 64, 24, 16, 8]]],
+        [12, 55], [13, 60, ["fans", 84]], [14, 61, ["fans", 85]], [15, 62]
+    ],
+    jp: [
+        [0, 4], [1, 5], [2, 6], [3, 7],
+        [4, 8, ["fan0", 17, [2, 1, 0]], ["fus", 10, [25, 50, 100]]],
+        [5, 9, ["fan01", 30, [0, 5, -1, 4, 6, 8]]],
+        [6, 10, ["fan0", 40, [0, -2]]],
+        [8, 14], [9, 15], [10, 16],
+        [11, 17, ["fan0", 48, [0, 2, 1]], ["fan1", 48, [0, 1, 1]]],
+        [12, 18, ["setting", 18, [0, 1, 0]], ["fan01", 49, [0, 0, -2]]],
+        [13, 19, ["fan01", 50, [0, 2]]],
+        [14, 20, ["fan01", 51, [0, -1]]],
+        [15, 21, ["fan0", 52, [0, 2, 2, 3, 2, 3]], ["fan1", 52, [0, 2, 1, 2, 0, 0]]],
+        [16, 22, ["fan0", 53, [0, -1, -1, 4, 5, 6, 6]], ["fan1", 53, [0, -1, 0, 4, 5, 6, 5]]],
+        [17, 40, ["fan0", 67, [0, 1, 2, 2, 2, 5, -1, -1]], ["fan1", 67, [0, 1, 2, 1, 0, 5, -1, 0]]],
+        [18, 44, ["fan0", 68, [0, 0]], ["fan1", 68, [0, 1]]],
+        [19, 45],
+        [20, 47, ["fan0", 29, [3, 2, 0, 4]]],
+        [21, 48, ["fan0", 28, [3, 2, 3]], ["fan0", 31, [6, 5, 6]]],
+        [22, 50],
+        [23, 54, ["fan01", 70, [0, 2, 3]]],
+        [24, 59, ["fan0", 71, [0, 2, 2]], ["fan1", 71, [0, 0, 0]], ["setting", 59, [undefined, 1, 2]]]
+    ],
+    sc: [
+        [1, 11], [2, 4, ["fans", 3]], [3, 6, ["fans", 12]], [4, 7, ["fans", 13]],
+        [5, 8, ["fans", 14]], [6, 9, ["fans", 15]], [7, 13]
+    ]
+};
+const RULE_MODE_META = {
+    gb: {
+        defaultMaxCb: 45,
+        defaultOnes: [...ArraySeq(1, 12), ...ArraySeq(13, 18), 20, 21, 29, 32, 40, 44, 45, ...ArraySeq(65, 70), 71, 74],
+        cbIndices: [...ArraySeq(1, 23), 28, 29, ...ArraySeq(32, 36), ...ArraySeq(39, 46), 47, 48, 49, 51, 53, ...ArraySeq(56, 60), ...ArraySeq(65, 70), ...ArraySeq(71, 75)],
+        inputs: [[0, "fan"], [37, "blind"], [-1, "maxfan"]]
+    },
+    jp: {
+        defaultMaxCb: 61,
+        defaultOnes: [0, 1, 2, 3, 4, 6, 13, 14, 15, 46, 59],
+        cbIndices: [1, 2, 3, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58],
+        inputs: [[0, "fan"]]
+    },
+    sc: {
+        defaultMaxCb: Infinity,
+        cbIndices: [1, 2, 3, 5, 10, 12, 14, 16],
+        inputs: [[0, "maxfan"], [15, "fan-linear"]]
     }
-    if (score[0] !== undefined) {
-        document.getElementById("score-gb-setting-fan").value = score[0];
-        document.getElementById("score-gb-setting-fan").dispatchEvent(new Event("change"));
-    }
-    if (score[1] !== undefined) {
-        document.getElementById("score-gb-setting-blind").value = score[1];
-        document.getElementById("score-gb-setting-blind").dispatchEvent(new Event("change"));
-    }
-    if (score[2] !== undefined) {
-        document.getElementById("score-gb-setting-maxfan").value = score[2];
-        document.getElementById("score-gb-setting-maxfan").dispatchEvent(new Event("change"));
-    }
-    const cbs = document.querySelectorAll(`input[name="score-gb-setting"]`);
-    const mpp = new Set(positive.map(String)),
-        mpn = new Set(negative.map(String));
-    cbs.forEach((cb) => {
-        if (mpp.has(cb.value)) ((cb.checked = true), cb.dispatchEvent(new Event("change")));
-        else if (mpn.has(cb.value)) ((cb.checked = false), cb.dispatchEvent(new Event("change")));
-    });
-    for (let i = 0; i <= GB_RADIO_MAX; ++i) {
-        if (radio[i] == undefined) continue;
-        const rds = document.querySelectorAll(`input[name="score-gb-setting-${i}"]`);
-        rds.forEach((r) => ((r.checked = r.value == radio[i]), r.dispatchEvent(new Event("change"))));
+};
+function parseRuleRadioVal(sv, slot) {
+    const [a, b] = String(sv).trim().split(",");
+    return b !== undefined ? Number(b) : Number(a) === slot ? 1 : 0;
+}
+function applyRuleRadios(rule, getRaw, clearUndefined = false, parseVal = parseRuleRadioVal) {
+    for (const [rIdx, slot, ...targets] of RULE_RADIO_MAP[rule.mode]) {
+        const raw = getRaw(rIdx);
+        const list = targets.length ? targets : [["setting", slot]];
+        if (raw === undefined || raw === null) {
+            if (clearUndefined) {
+                for (const [k, idx] of list) {
+                    if (k === "fan01") rule.fan0[idx] = rule.fan1[idx] = undefined;
+                    else if (k !== "setting") rule[k][idx] = undefined;
+                }
+            }
+            continue;
+        }
+        const v = parseVal(raw, slot);
+        for (const [k, idx, tbl] of list) {
+            const val = tbl ? tbl[v] : v;
+            if (val === undefined) continue;
+            if (k === "fan01") rule.fan0[idx] = rule.fan1[idx] = val;
+            else rule[k][idx] = val;
+        }
     }
 }
-function processJPSetting(id) {
-    const bigwheels = [26, 27, 28, 29, 30, 31];
-    const luckylocals = [32, 33, 34, 35, 36, 37, 38];
-    const localyaku0 = Array(9).fill(0);
-    // prettier-ignore
-    const rules = [
-        [[1, 2, 3, 46], [39, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...localyaku0, 0, 0, 0, 0, 0, 0]], // XJTU (0)
-        [[3, 46], [1, 2, 39, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...localyaku0, 0, 0, 0, 0, 0, 0]], // XJTU 7 Stars (1)
-        [[2, 3, 39, 46], [1, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // JPML (2)
-        [[2, 3, 39, 46], [1, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // JPML WRC (3)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Saikouisen (4)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Saikouisen Classic (5)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // ClubNPM (6=4)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // M.League (7=4)
-        [[39, 46], [1, 2, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // EMA (8)
-        [[1, 2, 3, 13, 46], [11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, 0, 0, 0]], // Mahjong Soul (9)
-        [[1, 2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 24, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0]], // Mahjong Soul Local Yaku (10)
-        [[2, 3, 46], [1, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, 0, 0, 0]], // Tenhou (11)
-        [[46], [1, 2, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Shinhouchi (12)
-        [[46], [1, 2, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Mu (13=12)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // RMU (14=4)
-        [[46], [1, 2, 3, 39, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Zendanshin (15)
-        [[2, 3, 46], [1, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, 0, 0, 0]], // FF14 (16)
-        [[46], [1, 2, 3, 39, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Kenko Mahjong (17)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // GakuJanren (18=7)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // Saikyosen (19=4)
-        [[2, 3, 39, 46], [1, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // WRC (20=3)
-        [[46], [1, 2, 3, 39, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // JMF / Nihon Majan (21=17)
-        [[2, 46], [1, 3, 11, 24, 25, ...bigwheels, ...luckylocals, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...localyaku0, 0, 0, 0, undefined, 0, 0]], // MONDO TV (22=4)
-    ];
-    const positive = rules[id][0],
-        negative = rules[id][1],
-        radio = rules[id][2];
-    document.getElementById("score-jp-setting-fan").value = 1;
-    document.getElementById("score-jp-setting-fan").dispatchEvent(new Event("change"));
-    const cbs = document.querySelectorAll(`input[name="score-jp-setting"]`);
-    const mpp = new Set(positive.map(String)),
-        mpn = new Set(negative.map(String));
-    cbs.forEach((cb) => {
-        if (mpp.has(cb.value)) ((cb.checked = true), cb.dispatchEvent(new Event("change")));
-        else if (mpn.has(cb.value)) ((cb.checked = false), cb.dispatchEvent(new Event("change")));
-    });
-    for (let i = 0; i <= JP_RADIO_MAX; ++i) {
-        if (radio[i] == undefined) continue;
-        const rds = document.querySelectorAll(`input[name="score-jp-setting-${i}"]`);
-        rds.forEach((r) => ((r.checked = r.value == radio[i]), r.dispatchEvent(new Event("change"))));
+function createDefaultRuleData(mode) {
+    if (mode === "gb") {
+        const setting = Array(75).fill(0);
+        ((setting[0] = 8), (setting[37] = 8), (setting[38] = -1));
+        RULE_MODE_META.gb.defaultOnes.forEach((i) => (setting[i] = 1));
+        return { version: 1, mode, id: "custom", setting, fans: DEFAULT_GB_FANS.slice() };
+    }
+    if (mode === "jp") {
+        const setting = Array(60).fill(0);
+        RULE_MODE_META.jp.defaultOnes.forEach((i) => (setting[i] = 1));
+        return { version: 1, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+    }
+    if (mode === "sc") {
+        const setting = Array(17).fill(0);
+        ((setting[0] = 3), (setting[11] = 2), (setting[12] = 1), (setting[15] = 4));
+        return { version: 1, mode, id: "custom", setting, fans: DEFAULT_SC_FANS.slice() };
+    }
+    throw new Error(`Unsupported rule mode: ${mode}`);
+}
+function getRulePreset(mode, id) {
+    if (mode === "gb") {
+        const resolvedId = GB_PRESETS[id] ? id : 0;
+        const [positive, negative, radio, score, fansPatch] = GB_PRESETS[resolvedId];
+        const rule = { version: 1, mode, id: resolvedId, setting: Array(75), fans: DEFAULT_GB_FANS.slice() };
+        if (fansPatch) for (const [k, v] of Object.entries(fansPatch)) rule.fans[Number(k)] = v;
+        if (score[0] !== undefined) rule.setting[0] = score[0];
+        if (score[1] !== undefined) rule.setting[37] = score[1];
+        for (const x of negative) {
+            if (x === "31,1" || x === "31,2") rule.setting[31] = 0;
+            else if (Number(x) === 38) rule.setting[38] = -1;
+            else rule.setting[Number(x)] = 0;
+        }
+        for (const x of positive) {
+            if (x === "31,1") rule.setting[31] = Math.max(rule.setting[31] ?? 0, 1);
+            else if (x === "31,2") rule.setting[31] = Math.max(rule.setting[31] ?? 0, 2);
+            else if (Number(x) === 38) rule.setting[38] = score[2] ?? 88;
+            else rule.setting[Number(x)] = 1;
+        }
+        applyRuleRadios(rule, (i) => radio[i], true);
+        return rule;
+    }
+    if (mode === "jp") {
+        const [positive, negative, radio] = JP_PRESETS[id];
+        const rule = { version: 1, mode, id, setting: Array(60), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+        rule.setting[0] = 1;
+        for (let i = 26; i <= 38; ++i) {
+            const fid = i + 28;
+            rule.fan0[fid] = undefined;
+            rule.fan1[fid] = JP_CONCEALED_ONLY_SET.has(fid) ? 0 : undefined;
+        }
+        for (const n of negative) {
+            if (n >= 26 && n <= 38) {
+                const fid = n + 28;
+                rule.fan0[fid] = 0;
+                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = 0;
+            } else rule.setting[n] = 0;
+        }
+        for (const n of positive) {
+            if (n >= 26 && n <= 38) {
+                const fid = n + 28;
+                rule.fan0[fid] = JP_ANCIENT_SCORES[n - 26];
+                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = JP_ANCIENT_SCORES[n - 26];
+            } else rule.setting[n] = 1;
+        }
+        applyRuleRadios(rule, (i) => radio[i], true);
+        return sanitizeJPConcealedOpenFans(rule);
+    }
+    if (mode === "sc") {
+        const [positive, negative, radio, maxfan, linear] = SC_PRESETS[id];
+        const rule = { version: 1, mode, id, setting: Array(17), fans: DEFAULT_SC_FANS.slice() };
+        if (maxfan !== undefined) rule.setting[0] = maxfan;
+        if (linear !== undefined) rule.setting[15] = linear;
+        for (const n of negative) rule.setting[n] = 0;
+        for (const n of positive) rule.setting[n] = 1;
+        applyRuleRadios(rule, (i) => radio[i], true, (raw, slot) => (slot === 13 ? (raw ? 1 : 0) : Number(raw)));
+        return rule;
+    }
+    throw new Error(`Unsupported rule mode: ${mode}`);
+}
+function applyRulePresetToData(ruleData, preset) {
+    if (preset.id !== undefined) ruleData.id = preset.id;
+    for (const key of ["setting", "fans", "fan0", "fan1", "fus"]) {
+        const src = preset[key], dst = ruleData[key];
+        if (!src || !dst) continue;
+        for (let i = 0; i < src.length && i < dst.length; ++i) {
+            if (src[i] !== undefined && src[i] !== null) dst[i] = src[i];
+        }
+    }
+    return ruleData;
+}
+function repairGBWinTypes(rule) {
+    const force = [65, 66, 67, 68, 69];
+    if (force.every((x) => !rule.setting[x])) {
+        force.forEach((x) => (rule.setting[x] = 1));
+        if (rule.fans[3] <= 0 && rule.fans[90] <= 0 && rule.fans[91] <= 0) rule.fans[3] = DEFAULT_GB_FANS[3];
     }
 }
-function processSCSetting(id) {
-    // prettier-ignore
-    const rules = [
-        [[12], [1, 2, 3, 5, 16], [undefined, 2, 0, 0, 0, 0, 0, 0], 3], // MIL
-        [[1, 12], [2, 3, 5, 16], [undefined, 2, 2, 5, 5, 0, 0, 0], 5], // Mahjong Soul
-        [[1], [2, 3, 5, 12], [undefined, 2, 2, 5, 5, 0, 0, 0]], // Mahjong Pricess
-        [[12, 16], [1, 2, 3, 5], [undefined, 1, 0, 0, 0, 0, 0, 13], 3, 4], // JJ
-        [[12, 1, 2], [3, 5, 10, 16], [undefined, 1, 2, 5, 5, 0, 1, 13], 8], // QQ
-        [[1, 2, 3, 10, 14], [5, 12], [undefined, 1, 3, 3, 2, 1, 1, 13]], // Wele
-        [[1, 2, 3, 12], [5, 10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki
-    ];
-    const second = (s, t) => {
-        if (s == t) return true;
-        const arr = s.split(",");
-        if (arr[0] == 0) return t == 0;
-        return t == (arr[1] ?? 1);
-    };
-    const positive = rules[id][0],
-        negative = rules[id][1],
-        radio = rules[id][2];
-    if (rules[id][3]) {
-        document.getElementById("score-sc-setting-maxfan").value = rules[id][3];
-        document.getElementById("score-sc-setting-maxfan").dispatchEvent(new Event("change"));
+function convertLegacyRuleStorage(mode, st = localStorage) {
+    if (st.getItem(RULE_STORAGE_PREFIX + mode) !== null) return null;
+    const meta = RULE_MODE_META[mode];
+    const cbKey = `score-${mode}-setting`;
+    const hasLegacy =
+        st.getItem(cbKey) !== null ||
+        meta.inputs.some(([, suf]) => st.getItem(`${cbKey}-${suf}`) !== null) ||
+        RULE_RADIO_MAP[mode].some(([rIdx]) => st.getItem(`${cbKey}-${rIdx}`) !== null);
+    if (!hasLegacy) return null;
+    const rule = createDefaultRuleData(mode);
+    const rawCb = st.getItem(cbKey);
+    const rawRange = st.getItem(`max-${cbKey}`);
+    const maxIdx = rawRange === null ? meta.defaultMaxCb : Number(rawRange);
+    const cvs = rawCb !== null ? new Set(JSON.parse(rawCb).map(String)) : null;
+    if (cvs) {
+        for (const idx of meta.cbIndices) if (idx < maxIdx) rule.setting[idx] = cvs.has(String(idx)) ? 1 : 0;
+        if (mode === "gb") {
+            if (31 < maxIdx) rule.setting[31] = cvs.has("31,2") ? 2 : cvs.has("31,1") || cvs.has("31") ? 1 : 0;
+            for (const [cb, fid, val] of [[70, 3, DEFAULT_GB_FANS[3]], [63, 90, 16], [64, 91, 12]]) {
+                if (cb < maxIdx) rule.fans[fid] = cvs.has(String(cb)) ? val : 0;
+            }
+        }
+        if (mode === "jp") {
+            if (24 < maxIdx && cvs.has("24")) rule.fan1[10] = 1;
+            for (let i = 26; i <= 38 && i < maxIdx; ++i) {
+                const fid = i + 28, score = cvs.has(String(i)) ? JP_ANCIENT_SCORES[i - 26] : 0;
+                rule.fan0[fid] = score;
+                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = score;
+            }
+        }
     }
-    if (rules[id][4]) {
-        document.getElementById("score-sc-setting-fan-linear").value = rules[id][4];
-        document.getElementById("score-sc-setting-fan-linear").dispatchEvent(new Event("change"));
+    for (const [idx, suf] of meta.inputs) {
+        const v = st.getItem(`${cbKey}-${suf}`);
+        if (v !== null && idx >= 0) rule.setting[idx] = Number(v);
     }
-    const cbs = document.querySelectorAll(`input[name="score-sc-setting"]`);
-    const mpp = new Set(positive.map(String)),
-        mpn = new Set(negative.map(String));
-    cbs.forEach((cb) => {
-        if (mpp.has(cb.value)) ((cb.checked = true), cb.dispatchEvent(new Event("change")));
-        else if (mpn.has(cb.value)) ((cb.checked = false), cb.dispatchEvent(new Event("change")));
-    });
-    for (let i = 0; i <= SC_RADIO_MAX; ++i) {
-        if (radio[i] == undefined) continue;
-        const rds = document.querySelectorAll(`input[name="score-sc-setting-${i}"]`);
-        rds.forEach((r) => ((r.checked = second(r.value, radio[i])), r.dispatchEvent(new Event("change"))));
+    if (mode === "gb") {
+        repairGBWinTypes(rule);
+        rule.setting[38] = cvs && 38 < maxIdx && cvs.has("38") ? Number(st.getItem("score-gb-setting-maxfan") ?? 88) : -1;
+    }
+    applyRuleRadios(rule, (i) => st.getItem(`${cbKey}-${i}`));
+    if (mode === "jp") sanitizeJPConcealedOpenFans(rule);
+    return saveActiveRule(mode, rule, st);
+}
+function loadActiveRule(mode, st = localStorage) {
+    const key = RULE_STORAGE_PREFIX + mode;
+    if (st.getItem(key) === null) convertLegacyRuleStorage(mode, st);
+    const raw = st.getItem(key);
+    const rule = raw !== null ? JSON.parse(raw) : createDefaultRuleData(mode);
+    return mode === "jp" ? sanitizeJPConcealedOpenFans(rule) : rule;
+}
+function saveActiveRule(mode, ruleData, st = localStorage) {
+    st.setItem(RULE_STORAGE_PREFIX + mode, JSON.stringify(ruleData));
+    return ruleData;
+}
+function loadCustomRules(mode, st = localStorage) {
+    const raw = st.getItem(RULE_CUSTOM_PREFIX + mode);
+    return raw !== null ? JSON.parse(raw) : [];
+}
+function saveCustomRule(mode, name, ruleData, st = localStorage) {
+    const clone = JSON.parse(JSON.stringify(ruleData));
+    clone.id = `custom:${name}`;
+    const list = loadCustomRules(mode, st);
+    const idx = list.findIndex((e) => e.name === name);
+    if (idx >= 0) list[idx].rule = clone;
+    else list.push({ name, rule: clone });
+    st.setItem(RULE_CUSTOM_PREFIX + mode, JSON.stringify(list));
+    return clone;
+}
+function deleteCustomRule(mode, name, st = localStorage) {
+    const list = loadCustomRules(mode, st).filter((e) => e.name !== name);
+    if (list.length) st.setItem(RULE_CUSTOM_PREFIX + mode, JSON.stringify(list));
+    else st.removeItem(RULE_CUSTOM_PREFIX + mode);
+    return list;
+}
+const INACTIVE_RULE_GUARDS = {
+    gb: [
+        [(r) => r.setting[62] === 0 || r.fans[87] <= 0, [51]],
+        [(r) => r.setting[62] === 0, [], [87]],
+        [(r) => r.fans[86] <= 0, [47, 48, 49]],
+        [(r) => r.fans[88] <= 0, [53]],
+        [(r) => r.fans[89] <= 0, [55, 56, 57, 58]],
+        [(r) => r.fans[3] <= 0, [1, 22]],
+        [(r) => r.fans[90] <= 0, [71, 72]],
+        [(r) => r.fans[91] <= 0, [73, 74]],
+        [(r) => r.setting[24] !== 0, [], [82]]
+    ],
+    jp: [
+        [(r) => !r.setting[1], [], [35, 37, 40, 47, 49]],
+        [(r) => r.setting[18] === 1, [], [49]],
+        [(r) => !r.setting[49], [50, 51, 52, 53]],
+        [(r) => !(r.setting[49] && r.setting[52]), [], [69]],
+        [(r) => r.fan0[30] <= 0 && r.fan1[30] <= 0, [39]],
+        [(r) => !r.fan0[67] && !r.fan1[67], [41, 42, 43]],
+        [(r) => !r.fan0[70] && !r.fan1[70], [55, 56, 57]],
+        [(r) => r.fan0[71] <= 0 && r.fan1[71] <= 0, [59]]
+    ],
+    sc: [
+        [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],
+        [(r) => r.fans[3] <= 0, [5]],
+        [(r) => r.fans[14] <= 0, [14]],
+        [(r) => r.fans[15] <= 0, [10]],
+        [(r) => !r.setting[12], [0, 15, 16]],
+        [(r) => !r.setting[16], [15]]
+    ]
+};
+function getInactiveRuleSlots(mode, active) {
+    const setting = new Set(), fans = new Set();
+    for (const [pred, sList, fList] of INACTIVE_RULE_GUARDS[mode] || []) {
+        if (!pred(active)) continue;
+        sList.forEach((x) => setting.add(x));
+        if (fList) fList.forEach((x) => fans.add(x));
+    }
+    return { setting, fans };
+}
+function getPresetUnsetSlots(mode, id, ruleData) {
+    const preset = getRulePreset(mode, id);
+    const active = ruleData || applyRulePresetToData(createDefaultRuleData(mode), preset);
+    const meta = RULE_MODE_META[mode];
+    const managed = new Set(meta.cbIndices);
+    for (const [idx] of meta.inputs) managed.add(idx >= 0 ? idx : 38);
+    if (mode === "gb") managed.add(31);
+    if (mode === "jp") managed.delete(49);
+    for (const [, slot, ...targets] of RULE_RADIO_MAP[mode]) {
+        if (!targets.length) managed.add(slot);
+        else for (const [k, idx] of targets) if (k === "setting") managed.add(idx);
+    }
+    const inactive = getInactiveRuleSlots(mode, active);
+    const setting = Array.from(managed)
+        .filter((i) => !inactive.setting.has(i) && (preset.setting[i] === undefined || preset.setting[i] === null))
+        .sort((a, b) => a - b);
+    const fans = [];
+    for (const key of ["fans", "fan0", "fan1", "fus"]) {
+        const arr = preset[key];
+        if (!arr) continue;
+        for (let i = 0; i < arr.length; ++i) {
+            if (mode === "gb" && key === "fans" && DEFAULT_GB_FANS[i] === undefined) continue;
+            if (mode === "jp" && key === "fan1" && JP_CONCEALED_ONLY_SET.has(i)) continue;
+            if (key !== "fus" && inactive.fans.has(i)) continue;
+            if (arr[i] === undefined || arr[i] === null) fans.push({ key, id: i });
+        }
+    }
+    return { setting, fans };
+}
+const assertRule = (ok, msg) => { if (!ok) throw new Error(msg); };
+const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+function normalizeImportedRule(mode, rawRule) {
+    assertRule(Object.hasOwn(RULE_DATA_KEYS, mode), `Unsupported rule mode: ${mode}`);
+    assertRule(isPlainObj(rawRule), `Invalid rule object for mode: ${mode}`);
+    assertRule(rawRule.version === undefined || rawRule.version === 1, `Unsupported rule version: ${rawRule.version}`);
+    assertRule(rawRule.mode === undefined || rawRule.mode === mode, `Rule mode mismatch: expected ${mode}, got ${rawRule.mode}`);
+    const base = createDefaultRuleData(mode);
+    for (const key of RULE_DATA_KEYS[mode]) {
+        const src = rawRule[key], dst = base[key];
+        assertRule(Array.isArray(src), `Missing or invalid array "${key}" for mode ${mode}`);
+        for (let i = 0; i < Math.min(src.length, dst.length); ++i) {
+            if (mode === "gb" && key === "fans" && dst[i] === undefined) {
+                assertRule(src[i] == null, `Unexpected value at gb.fans[${i}]`);
+                continue;
+            }
+            const v = src[i];
+            assertRule(typeof v === "number" && Number.isFinite(v), `Invalid numeric value at ${mode}.${key}[${i}]`);
+            if (mode === "gb" && key === "fans" && i === 81) {
+                assertRule(v === DEFAULT_GB_FANS[81], "Invalid readonly flower weight at gb.fans[81]");
+                continue;
+            }
+            const allowNeg = key === "fan0" || key === "fan1" || (mode === "gb" && key === "setting" && i === 38 && v === -1);
+            assertRule(Number.isInteger(v) && (allowNeg || v >= 0), `Out-of-range numeric value at ${mode}.${key}[${i}]`);
+            dst[i] = v;
+        }
+    }
+    if (mode === "gb") repairGBWinTypes(base);
+    if (mode === "jp") {
+        sanitizeJPConcealedOpenFans(base);
+        if (!base.setting[59]) base.setting[59] = 1;
+    }
+    if (typeof rawRule.id === "string" || typeof rawRule.id === "number") base.id = rawRule.id;
+    return base;
+}
+function exportRulesPayload(scope, activeMode, st = localStorage) {
+    assertRule(scope === "all" || scope === "single", `Unsupported export scope: ${scope}`);
+    if (scope === "single") assertRule(Object.hasOwn(RULE_DATA_KEYS, activeMode), `Unsupported rule mode: ${activeMode}`);
+    const payload = { version: 1 };
+    for (const m of scope === "all" ? Object.keys(RULE_DATA_KEYS) : [activeMode]) {
+        payload[m] = loadActiveRule(m, st);
+    }
+    return payload;
+}
+function importRulesPayload(payload, scope, activeMode, st = localStorage) {
+    assertRule(isPlainObj(payload), "Invalid rule payload");
+    assertRule(payload.version === 1, `Unsupported payload version: ${payload.version}`);
+    assertRule(scope === "single" || scope === "all", `Unsupported import scope: ${scope}`);
+    if (scope === "single") assertRule(Object.hasOwn(RULE_DATA_KEYS, activeMode), `Unsupported rule mode: ${activeMode}`);
+    const fileModes = Object.keys(RULE_DATA_KEYS).filter((m) => Object.hasOwn(payload, m));
+    assertRule(fileModes.length > 0, "No rules found in payload");
+    if (scope === "single" && !fileModes.includes(activeMode)) {
+        const err = new Error(`Rule mode mismatch: file has [${fileModes.join(",")}], active tab is "${activeMode}"`);
+        err.code = "MODE_MISMATCH";
+        err.fileMode = fileModes[0];
+        throw err;
+    }
+    const targetModes = scope === "single" ? [activeMode] : fileModes;
+    const entries = targetModes.map((m) => [m, normalizeImportedRule(m, payload[m])]);
+    for (const [m, rule] of entries) saveActiveRule(m, rule, st);
+    return targetModes;
+}
+const MAIN_PAGE_CONTROL_RULES = {
+    gb: [
+        ["gb-dealer", (r) => r.setting[59] > 0],
+        ["gb-heaven", (r) => r.fans[86] > 0 || r.fans[88] > 0 || r.fans[89] > 0],
+        ["gb-earth", (r) => r.setting[62] > 0 && r.fans[87] > 0],
+        ["gb-ready", (r) => r.fans[84] > 0],
+    ],
+    jp: [
+        ["jp-tsubame-gaeshi", (r) => r.fan0[60] !== 0 || r.fan1[60] !== 0],
+        ["jp-kan-buri", (r) => r.fan0[61] !== 0 || r.fan1[61] !== 0],
+        ["jp-open-riichi", (r) => r.fan0[71] !== 0],
+        ["jp-open-riichi-sub", (r) => r.fan0[71] !== 0],
+    ],
+    sc: [
+        ["sc_heaven", (r) => r.fans[12] > 0],
+        ["sc_earth", (r) => r.fans[13] > 0],
+    ],
+};
+function syncMainPageControlsFromRuleJson(targetMode) {
+    for (const mode of targetMode ? [targetMode] : ["gb", "jp", "sc"]) {
+        const rule = loadActiveRule(mode);
+        for (const [id, predicate] of MAIN_PAGE_CONTROL_RULES[mode]) {
+            document.getElementById(id).style.display = predicate(rule) ? "" : "none";
+        }
+        if (mode === "jp") document.getElementById("score-jp-3p").checked = rule.setting[49] > 0;
     }
 }
+function toggleMainJP3p(checked) {
+    const rule = loadActiveRule("jp");
+    rule.setting[49] = checked ? 1 : 0;
+    saveActiveRule("jp", rule);
+}
+function applyMainPagePreset(mode, id) {
+    const rule = applyRulePresetToData(loadActiveRule(mode), getRulePreset(mode, id));
+    saveActiveRule(mode, rule);
+    syncMainPageControlsFromRuleJson(mode);
+}
+function processGBSetting(id) { applyMainPagePreset("gb", id); }
+function processJPSetting(id) { applyMainPagePreset("jp", id); }
+function processSCSetting(id) { applyMainPagePreset("sc", id); }
 function toggleOutput(id) {
     const d = document.getElementById(id), b = document.getElementById("toggle-" + id), s = document.getElementById("brief-" + id), o = document.getElementById("options-" + id);
     const v = d.style.display !== "none";
@@ -2084,6 +2475,7 @@ function syncStickyHeadHeight() {
         observedStickyHead = head;
     }
 }
+let mainPageRuleSyncBound = false;
 function bindListener() {
     syncStickyHeadHeight();
     const inputText = document.getElementById("inputText");
@@ -2097,8 +2489,20 @@ function bindListener() {
         initCalculatorSpaRouter();
     }
     bindCrossRuleSyncListener();
+    if (!mainPageRuleSyncBound) {
+        mainPageRuleSyncBound = true;
+        window.addEventListener("storage", (e) => {
+            if (e.key === null) syncMainPageControlsFromRuleJson();
+            else if (e.key.startsWith(RULE_STORAGE_PREFIX)) {
+                const mode = e.key.slice(RULE_STORAGE_PREFIX.length);
+                if (MAIN_PAGE_CONTROL_RULES[mode]) syncMainPageControlsFromRuleJson(mode);
+            }
+        });
+        window.addEventListener("pageshow", (e) => {
+            if (e.persisted) syncMainPageControlsFromRuleJson();
+        });
+    }
 }
-
 function toggleBox(boxId, textId, btnId, openKey, closeKey, onOpen) {
     const box = document.getElementById(boxId), btn = document.getElementById(btnId);
     if (!box || !btn) return;
@@ -2113,7 +2517,6 @@ function toggleBox(boxId, textId, btnId, openKey, closeKey, onOpen) {
 }
 window.toggleInput = () => toggleBox("boardInput", "textInput", "inputButton", "toggle_in_open", "toggle_in_close", () => { drawInputCards(); adjustButtonsFontSize(); });
 window.toggleNote = () => toggleBox("inputNote", null, "inputNoteButton", "toggle_nt_show", "toggle_nt_hide");
-
 function snapshotCalculatorState() {
     const outputCache = {};
     document.querySelectorAll('[id^="output-"], [id^="brief-output-"], [id^="time-"]').forEach((el) => (outputCache[el.id] = el.innerHTML));
@@ -2123,42 +2526,34 @@ function snapshotCalculatorState() {
         isBoardVis: document.getElementById("boardInput").style.display !== "none",
     };
 }
-
 async function fetchAndSwapPageDOM(targetUrl, push) {
     const res = await fetch(targetUrl);
     const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-
     const langScript = Array.from(doc.querySelectorAll("script")).find((s) => s.textContent.includes("var lang"));
     const targetLang = langScript ? eval(`(() => { ${langScript.textContent}; return lang; })()`) : lang;
-
+    if (targetLang === lang && !push) return null;
     doc.querySelectorAll("script").forEach((s) => s.remove());
     document.body.innerHTML = doc.body.innerHTML;
-
     document.title = doc.title;
     document.documentElement.lang = doc.documentElement.lang;
     if (push) history.pushState(null, "", res.url);
-
     lang = targetLang;
-    try { localStorage.setItem("mahjong-lang", lang); } catch (e) {}
+    localStorage.setItem("mahjong-lang", lang);
     setLoc(lang);
     return targetLang;
 }
-
 function restoreCalculatorState(snapshot, targetLang) {
     initKeyboard();
-
     for (const [id, html] of Object.entries(snapshot.outputCache)) {
         const el = document.getElementById(id);
         if (el) el.innerHTML = html;
     }
     replacei18n(document, targetLang);
-
     document.getElementById("inputText").value = snapshot.inputText;
     optionMap.clear();
     loadStorage();
     bindListener();
     prepareInputUI(snapshot.inputText);
-
     for (let i = 0; i < document_scores_ids.length; ++i) {
         updateScoreVisiable(i, score_enabled[i] ? "block" : "none", true);
     }
@@ -2166,48 +2561,40 @@ function restoreCalculatorState(snapshot, targetLang) {
         document.getElementById("boardInput").style.display = "block";
         document.getElementById("textInput").style.display = "none";
     }
-
     const inBox = document.getElementById("boardInput");
     document.getElementById("inputButton").textContent = (inBox.style.display !== "none") ? loc.toggle_in_close : loc.toggle_in_open;
     const ntBox = document.getElementById("inputNote");
     document.getElementById("inputNoteButton").textContent = (ntBox.style.display !== "none") ? loc.toggle_nt_hide : loc.toggle_nt_show;
-
     if (!useHelper()) document.querySelectorAll(".card-helper").forEach((e) => e.remove());
-    document.querySelectorAll(".reference-sup").forEach((e) => e.remove());
+    document.querySelectorAll(".reference-sup:not([data-static-ref])").forEach((e) => e.remove());
     addReferenceMark();
     adjustButtonsFontSize();
 }
-
 async function switchLanguage(targetUrl, push = true) {
     const snapshot = snapshotCalculatorState();
     try {
         const targetLang = await fetchAndSwapPageDOM(targetUrl, push);
-        if (targetLang === lang && !push) return;
+        if (!targetLang) return;
         restoreCalculatorState(snapshot, targetLang);
     } catch (err) {
         console.error("Language switch fallback:", err);
         window.location.href = targetUrl;
     }
 }
-
 let spaRouterInitialized = false;
 function initCalculatorSpaRouter() {
     if (spaRouterInitialized) return;
     spaRouterInitialized = true;
-
     document.addEventListener("click", function (e) {
         const a = e.target.closest(".lang-group a");
         if (!a || a.classList.contains("lang-btn") || a.classList.contains("active")) return;
         const href = a.getAttribute("href");
         if (!href || href.startsWith("javascript:")) return;
-
         e.preventDefault();
         switchLanguage(href);
     });
-
     window.addEventListener("popstate", function () {
         switchLanguage(window.location.href, false);
     });
 }
 window.initCalculatorSpaRouter = initCalculatorSpaRouter;
-

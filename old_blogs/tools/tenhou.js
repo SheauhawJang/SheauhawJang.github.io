@@ -125,8 +125,8 @@
         if (mode === currentMode && cachedProbData && !forceRefresh) {
             return cachedProbData;
         }
-        const comb = COMBINATORICS[mode] || COMBINATORICS.jp4;
-        const set = selectedTypes[mode] || new Set();
+        const comb = COMBINATORICS[mode];
+        const set = selectedTypes[mode];
         let totalWays = 0;
         for (const typeKey of set) {
             if (comb.types[typeKey]) totalWays += comb.types[typeKey];
@@ -166,101 +166,78 @@
     };
 
     function fmtTiles(n) {
-        const u = loc.sim_tiles_unit || loc.unit || loc.counts || "枚";
+        const u = loc.unit;
         return currentLang === "en" ? `${n} ${u}` : `${n}${u}`;
     }
 
-    function fmtLoc(key, fallback, vars) {
-        let s = loc[key] || fallback;
+    function fmtLoc(key, vars) {
+        let s = loc[key];
         if (vars) Object.keys(vars).forEach(k => { s = s.split(`{${k}}`).join(vars[k]); });
         return s;
     }
-    function getHandsPerSecUnit() {
-        return " " + ((loc && loc.sim_unit_hands_per_sec) || "hands/s");
-    }
-
-    function getSecondUnit() {
-        return (loc && loc.sim_unit_second) || "s";
-    }
-
-    function getAttemptsUnit() {
-        return " " + ((loc && loc.sim_unit_ci) || "hands");
-    }
-
     function refreshStatsDisplay() {
-        const counterEl = document.getElementById("tenhou-counter");
-        if (counterEl) counterEl.textContent = totalAttempts.toLocaleString();
+        document.getElementById("tenhou-counter").textContent = totalAttempts.toLocaleString();
 
         const speedEl = document.getElementById("tenhou-speed");
-        if (speedEl) {
-            if (lastSpeed > 0 && lastElapsedSec > 0.05) {
-                const handsUnit = getHandsPerSecUnit();
-                if (lastSpeed >= 1000000) {
-                    speedEl.textContent = (lastSpeed / 1000000).toFixed(2) + " M" + handsUnit;
-                } else {
-                    speedEl.textContent = Math.round(lastSpeed / 1000) + " k" + handsUnit;
-                }
+        if (lastSpeed > 0 && lastElapsedSec > 0.05) {
+            const handsUnit = " " + loc.sim_unit_hands_per_sec;
+            if (lastSpeed >= 1000000) {
+                speedEl.textContent = (lastSpeed / 1000000).toFixed(2) + " M" + handsUnit;
             } else {
-                speedEl.textContent = "-";
+                speedEl.textContent = Math.round(lastSpeed / 1000) + " k" + handsUnit;
             }
+        } else {
+            speedEl.textContent = "-";
         }
 
-        const timeEl = document.getElementById("tenhou-time");
-        if (timeEl) {
-            timeEl.textContent = lastElapsedSec.toFixed(1) + " " + getSecondUnit();
-        }
+        document.getElementById("tenhou-time").textContent = `${lastElapsedSec.toFixed(1)} ${loc.sim_unit_second}`;
 
         const probData = getSelectedProbData(currentMode);
         const probEl = document.getElementById("tenhou-prob");
-        if (probEl) {
-            if (totalAttempts > 0) {
-                const cumProb = (1 - Math.pow(1 - probData.prob, totalAttempts)) * 100;
-                probEl.textContent = cumProb < 0.01 ? (cumProb < 0.0001 ? "< 0.01%" : cumProb.toFixed(3) + "%") : cumProb.toFixed(1) + "%";
-            } else {
-                probEl.textContent = "0.0%";
-            }
+        if (totalAttempts > 0) {
+            const cumProb = (1 - Math.pow(1 - probData.prob, totalAttempts)) * 100;
+            probEl.textContent = cumProb < 0.01 ? (cumProb < 0.0001 ? "< 0.01%" : cumProb.toFixed(3) + "%") : cumProb.toFixed(1) + "%";
+        } else {
+            probEl.textContent = "0.0%";
         }
 
         const meanEl = document.getElementById("tenhou-mean");
-        if (meanEl && meanEl.dataset.mean !== probData.meanStr) {
+        if (meanEl.dataset.mean !== probData.meanStr) {
             meanEl.dataset.mean = probData.meanStr;
-            meanEl.textContent = `${probData.meanStr}${getAttemptsUnit()}`;
+            meanEl.textContent = `${probData.meanStr} ${loc.sim_unit_ci}`;
             meanEl.title = `${probData.totalWays.toLocaleString()} / ${probData.totalSpace.toLocaleString()}`;
         }
     }
 
 
     function getTianhuTerm(mode) {
-        const meta = MODE_META[mode] || MODE_META.jp4;
-        return loc[meta.tianhuKey] || loc.GB_FANNAME_86 || loc.JP_YAKUNAME_32 || "天和";
+        return loc[MODE_META[mode].tianhuKey];
     }
 
     function getWinBadgeText(mode) {
-        const meta = MODE_META[mode] || MODE_META.jp4;
-        return loc[meta.winBadgeKey] || "TENHOU";
+        return loc[MODE_META[mode].winBadgeKey];
     }
 
     // Winning capsule shape name directly using loc[yakuType] preserving fan html
     function getWinCapsuleHtml(yakuType) {
         if (!yakuType) return "";
-        return loc[yakuType] || yakuType;
+        return loc[yakuType];
     }
 
     function getYakuDisplayName(mode, yakuType) {
-        const meta = MODE_META[mode] || MODE_META.jp4;
-        const modeName = loc[meta.nameKey] || meta.nameKey;
-        const shapeHtml = loc[yakuType] || yakuType;
+        const meta = MODE_META[mode];
+        const modeName = loc[meta.nameKey];
+        const shapeHtml = loc[yakuType];
         let tianhu = getTianhuTerm(mode);
         // Direct bare call to yaku name -> wrap in class="fan" if fan_css enabled
-        if (loc?.fan_css) {
+        if (loc.fan_css) {
             tianhu = `<span class="fan">${tianhu}</span>`;
         }
         return `${modeName} · ${tianhu} · ${shapeHtml}`;
     }
 
     function setOptionsDisabled(disabled) {
-        const bar = document.getElementById("tenhou-type-bar");
-        if (bar) bar.classList.toggle("disabled-bar", disabled);
+        document.getElementById("tenhou-type-bar").classList.toggle("disabled-bar", disabled);
         document.querySelectorAll('#tenhou-type-options input[type="checkbox"]').forEach(input => {
             input.disabled = disabled;
         });
@@ -268,22 +245,18 @@
 
     function renderTypeOptions() {
         const container = document.getElementById("tenhou-type-options");
-        if (!container) return;
-
-        const available = MODE_HAND_TYPES[currentMode] || MODE_HAND_TYPES.jp4;
+        const available = MODE_HAND_TYPES[currentMode];
         const currentSet = selectedTypes[currentMode];
 
         let html = "";
         available.forEach(typeKey => {
             const isChecked = currentSet.has(typeKey);
-            const labelHtml = loc[typeKey] || typeKey;
+            const labelHtml = loc[typeKey];
             const disabledAttr = isRunning ? "disabled" : "";
             html += `<label><input type="checkbox" name="tenhou-type" value="${typeKey}" ${isChecked ? "checked" : ""} ${disabledAttr} /><span data-i18n="${typeKey}">${labelHtml}</span></label>`;
         });
         container.innerHTML = html;
-
-        const bar = document.getElementById("tenhou-type-bar");
-        if (bar) bar.classList.toggle("disabled-bar", isRunning);
+        setOptionsDisabled(isRunning);
 
         container.querySelectorAll('input[type="checkbox"]').forEach(input => {
             input.addEventListener("change", (e) => {
@@ -299,7 +272,7 @@
                         e.target.checked = true;
                         return;
                     }
-                                        currentSet.delete(val);
+                    currentSet.delete(val);
                 }
                 cachedProbData = null;
                 updateModeSpecUI();
@@ -307,16 +280,12 @@
         });
     }
 
-    function stripHtml(s) {
-        return (s || "").replace(/<[^>]*>/g, "").trim();
-    }
-
     function getEvaluation(count, mode) {
         const probData = getSelectedProbData(mode);
         const mean = probData.mean;
 
-        const ci = getAttemptsUnit().trim();
-        const descOf = (digits) => `${count.toLocaleString()} ${ci} (${fmtLoc("sim_eval_ratio", "{r}x mean", { r: (count / mean).toFixed(digits) })})`;
+        const ci = loc.sim_unit_ci;
+        const descOf = (digits) => `${count.toLocaleString()} ${ci} (${fmtLoc("sim_eval_ratio", { r: (count / mean).toFixed(digits) })})`;
 
         // Scale thresholds proportionally relative to standard Riichi 4P mean (330,000)
         // In JP4 mode, these produce exact integers: 1, 100, 1000, 10000, 100000, 330000, 1000000, 3300000
@@ -330,10 +299,9 @@
         const t8 = Math.round(3300000 * scale);
 
         if (count === 1) {
-            const firstDesc = loc.eval_first_desc || "1 /";
             return {
-                title: loc.eval_r1_title || "",
-                desc: `${firstDesc} ${mean.toLocaleString()}`
+                title: loc.eval_r1_title,
+                desc: `${loc.eval_first_desc} ${mean.toLocaleString()}`
             };
         }
         let rank = 9;
@@ -347,7 +315,7 @@
         else if (count <= t8) { rank = 8; digits = 1; }
 
         return {
-            title: loc[`eval_r${rank}_title`] || "",
+            title: loc[`eval_r${rank}_title`],
             desc: descOf(digits)
         };
     }
@@ -358,9 +326,8 @@
         let regularTiles = handArr;
 
         if (hasWildcard) {
-            const jc = typeof JokerC !== "undefined" ? JokerC : 42;
-            leadTile = jc;
-            regularTiles = handArr.filter(t => toId(t) !== jc);
+            leadTile = JokerC;
+            regularTiles = handArr.filter(t => toId(t) !== JokerC);
         }
 
         const handFront = regularTiles.length - 1;
@@ -373,13 +340,13 @@
     // Reuses joinHand from mahjong-document.js to format hand in standard MPSZ notation
     function formatHandString(handArr, flowersArr) {
         if (!handArr || handArr.length === 0) return "";
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         const { leadTile, sortedFront, tsumo } = splitAndSortHand(handArr, meta.hasWildcard);
         const sorted = leadTile !== null ? [leadTile, ...sortedFront, tsumo] : [...sortedFront, tsumo];
 
-        let res = typeof joinHand === "function" ? joinHand(sorted) : sorted.join(",");
+        let res = joinHand(sorted);
         if (flowersArr && flowersArr.length > 0) {
-            const flowerStr = flowersArr.map(id => typeof cardName === "function" ? cardName(id) : `${id}`).join("");
+            const flowerStr = flowersArr.map(id => cardName(id)).join("");
             res += `(${flowerStr})`;
         }
         res += "-E~F~A=3^X";
@@ -391,12 +358,12 @@
         const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
         const mins = totalMinutes % 60;
         const u = {
-            y: (loc && loc.sim_unit_year) || " y",
-            d: (loc && loc.sim_unit_day) || " d",
-            h: (loc && loc.sim_unit_hour) || " h",
-            m: (loc && loc.sim_unit_minute) || " m"
+            y: loc.sim_unit_year,
+            d: loc.sim_unit_day,
+            h: loc.sim_unit_hour,
+            m: loc.sim_unit_minute
         };
-        const approxWord = (loc && loc.sim_approx) || "~";
+        const approxWord = loc.sim_approx;
         if (days >= 365) return `${approxWord} ${(days / 365.25).toFixed(1)}${u.y} (${days.toLocaleString()}${u.d})`;
         if (days > 0) return `${days}${u.d} ${hours}${u.h}`;
         if (hours > 0) return `${hours}${u.h} ${mins}${u.m}`;
@@ -404,25 +371,25 @@
     }
 
     function renderSuccessBanner() {
+        if (!lastResultHand || !lastResultYaku) return;
         const banner = document.getElementById("tenhou-success-banner");
-        if (!banner || !lastResultHand || !lastResultYaku) return;
 
         const evalInfo = getEvaluation(totalAttempts, currentMode);
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         const yakuName = getYakuDisplayName(currentMode, lastResultYaku);
 
         const totalMatches = Math.round(totalAttempts / meta.dealerFreq);
         const totalMinutes = Math.round(totalMatches * meta.matchMinutes);
         const timeStr = formatPlaytime(totalMinutes);
-        const unitName = loc[meta.unitKey] || "半庄";
+        const unitName = loc[meta.unitKey];
 
-        const pfx = loc.sim_match_label_prefix || "Equivalent";
-        const sfx = loc.sim_match_label_suffix || "Count";
+        const pfx = loc.sim_match_label_prefix;
+        const sfx = loc.sim_match_label_suffix;
         const matchLabel = currentLang === "en" ? `${pfx} ${unitName} ${sfx}` : `${pfx}${unitName}${sfx}`;
-        const timeLabel = loc.sim_playtime_label || "Equivalent Playtime";
-        const importBtnText = loc.sim_import_to_calc || "填入主计算器分析";
-        const copyBtnText = loc.sim_copy_result || "复制结果";
-        const restartBtnText = loc.sim_restart || "重新开始";
+        const timeLabel = loc.sim_playtime_label;
+        const importBtnText = loc.sim_import_to_calc;
+        const copyBtnText = loc.sim_copy_result;
+        const restartBtnText = loc.sim_restart;
 
         banner.innerHTML = `
             <div class="tenhou-success-badge">${yakuName}</div>
@@ -431,7 +398,7 @@
             <div class="tenhou-realtime-grid">
                 <div class="tenhou-realtime-box">
                     <div class="tenhou-realtime-label">${matchLabel}</div>
-                    <div class="tenhou-realtime-val">${loc.sim_approx || "约"} ${totalMatches.toLocaleString()} ${unitName}</div>
+                    <div class="tenhou-realtime-val">${loc.sim_approx} ${totalMatches.toLocaleString()} ${unitName}</div>
                 </div>
                 <div class="tenhou-realtime-box">
                     <div class="tenhou-realtime-label">${timeLabel}</div>
@@ -455,222 +422,94 @@
 
     function refreshStatusUI() {
         const statusHint = document.getElementById("tenhou-status-hint");
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         if (lastResultHand && lastResultYaku) {
-            if (statusHint) {
-                const winBadge = getWinBadgeText(currentMode);
-                const winText = getWinCapsuleHtml(lastResultYaku);
-                statusHint.innerHTML = `<span class="mat-status-badge mat-status-win">★ ${winBadge}</span><span class="mat-status-text mat-status-win">${winText}</span>`;
-            }
+            const winBadge = getWinBadgeText(currentMode);
+            const winText = getWinCapsuleHtml(lastResultYaku);
+            statusHint.innerHTML = `<span class="mat-status-badge mat-status-win">★ ${winBadge}</span><span class="mat-status-text mat-status-win">${winText}</span>`;
             renderSuccessBanner();
         } else if (lastResultHand && !lastResultYaku) {
-            if (statusHint) {
-                const dealBadge = loc.sim_hint_dealt || "Hand Dealt";
-                const dealText = (!meta.isYaku) ? (loc.sim_hint_no_win_gb || "No Win") : (loc.sim_hint_no_win || "No Tenhou");
-                statusHint.innerHTML = `<span class="mat-status-badge">${dealBadge}</span><span class="mat-status-text">${dealText}</span>`;
-            }
+            const dealBadge = loc.sim_hint_dealt;
+            const dealText = meta.isYaku ? loc.sim_hint_no_win : loc.sim_hint_no_win_gb;
+            statusHint.innerHTML = `<span class="mat-status-badge">${dealBadge}</span><span class="mat-status-text">${dealText}</span>`;
         } else if (isRunning) {
-            if (statusHint) {
-                const runBadge = loc.sim_hint_simulating || "Running";
-                const samplingWord = loc.sim_hint_sampling || "Sampling...";
-                statusHint.innerHTML = `<span class="mat-status-badge">${runBadge}</span><span class="mat-status-text">${samplingWord}</span>`;
-            }
+            statusHint.innerHTML = `<span class="mat-status-badge">${loc.sim_hint_simulating}</span><span class="mat-status-text">${loc.sim_hint_sampling}</span>`;
         } else if (totalAttempts > 0) {
-            if (statusHint) {
-                const pauseBadge = loc.sim_hint_paused || "Paused";
-                const pauseText = loc.sim_hint_resume || "Waiting";
-                statusHint.innerHTML = `<span class="mat-status-badge">${pauseBadge}</span><span class="mat-status-text">${pauseText}</span>`;
-            }
+            statusHint.innerHTML = `<span class="mat-status-badge">${loc.sim_hint_paused}</span><span class="mat-status-text">${loc.sim_hint_resume}</span>`;
         } else {
-            if (statusHint) {
-                const readyBadge = loc.sim_hint_ready_badge || "Ready";
-                const hintText = loc.sim_hint_init || "Ready";
-                statusHint.innerHTML = `<span class="mat-status-badge">${readyBadge}</span><span class="mat-status-text">${hintText}</span>`;
-            }
+            statusHint.innerHTML = `<span class="mat-status-badge">${loc.sim_hint_ready_badge}</span><span class="mat-status-text">${loc.sim_hint_init}</span>`;
         }
-    }
-
-    // Maps aliases to the 5 supported canonical languages (aligned with reverse proxy):
-    // cn: zh, cn, sg
-    // tw: tw
-    // hk: hk, mo
-    // ja: jp, ja
-    // en: en, kr, eu, us, vn, uk
-    function normalizeLang(raw) {
-        if (!raw) return null;
-        const l = String(raw).trim().toLowerCase();
-        if (/^(?:zh|cn|sg)$/.test(l)) return "cn";
-        if (/^(?:tw)$/.test(l)) return "tw";
-        if (/^(?:hk|mo)$/.test(l)) return "hk";
-        if (/^(?:jp|ja)$/.test(l)) return "ja";
-        if (/^(?:en|kr|eu|us|vn|uk)$/.test(l)) return "en";
-        if (l.startsWith("zh-tw") || l.startsWith("zh-hant")) return "tw";
-        if (l.startsWith("zh-hk") || l.startsWith("zh-mo")) return "hk";
-        if (l.startsWith("zh")) return "cn";
-        if (l.startsWith("ja")) return "ja";
-        if (l.startsWith("en")) return "en";
-        return null;
-    }
-
-    function updateUrlParams(updates = {}) {
-        if (!window.history || !window.history.replaceState) return;
-        try {
-            const url = new URL(window.location.href);
-            for (const [key, val] of Object.entries(updates)) {
-                if (val === null || val === undefined) {
-                    url.searchParams.delete(key);
-                } else {
-                    url.searchParams.set(key, val);
-                }
-            }
-            window.history.replaceState(null, "", url.toString());
-        } catch (e) {}
     }
 
     function getShareUrl() {
-        try {
-            const url = new URL(window.location.href);
-            url.searchParams.set("lang", currentLang);
-            if (currentMode) {
-                url.searchParams.set("mode", currentMode);
-            }
-            url.searchParams.delete("deal");
-            url.searchParams.delete("demoWin");
-            return url.toString();
-        } catch (e) {
-            return window.location.href;
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", currentLang);
+        if (currentMode) {
+            url.searchParams.set("mode", currentMode);
         }
+        url.searchParams.delete("deal");
+        url.searchParams.delete("demoWin");
+        return url.toString();
     }
 
-    // Apply language dynamically across DOM reusing setLoc and replacei18n
+    function resetWinBannerUI() {
+        document.getElementById("tenhou-success-banner").style.display = "none";
+        document.getElementById("tenhou-hand-wrapper").classList.remove("active-win");
+    }
+
+    // Apply language dynamically across DOM reusing applyAppLanguage from mahjong-document.js
     function applyLanguage(rawLang, updateUrl = true) {
-        const lang = normalizeLang(rawLang) || "cn";
-        currentLang = lang;
-        window.lang = lang;
-        try { localStorage.setItem("mahjong-lang", lang); } catch (e) {}
+        currentLang = applyAppLanguage(rawLang, {
+            updateUrl: updateUrl,
+            onApplied: () => {
+                updateModeSpecUI();
+                refreshStatsDisplay();
+                refreshStatusUI();
 
-        if (updateUrl) {
-            updateUrlParams({ lang: lang });
-        }
-
-        if (typeof setLoc === "function") setLoc(lang);
-        if (typeof replacei18n === "function") replacei18n();
-
-        if (loc.sim_page_title) document.title = stripHtml(loc.sim_page_title);
-
-        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-            const key = el.getAttribute("data-i18n-title");
-            if (loc[key]) el.setAttribute("title", loc[key]);
-        });
-
-        document.querySelectorAll("[data-i18n-theme]").forEach((el) => {
-            const color = el.getAttribute("data-i18n-theme");
-            const text = loc[`theme_${color}`];
-            if (text) {
-                el.setAttribute("title", text);
-                el.setAttribute("aria-label", text);
+                if (lastResultHand && lastResultHand.length >= 14) {
+                    renderHandTiles(lastResultHand, lastResultFlowers || []);
+                } else {
+                    renderInitialTiles();
+                }
             }
         });
-
-        const htmlLangMap = { cn: "zh-CN", tw: "zh-TW", hk: "zh-HK", ja: "ja-JP", en: "en-US" };
-        document.documentElement.lang = htmlLangMap[lang] || "zh-CN";
-
-        document.querySelectorAll(".lang-group .lang-btn").forEach(btn => {
-            btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-        });
-
-        const pageMap = { cn: "mahjong.html", tw: "mahjong-tw.html", hk: "mahjong-hk.html", ja: "mahjong-ja.html", en: "mahjong-en.html" };
-        const calcUrl = pageMap[lang] || "mahjong.html";
-        document.querySelectorAll(".link-to-calc").forEach(el => {
-            el.href = calcUrl;
-        });
-        const backLink = document.getElementById("tenhou-back-link");
-        if (backLink) backLink.href = calcUrl;
-
-        // Sync custom select trigger text to current language
-        if (typeof updateCardSkin === "function") {
-            const curSkin = typeof cardskin !== "undefined" ? cardskin : (localStorage.getItem("cardskin") || "jp");
-            updateCardSkin(curSkin);
-        }
-
-        updateModeSpecUI();
-        refreshStatsDisplay();
-        refreshStatusUI();
-
-        if (lastResultHand && lastResultHand.length >= 14) {
-            renderHandTiles(lastResultHand, lastResultFlowers || []);
-        }
     }
 
     function initDOM() {
-        let detectedLang = "cn";
-        let hasUrlLang = false;
-        let urlParams = null;
-        try {
-            urlParams = new URLSearchParams(window.location.search);
-            const rawLang = urlParams.get("lang");
-            const pLang = normalizeLang(rawLang);
-            if (pLang) {
-                detectedLang = pLang;
-                hasUrlLang = true;
-            } else {
-                const savedLang = normalizeLang(localStorage.getItem("mahjong-lang"));
-                if (savedLang) {
-                    detectedLang = savedLang;
-                }
-            }
-        } catch (e) {}
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramMode = urlParams.get("mode");
+        if (paramMode && MODE_META[paramMode]) currentMode = paramMode;
 
         // Initialize theme switcher from mahjong-document.js
-        if (typeof initThemeSwitcher === "function") initThemeSwitcher();
+        initThemeSwitcher();
+        const paramTheme = urlParams.get("theme");
+        if (paramTheme) setTheme(paramTheme);
 
         // Initialize custom selects from mahjong-document.js
-        if (typeof initCustomSelects === "function") initCustomSelects();
+        initCustomSelects();
 
         // Initialize cardskin
-        const savedSkin = localStorage.getItem("cardskin") || "jp";
-        if (typeof updateCardSkin === "function") updateCardSkin(savedSkin);
+        updateCardSkin(localStorage.getItem("cardskin") || "jp");
 
-        applyLanguage(detectedLang, hasUrlLang);
+        applyLanguage(getInitialAppLang(), false);
 
         // Language buttons listener
-        document.querySelectorAll(".lang-group .lang-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const lang = btn.getAttribute("data-lang");
-                if (lang && lang !== currentLang) applyLanguage(lang, true);
+        bindLangButtons(applyLanguage);
+
+        // Mode tabs click listeners
+        document.getElementById("tenhou-mode-tabs").querySelectorAll(".tenhou-mode-tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                const mode = tab.getAttribute("data-mode");
+                if (mode && mode !== currentMode) switchMode(mode);
             });
         });
 
-        // Mode tabs click listeners
-        const tabsContainer = document.getElementById("tenhou-mode-tabs");
-        if (tabsContainer) {
-            tabsContainer.querySelectorAll(".tenhou-mode-tab").forEach(tab => {
-                tab.addEventListener("click", () => {
-                    const mode = tab.getAttribute("data-mode");
-                    if (mode && mode !== currentMode) switchMode(mode);
-                });
-            });
-        }
-
-        // URL parameters check
-        if (urlParams) {
-            const paramMode = urlParams.get("mode");
-            if (paramMode && MODE_META[paramMode]) currentMode = paramMode;
-
-            const paramTheme = urlParams.get("theme");
-            if (paramTheme && typeof setTheme === "function") setTheme(paramTheme);
-        }
-
         renderTypeOptions();
-        updateModeSpecUI();
-        renderInitialTiles();
 
-        if (urlParams) {
-            if (urlParams.get("deal") === "1") {
-                dealOneHand();
-            } else if (urlParams.get("demoWin") === "1") {
-                triggerDemoWin();
-            }
+        if (urlParams.get("deal") === "1") {
+            dealOneHand();
+        } else if (urlParams.get("demoWin") === "1") {
+            triggerDemoWin();
         }
     }
 
@@ -678,7 +517,7 @@
         if (isRunning) stopSimulation();
         currentMode = mode;
         cachedProbData = null;
-        updateUrlParams({ mode: mode });
+        updateAppUrlParams({ mode: mode });
 
         totalAttempts = 0;
         lastElapsedSec = 0;
@@ -687,11 +526,7 @@
         lastResultFlowers = [];
         lastResultYaku = null;
 
-        const banner = document.getElementById("tenhou-success-banner");
-        if (banner) banner.style.display = "none";
-
-        const handWrapper = document.getElementById("tenhou-hand-wrapper");
-        if (handWrapper) handWrapper.classList.remove("active-win");
+        resetWinBannerUI();
 
         refreshStatsDisplay();
         refreshStatusUI();
@@ -701,14 +536,11 @@
     }
 
     function updateModeSpecUI() {
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
 
-        const tabsContainer = document.getElementById("tenhou-mode-tabs");
-        if (tabsContainer) {
-            tabsContainer.querySelectorAll(".tenhou-mode-tab").forEach(tab => {
-                tab.classList.toggle("active", tab.getAttribute("data-mode") === currentMode);
-            });
-        }
+        document.getElementById("tenhou-mode-tabs").querySelectorAll(".tenhou-mode-tab").forEach(tab => {
+            tab.classList.toggle("active", tab.getAttribute("data-mode") === currentMode);
+        });
 
         document.querySelectorAll("[id^='badge-']").forEach(badge => {
             const m = badge.id.replace("badge-", "");
@@ -717,69 +549,47 @@
         });
 
         const poolEl = document.getElementById("spec-pool");
-        if (poolEl) {
-            poolEl.setAttribute("data-i18n", meta.poolKey);
-            const poolText = loc[meta.poolKey] || "";
-            poolEl.innerHTML = poolText;
-            poolEl.setAttribute("title", poolText);
-        }
+        poolEl.setAttribute("data-i18n", meta.poolKey);
+        const poolText = loc[meta.poolKey];
+        poolEl.innerHTML = poolText;
+        poolEl.setAttribute("title", poolText);
 
         const handEl = document.getElementById("spec-hand");
-        if (handEl) {
-            if (meta.handKey && loc[meta.handKey]) {
-                handEl.setAttribute("data-i18n", meta.handKey);
-                handEl.textContent = loc[meta.handKey];
-            } else {
-                handEl.removeAttribute("data-i18n");
-                const zimoWord = loc.SC_FAN_NAME_16 || "自摸";
-                handEl.textContent = `${fmtTiles(meta.handSize)} (${zimoWord})`;
-            }
+        if (meta.handKey) {
+            handEl.setAttribute("data-i18n", meta.handKey);
+            handEl.textContent = loc[meta.handKey];
+        } else {
+            handEl.removeAttribute("data-i18n");
+            const zimoWord = loc.SC_FAN_NAME_16;
+            handEl.textContent = `${fmtTiles(meta.handSize)} (${zimoWord})`;
         }
 
-                const probData = getSelectedProbData(currentMode);
+        const probData = getSelectedProbData(currentMode);
 
         const probEl = document.getElementById("spec-prob");
-        if (probEl) {
-            probEl.innerHTML = `${loc.sim_approx || "约"} ${probData.probHtml}`;
-            probEl.title = `${probData.probStr} (${probData.totalWays.toLocaleString()} / ${probData.totalSpace.toLocaleString()})`;
-        }
+        probEl.innerHTML = `${loc.sim_approx} ${probData.probHtml}`;
+        probEl.title = `${probData.probStr} (${probData.totalWays.toLocaleString()} / ${probData.totalSpace.toLocaleString()})`;
 
-        const footLeft = document.getElementById("rack-foot-left");
-        if (footLeft) {
-            const dealAreaWord = loc.sim_rack_deal_area || "配牌区";
-            footLeft.textContent = `${dealAreaWord} (${fmtTiles(meta.handSize - 1)})`;
-        }
+        const dealAreaWord = loc.sim_rack_deal_area;
+        document.getElementById("rack-foot-left").textContent = `${dealAreaWord} (${fmtTiles(meta.handSize - 1)})`;
 
-        const footRight = document.getElementById("rack-foot-right");
-        if (footRight) {
-            const tsumoWord = loc.sim_rack_tsumo || "自摸和牌张";
-            footRight.textContent = `${tsumoWord} (${fmtLoc("sim_nth_tile", "第{n}张", { n: meta.handSize })})`;
-        }
+        const tsumoWord = loc.sim_rack_tsumo;
+        document.getElementById("rack-foot-right").textContent = `${tsumoWord} (${fmtLoc("sim_nth_tile", { n: meta.handSize })})`;
 
         refreshStatsDisplay();
     }
 
-    // Reuses getCardImage from mahjong-document.js and cardName from mahjong.js
-    function renderSingleTile(tid, customTitle) {
-        const tileObj = (typeof tid === "object") ? tid : { id: tid };
-        const name = customTitle || (typeof cardName === "function" ? cardName(tileObj) : `${tid}`);
-        const helperHtml = typeof getCardHelperDiv === "function" ? getCardHelperDiv(tileObj) : "";
-        const imgHtml = typeof getCardImage === "function" ? getCardImage(tileObj) : "";
-        return `<div class="card-div" title="${name}">${helperHtml}${imgHtml}</div>`;
-    }
+    // Reuses outputCardImage and outputCardImageBack from mahjong-document.js
     function renderInitialTiles() {
         const container = document.getElementById("tenhou-tiles-display");
-        if (!container) return;
-
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         const handFront = meta.handSize - 1;
-        const backHtml = typeof outputCardImageBack === "function" ? outputCardImageBack() : `<div class="card-div"><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png"></div>`;
+        const backHtml = outputCardImageBack();
 
         let html = "";
         const normalCount = meta.hasWildcard ? handFront - 1 : handFront;
         if (meta.hasWildcard) {
-            const jc = typeof JokerC !== "undefined" ? JokerC : 42;
-            html += renderSingleTile(jc);
+            html += outputCardImage([JokerC], 0);
         }
         for (let i = 0; i < normalCount; i++) {
             html += backHtml;
@@ -793,19 +603,16 @@
     // Render bonus (flower) tiles using capsule container and standard .card-div tiles
     function renderFlowersDisplay(flowersArr) {
         const el = document.getElementById("tenhou-flowers-display");
-        if (!el) return;
-
         const meta = MODE_META[currentMode];
-        if (!meta || !meta.hasFlowers) {
+        if (!meta.hasFlowers) {
             el.style.display = "none";
             el.innerHTML = "";
             return;
         }
 
         if (!flowersArr || flowersArr.length === 0) {
-            const zeroTitle = loc.sim_flower_none || "No Flowers Drawn";
             el.innerHTML = `
-                <span class="flower-badge-pill flower-zero" title="${zeroTitle}">
+                <span class="flower-badge-pill flower-zero" title="${loc.sim_flower_none}">
                     <span class="flower-symbol">❀</span>
                     <span class="flower-count">× 0</span>
                 </span>
@@ -815,20 +622,12 @@
         }
 
         const count = flowersArr.length;
-        const flowerNames = flowersArr.map(f => {
-            const name = loc[`card_flower_${f}`] || `${f}`;
-            const cName = typeof cardName === "function" ? cardName(f) : "";
-            return cName ? `${name}(${cName})` : name;
-        }).join(" ");
-
-        const titleText = (loc.sim_flower_replacement_hint || "开牌补花") + `: ${flowerNames}`;
+        const flowerNames = flowersArr.map(f => `${loc[`card_flower_${f}`]}(${cardName(f)})`).join(" ");
+        const titleText = `${loc.sim_flower_replacement_hint}: ${flowerNames}`;
 
         let tilesHtml = "";
         for (let i = 0; i < flowersArr.length; i++) {
-            const fid = flowersArr[i];
-            const name = typeof cardName === "function" ? cardName(fid) : `${fid}`;
-            const fName = loc[`card_flower_${fid}`] || "";
-            tilesHtml += renderSingleTile(fid, fName ? `${fName} (${name})` : name);
+            tilesHtml += outputCardImage(flowersArr, i);
         }
 
         el.innerHTML = `
@@ -842,20 +641,19 @@
     }
 
     function renderHandTiles(handArr, flowersArr) {
+        if (!handArr || handArr.length < 14) return;
         const container = document.getElementById("tenhou-tiles-display");
-        if (!container || !handArr || handArr.length < 14) return;
-
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         const { leadTile, sortedFront, tsumo } = splitAndSortHand(handArr, meta.hasWildcard);
 
         let html = "";
         if (leadTile !== null) {
-            html += renderSingleTile(leadTile);
+            html += outputCardImage([leadTile], 0);
         }
         for (let i = 0; i < sortedFront.length; i++) {
-            html += renderSingleTile(sortedFront[i]);
+            html += outputCardImage(sortedFront, i);
         }
-        html += `<div class="tsumo-gap"></div>` + renderSingleTile(tsumo);
+        html += `<div class="tsumo-gap"></div>` + outputCardImage([tsumo], 0);
 
         container.innerHTML = html;
         renderFlowersDisplay(flowersArr || []);
@@ -885,26 +683,12 @@
         lastResultHand = null;
         lastResultYaku = null;
 
-        const startBtn = document.getElementById("tenhou-btn-start");
-        const stopBtn = document.getElementById("tenhou-btn-stop");
-        if (startBtn) startBtn.style.display = "none";
-        if (stopBtn) stopBtn.style.display = "inline-flex";
+        document.getElementById("tenhou-btn-start").style.display = "none";
+        document.getElementById("tenhou-btn-stop").style.display = "inline-flex";
+        document.getElementById("tenhou-live-dot").classList.add("active-live");
 
-        const liveDot = document.getElementById("tenhou-live-dot");
-        if (liveDot) liveDot.classList.add("active-live");
-
-        const banner = document.getElementById("tenhou-success-banner");
-        if (banner) banner.style.display = "none";
-
-        const handWrapper = document.getElementById("tenhou-hand-wrapper");
-        if (handWrapper) handWrapper.classList.remove("active-win");
-
-        const statusHint = document.getElementById("tenhou-status-hint");
-        if (statusHint) {
-            const runBadge = loc.sim_hint_simulating || "Running";
-            const samplingWord = loc.sim_hint_sampling || "Sampling...";
-            statusHint.innerHTML = `<span class="mat-status-badge">${runBadge}</span><span class="mat-status-text">${samplingWord}</span>`;
-        }
+        resetWinBannerUI();
+        refreshStatusUI();
 
         setOptionsDisabled(true);
         renderInitialTiles();
@@ -940,7 +724,7 @@
             });
         } catch (err) {
             console.error("Failed to spawn Worker:", err);
-            alert(loc.sim_worker_unsupported || "Web Workers not supported.");
+            alert(loc.sim_worker_unsupported);
             stopSimulation();
             return;
         }
@@ -963,13 +747,9 @@
             worker = null;
         }
 
-        const startBtn = document.getElementById("tenhou-btn-start");
-        const stopBtn = document.getElementById("tenhou-btn-stop");
-        if (startBtn) startBtn.style.display = "inline-flex";
-        if (stopBtn) stopBtn.style.display = "none";
-
-        const liveDot = document.getElementById("tenhou-live-dot");
-        if (liveDot) liveDot.classList.remove("active-live");
+        document.getElementById("tenhou-btn-start").style.display = "inline-flex";
+        document.getElementById("tenhou-btn-stop").style.display = "none";
+        document.getElementById("tenhou-live-dot").classList.remove("active-live");
 
         setOptionsDisabled(false);
         if (!lastResultHand) refreshStatusUI();
@@ -979,7 +759,7 @@
     function dealOneHand() {
         if (isRunning) stopSimulation();
 
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const meta = MODE_META[currentMode];
         const drawSize = meta.drawSize || meta.handSize;
         const wall = Array.from(getMahjongWall(meta.guse, meta.hasFlowers));
 
@@ -988,11 +768,9 @@
 
         const hand = [];
         const flowers = [];
-        const flowerStart = typeof sizeUT !== "undefined" ? sizeUT : 34;
-        const flowerEnd = typeof sizeAT !== "undefined" ? sizeAT : 42;
         for (let i = 0; i < wall.length; i++) {
             const id = wall[i];
-            if (id >= flowerStart && id < flowerEnd) {
+            if (isFlower(id)) {
                 flowers.push(id);
             } else {
                 hand.push(id);
@@ -1000,7 +778,7 @@
             }
         }
         if (meta.hasWildcard) {
-            hand.unshift(typeof JokerC !== "undefined" ? JokerC : 42);
+            hand.unshift(JokerC);
         }
 
         totalAttempts++;
@@ -1009,15 +787,21 @@
         lastResultYaku = null;
         refreshStatsDisplay();
 
-        const handWrapper = document.getElementById("tenhou-hand-wrapper");
-        if (handWrapper) handWrapper.classList.remove("active-win");
-
+        resetWinBannerUI();
         refreshStatusUI();
 
-        const banner = document.getElementById("tenhou-success-banner");
-        if (banner) banner.style.display = "none";
-
         renderHandTiles(hand, flowers);
+    }
+
+    function saveHandToCalculatorStorage(mode) {
+        if (!lastResultHand) return;
+        const handStr = formatHandString(lastResultHand, lastResultFlowers);
+        const meta = MODE_META[mode || currentMode];
+        sessionStorage.setItem("inputText", handStr);
+        localStorage.removeItem("inputText");
+        if (meta.calcTab !== undefined) {
+            localStorage.setItem("steptab", meta.calcTab);
+        }
     }
 
     function handleSuccess(handArr, flowersArr, yakuType, mode) {
@@ -1027,72 +811,54 @@
         lastResultYaku = yakuType;
         refreshStatsDisplay();
 
-        const handWrapper = document.getElementById("tenhou-hand-wrapper");
-        if (handWrapper) handWrapper.classList.add("active-win");
+        document.getElementById("tenhou-hand-wrapper").classList.add("active-win");
 
         refreshStatusUI();
         renderHandTiles(handArr, lastResultFlowers);
 
         // Automatically store the winning hand and matching rule tab so switching directly to the calculator analyzes it
-        try {
-            const handStr = formatHandString(lastResultHand, lastResultFlowers);
-            const meta = MODE_META[mode] || MODE_META[currentMode] || MODE_META.jp4;
-            sessionStorage.setItem("inputText", handStr);
-            try { localStorage.removeItem("inputText"); } catch (e) {}
-            if (meta.calcTab !== undefined) {
-                localStorage.setItem("steptab", meta.calcTab);
-            }
-        } catch (e) {}
+        saveHandToCalculatorStorage(mode);
 
-        const banner = document.getElementById("tenhou-success-banner");
-        if (banner) banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("tenhou-success-banner").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function importToCalculator() {
         if (!lastResultHand || lastResultHand.length < 14) return;
-        const handStr = formatHandString(lastResultHand, lastResultFlowers);
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        saveHandToCalculatorStorage(currentMode);
 
-        try {
-            sessionStorage.setItem("inputText", handStr);
-            try { localStorage.removeItem("inputText"); } catch (e) {}
-            if (meta.calcTab !== undefined) localStorage.setItem("steptab", meta.calcTab);
-        } catch (e) {}
-
-        const pageMap = { cn: "mahjong.html", tw: "mahjong-tw.html", hk: "mahjong-hk.html", ja: "mahjong-ja.html", en: "mahjong-en.html" };
-        window.location.href = pageMap[currentLang] || "mahjong.html";
+        window.location.href = getCalcPageUrl(currentLang);
     }
 
     function copyResult() {
         if (!lastResultHand) return;
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
-        const modeName = loc[meta.nameKey] || meta.nameKey;
+        const meta = MODE_META[currentMode];
+        const modeName = loc[meta.nameKey];
         const yakuName = getYakuDisplayName(currentMode, lastResultYaku);
         const evalInfo = getEvaluation(totalAttempts, currentMode);
         const handStr = formatHandString(lastResultHand, lastResultFlowers);
         let flowerLine = "";
         if (lastResultFlowers && lastResultFlowers.length > 0) {
-            const flowerNames = lastResultFlowers.map(f => loc[`card_flower_${f}`] || `${f}`).join(" ");
-            const flLabel = loc.flowers || "Flowers";
+            const flowerNames = lastResultFlowers.map(f => loc[`card_flower_${f}`]).join(" ");
+            const flLabel = loc.flowers;
             flowerLine = `\n${flLabel}: ${flowerNames} (❀×${lastResultFlowers.length})`;
         }
-        const simTitle = stripHtml(loc.sim_title || "Blessing of Heaven Simulator");
-        const cleanYakuName = stripHtml(yakuName);
-        const cleanEvalTitle = stripHtml(evalInfo.title);
+        const simTitle = stripHtml(loc.sim_title).trim();
+        const cleanYakuName = stripHtml(yakuName).trim();
+        const cleanEvalTitle = stripHtml(evalInfo.title).trim();
 
         const labels = {
-            rule: loc.sim_copy_mode || "Mode",
-            win: loc.win || "Win",
-            att: loc.sim_copy_attempts || "Attempts",
-            exp: loc.sim_copy_expected || "Expected"
+            rule: loc.sim_copy_mode,
+            win: loc.win,
+            att: loc.sim_copy_attempts,
+            exp: loc.sim_copy_expected
         };
 
         const shareUrl = getShareUrl();
         const text = `【${simTitle}】\n${labels.rule}: ${modeName}\n${labels.win}: ${cleanYakuName}\n${labels.att}: ${totalAttempts.toLocaleString()} (${cleanEvalTitle})\n${labels.exp}: ${getSelectedProbData(currentMode).meanStr}${flowerLine}\nHand: ${handStr}\nURL: ${shareUrl}`;
 
-        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(() => {
-                alert(loc.sim_copy_ok || "Result copied to clipboard.");
+                alert(loc.sim_copy_ok);
             }).catch(() => { alert(text); });
         } else {
             alert(text);
@@ -1107,9 +873,9 @@
             normal: () => generateWinningHand(17)
         },
         shura: {
-            pair7: () => [typeof JokerC !== "undefined" ? JokerC : 42, ...generateWinningPairs(true).slice(0, 13)],
-            kokushi: () => [typeof JokerC !== "undefined" ? JokerC : 42, ...generateWinningOrphan().slice(0, 13)],
-            normal: () => [typeof JokerC !== "undefined" ? JokerC : 42, ...generateWinningHand(13)]
+            pair7: () => [JokerC, ...generateWinningPairs(true).slice(0, 13)],
+            kokushi: () => [JokerC, ...generateWinningOrphan().slice(0, 13)],
+            normal: () => [JokerC, ...generateWinningHand(13)]
         },
         gb: {
             pair7: () => generateWinningPairs(0),
@@ -1119,7 +885,7 @@
             normal: () => generateWinningHand(14)
         },
         sc: {
-            pair7: () => generateWinningPairs(2, guseSC),
+            pair7: () => generateWinningPairs(2, guseque[random(3)]),
             normal: () => generateWinningSC()
         },
         jp3: {
@@ -1127,7 +893,7 @@
             kokushi: () => generateWinningOrphan(),
             normal: () => {
                 const seqs = default_seqs.filter(s => s >= 9);
-                const tris = ArraySeq(0, sizeUT).filter(t => guse3p[t] !== Infinity);
+                const tris = default_tris.filter(t => guse3p[t] !== Infinity);
                 return generateWinningHand(14, seqs, tris);
             }
         },
@@ -1139,21 +905,12 @@
     };
 
     function triggerDemoWin(forcedType) {
-        const type = forcedType || (MODE_HAND_TYPES[currentMode] ? MODE_HAND_TYPES[currentMode][0] : "normal");
-        const meta = MODE_META[currentMode] || MODE_META.jp4;
+        const type = forcedType || MODE_HAND_TYPES[currentMode][0];
+        const meta = MODE_META[currentMode];
         const demoFlowers = meta.hasFlowers ? [34, 38] : [];
 
-        let demoTiles = null;
-        try {
-            const genMap = DEMO_GENERATORS[currentMode] || DEMO_GENERATORS.jp4;
-            const gen = genMap[type] || genMap.normal;
-            if (typeof gen === "function") demoTiles = gen();
-        } catch (e) {
-            console.warn("Demo generator fallback:", e);
-        }
-        if (!demoTiles || !demoTiles.length) {
-            demoTiles = [0, 1, 2, 9, 10, 11, 18, 19, 20, 27, 27, 27, 33, 33];
-        }
+        const genMap = DEMO_GENERATORS[currentMode];
+        const demoTiles = (genMap[type] || genMap.normal)();
 
         totalAttempts = 32890;
         lastElapsedSec = 0.1;

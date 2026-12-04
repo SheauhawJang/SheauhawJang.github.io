@@ -29,6 +29,10 @@
 			<span class="rail-icon">🎲</span>
 			<span class="rail-label" data-i18n="nav_sim">天和</span>
 		</a>
+		<a href="rule.html" class="rail-item link-to-rule" data-app="rule">
+			<span class="rail-icon">⚖️</span>
+			<span class="rail-label" data-i18n="nav_rule">规则</span>
+		</a>
 		<div class="rail-divider"></div>
 		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
 			<span class="rail-icon">🏠</span>
@@ -57,10 +61,10 @@
 				</div>
 			</div>
 			<div class="theme-group">
-				<button class="theme-dot" data-theme="pink" aria-label="粉色" title="粉色" data-i18n-theme="pink"></button>
-				<button class="theme-dot" data-theme="green" aria-label="绿色" title="绿色" data-i18n-theme="green"></button>
-				<button class="theme-dot" data-theme="blue" aria-label="蓝色" title="蓝色" data-i18n-theme="blue"></button>
-				<button class="theme-dot" data-theme="dark" aria-label="深色" title="深色" data-i18n-theme="dark"></button>
+				<button class="theme-dot" data-theme="pink" aria-label="粉色" title="粉色" data-i18n-title="theme_pink" data-i18n-aria-label="theme_pink" data-no-ref></button>
+				<button class="theme-dot" data-theme="green" aria-label="绿色" title="绿色" data-i18n-title="theme_green" data-i18n-aria-label="theme_green" data-no-ref></button>
+				<button class="theme-dot" data-theme="blue" aria-label="蓝色" title="蓝色" data-i18n-title="theme_blue" data-i18n-aria-label="theme_blue" data-no-ref></button>
+				<button class="theme-dot" data-theme="dark" aria-label="深色" title="深色" data-i18n-title="theme_dark" data-i18n-aria-label="theme_dark" data-no-ref></button>
 			</div>
 			<div class="lang-group">
 				<a href="javascript:void(0)" class="lang-btn active" data-lang="cn">简体中文</a>
@@ -82,7 +86,7 @@
 					</div>
 					<h1 class="tenhou-sim-title" data-i18n="sim_title">天和模拟器</h1>
 					<p class="tenhou-sim-desc" data-i18n="sim_desc">
-						庄家起手配牌第一巡即自摸和了称为<strong>天和</strong>。<br />
+						庄家起手配牌第一巡即自摸和牌称为<strong>天和</strong>。<br />
 						本页面基于牌山无放回随机抽样与本站标准麻将判定逻辑进行模拟测算，拒绝预设假数据。
 					</p>
 				</div>
@@ -198,7 +202,7 @@
 
 						<div class="table-mat-footer">
 							<span class="rack-foot-note left" id="rack-foot-left">配牌区 (13枚)</span>
-							<span class="rack-foot-note right" id="rack-foot-right">自摸和牌 (第14枚)</span>
+							<span class="rack-foot-note right" id="rack-foot-right">自摸牌 (第14枚)</span>
 						</div>
 					</div>
 				</div>
@@ -242,7 +246,7 @@
 							<span class="rule-name" data-i18n="mode_jp3_name">立直麻将 (三人)</span>
 						</div>
 						<p class="rule-desc" data-i18n="sim_desc_jp3">
-							拔除 2~8 万，共 108 张牌山，起手 14 张自摸天和。字牌与清一色密度上升，支持一般型、七对型与国士无双型。全选时理论概率约为 <strong>1 / 105,711</strong>（仅一般型约为 <strong>1 / 130,308</strong>）。
+							拔除 2~8 万，共 108 张牌山，起手 14 张自摸天和。支持一般型、七对型与国士无双型。全选时理论概率约为 <strong>1 / 105,711</strong>（仅一般型约为 <strong>1 / 130,308</strong>）。
 						</p>
 					</div>
 
@@ -318,6 +322,10 @@
 		<a href="javascript:void(0)" class="mobile-nav-item active" data-app="sim">
 			<span class="mobile-nav-icon">🎲</span>
 			<span class="mobile-nav-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="rule.html" class="mobile-nav-item link-to-rule" data-app="rule">
+			<span class="mobile-nav-icon">⚖️</span>
+			<span class="mobile-nav-label" data-i18n="nav_rule">规则</span>
 		</a>
 	</nav>
 </body>

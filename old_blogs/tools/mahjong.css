@@ -251,7 +251,7 @@ input[type="text"]:focus-visible,
 input[type="number"]:focus-visible {
   outline: none;
   border-color: var(--primary-strong);
-  box-shadow: 0 0 0 1px var(--primary-strong) inset;
+  box-shadow: 0 0 0 2px var(--primary-soft);
 }
 
 body {
@@ -284,10 +284,19 @@ h1 {
 
 input[type="text"] {
   width: 100%;
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 16px;
+  color: var(--text-strong);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 8px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input[type="text"]::placeholder {
+  color: var(--text-subtle);
 }
 
 .input-note-wrapper {
@@ -308,17 +317,37 @@ input[type="text"] {
 }
 
 .output-title {
-  font-weight: bold;
-  margin-bottom: 10px;
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--text-strong);
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--primary);
   white-space: pre-wrap;
 }
 
 .output-context {
   white-space: pre-wrap;
   word-wrap: break-word;
+}
+
+.output-context details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-strong);
+  user-select: none;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.output-context details > summary:hover {
+  color: var(--primary-strong);
+  background-color: var(--bg-card);
 }
 
 .output-time {
@@ -414,13 +443,6 @@ input[type="text"] {
   box-shadow: 0 0 0 1px var(--shadow-soft);
 }
 
-.random-button input {
-  width: 5ch;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  background: var(--bg-muted);
-}
-
 html {
   overflow-y: scroll;
   scroll-behavior: smooth;
@@ -429,11 +451,17 @@ html {
 .toggle-button {
   background: none;
   border: none;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
   cursor: pointer;
   margin-bottom: 8px;
-  padding: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
   white-space: nowrap;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
 }
 
 .toggle-button--action {
@@ -445,13 +473,19 @@ html {
 }
 
 .toggle-button:hover {
-  text-decoration: underline;
+  color: var(--primary-strong);
+  background-color: var(--primary-soft);
 }
 
 .title-button-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 10px;
+}
+
+.title-button-container .toggle-button {
+  margin-bottom: 0;
 }
 
 .card-container {
@@ -846,7 +880,7 @@ html {
   right: 0;
   bottom: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 8px;
   background-color: var(--bg-surface);
   z-index: -1; /* 置於卡片下方 */
   pointer-events: none;
@@ -903,14 +937,16 @@ html {
 .subkey-button {
   margin-bottom: 0px;
   padding: 5px 0px;
-  font-size: 16px;
+  font-size: 14.5px;
+  font-weight: 500;
   background-color: var(--primary);
   color: var(--on-primary);
   border: none;
-  border-radius: 4px;
+  border-radius: 7px;
   cursor: pointer;
   width: 80px;
   align-items: center;
+  transition: background-color 0.15s;
 }
 
 .subkey-button:hover:not(:disabled) {
@@ -1103,20 +1139,199 @@ html {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0px 10px;
-  align-items: top;
+  align-items: start;
+}
+
+.output-options:not(details > .output-options) {
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  gap: 10px 14px;
+}
+
+.output-options:not(details > .output-options) > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+.output-options:not(details > .output-options) .output-option-group {
+  gap: 6px 8px;
+}
+
+.output-options:not(details > .output-options) .output-option-group button {
+  padding: 4px 11px;
+  font-size: 12.5px;
+  border-radius: 999px;
+}
+
+.output-options:not(details > .output-options) .output-time {
+  font-size: 12px;
+  color: var(--text-subtle);
+  line-height: 1.5;
+  margin: 0;
 }
 
 .output-grid-div {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0px 10px;
-  align-items: top;
+  gap: 4px 12px;
+  align-items: start;
+}
+
+.output-grid-div > .score-button + .output-option-group {
+  align-self: center;
+}
+
+details > .output-options,
+#score-global .output-grid-div:has(.output-option-group) {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 4px 14px;
+  gap: 0 18px;
+}
+
+#score-global .output-grid-div:has(.output-option-group) {
+  margin-bottom: 10px;
+}
+
+details > .output-options > *,
+#score-global .output-grid-div:has(.output-option-group) > :not(.score-button):not(.score-button + .output-option-group) {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-normal);
+}
+
+details > .output-options > :nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+details > .output-options > :nth-child(odd),
+#score-global .output-grid-div:has(.output-option-group) > span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.5;
+}
+
+#score-global .output-grid-div:has(.output-option-group) > span {
+  white-space: nowrap;
+}
+
+details > .output-options .output-option-group,
+#score-global .output-grid-div:has(.output-option-group) .output-option-group {
+  gap: 5px 14px;
+}
+
+#score-global .output-grid-div:has(.output-option-group) > .score-button {
+  margin: 8px 0;
+  align-self: center;
+  justify-self: start;
+}
+
+#score-global .output-grid-div:has(.output-option-group) > .score-button + .output-option-group {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+#score-jp .output-grid-div:has(.card-container) {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#score-jp .output-grid-div:has(.card-container) > span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+#steps-global-viewer .output-option-group {
+  margin-bottom: 8px;
 }
 
 .output-option-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0px 10px;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.output-options label,
+.output-option-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13.5px;
+  color: var(--text-normal);
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.output-options label:hover,
+.output-option-group label:hover {
+  color: var(--text-strong);
+}
+
+.output-option-group button,
+.output-option-group a.link-to-rule,
+.output-title button:not(.switch),
+#voice-button-jp {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-normal);
+  background-color: var(--button-white);
+  border: 1px solid var(--border-normal);
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.output-option-group button:hover,
+.output-option-group a.link-to-rule:hover,
+.output-title button:not(.switch):hover,
+#voice-button-jp:hover:not(:disabled) {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+.output-title button:not(.switch) {
+  padding: 3px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
+}
+
+#voice-button-jp {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+#voice-button-jp:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.output-option-group button.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary-strong);
+  font-weight: 600;
 }
 
 .output-option-group details,
@@ -1133,6 +1348,16 @@ html {
 #jp-wint-details summary {
   cursor: pointer;
   white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.15s;
+}
+
+.output-option-group details summary:hover,
+#gb-wint-details summary:hover,
+#jp-wint-details summary:hover {
+  color: var(--primary-strong);
 }
 
 .output-option-group details label,
@@ -1150,15 +1375,41 @@ html {
   word-break: break-word;
 }
 
-.output-option-group input[type="number"] {
-  width: 5ch;
+.output-option-group input[type="number"],
+.random-button input {
+  width: 52px;
+  padding: 2px 6px;
+  margin: 0 3px;
+  background-color: var(--bg-surface);
+  color: var(--text-strong);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 6px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.output-option-group input[type="number"]::-webkit-inner-spin-button,
+.output-option-group input[type="number"]::-webkit-outer-spin-button,
+.random-button input::-webkit-inner-spin-button,
+.random-button input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.random-button input {
+  width: 48px;
+  padding: 1px 4px;
+  margin: 0;
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-  margin: 3px 3px 3px 3px;
+  margin: 3px;
+  accent-color: var(--primary);
+  cursor: pointer;
 }
 
 input[type="radio"]:disabled,
@@ -1176,9 +1427,45 @@ input[type="checkbox"]:disabled {
 }
 
 .score-button {
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 5px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--on-primary);
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 7px;
   cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.score-button:hover {
+  background-color: var(--primary-strong);
+  border-color: var(--primary-strong);
+}
+
+#score-jp-voice-char {
+  height: 30px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-strong);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-normal);
+  border-radius: 7px;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color 0.15s;
+}
+
+#score-jp-voice-char:hover,
+#score-jp-voice-char:focus-visible {
+  border-color: var(--primary);
+  outline: none;
 }
 
 .output-box-head {
@@ -1210,14 +1497,52 @@ a > .reference-sup {
 .reference-box details {
   width: 100%;
 }
-.reference-box summary {
+.reference-box summary,
+.tab-panel > details > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   cursor: pointer;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--text-normal);
+  color: var(--text-strong);
   user-select: none;
-  font-size: 14px;
+  padding: 5px 8px 5px 10px;
+  margin-bottom: 10px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
 }
-.reference-box summary:hover {
+.reference-box summary::-webkit-details-marker,
+.tab-panel > details > summary::-webkit-details-marker {
+  display: none;
+}
+.reference-box summary::after,
+.tab-panel > details > summary::after {
+  content: "›";
+  margin-left: auto;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted);
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+.reference-box details[open] > summary::after,
+.tab-panel > details[open] > summary::after {
+  transform: rotate(90deg);
+}
+.reference-box summary:hover,
+.tab-panel > details > summary:hover {
+  color: var(--primary-strong);
+  background-color: var(--bg-card);
+}
+.reference-box summary:hover::after,
+.tab-panel > details > summary:hover::after {
   color: var(--primary-strong);
 }
 .reference-box ul {
@@ -1599,14 +1924,15 @@ a > .reference-sup {
 
 .output-box .tabs {
   position: sticky;
-  top: 0;
+  top: var(--sticky-head-height, 0px);
+  z-index: 50;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
   margin: -15px -15px 16px -15px;
   padding: 3px 5px 0px 5px;
   border-bottom: 2px solid var(--border-normal);
-  background: transparent;
+  background: var(--bg-surface);
   border-radius: 10px 10px 0 0;
 }
 
@@ -1653,15 +1979,16 @@ a > .reference-sup {
 }
 
 .text-link-btn {
-  color: var(--link);
-  font-size: 0.8em;
+  color: var(--primary-strong);
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 2px;
   cursor: pointer;
-  text-decoration: underline;
+  text-decoration: none;
   user-select: none;
-  vertical-align: sub;
 }
 .text-link-btn:hover {
-  color: var(--link-hover);
+  text-decoration: underline;
 }
 
 @media (width <= 512px) {
@@ -1763,6 +2090,57 @@ a > .reference-sup {
   .output-options > *:nth-child(even) {
     padding-left: 20px;
     grid-column: 1 / -1;
+  }
+
+  .output-options:not(details > .output-options) {
+    grid-template-columns: 1fr;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .output-options:not(details > .output-options) > *:nth-child(even) {
+    padding-left: 0;
+  }
+
+  .output-options:not(details > .output-options) > div:empty {
+    display: none;
+  }
+
+  #score-global .output-options:not(details > .output-options),
+  #score-global .output-grid-div:has(.output-option-group) {
+    margin-right: 9px;
+  }
+
+  details > .output-options,
+  #score-global .output-grid-div:has(.output-option-group) {
+    grid-template-columns: 1fr;
+    padding: 2px 10px;
+  }
+
+  details > .output-options > :nth-child(odd),
+  #score-global .output-grid-div:has(.output-option-group) > span {
+    border-bottom: none;
+    padding-top: 9px;
+    padding-bottom: 3px;
+  }
+
+  details > .output-options > :nth-child(even),
+  #score-global .output-grid-div:has(.output-option-group) > .output-option-group:not(.score-button + .output-option-group) {
+    padding-top: 2px;
+    padding-bottom: 9px;
+    padding-left: 6px;
+  }
+
+  details > .output-options > :nth-last-child(1) {
+    border-bottom: none;
+  }
+
+  #score-global .output-grid-div:has(.output-option-group) > .score-button {
+    margin: 10px 0 4px;
+  }
+
+  #score-global .output-grid-div:has(.output-option-group) > .score-button + .output-option-group {
+    padding: 2px 0 8px;
   }
 
   .cmp-word-long {

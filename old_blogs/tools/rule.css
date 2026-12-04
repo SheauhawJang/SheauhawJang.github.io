@@ -1,0 +1,740 @@
+/* rule.css — rule.html 专属样式（通用选项组 / 快速设置 / 按钮 / 输入框样式已统一沉淀至 mahjong.css） */
+
+/* --- 顶部规则操作栏 --- */
+
+.rule-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.rule-action-bar > .output-option-group {
+  gap: 6px 8px;
+}
+
+.rule-scope-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--text-normal);
+}
+
+#rule-scope-select .select-options {
+  left: auto;
+  right: 0;
+}
+
+.rule-scope-label {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.rule-action-status {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--primary-strong);
+  line-height: 1.4;
+  padding-top: 2px;
+}
+
+.rule-action-status.is-error {
+  color: var(--danger-strong);
+}
+
+#rule-main-box .output-option-group #btn-rule-save {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+#rule-main-box .output-option-group #btn-rule-save:hover {
+  background-color: var(--primary-strong);
+  border-color: var(--primary-strong);
+  color: var(--on-primary);
+}
+
+#rule-main-box .output-option-group #btn-rule-reset {
+  color: var(--text-muted);
+}
+
+#rule-main-box .output-option-group #btn-rule-reset:hover {
+  background-color: var(--danger);
+  border-color: var(--danger-strong);
+  color: var(--danger-strong);
+}
+
+/* --- 快速设置顶部间距 & 自定义规则胶囊 --- */
+
+#rule-main-box .tab-panel > .output-options {
+  margin-top: 0;
+}
+
+.rule-slot-chip {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border-normal);
+  border-radius: 999px;
+  background-color: var(--button-white);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.rule-slot-chip:hover {
+  border-color: var(--primary);
+}
+
+.rule-slot-chip:has(.rule-slot-load.active) {
+  border-color: var(--primary-strong);
+}
+
+#rule-main-box .output-option-group .rule-slot-chip .rule-slot-load {
+  border: none;
+  border-radius: 0;
+  padding: 4px 10px 4px 12px;
+  font-size: 12.5px;
+}
+
+#rule-main-box .output-option-group .rule-slot-chip .rule-slot-load.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+#rule-main-box .output-option-group .rule-slot-chip .rule-slot-del {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border-normal);
+  border-radius: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 8px 0 6px;
+}
+
+#rule-main-box .output-option-group .rule-slot-chip .rule-slot-del:hover {
+  background-color: var(--danger);
+  border-color: var(--border-normal);
+  color: var(--danger-strong);
+}
+
+/* --- 未定义规则提示横幅与标黄高亮 --- */
+
+.rule-unset-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  background-color: var(--warning);
+  border: 1px solid var(--warning-strong);
+  border-radius: 8px;
+  color: var(--warning-strong);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+[data-slot-label][hidden],
+.rule-slot-group[hidden],
+.rule-unset-banner[hidden],
+.fan-row[hidden] {
+  display: none;
+}
+
+.rule-unset-dismiss {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.rule-unset-dismiss:hover {
+  background-color: var(--shadow-card);
+  color: var(--text-strong);
+}
+
+label.rule-unset-warn,
+.rule-check-input-pair:has(> label.rule-unset-warn + label.rule-unset-warn) {
+  background-color: var(--warning);
+  outline: 1px solid var(--warning-strong);
+  border-radius: 5px;
+}
+
+label.rule-unset-warn {
+  padding: 1px 6px;
+}
+
+.rule-check-input-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rule-check-input-pair:has(> label.rule-unset-warn + label.rule-unset-warn) > label.rule-unset-warn {
+  background-color: transparent;
+  outline: none;
+}
+
+.rule-check-input-pair > label.rule-unset-warn:first-child:has(+ label.rule-unset-warn)::after {
+  display: none;
+}
+
+.fan-row.rule-unset-warn {
+  background-color: var(--warning);
+  box-shadow: inset 3px 0 0 var(--warning-strong);
+}
+
+label.rule-unset-warn::after,
+.fan-row.rule-unset-warn .fan-row-title::after {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  margin-left: 4px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background-color: var(--warning-strong);
+  color: var(--bg-surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* --- 折叠分组与规则设置区局部间距（折叠标题、设置卡片与 label 样式已统一沉淀至 mahjong.css） --- */
+
+#rule-main-box .tab-panel > details {
+  margin-top: 16px;
+}
+
+/* --- 番种表 / 役种表 / 符数表 / 组合番种表 --- */
+
+.fan-table-section {
+  margin-top: 18px;
+}
+
+.fan-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.fan-table-toolbar .fan-search-input {
+  margin-bottom: 0;
+}
+
+.fan-table-toolbar .output-time {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-subtle);
+}
+
+.fan-search-input {
+  display: block;
+  margin-bottom: 10px;
+  width: min(100%, 340px);
+  padding: 7px 14px;
+  font-size: 13.5px;
+  color: var(--text-strong);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.fan-search-input::placeholder {
+  color: var(--text-subtle);
+}
+
+.fan-search-input:focus-visible {
+  outline: none;
+  border-color: var(--primary-strong);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+
+.fan-table {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fan-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: stretch;
+  column-gap: 10px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border-normal);
+  transition:
+    background-color 0.12s,
+    opacity 0.15s;
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .fan-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fan-row {
+    grid-column: auto;
+    grid-template-columns: var(--fan-left-col, 9em) minmax(0, 1fr) auto;
+  }
+
+  #fan-table-jp .fan-row {
+    --fan-left-col: 12em;
+  }
+}
+
+.fan-row:first-child {
+  border-top: none;
+}
+
+.fan-row:not(.rule-unset-warn):hover {
+  background-color: var(--bg-card);
+}
+
+.fan-row.is-off {
+  opacity: 0.55;
+}
+
+.fan-row.is-off:hover {
+  opacity: 0.9;
+}
+
+.fan-row-left {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fan-row-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
+  gap: 3px;
+  min-width: 0;
+}
+
+.fan-table--single .fan-row-left {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fan-table--single .fan-row-right {
+  padding-top: 2px;
+}
+
+.fan-row-title {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.fan-row-title:has(ruby) {
+  padding-top: 2px;
+  line-height: 1.5;
+}
+
+.fan-row-name-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fan-row-name ruby {
+  ruby-position: over;
+}
+
+.fan-row-name rt {
+  font-size: 0.62em;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-muted);
+}
+
+.fan-row-reading {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.fan-row-reading .fan {
+  font-size: inherit;
+}
+
+.fan-row-reading[hidden] {
+  display: none;
+}
+
+.fan-row.is-off .fan-row-title {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.fan-row-index {
+  display: inline-block;
+  flex-shrink: 0;
+  min-width: 2.1em;
+  font-weight: 400;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.fan-row-note {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.fan-score-group {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 4px 6px;
+}
+
+.fan-score-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.fan-score-value {
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+
+#fan-table-sc-combo .fan-score-value {
+  min-width: auto;
+}
+
+.sc-combo-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.sc-combo-part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 1px 8px;
+  border: 1px solid var(--border-normal);
+  border-radius: 999px;
+  background-color: var(--bg-strong);
+  font-size: 12px;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.sc-combo-mult {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.fan-score-off {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background-color: var(--bg-strong);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.fan-score-field input[type="number"] {
+  width: 40px;
+  margin: 0;
+  padding: 1px 3px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.fan-row.is-off .fan-score-field input[type="number"] {
+  color: var(--text-muted);
+  border-color: var(--border-normal);
+}
+
+.fan-score-field input[type="number"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--bg-strong);
+}
+
+.fan-score-readout {
+  white-space: nowrap;
+}
+
+.fan-row-def-text {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.fan-table .fan-row-tiles {
+  min-width: 0;
+  text-align: left;
+  padding-top: 0;
+  margin-top: 0;
+  scrollbar-width: thin;
+  cursor: pointer;
+}
+
+.fan-table .fan-row-tiles.is-fixed {
+  cursor: default;
+}
+
+.fan-table .fan-row-tiles:empty {
+  display: none;
+}
+
+.fan-table .card-container .card-div {
+  width: 22px;
+  container-type: inline-size;
+}
+
+.fan-table .card-container .card-div.rotated-tile,
+.fan-table .card-container .kong-container {
+  width: 32.45px;
+}
+
+.fan-table .card-container .kong-container .card-div.rotated-tile {
+  width: 100%;
+}
+
+.fan-table .card-container .card-padding {
+  width: 6px;
+}
+
+.fan-row-tile-note {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.fan-row-tile-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 35px;
+  margin: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  vertical-align: bottom;
+}
+
+.fan-table .card-container .card-div.tile-mask-red::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay-remove);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--danger-strong) 55%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.fan-table .card-container .card-helper,
+.fan-table .card-container .card-helper-r {
+  font-size: 6.6px;
+  font-size: 30cqw;
+  line-height: normal;
+}
+
+.fan-row-actions {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+#rule-main-box .output-option-group.fan-row-actions button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+#rule-main-box .output-option-group.fan-row-actions button[hidden] {
+  display: none;
+}
+
+#rule-main-box .output-option-group.fan-row-actions .fan-refresh-btn:hover {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+#rule-main-box .output-option-group.fan-row-actions .fan-calc-btn {
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+#rule-main-box .output-option-group.fan-row-actions .fan-calc-btn:hover {
+  background-color: var(--primary);
+  border-color: var(--primary-strong);
+  color: var(--on-primary);
+}
+
+/* --- 窄屏适配 --- */
+
+@media (width <= 768px) {
+  .fan-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fan-row {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 8px;
+    padding: 5px 8px;
+  }
+
+  .fan-row-left,
+  .fan-table--single .fan-row-left {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .fan-row-title {
+    white-space: normal;
+  }
+
+  .fan-row-actions {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row-reverse;
+  }
+
+  .fan-row-right,
+  .fan-table--single .fan-row-right {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 0;
+  }
+
+  .fan-score-field input[type="number"] {
+    width: 36px;
+  }
+
+  .fan-table .card-container .card-div {
+    width: 20px;
+  }
+
+  .fan-table .card-container .card-div.rotated-tile,
+  .fan-table .card-container .kong-container {
+    width: 29.5px;
+  }
+
+  .fan-row-tile-sep {
+    height: 31px;
+  }
+}
+
+@media (width <= 512px) {
+  #rule-main-box {
+    padding: 10px;
+  }
+
+  #rule-main-box .tabs {
+    margin: -10px -10px 12px -10px;
+    padding: 3px 4px 0 4px;
+  }
+
+  .rule-action-bar {
+    padding: 8px 10px;
+  }
+
+  .rule-scope-wrap {
+    margin-left: 0;
+  }
+
+  #rule-scope-select .select-options {
+    left: 0;
+    right: auto;
+  }
+
+  .fan-table .card-container .card-div {
+    width: min(20px, 6.5%);
+  }
+
+  .fan-table .card-container .card-div.rotated-tile,
+  .fan-table .card-container .kong-container {
+    width: min(29.5px, 9.6%);
+  }
+
+  .fan-table .card-container .card-padding {
+    width: min(5px, 1.5%);
+  }
+
+  .fan-row-tile-sep {
+    height: 26px;
+    margin: 0 3px;
+    font-size: 14px;
+  }
+}

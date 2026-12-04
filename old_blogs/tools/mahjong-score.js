@@ -137,7 +137,7 @@ const GBScoreArray = [
     undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32,
     24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12,
     8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 1, 1, 8, 8, 8, 8, 16, 12
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0
 ];
 
 function GBGetFanValue(id) {
@@ -148,7 +148,7 @@ function GBGetFanValue(id) {
 function GBUpdateFan(ans, id, n = 1) {
     if (n === 0) return 0;
     const nv = GBGetFanValue(id);
-    if (!nv) return 0;
+    if (!(nv > 0)) return 0;
     if (ans.val !== undefined) ans.val += nv * n;
     if (ans.v !== undefined) ans.v += nv * n;
     const targetFan = ans.fan ?? ans.f;
@@ -238,24 +238,7 @@ function buildSuitedCatalog(specs) {
     return pats;
 }
 
-const SEQ_STATIC_CATALOG = buildSuitedCatalog([
-    [1, 6, 4, 0, GBScoreArray[14] - 3 * GBScoreArray[64], [14, -64, -64, -64], 1, 16, 0], [1, 6, 3, 0, GBScoreArray[23], [23], 4, -1, 0], [1, 6, 2, 0, GBScoreArray[69], [69], 128, -1, 0],
-    [1, 3, 4, 1, GBScoreArray[16], [16], 2, 44, 0], [1, 0, 4, 2, GBScoreArray[16], [16], 2, 44, 0], [1, 0, 3, 3, GBScoreArray[28], [28], 8, -1, 0],
-    [1, 4, 3, 1, GBScoreArray[30], [30], 2048, -1, 0], [1, 2, 3, 2, GBScoreArray[30], [30], 2048, -1, 0],
-    [1, 3, 2, 3, GBScoreArray[71], [71], 1024, -1, 0], [1, 0, 2, 6, GBScoreArray[72], [72], 512, -1, 0],
-    [3, 0, 3, 3, GBScoreArray[39], [39], 16, -1, 0], [3, 6, 3, 0, GBScoreArray[41], [41], 32, -1, 0], [3, 4, 3, 1, GBScoreArray[50], [50], 64, -1, 0],
-    [2, 6, 2, 0, GBScoreArray[70], [70], 256, -1, 0],
-]);
-const TRI_SUITED_CATALOG = buildSuitedCatalog([
-    [1, 5, 4, 1, GBScoreArray[15], [15], 1, 17, 1], [1, 6, 3, 1, GBScoreArray[24], [24], 32, -1, 0], [1, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
-    [3, 8, 3, 0, GBScoreArray[32], [32], 64, -1, 0], [3, 6, 3, 1, GBScoreArray[42], [42], 256, -1, 0], [2, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
-]);
-
-// Spec: [baseVal, fanId, hunIdx, queIdx, pon1, opMode, opSkipIdx]
-const HONOR_BIND_SPECS = [
-    [GBScoreArray[1], 1, 20, -1, 1, 1, -1], [GBScoreArray[9], 9, 21, -1, 0, 2, 35], [GBScoreArray[38], 38, -1, 15, 0, 2, 34],
-    [GBScoreArray[2], 2, -1, 13, 0, 3, -1], [GBScoreArray[10], 10, -1, 14, 0, 3, -1], [GBScoreArray[54], 54, -1, -1, 0, 3, -1], [GBScoreArray[65], 65, -1, -1, 0, 0, -1],
-];
+let SEQ_STATIC_CATALOG, TRI_SUITED_CATALOG, HONOR_BIND_SPECS, TRI_WIND_CATALOG, TRI_DRAGON_CATALOG;
 function buildHonorCatalog(m, bigMsk, bigKind, smallMsk, smallKind, subMsk, subKind) {
     const all = Array.from({ length: m }, (_, i) => i), pats = [];
     const add = (tiles, tmsk, kind) => {
@@ -264,11 +247,38 @@ function buildHonorCatalog(m, bigMsk, bigKind, smallMsk, smallKind, subMsk, subK
     };
     add(all, bigMsk, bigKind);
     for (let i = 0; i < m; ++i) add([...all.filter((x) => x !== i), i + m], smallMsk, smallKind);
-    for (let i = m - 1; i >= 0; --i) add(all.filter((x) => x !== i), subMsk, subKind);
+    const cur = [];
+    (function genSub(start) {
+        if (cur.length === m - 1) { add(cur.slice(), subMsk, subKind); return; }
+        for (let i = start; i < m; ++i) (cur.push(i), genSub(i), cur.pop());
+    })(0);
     for (let i = 0; i < m; ++i) add([i, i], 1024, 6);
     return pats;
 }
-const [TRI_WIND_CATALOG, TRI_DRAGON_CATALOG] = [buildHonorCatalog(4, 2, 0, 4, 1, 128, 2), buildHonorCatalog(3, 8, 3, 16, 4, 512, 5)];
+function rebuildGBStaticCatalogs() {
+    SEQ_STATIC_CATALOG = buildSuitedCatalog([
+        [1, 6, 4, 0, GBScoreArray[14] - 3 * GBScoreArray[64], [14, -64, -64, -64], 1, 16, 0], [1, 6, 3, 0, GBScoreArray[23], [23], 4, -1, 0], [1, 6, 2, 0, GBScoreArray[69], [69], 128, -1, 0],
+        [1, 6, 2, 0, GBScoreArray[70], [70], 128 | 256, -1, 0],
+        [1, 3, 4, 1, GBScoreArray[16], [16], 2, 44, 0], [1, 0, 4, 2, GBScoreArray[16], [16], 2, 44, 0], [1, 0, 3, 3, GBScoreArray[28], [28], 8, -1, 0],
+        [1, 4, 3, 1, GBScoreArray[30], [30], 2048, -1, 0], [1, 2, 3, 2, GBScoreArray[30], [30], 2048, -1, 0],
+        [1, 3, 2, 3, GBScoreArray[71], [71], 1024, -1, 0], [1, 0, 2, 6, GBScoreArray[72], [72], 512, -1, 0],
+        [3, 0, 3, 3, GBScoreArray[39], [39], 16, -1, 0], [3, 6, 3, 0, GBScoreArray[41], [41], 32, -1, 0], [3, 4, 3, 1, GBScoreArray[50], [50], 64, -1, 0],
+        [2, 6, 2, 0, GBScoreArray[70], [70], 256, -1, 0],
+    ]);
+    TRI_SUITED_CATALOG = buildSuitedCatalog([
+        [1, 5, 4, 1, GBScoreArray[15], [15], 1, 17, 1], [1, 6, 3, 1, GBScoreArray[24], [24], 32, -1, 0], [1, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
+        [3, 8, 3, 0, GBScoreArray[32], [32], 64, -1, 0], [3, 6, 3, 1, GBScoreArray[42], [42], 256, -1, 0], [2, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
+    ]);
+    // Spec: [baseVal, fanId, hunIdx, queIdx, pon1, opMode, opSkipIdx]
+    HONOR_BIND_SPECS = [
+        [GBScoreArray[1], 1, 20, -1, 1, 1, -1], [GBScoreArray[9], 9, 21, -1, 0, 2, 35], [GBScoreArray[38], 38, -1, 15, 0, 2, 34],
+        [GBScoreArray[2], 2, -1, 13, 0, 3, -1], [GBScoreArray[10], 10, -1, 14, 0, 3, -1], [GBScoreArray[54], 54, -1, -1, 0, 3, -1], [GBScoreArray[65], 65, -1, -1, 0, 0, -1],
+    ];
+    [TRI_WIND_CATALOG, TRI_DRAGON_CATALOG] = [buildHonorCatalog(4, 2, 0, 4, 1, 128, 2), buildHonorCatalog(3, 8, 3, 16, 4, 512, 5)];
+    seqsave.clear();
+    trisave.clear();
+    refreshGBPredictBounds();
+}
 
 function instantiateBindCatalog(catalog, s, ma, numTiles, pon, setting) {
     const tileCnt = new Int32Array(numTiles), out = [];
@@ -281,6 +291,7 @@ function instantiateBindCatalog(catalog, s, ma, numTiles, pon, setting) {
         if (p.hunIdx >= 0 && !setting[p.hunIdx] && pon & 2) ((val -= GBScoreArray[49]), extraFan.push(-49));
         if (p.queIdx >= 0 && !setting[p.queIdx] && pon & 4) ((val -= GBScoreArray[75]), extraFan.push(-75));
         if (p.pon1 && pon & 1) ((val -= GBScoreArray[48]), extraFan.push(-48));
+        if (val <= 0) continue;
         const fan = extraFan.length ? p.baseFan.concat(extraFan) : p.baseFan;
         const opMode = p.opSkipIdx >= 0 && setting[p.opSkipIdx] ? 0 : p.opMode;
         out.push({ ...p, val, fan, extraFan, opMode, density: val / p.rank });
@@ -509,8 +520,11 @@ function solveQuotientBB(s, initMa, activePats, cfg) {
             const o = curOp[u];
             if (pat.opMode === 1 && o) ((v -= Get19KFan(o)), f.push(-o), (curOp[u] = 0));
             else if (pat.opMode === 2 && o === 73) ((v -= GBScoreArray[73]), f.push(-73), (curOp[u] = 0));
-            else if (pat.opMode === 2 && set33 && o && o < 100) ((v -= GBScoreArray[73]), f.push(-73), (curOp[u] = o + 100));
-            else if (pat.opMode === 3 && (o === 59 || o === 159)) ((v -= Get19KFan(o)), f.push(-o), (curOp[u] = 0));
+            else if (pat.opMode === 2 && set33 && o && o < 100 && GBScoreArray[73] > 0) {
+                const ov = Get19KFan(o);
+                if (ov > GBScoreArray[73]) ((v -= GBScoreArray[73]), f.push(-73), (curOp[u] = o + 100));
+                else ((v -= ov), f.push(-o), (curOp[u] = 0));
+            } else if (pat.opMode === 3 && (o === 59 || o === 159 || o === 73)) ((v -= Get19KFan(o)), f.push(-o), (curOp[u] = 0));
         }
         if (pat.extraFan.length) f.push(...pat.extraFan);
         return { v, f };
@@ -889,61 +903,84 @@ function predictHog(melds) {
     return Math.floor(cnt / 4);
 }
 // ============================================================================
-// Hand-Composition Mutual Exclusion Solver (Ported from huchi.cpp)
-// 13 hand-composition fans: 76, 63, 68, 55, 48, 75, 51, 49, 40, 31, 22, 21, 18.
-// Under 40 mutual exclusion pairs, exactly 23 maximal independent sets exist.
-// Any maximum weight independent set must be one of these 23 sets.
+// Hand-Composition Mutual Exclusion Solver (13-bit dynamic MWIS)
+// Physical conflicts always hold; rule-based exclusions apply only when their
+// controlling fan is enabled (> 0), keeping PREDICT_HUCHI_MAX valid under any
+// custom fan configuration (including 0-fan or inverted state weights).
 // ============================================================================
-const HUCHI_MAXIMAL_SETS = [
-    [40, 22, 21],      // 推不倒(8) + 清一色(24) + 全雙刻(24) = 56
-    [48, 40, 31, 22],  // 碰碰和(6) + 推不倒(8) + 全帶五(16) + 清一色(24) = 54
-    [63, 40, 31, 22],  // 平和(2) + 推不倒(8) + 全帶五(16) + 清一色(24) = 50
-    [49, 40, 18],      // 混一色(6) + 推不倒(8) + 混幺九(32) = 46
-    [68, 48, 40, 22],  // 斷幺(2) + 碰碰和(6) + 推不倒(8) + 清一色(24) = 40
-    [63, 55, 40, 22],  // 平和(2) + 全帶幺(4) + 推不倒(8) + 清一色(24) = 38
-    [51, 18],          // 五門齊(6) + 混幺九(32) = 38
-    [63, 68, 40, 22],  // 平和(2) + 斷幺(2) + 推不倒(8) + 清一色(24) = 36
-    [75, 18],          // 缺一門(1) + 混幺九(32) = 33
-    [75, 21],          // 缺一門(1) + 全雙刻(24) = 25
-    [48, 75, 31],      // 碰碰和(6) + 缺一門(1) + 全帶五(16) = 23
-    [63, 55, 49, 40],  // 平和(2) + 全帶幺(4) + 混一色(6) + 推不倒(8) = 20
-    [48, 49, 40],      // 碰碰和(6) + 混一色(6) + 推不倒(8) = 20
-    [63, 75, 31],      // 平和(2) + 缺一門(1) + 全帶五(16) = 19
-    [76, 48, 40],      // 無字(1) + 碰碰和(6) + 推不倒(8) = 15
-    [76, 55, 40],      // 無字(1) + 全帶幺(4) + 推不倒(8) = 13
-    [48, 51],          // 碰碰和(6) + 五門齊(6) = 12
-    [55, 51],          // 全帶幺(4) + 五門齊(6) = 10
-    [68, 48, 75],      // 斷幺(2) + 碰碰和(6) + 缺一門(1) = 9
-    [76, 48, 75],      // 無字(1) + 碰碰和(6) + 缺一門(1) = 8
-    [63, 55, 75],      // 平和(2) + 全帶幺(4) + 缺一門(1) = 7
-    [76, 55, 75],      // 無字(1) + 全帶幺(4) + 缺一門(1) = 6
-    [63, 68, 75],      // 平和(2) + 斷幺(2) + 缺一門(1) = 5
+const HUCHI_ALL_IDS = [76, 63, 68, 55, 48, 75, 51, 49, 40, 31, 22, 21, 18];
+const HUCHI_IDX = Object.fromEntries(HUCHI_ALL_IDS.map((id, i) => [id, i]));
+const HUCHI_PHYS_CONFLICTS = [
+    [63, 48], [63, 51], [63, 21], [63, 18], [68, 55], [68, 51], [68, 18],
+    [55, 31], [55, 21], [31, 51], [31, 21], [31, 18], [21, 51], [21, 18],
+    [76, 51], [51, 75], [51, 49], [51, 40], [51, 22],
 ];
+const HUCHI_RULE_CONFLICTS = [
+    [18, [[18, 48], [18, 55]]],
+    [21, [[21, 48], [21, 68], [21, 76]]],
+    [22, [[22, 49], [22, 75], [22, 76], [49, 76]]],
+    [31, [[31, 68], [31, 76]]],
+    [49, [[49, 75]]],
+    [63, [[63, 76]]],
+    [68, [[68, 76]]],
+    [8, [[18, 76], [18, 22]]],
+];
+const HUCHI_PHYS_MASK = new Uint16Array(HUCHI_ALL_IDS.length);
+for (const [a, b] of HUCHI_PHYS_CONFLICTS) {
+    const [ia, ib] = [HUCHI_IDX[a], HUCHI_IDX[b]];
+    ((HUCHI_PHYS_MASK[ia] |= 1 << ib), (HUCHI_PHYS_MASK[ib] |= 1 << ia));
+}
+const HUCHI_BIT_75 = 1 << HUCHI_IDX[75];
+const HUCHI_NO_HONOR_MASK = [76, 63, 68, 31, 21].reduce((m, id) => m | (1 << HUCHI_IDX[id]), 0);
+const HUCHI_SUITED_MASK = HUCHI_NO_HONOR_MASK | (1 << HUCHI_IDX[22]);
 
-function calcMaxHuchiScore(scoreArray = GBScoreArray) {
+function calcMaxHuchiScore() {
+    const conflict = HUCHI_PHYS_MASK.slice();
+    for (const [ctrl, pairs] of HUCHI_RULE_CONFLICTS) {
+        if (!(GBScoreArray[ctrl] > 0)) continue;
+        for (const [a, b] of pairs) {
+            const [ia, ib] = [HUCHI_IDX[a], HUCHI_IDX[b]];
+            ((conflict[ia] |= 1 << ib), (conflict[ib] |= 1 << ia));
+        }
+    }
+    const w = HUCHI_ALL_IDS.map((id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0));
+    const lackVal = w[HUCHI_IDX[75]];
+    const [has49, has22, has11] = [GBScoreArray[49] > 0, GBScoreArray[22] > 0, GBScoreArray[11] > 0];
+    const size = 1 << HUCHI_ALL_IDS.length;
+    const ok = new Uint8Array(size);
+    const sum = new Int32Array(size);
+    ok[0] = 1;
     let max = 0;
-    for (let i = 0; i < HUCHI_MAXIMAL_SETS.length; ++i) {
-        const set = HUCHI_MAXIMAL_SETS[i];
-        let sum = 0;
-        for (let j = 0; j < set.length; ++j) sum += scoreArray[set[j]] ?? 0;
-        if (sum > max) max = sum;
+    for (let mask = 1; mask < size; ++mask) {
+        const lsb = mask & -mask;
+        const bit = 31 - Math.clz32(lsb);
+        const prev = mask ^ lsb;
+        if (!(w[bit] > 0 && ok[prev] && (conflict[bit] & prev) === 0)) continue;
+        ok[mask] = 1;
+        sum[mask] = sum[prev] + w[bit];
+        let total = sum[mask];
+        if (mask & HUCHI_BIT_75) {
+            const lackMult = has49 || (has22 && (mask & HUCHI_NO_HONOR_MASK)) ? 1 : has11 || (mask & HUCHI_SUITED_MASK) ? 2 : 3;
+            total += (lackMult - 1) * lackVal;
+        }
+        if (total > max) max = total;
     }
     return max;
 }
-let PREDICT_HUCHI_MAX = calcMaxHuchiScore(GBScoreArray);
+let PREDICT_HUCHI_MAX = 0;
 
-function calcDynamicHonorMax(scoreArray = GBScoreArray) {
-    const [lfk, stk, sfk, dsx, xsx] = [(scoreArray[60] ?? 2) + (scoreArray[61] ?? 2), scoreArray[65] ?? 2, scoreArray[38] ?? 12, scoreArray[1] ?? 88, scoreArray[9] ?? 64];
-    const [jk, sjk, dsy, xsy] = [scoreArray[59] ?? 2, scoreArray[54] ?? 6, scoreArray[2] ?? 88, scoreArray[10] ?? 64];
-    const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk) + lfk * 3, Math.max(dsx, xsx + lfk, sfk + stk + lfk * 4, stk * 2 + lfk * 4)];
-    const dragonmax = [0, jk, Math.max(sjk, stk + jk * 2), Math.max(dsy, xsy, sjk + stk + jk, jk * 3)];
+function calcDynamicHonorMax() {
+    const [lfk, stk, sfk, dsx, xsx] = [Math.max(GBScoreArray[60] + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
+    const [jk, sjk, dsy, xsy] = [GBScoreArray[59] > 0 ? GBScoreArray[59] : GBScoreArray[73], GBScoreArray[54], GBScoreArray[2], GBScoreArray[10]];
+    const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk) + lfk * 3, Math.max(dsx, xsx + lfk * 3, sfk + stk + lfk * 4, stk * 2 + lfk * 4)];
+    const dragonmax = [0, jk, Math.max(sjk, stk + jk * 2), Math.max(dsy, xsy, sjk + stk + jk, stk + jk * 3)];
     const [wind_slope, dragon_slope] = [
-        Math.ceil(Math.max(...TRI_WIND_CATALOG.map((p) => (scoreArray[p.baseFan[0]] ?? p.baseVal) / p.rank + (p.baseFan[0] === 1 ? 0 : lfk)))),
-        Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => (scoreArray[p.baseFan[0]] ?? p.baseVal) / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? 0 : jk)))),
+        Math.ceil(Math.max(...TRI_WIND_CATALOG.map((p) => p.baseVal / p.rank + (p.baseFan[0] === 1 ? 0 : lfk)))),
+        Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => p.baseVal / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? 0 : jk)))),
     ];
     return [windmax, dragonmax, wind_slope, dragon_slope];
 }
-let [windmax, dragonmax, wind_slope, dragon_slope] = calcDynamicHonorMax(GBScoreArray);
+let [windmax, dragonmax, wind_slope, dragon_slope] = [[], [], 0, 0];
 
 function getWindPredict(x) {
     return x <= 4 ? windmax[x] : windmax[4] + (x - 4) * wind_slope;
@@ -951,19 +988,20 @@ function getWindPredict(x) {
 function getDragonPredict(x) {
     return x <= 3 ? dragonmax[x] : dragonmax[3] + (x - 3) * dragon_slope;
 }
-function calcSuitedMaxDensity(scoreArray = GBScoreArray) {
+function calcSuitedMaxDensity() {
     return [
-        Math.max(...SEQ_STATIC_CATALOG.map((p) => (scoreArray[p.baseFan[0]] ?? p.baseVal) / p.rank)),
-        Math.max(...TRI_SUITED_CATALOG.map((p) => (scoreArray[p.baseFan[0]] ?? p.baseVal) / p.rank)),
+        Math.max(...SEQ_STATIC_CATALOG.map((p) => p.baseVal / p.rank)),
+        Math.max(...TRI_SUITED_CATALOG.map((p) => p.baseVal / p.rank)),
     ];
 }
-let [seq_max_density, tri_max_density] = calcSuitedMaxDensity(GBScoreArray);
+let [seq_max_density, tri_max_density] = [0, 0];
 
-function refreshGBPredictBounds(scoreArray = GBScoreArray) {
-    PREDICT_HUCHI_MAX = calcMaxHuchiScore(scoreArray);
-    [windmax, dragonmax, wind_slope, dragon_slope] = calcDynamicHonorMax(scoreArray);
-    [seq_max_density, tri_max_density] = calcSuitedMaxDensity(scoreArray);
+function refreshGBPredictBounds() {
+    PREDICT_HUCHI_MAX = calcMaxHuchiScore();
+    [windmax, dragonmax, wind_slope, dragon_slope] = calcDynamicHonorMax();
+    [seq_max_density, tri_max_density] = calcSuitedMaxDensity();
 }
+rebuildGBStaticCatalogs();
 
 function predictBind(melds) {
     let [sq, nt, wt, dt] = [0, 0, 0, 0];
@@ -972,7 +1010,7 @@ function predictBind(melds) {
         else if (melds[i][0] >= 31) ++dt;
         else if (melds[i][0] >= 27) ++wt;
         else if (melds[i].length !== 2) ++nt;
-    return Math.max(sq - 1, 0) * seq_max_density + Math.max(nt - 1, 0) * tri_max_density + nt * (GBScoreArray[73] ?? 1) + getWindPredict(wt) + getDragonPredict(dt);
+    return Math.max(sq - 1, 0) * seq_max_density + Math.max(nt - 1, 0) * tri_max_density + nt * GBScoreArray[73] + getWindPredict(wt) + getDragonPredict(dt);
 }
 function calculateBind(seq, tri, wind60, wind61, has48 = false, has49 = false, has75 = false, can32 = true, can65 = true, can73 = true, setting = []) {
     let v = 0;
@@ -981,12 +1019,16 @@ function calculateBind(seq, tri, wind60, wind61, has48 = false, has49 = false, h
     let orphan = Array(tri.length).fill(0);
     for (let i = 0; i < orphan.length; ++i)
         if (OrphanArray[tri[i]]) {
-            if (wind61 === wind60 && wind61 === tri[i]) ((orphan[i] = 83), (v += GBGetFanValue(83)));
-            else if (wind61 === tri[i]) ((orphan[i] = 61), (v += GBScoreArray[61]));
-            else if (wind60 === tri[i]) ((orphan[i] = 60), (v += GBScoreArray[60]));
-            else if (tri[i] >= 31) ((orphan[i] = 59), (v += GBScoreArray[59]));
-            else if (can73) ((orphan[i] = 73), (v += GBScoreArray[73]));
-            if (setting[33] && !can73 && orphan[i]) ((orphan[i] += 100), (v -= GBScoreArray[73]));
+            if (tri[i] >= 27 && wind61 === wind60 && wind61 === tri[i] && GBGetFanValue(83) > 0) ((orphan[i] = 83), (v += GBGetFanValue(83)));
+            else if (tri[i] >= 27 && wind61 === tri[i] && GBScoreArray[61] > 0) ((orphan[i] = 61), (v += GBScoreArray[61]));
+            else if (tri[i] >= 27 && wind60 === tri[i] && GBScoreArray[60] > 0) ((orphan[i] = 60), (v += GBScoreArray[60]));
+            else if (tri[i] >= 31 && GBScoreArray[59] > 0) ((orphan[i] = 59), (v += GBScoreArray[59]));
+            else if (can73 && GBScoreArray[73] > 0) ((orphan[i] = 73), (v += GBScoreArray[73]));
+            if (setting[33] && !can73 && orphan[i] && GBScoreArray[73] > 0) {
+                const ov = Get19KFan(orphan[i]);
+                if (ov > GBScoreArray[73]) ((orphan[i] += 100), (v -= GBScoreArray[73]));
+                else ((v -= ov), (orphan[i] = 0));
+            }
         }
     const [seqans, trians] = [
         GBSeqBind(seq, Array(seq.length).fill(0), has75, setting),
@@ -1031,30 +1073,31 @@ function GBKPC(ck, ek, cp, setting, fourteen_type, info) {
     const update = (id, n = 1) => GBUpdateFan(ans, id, n);
     let [must_pengpeng, must_menqing, must_2anke] = [false, false, false];
     let [has_single_ck, has_single_ek] = [false, false];
-    if (ck + ek >= 4) {
-        (update(5), (must_pengpeng = fourteen_type));
-        if (setting[30])
-            if (ck === 2) (((GBScoreArray[53] = setting[23] ? 8 : 6), update(53)), (must_2anke = true));
-            else if (ck === 1) (update(67), (has_single_ck = true));
-    } else if (ck + ek === 3) {
-        update(17);
-        if (setting[30])
-            if (ck === 2) (((GBScoreArray[53] = setting[23] ? 8 : 6), update(53)), (must_2anke = true));
-            else if (ck === 1) (update(67), (has_single_ck = true));
-    } else if (ck === 2) (((GBScoreArray[53] = setting[23] ? 8 : 6), update(53)), (must_2anke = true));
-    else if (ek === 2) update(57);
-    else if (ck + ek === 2) {
-        if (setting[24] === 0) update(82);
-        else if (setting[24] === 1) ((GBScoreArray[82] = 6), update(82));
-        else if (setting[24] === 2) (update(67), update(74), (has_single_ek = has_single_ck = true));
-        else if (setting[24] === 3) (update(57), update(67), (has_single_ck = true));
-    } else if (ck) (update(67), (has_single_ck = true));
-    else if (ek) (update(74), (has_single_ek = true));
-    if (ck + cp >= 4) (update(12), (must_pengpeng = fourteen_type), (must_menqing = fourteen_type));
-    else if (ck + cp === 3) update(33);
-    else if (!must_2anke && ck + cp === 2) update(66);
+    const addKongSub = () => {
+        if (ck === 2 && update(53)) must_2anke = true;
+        else if (ck === 2) update(67, 2);
+        else if (ck === 1 && update(67)) has_single_ck = true;
+    };
+    if (ck + ek >= 3) {
+        if (ck + ek >= 4 && update(5)) must_pengpeng = fourteen_type;
+        else update(17);
+        if (setting[30]) addKongSub();
+    } else {
+        let [rck, rek] = [ck, ek];
+        if (rck === 2 && update(53)) ((rck -= 2), (must_2anke = true));
+        if (rek === 2 && update(57)) rek -= 2;
+        if (rck === 1 && rek === 1) {
+            if (setting[24] === 0) (update(82), (rck = rek = 0));
+            else if (setting[24] === 3) (update(57), (rek = 0));
+        }
+        if (rck && update(67, rck) && rck === 1) has_single_ck = true;
+        if (rek && update(74, rek) && rek === 1) has_single_ek = true;
+    }
+    if (ck + cp >= 4 && update(12)) ((must_pengpeng = fourteen_type), (must_menqing = fourteen_type));
+    else if (ck + cp >= 3 && update(33)) ;
+    else if (!must_2anke && ck + cp >= 2) update(66);
     if (has_single_ek && info.fan.includes(46) && setting[31]) update(74, -1);
-    else if (has_single_ck && info.fan.includes(46) && setting[31] === 2) update(74, -1);
+    else if (has_single_ck && info.fan.includes(46) && setting[31] === 2 && GBScoreArray[74] > 0) update(GBScoreArray[67] > GBScoreArray[74] ? 74 : 67, -1);
     return { v: ans.val, f: ans.fan, val: ans.val, fan: ans.fan, must_menqing, must_pengpeng };
 }
 function settingBless(fan, setting) {
@@ -1067,7 +1110,7 @@ function settingBless(fan, setting) {
 function GBZimo(setting, zimo, ans, bless, menqing = true, must_menqing = true) {
     const update = (id, n = 1) => GBUpdateFan(ans, id, n);
     if (menqing)
-        if ((setting || !must_menqing) && zimo && bless[1]) (update(56), (zimo = 56));
+        if ((setting || !must_menqing) && zimo && bless[1] && update(56)) zimo = 56;
         else if (!must_menqing && bless[0]) update(62);
     if (zimo === 80) update(80);
     return { val: ans.val, fan: ans.fan, zimo };
@@ -1085,53 +1128,53 @@ function GBKernel(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info, til
     const update = (id, n = 1) => GBUpdateFan(ans, id, n);
     ((ans.val += info.val), ans.fan.push(...info.fan));
     const marr = flattenMelds(melds);
-    if (setting[70] && melds.length >= 5 && isMask(marr, GreenArray)) (update(3), (must_hunyise ||= !setting[22]));
-    if (setting[63] && melds.length >= 5 && isMask(marr, WalletArray)) (update(90), (must_hunyise ||= !setting[72]));
-    if (setting[64] && melds.length >= 5 && isMask(marr, PurpleArray)) (update(91), (must_hunyise ||= !setting[73]));
-    if (aids[0].length === 14 && aids[1].length === 0 && ninegate(melds, tiles, wint)) (update(4), (must_qingyise = true), (must_menqing = true), setting[27] ? (yaojiuke = false) : update(73, -1));
+    if (melds.length >= 5 && isMask(marr, GreenArray) && update(3)) must_hunyise ||= !setting[22];
+    if (melds.length >= 5 && isMask(marr, WalletArray) && update(90)) must_hunyise ||= !setting[72];
+    if (melds.length >= 5 && isMask(marr, PurpleArray) && update(91)) must_hunyise ||= !setting[73];
+    if (aids[0].length === 14 && aids[1].length === 0 && ninegate(melds, tiles, wint) && update(4)) ((must_qingyise = true), (must_menqing = true), setting[27] ? (yaojiuke = false) : update(73, -1));
     ({ val: ans.val, fan: ans.fan, zimo } = GBZimo(setting[19], zimo, ans, settingBless(info.fan, setting), melds.length >= 5 && aids[1].length === ck, must_menqing));
-    if (melds.length >= 5 && isMask(marr, TerminalArray)) (update(8), (must_hun19 = true), (must_wuzi = true), (can_2tong &&= setting[28]), (can_3tong &&= setting[29]));
-    if (melds.length >= 5 && isMask(marr, HonorArray)) (update(11), (must_hun19 = true), (must_hunyise = true));
+    if (melds.length >= 5 && isMask(marr, TerminalArray) && update(8)) ((must_hun19 = true), (must_wuzi = true), (can_2tong &&= setting[28]), (can_3tong &&= setting[29]));
+    if (melds.length >= 5 && isMask(marr, HonorArray) && update(11)) ((must_hun19 = true), (must_hunyise = true));
     if (melds.length >= 5)
-        if (isMask(marr, BigArray)) (update(25), (must_wuzi = true));
-        else if (isMask(marr, G5Array)) (update(36), (must_wuzi = true));
-    if (melds.length >= 5 && isMask(marr, MidArray)) (update(26), (must_duan1 = true));
+        if (isMask(marr, BigArray) && update(25)) must_wuzi = true;
+        else if (isMask(marr, G5Array) && update(36)) must_wuzi = true;
+    if (melds.length >= 5 && isMask(marr, MidArray) && update(26)) must_duan1 = true;
     if (melds.length >= 5)
-        if (isMask(marr, LowArray)) (update(27), (must_wuzi = true));
-        else if (isMask(marr, L5Array)) (update(37), (must_wuzi = true));
-    if (setting[61] && GeneralPair(melds)) ((ans.val += GBScoreArray[85] = setting[61]), ans.fan.push(85));
-    let predict_v = PREDICT_HUCHI_MAX + predictHog(melds) * (GBScoreArray[64] ?? 2);
+        if (isMask(marr, LowArray) && update(27)) must_wuzi = true;
+        else if (isMask(marr, L5Array) && update(37)) must_wuzi = true;
+    if (GeneralPair(melds)) update(85);
+    let predict_v = PREDICT_HUCHI_MAX + predictHog(melds) * GBScoreArray[64];
     if (!skip_bind) predict_v += predictBind(melds);
-    predict_v = Math.max(predict_v, GBScoreArray[13] ?? 64);
+    predict_v = Math.max(predict_v, GBScoreArray[13], GBScoreArray[29]);
     if (ans.val + predict_v <= gans) return { val: 0, fan: [] };
     ++filter_cnt;
     if (fourteen_type) {
         const dd = checkDoubleDragonFast(melds);
-        if (dd === 1) (update(13), (must_qingyise = true), (must_pinghe = true), (skip_bind = true));
-        else if (dd === 2) (update(29), (must_pinghe = true), (skip_bind = true));
+        if (dd === 1 && update(13)) ((must_qingyise = true), (must_pinghe = true), (skip_bind = true));
+        else if (dd === 2 && update(29)) ((must_pinghe = true), (skip_bind = true));
     }
-    if (melds.length >= 5 && !must_hun19 && isMask(marr, OrphanArray)) (update(18), (must_hun19 = true));
+    if (melds.length >= 5 && !must_hun19 && isMask(marr, OrphanArray) && update(18)) must_hun19 = true;
     if (must_hun19) ((must_pengpeng = true), (must_quandai = true), (yaojiuke = false));
-    if (melds.length >= 5 && isMask(marr, EvenArray)) (update(21), (must_pengpeng = true), (must_duan1 = true));
-    if (melds.length >= 5 && !must_qingyise && isSameColor(melds)) (update(22), (must_qingyise = true));
+    if (melds.length >= 5 && isMask(marr, EvenArray) && update(21)) ((must_pengpeng = true), (must_duan1 = true));
+    if (melds.length >= 5 && !must_qingyise && isSameColor(melds) && update(22)) must_qingyise = true;
     if (must_qingyise) ((must_hunyise = true), (must_wuzi = true));
-    if (melds.length >= 5 && isContains5(melds)) (update(31), (must_duan1 = true));
-    if (melds.length >= 5 && isMask(marr, SymmeArray)) (update(40), (must_quemen ||= !setting[18]));
+    if (melds.length >= 5 && isContains5(melds) && update(31)) must_duan1 = true;
+    if (melds.length >= 5 && isMask(marr, SymmeArray) && update(40)) must_quemen ||= !setting[18];
     let has_pengpeng = false;
-    if (melds.length >= 5 && !must_pengpeng && isAllTri(melds)) (update(48), (has_pengpeng = true));
+    if (melds.length >= 5 && !must_pengpeng && isAllTri(melds) && update(48)) has_pengpeng = true;
     let has_hunyise = false;
-    if (melds.length >= 5 && !must_hunyise && isSameColorWithHonor(melds)) (update(49), (must_hunyise = true), (has_hunyise = true));
+    if (melds.length >= 5 && !must_hunyise && isSameColorWithHonor(melds) && update(49)) ((must_hunyise = true), (has_hunyise = true));
     if (must_hunyise) must_quemen = true;
     if (isFiveColors(melds)) update(51);
     if (melds.length >= 5 && !must_quandai && isContains19(melds)) update(55);
-    if (melds.length >= 5 && !must_pinghe && isAllSeq(melds)) (update(63), (must_pinghe = true));
+    if (melds.length >= 5 && !must_pinghe && isAllSeq(melds) && update(63)) must_pinghe = true;
     if (must_pinghe) must_wuzi = true;
-    if (melds.length >= 5 && !must_duan1 && isMask(marr, NoOrphanArray)) (update(68), (must_duan1 = true));
+    if (melds.length >= 5 && !must_duan1 && isMask(marr, NoOrphanArray) && update(68)) must_duan1 = true;
     if (must_duan1) must_wuzi = true;
     let has_quemen = false;
     if (melds.length >= 5 && !must_quemen) {
         const n = countLack(melds);
-        if (n) (update(75, n), (has_quemen = true));
+        if (n && update(75, n)) has_quemen = true;
     }
     if (melds.length >= 5 && !must_wuzi && isMask(marr, NoHonorArray)) update(76);
     const hog = countHog(melds);
@@ -1155,14 +1198,14 @@ function GBKnitDragon(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info,
     update(35);
     let [must_pinghe, must_wuzi] = [false, false];
     ({ val: ans.val, fan: ans.fan, zimo } = GBZimo(undefined, zimo, ans, settingBless(info.fan, setting), melds.length >= 5 && aids[1].length === ck, false));
-    if (setting[61] && GeneralPair(melds)) ((ans.val += GBScoreArray[85] = setting[61]), ans.fan.push(85));
-    let predict_v = (GBScoreArray[51] ?? 6) + predictHog(melds) * (GBScoreArray[64] ?? 2);
+    if (GeneralPair(melds)) update(85);
+    let predict_v = Math.max(GBScoreArray[51], GBScoreArray[63] + GBScoreArray[76]) + predictHog(melds) * GBScoreArray[64];
     predict_v += predictBind(melds);
     if (ans.val + predict_v <= gans) return { val: 0, fan: [] };
     ++filter_cnt;
     const marr = flattenMelds(melds);
     if (isFiveColors(melds)) update(51);
-    if (melds.length >= 5 && !must_pinghe && isAllSeq(melds)) (update(63), (must_pinghe = true));
+    if (melds.length >= 5 && !must_pinghe && isAllSeq(melds) && update(63)) must_pinghe = true;
     if (must_pinghe) must_wuzi = true;
     if (melds.length >= 5 && !must_wuzi && isMask(marr, NoHonorArray)) update(76);
     const hog = countHog(melds);
@@ -1172,7 +1215,7 @@ function GBKnitDragon(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info,
         if (isSeq(melds[i])) seq.push(melds[i][0]);
         else if (melds[i].length === 2) tri.push(GetHeadFromId(melds[i][0]));
         else if (melds[i].length !== 3) tri.push(melds[i][0]);
-    const bind = calculateBind(seq, tri, wind60, wind61);
+    const bind = calculateBind(seq, tri, wind60, wind61, false, false, false, true, true, true, setting);
     ((ans.val += bind.val), (ans.fan = [...ans.fan, ...bind.fan]));
     return ans;
 }
@@ -1194,8 +1237,7 @@ function isShiftPairs(cot) {
         if (nbs[i] > 1) return null;
         else if (nbs[i]) ((maxp = Math.max(maxp, i)), (minp = Math.min(minp, i)));
     if (maxp - minp >= 7) return null;
-    if (minp > 0 && maxp < 8) return { color: c, large: true };
-    return { color: c, large: false };
+    return { color: c, large: minp > 0 && maxp < 8, minp, maxp };
 }
 function PairFiveColorArray(cot) {
     let c5ot = cot.slice();
@@ -1212,7 +1254,7 @@ function PairFiveColorArray(cot) {
             for (let j = 3; !u && j < 5; ++j) if (!c5cnt[j]) (++c5cnt[j], (u = true), (c5ot[i] = CJokerA[j]));
         } else if (c5ot[i] === JokerC) {
             let u = false;
-            for (let j = 3; !u && j < 5; ++j) if (!c5cnt[j]) (++c5cnt[j], (u = true), (c5ot[i] = CJokerA[j]));
+            for (let j = 0; !u && j < 5; ++j) if (!c5cnt[j]) (++c5cnt[j], (u = true), (c5ot[i] = CJokerA[j]));
         }
     return { c5ot, c5cnt };
 }
@@ -1252,27 +1294,27 @@ function GB7Pairs(tids, setting) {
         let [must_hunyise, must_qingyise, must_quandai, must_hun19, must_duan1, must_wuzi, must_quemen] = Array(7).fill(false);
         const melds = finalot.map((x) => [x]);
         let hog = 0;
-        if (setting[1] && setting[70] && isMask(finalot, GreenArray)) ((update(3), (must_hunyise ||= !setting[22])), --hog);
-        if (setting[71] && setting[63] && isMask(finalot, WalletArray)) ((update(90), (must_hunyise ||= !setting[72])), --hog);
-        if (setting[74] && setting[64] && isMask(finalot, PurpleArray)) ((update(91), (must_hunyise ||= !setting[73])), --hog);
-        if (setting[2] && isMask(finalot, TerminalArray)) ((update(8), (must_hun19 = true), (must_wuzi = true)), --hog);
-        if (setting[3] && isMask(finalot, HonorArray)) (update(11), (must_hun19 = true), (must_hunyise = true));
-        if (setting[4] && !must_hun19 && isMask(finalot, OrphanArray)) (update(18), (must_hun19 = true));
+        if (setting[1] && isMask(finalot, GreenArray) && update(3)) ((must_hunyise ||= !setting[22]), --hog);
+        if (setting[71] && isMask(finalot, WalletArray) && update(90)) must_hunyise ||= !setting[72];
+        if (setting[74] && isMask(finalot, PurpleArray) && update(91)) must_hunyise ||= !setting[73];
+        if (setting[2] && isMask(finalot, TerminalArray) && update(8)) ((must_hun19 = true), (must_wuzi = true), --hog);
+        if (setting[3] && isMask(finalot, HonorArray) && update(11)) ((must_hun19 = true), (must_hunyise = true));
+        if (setting[4] && !must_hun19 && isMask(finalot, OrphanArray) && update(18)) must_hun19 = true;
         if (must_hun19) must_quandai = true;
-        if (setting[12] && isMask(finalot, EvenArray)) (update(21), (must_duan1 = true));
-        if (setting[5] && !must_qingyise && isSameColor(melds)) (update(22), (must_qingyise = true));
+        if (setting[12] && isMask(finalot, EvenArray) && update(21)) must_duan1 = true;
+        if (setting[5] && !must_qingyise && isSameColor(melds) && update(22)) must_qingyise = true;
         if (must_qingyise) ((must_hunyise = true), (must_wuzi = true));
-        if (setting[6] && isMask(finalot, BigArray)) (update(25), (must_wuzi = true));
-        else if (setting[7] && isMask(finalot, G5Array)) (update(36), (must_wuzi = true));
-        if (setting[6] && isMask(finalot, MidArray)) (update(26), (must_duan1 = true));
-        if (setting[6] && isMask(finalot, LowArray)) (update(27), (must_wuzi = true));
-        else if (setting[7] && isMask(finalot, L5Array)) (update(37), (must_wuzi = true));
-        if (setting[8] && isContains5(melds)) ((update(31), (must_duan1 = true)), (hog -= 2));
-        if (setting[9] && isMask(finalot, SymmeArray)) (update(40), (must_quemen ||= !setting[18]));
-        if (setting[10] && !must_hunyise && isSameColorWithHonor(melds)) (update(49), (must_hunyise = true));
+        if (setting[6] && isMask(finalot, BigArray) && update(25)) must_wuzi = true;
+        else if (setting[7] && isMask(finalot, G5Array) && update(36)) must_wuzi = true;
+        if (setting[6] && isMask(finalot, MidArray) && update(26)) must_duan1 = true;
+        if (setting[6] && isMask(finalot, LowArray) && update(27)) must_wuzi = true;
+        else if (setting[7] && isMask(finalot, L5Array) && update(37)) must_wuzi = true;
+        if (setting[8] && isContains5(melds) && update(31)) ((must_duan1 = true), (hog -= 2));
+        if (setting[9] && isMask(finalot, SymmeArray) && update(40)) must_quemen ||= !setting[18];
+        if (setting[10] && !must_hunyise && isSameColorWithHonor(melds) && update(49)) must_hunyise = true;
         if (must_hunyise) must_quemen = true;
         if (setting[40] && !must_quandai && isMask(finalot, OrphanArray)) update(55);
-        if (!must_duan1 && isMask(finalot, NoOrphanArray)) (update(68), (must_duan1 = true));
+        if (!must_duan1 && isMask(finalot, NoOrphanArray) && update(68)) must_duan1 = true;
         if (must_duan1) must_wuzi = true;
         if (!must_quemen) {
             const n = countLack(melds);
@@ -1281,7 +1323,7 @@ function GB7Pairs(tids, setting) {
         if (!must_wuzi && isMask(finalot, NoHonorArray)) update(76);
         if (setting[45]) hog = 0;
         for (let i = 0; i < sizeUT; ++i) hog += Math.floor(tilesbar[i] / 2);
-        if (hog) update(64, hog);
+        if (hog > 0) update(64, hog);
         if (ans.val > gans.val) ((gans.val = ans.val), (gans.fan = ans.fan));
     }
     pairLeastProduct(ot, pairKernel);
@@ -1289,11 +1331,12 @@ function GB7Pairs(tids, setting) {
     if (spr) {
         let sp = { val: 0, fan: [] };
         const updateSp = (id, n = 1) => GBUpdateFan(sp, id, n);
-        updateSp(6);
-        if (spr.large) updateSp(68);
-        if (setting[71] && setting[63] && (spr.color === -1 || spr.color === 1)) updateSp(90);
-        if (setting[74] && setting[64] && (spr.color === -1 || spr.color === 2)) updateSp(91);
-        if (sp.val > gans.val) gans = sp;
+        if (updateSp(6)) {
+            if (spr.large) updateSp(68);
+            if (setting[71] && (spr.color === -1 || spr.color === 1)) updateSp(90);
+            if (setting[74] && (spr.color === -1 || spr.color === 2)) updateSp(91);
+            if (sp.val > gans.val) gans = sp;
+        }
     }
     // Five Color. Must be at end because of cot change.
     const { c5ot, c5cnt } = PairFiveColorArray(ot);
@@ -1305,15 +1348,15 @@ function GB7Pairs(tids, setting) {
         let hun19 = true;
         for (let i = 0; hun19 && i < c5ot.length; ++i) if (c5ot[i] < sizeUT && !OrphanArray[c5ot[i]]) hun19 = false;
         if (hun19)
-            if (setting[4]) update(18);
+            if (setting[4] && update(18)) ;
             else if (setting[40]) update(55);
         let tiles = Array(sizeUT).fill(0);
         for (let i = 0; i < c5ot.length; ++i)
             if (c5ot[i] < sizeUT) ++tiles[c5ot[i]];
             else {
                 let u = false;
-                const [l, r] = JokerRange[ot[i]];
-                for (let j = l; !u && j < r; ++j) if (tiles[c5ot[i]] % 1 === 0) (++tiles[c5ot[i]], (u = true));
+                const [l, r] = JokerRange[c5ot[i]];
+                for (let j = l; !u && j < r; ++j) if (tiles[j] & 1) (++tiles[j], (u = true));
                 if (!u) ++tiles[l];
             }
         let hog = 0;
@@ -1342,8 +1385,8 @@ function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, 
             if (canBeListen(tiles, ta, tb, melds[i][0], wint))
                 if (NumberArray[melds[i][0]] === 6) listen_type ||= 17;
                 else bilisten = true;
-            else if (canBeListen(tiles, ta, tb, melds[i][1], wint)) listen_type ||= 18;
-            else if (canBeListen(tiles, ta, tb, melds[i][2], wint))
+            if (canBeListen(tiles, ta, tb, melds[i][1], wint)) listen_type ||= 18;
+            if (canBeListen(tiles, ta, tb, melds[i][2], wint))
                 if (NumberArray[melds[i][2]] === 2) listen_type ||= 17;
                 else bilisten = true;
         } else {
@@ -1372,7 +1415,7 @@ function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, 
 }
 function JPGetFusRemain(yakuman, infoans, tsumo, fus, valfus, listen_type, bilisten, setting, mq) {
     let pinfu = false;
-    if ((setting[6] || !tsumo) && (mq || setting[24]) && fus.length === 1 && bilisten && yakuman === 0) pinfu = true;
+    if ((setting[6] || !tsumo) && fus.length === 1 && bilisten && (yakuman === 0 || infoans) && JPGetActiveFan(10, yakuman, setting, mq)) pinfu = true;
     else {
         if (listen_type) ((valfus += 2), fus.push(listen_type));
         if (tsumo && !(setting[16] && yakuman === 0 && (infoans.fan.includes(12) || infoans.fan.includes(64)))) ((valfus += 2), fus.push(11));
@@ -1385,21 +1428,104 @@ function JPGetFusRemain(yakuman, infoans, tsumo, fus, valfus, listen_type, bilis
 function JPGetFanValue(id, mq = true) {
     return mq ? JPScoreArray0[id] : JPScoreArray1[id];
 }
+function JPGetActiveFan(id, yakuman, setting, mq = true) {
+    const nv = JPGetFanValue(id, mq);
+    if (!nv || (nv < 0 ? !setting[46] : yakuman > 0)) return 0;
+    return nv;
+}
+const JPMaxYakuman = [null, null];
+function rebuildJPMaxYakuman() {
+    for (let mq = 0; mq <= 1; ++mq) {
+        const y = (mq ? JPScoreArray0 : JPScoreArray1).map((v) => (v < 0 ? -v : 0));
+        JPMaxYakuman[mq] = {
+            y,
+            yYakuhai: Math.max(y[5] + y[6], y[7], y[8], y[9]),
+            yYakuhaiMax: Math.max(y[5], y[6], y[7], y[8], y[9]),
+            ySeq4: Math.max(y[53], y[29]),
+            ySeq3: Math.max(y[52], y[21], y[19], y[48]),
+            hasSeqY: !!(y[53] || y[29] || y[52] || y[21] || y[19] || y[48] || y[11]),
+            hasStage4: !!(y[31] || y[28] || y[25] || y[27] || y[24] || y[4] || y[2] || y[68] || y[10]),
+        };
+    }
+}
+function jpKnap43(n, v4, v3, comp) {
+    if (n < 3 || (!v4 && !v3)) return 0;
+    if (n === 3) return v3;
+    if (!comp || n === 4) return Math.max(v4, v3);
+    let best = 0;
+    for (let j4 = 0; j4 * 4 <= n; ++j4) best = Math.max(best, j4 * v4 + Math.floor((n - 4 * j4) / 3) * v3);
+    return best;
+}
+function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kongs, seqCnt, triCnt, C, head, has46 = false, has45 = false, has44 = false, has39 = false) {
+    if (!setting[46]) return 0;
+    const y = M.y;
+    let rem = 0;
+    if (stage < 1) {
+        const y34 = C >= 4 ? (setting[1] && head !== -1 ? Math.max(y[34], y[35]) : y[34]) : 0;
+        const kMax = jpKnap43(kongs, y[43], y[23], comp);
+        const wMax = triCnt >= 3 && (y[41] || y[42]) ? Math.max(triCnt >= 4 ? (comp ? Math.floor(triCnt / 4) * y[41] : y[41]) : 0, head >= 27 && head <= 30 ? y[42] + (comp ? Math.floor((triCnt - 3) / 4) * y[41] : 0) : 0) : 0;
+        const dMax = triCnt >= 2 && (y[38] || y[26]) ? Math.max(triCnt >= 3 ? (comp ? Math.floor(triCnt / 3) * y[38] : y[38]) : 0, head >= 31 && head <= 33 ? y[26] + (comp ? Math.floor((triCnt - 2) / 3) * y[38] : 0) : 0) : 0;
+        const wdMax = comp && triCnt >= 6 ? wMax + dMax : Math.max(wMax, dMax);
+        const tMax = jpKnap43(triCnt, y[51], y[50], comp);
+        const y69 = setting[49] && setting[52] ? y[69] : 0;
+        rem = comp
+            ? Math.max(Math.floor(C / 4) * y34, Math.floor(C / 3) * y[22]) + kMax + wdMax + tMax + Math.floor(triCnt / 3) * Math.max(y[20], y[70]) + triCnt * (M.yYakuhai + y69)
+            : Math.max(y34, kMax, wdMax, tMax, triCnt >= 3 ? Math.max(y[20], y[70]) : 0, C >= 3 ? y[22] : 0, triCnt ? Math.max(M.yYakuhaiMax, y69) : 0);
+    }
+    if (stage < 2 && seqCnt >= 2 && M.hasSeqY) {
+        let s = y[11];
+        if (seqCnt === 3) s = Math.max(M.ySeq3, y[11]);
+        else if (seqCnt === 4) s = comp ? Math.max(M.ySeq4, M.ySeq3 + y[11], 2 * y[11]) : Math.max(M.ySeq4, M.ySeq3, y[11]);
+        else if (seqCnt >= 5)
+            s = comp
+                ? jpKnap43(seqCnt, y[53], y[52], true) + Math.max((seqCnt >> 2) * y[29] + ((seqCnt >> 1) & 1) * y[11], (seqCnt >> 1) * y[11]) + Math.floor(seqCnt / 3) * (y[21] + y[19] + y[48])
+                : Math.max(M.ySeq4, M.ySeq3, y[11]);
+        rem = comp ? rem + s : Math.max(rem, s);
+    }
+    if (stage < 3) {
+        const y46 = head < 27 && seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 ? (setting[1] ? Math.max(y[46], y[47]) : y[46]) : 0;
+        const y44 = M5 && (head === -1 || GreenArray[head]) ? (setting[1] && setting[18] !== 1 && head !== 32 ? Math.max(y[44], y[49]) : y[44]) : 0;
+        const y45 = head === -1 || TerminalArray[head] ? y[45] : 0;
+        const y39 = head === -1 || HonorArray[head] ? y[39] : 0;
+        const y67 = M5 && !(seqCnt > 0 && setting[42]) ? y[67] : 0;
+        const s3 = seqCnt > 0
+            ? Math.max(y46, y44, y67)
+            : M5 ? (comp ? Math.max(y45, y39 + y44, y67) + y[18] : Math.max(y45, y39, y44, y67, y[18])) : 0;
+        rem = comp ? rem + s3 : Math.max(rem, s3);
+    }
+    if (M.hasStage4) {
+        const s3 = stage < 3;
+        const y31_28 = M5 && (s3 || (!has46 && !has39)) ? Math.max(y[31], s3 || !has44 ? y[28] : 0) : 0;
+        const y25 = M5 && seqCnt === 0 && (s3 || (!has45 && !has39)) ? y[25] : 0;
+        const y27 = M5 && (s3 || !has45) ? y[27] : 0;
+        const yTerm = M5 ? Math.max(comp ? y25 + y27 : Math.max(y25, y27), s3 || (!has45 && !has39) ? y[24] : 0, mq || setting[4] ? y[4] : 0) : 0;
+        const y2 = mq && tsumo ? y[2] : 0;
+        const y68 = aids[0].length === 2 && aids[1].length >= 4 && ck === 0 ? y[68] : 0;
+        const y10 = (setting[6] || !tsumo) && seqCnt > 0 && triCnt === 0 ? y[10] : 0;
+        rem = comp ? rem + y31_28 + yTerm + y2 + y68 + y10 : Math.max(rem, y31_28, yTerm, y2, y68, y10);
+    }
+    return rem;
+}
+function jpTuple(pairs, setting, initY = 0, initR = 0) {
+    let [Y, R, H] = [initY, initR, 0];
+    for (const [v, cnt] of pairs)
+        if (cnt > 0 && v !== 0)
+            if (v < 0) ((R += -v * cnt), (Y = setting[2] ? Y + -v * cnt : Math.max(Y, -v)));
+            else H += v * cnt;
+    return [Y, R, Y > 0 ? 0 : H];
+}
+function cmpJPTuple(a, b) {
+    return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
 function JPUpdateFan(ans, setting, id, n = 1, mq = true) {
     if (n === 0) return 0;
-    const nv = JPGetFanValue(id, mq);
+    const nv = JPGetActiveFan(id, ans.yakuman, setting, mq);
     if (!nv) return 0;
-    if (nv?.id) return JPUpdateFan(ans, setting, nv.id, n * (nv.n ?? 1), mq);
     if (nv < 0) {
-        if (!setting[46]) return 0;
-        if (ans.yakuman === 0) ans.fan.length = 0;
+        if (ans.yakuman === 0) ((ans.fan.length = 0), (ans.valfan = 0));
         if (setting[2]) ans.realyakuman = ans.yakuman += -nv * n;
         else ((ans.yakuman = Math.max(ans.yakuman, -nv)), (ans.realyakuman += -nv * n));
-        ans.fan.push(...Array(n).fill(id));
-        return n;
-    }
-    if (ans.yakuman > 0) return 0;
-    ans.valfan += nv * n;
+    } else ans.valfan += nv * n;
     ans.fan.push(...Array(n).fill(id));
     return n;
 }
@@ -1420,187 +1546,243 @@ function getDoras(vaildora, doras, uras) {
 }
 const JP3PArray = guse3p.map((x) => (x === Infinity ? 0 : 1));
 function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles, ta, doras, uras, nuki, setting, wint = aids[0].at(-1)?.id ?? -1) {
-    //if (setting[49] && !isMask(flattenMelds(melds), JP3PArray)) return eans_jp;
+    const M5 = melds.length >= 5, mq = M5 && aids[1].length === ck;
+    const hcnt = melds.length - aids[1].length, kongs = ck + ek;
+    let seqCnt = 0, triCnt = 0, rawCp = 0, head = -1;
+    for (let i = 0; i < melds.length; ++i) {
+        const len = melds[i].length;
+        if (len === 3) ++seqCnt;
+        else if (len === 2) {
+            if (i < hcnt) head = melds[i][0];
+        } else {
+            ++triCnt;
+            if (len === 1 && i < hcnt) ++rawCp;
+        }
+    }
+    const C = ck + rawCp, M = JPMaxYakuman[mq ? 1 : 0], comp = Boolean(setting[2]);
+    let rem0 = 0;
+    if (gans.yakuman > 0 || infoans.yakuman > 0) {
+        rem0 = predictJPYakuman(0, M, comp, setting, M5, mq, tsumo, aids, ck, kongs, seqCnt, triCnt, C, head);
+        if (gans.yakuman > 0 && (comp ? infoans.yakuman + rem0 : Math.max(infoans.yakuman, rem0)) < gans.yakuman) return eans_jp;
+    }
     let ans = ansCopy(infoans);
-    const mq = melds.length >= 5 && aids[1].length === ck;
     const update = (id, n) => JPUpdateFan(ans, setting, id, n, mq);
-    const tb = buildHand(tiles, ta, wint);
-    let { head, listen_type, cp, bilisten, valfus, fus } = JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, mq, wint, tb);
-    if (aids[0].length === 14 && aids[1].length === 0 && ninegate(melds))
-        if (setting[1] && ninegateListen(ColorFirstArray[ColorArray[melds[0][0]]], tiles, wint)) update(47);
-        else update(46);
-    const marr = flattenMelds(melds);
-    if (melds.length >= 5 && isMask(marr, TerminalArray)) update(45);
-    function updateGreen() {
-        if (setting[18] && isMask(marr, PureGreenArray))
-            if (setting[18] === 1) return;
-            else if (setting[1] && setting[18] === 2) return update(49);
-        return update(44);
+    const hit = (id, n = 1) => (n > 0 && JPGetFanValue(id, mq) !== 0 ? (update(id, n), true) : false);
+    let fusInited = false, tb, listen_type, cp, bilisten, valfus, fus;
+    const init_fus = () => {
+        if (fusInited) return;
+        fusInited = true;
+        tb = buildHand(tiles, ta, wint);
+        ({ head, listen_type, cp, bilisten, valfus, fus } = JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, mq, wint, tb));
+    };
+    const retYakuman = () => {
+        init_fus();
+        const { fus: rfus, valfus: rvalfus, realfus } = JPGetFusRemain(ans.yakuman, infoans, tsumo, fus, valfus, listen_type, bilisten, setting, mq);
+        return getJPAnsUnion(setting, ans, rfus, rvalfus, realfus);
+    };
+    if (rem0 === 0 && ans.yakuman > 0) return retYakuman();
+    let has46 = false, has45 = false, has44 = false, has39 = false;
+    const checkPrune = (stage) => {
+        if (!gans.yakuman && !ans.yakuman) return null;
+        const rem = predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kongs, seqCnt, triCnt, C, head, has46, has45, has44, has39);
+        if (gans.yakuman > 0 && (comp ? ans.yakuman + rem : Math.max(ans.yakuman, rem)) < gans.yakuman) return eans_jp;
+        if (rem === 0 && ans.yakuman > 0) return retYakuman();
+        return null;
+    };
+
+    // Stage 1: kongs / anko / wind / dragon / tri-based yakus (#35/#34, #43/#23, #41/#42, #38/#26, #51/#50, #20, #70, #22, #5..#9, #69)
+    let has34 = false;
+    if (C >= 4) {
+        const try35 = setting[1] && head !== -1 && JPGetFanValue(35, mq);
+        if (JPGetFanValue(34, mq) || try35) {
+            if (!tsumo || try35) init_fus();
+            const anko = ck + (tsumo ? rawCp : cp);
+            if (anko >= 4) has34 = (try35 && canBeListen(tiles, ta, tb, head, wint) && hit(35, Math.floor(anko / 4))) || hit(34, Math.floor(anko / 4));
+        }
     }
-    if (melds.length >= 5 && isMask(marr, GreenArray)) updateGreen();
-    if (ck + ek >= 4) update(43, Math.floor((ck + ek) / 4));
-    let windcount = Array(4).fill(0);
-    let dragoncount = Array(3).fill(0);
-    for (let i = 0; i < melds.length; ++i)
-        if (melds[i].length !== 2)
-            if (ColorArray[melds[i][0]] === 3) ++windcount[melds[i][0] - 27];
-            else if (ColorArray[melds[i][0]] === 4) ++dragoncount[melds[i][0] - 31];
-    const bgwind = update(41, Math.min(...windcount));
-    if (ColorArray[head] === 3) {
-        ++windcount[head - 27];
-        if (Math.min(...windcount) > bgwind) update(42);
-    }
-    if (melds.length >= 5 && isMask(marr, HonorArray)) update(39);
-    const bgdragon = update(38, Math.min(...dragoncount));
-    if (ck + cp >= 4)
-        if (setting[1] && head !== -1 && canBeListen(tiles, ta, tb, head, wint)) update(35, Math.floor((ck + cp) / 4));
-        else update(34, Math.floor((ck + cp) / 4));
-    let [tri, seq] = [null, null];
-    function init_tri() {
-        if (tri !== null) return;
-        tri = Array(sizeUT).fill(0);
-        for (let i = 0; i < melds.length; ++i) if (melds[i].length !== 3 && melds[i].length !== 2) ++tri[melds[i][0]];
-    }
-    function init_seq() {
-        if (seq !== null) return;
-        seq = Array(25).fill(0);
-        for (let i = 0; i < melds.length; ++i) if (melds[i].length === 3) ++seq[melds[i][0]];
-    }
-    if (setting[20]) {
-        init_tri();
-        let tri4 = tri.slice();
-        let shift4 = 0;
-        for (let i = 0; i < 3; ++i)
-            for (let j = 0; j < 6; ++j) {
-                const idx = i * 9 + j; const cnt = Math.min(tri4[idx], tri4[idx + 1], tri4[idx + 2], tri4[idx + 3]);
-                for (let k = 0; k < 4; ++k) tri4[i * 9 + j + k] -= cnt;
-                shift4 += cnt;
+    if (kongs >= 3) {
+        const [v43, v23] = [JPGetActiveFan(43, ans.yakuman, setting, mq), JPGetActiveFan(23, ans.yakuman, setting, mq)];
+        if (v43 || v23) {
+            let [b4, b3, bsc] = [0, 0, [ans.yakuman, ans.realyakuman, 0]];
+            const max4 = v43 ? Math.floor(kongs / 4) : 0;
+            for (let j4 = 0; j4 <= max4; ++j4) {
+                const j3 = v23 ? Math.floor((kongs - 4 * j4) / 3) : 0;
+                const sc = jpTuple([[v43, j4], [v23, j3]], setting, ans.yakuman, ans.realyakuman);
+                if (cmpJPTuple(sc, bsc) > 0) [b4, b3, bsc] = [j4, j3, sc];
             }
-        update(51, shift4);
+            (update(43, b4), update(23, b3));
+        }
     }
-    if (JPGetFanValue(53, mq) < 0) {
-        let same4 = 0;
-        init_seq();
-        for (let i = 0; i < 25; ++i) same4 += Math.floor(seq[i] / 4);
-        same4 = update(53, same4);
+    if (triCnt > 0) {
+        const tri = Array(sizeUT).fill(0);
+        for (let i = 0; i < melds.length; ++i) if (melds[i].length !== 3 && melds[i].length !== 2) ++tri[melds[i][0]];
+        const max41 = Math.min(tri[27], tri[28], tri[29], tri[30]);
+        const has41 = hit(41, max41);
+        const bgwind = has41 ? max41 : 0;
+        let has41_42 = has41;
+        if (ColorArray[head] === 3) {
+            ++tri[head];
+            if (Math.min(tri[27], tri[28], tri[29], tri[30]) > bgwind && hit(42)) has41_42 = true;
+            --tri[head];
+        }
+        const max38 = Math.min(tri[31], tri[32], tri[33]);
+        const bgdragon = hit(38, max38) ? max38 : 0;
+        if (ColorArray[head] === 4) {
+            ++tri[head];
+            if (Math.min(tri[31], tri[32], tri[33]) > bgdragon) update(26);
+            --tri[head];
+        }
+        if (triCnt >= 3) {
+            const [v51, v50] = [JPGetActiveFan(51, ans.yakuman, setting, mq), JPGetActiveFan(50, ans.yakuman, setting, mq)];
+            if (v51 || v50) {
+                let [t51, t50] = [0, 0];
+                for (let st = 0; st < 3; ++st) {
+                    const t = tri.slice(st * 9, st * 9 + 9);
+                    let [b4, b3, bsc] = [0, 0, jpTuple([[v51, t51], [v50, t50]], setting, ans.yakuman, ans.realyakuman)];
+                    function dfsTri(pos, c4, c3) {
+                        if (pos > 6) {
+                            const sc = jpTuple([[v51, t51 + c4], [v50, t50 + c3]], setting, ans.yakuman, ans.realyakuman);
+                            if (cmpJPTuple(sc, bsc) > 0) [b4, b3, bsc] = [c4, c3, sc];
+                            return;
+                        }
+                        if (!t[pos]) return dfsTri(pos + 1, c4, c3);
+                        const max4 = v51 && pos <= 5 ? Math.min(t[pos], t[pos + 1], t[pos + 2], t[pos + 3]) : 0;
+                        for (let k4 = 0; k4 <= max4; ++k4) {
+                            if (k4) for (let d = 0; d < 4; ++d) t[pos + d] -= k4;
+                            const max3 = v50 ? Math.min(t[pos], t[pos + 1], t[pos + 2]) : 0;
+                            for (let k3 = 0; k3 <= max3; ++k3) {
+                                if (k3) for (let d = 0; d < 3; ++d) t[pos + d] -= k3;
+                                dfsTri(pos + 1, c4 + k4, c3 + k3);
+                                if (k3) for (let d = 0; d < 3; ++d) t[pos + d] += k3;
+                            }
+                            if (k4) for (let d = 0; d < 4; ++d) t[pos + d] += k4;
+                        }
+                    }
+                    dfsTri(0, 0, 0);
+                    ((t51 += b4), (t50 += b3));
+                }
+                (update(51, t51), update(50, t50));
+            }
+            let toukou = 0;
+            for (let i = 0; i < 9; ++i) toukou += Math.min(tri[i], tri[i + 9], tri[i + 18]);
+            update(20, toukou);
+            if (!has41_42 && JPGetFanValue(70, mq)) {
+                let winds = 0;
+                for (let i = 27; i <= 30; ++i) {
+                    if (setting[55] && i === wind6) continue;
+                    if (setting[56] && i === wind5) continue;
+                    if (setting[57] && wind6 !== 27) continue;
+                    winds += tri[i];
+                }
+                update(70, Math.floor(winds / 3));
+            }
+        }
+        update(5, tri[wind5]);
+        update(6, tri[wind6]);
+        update(7, tri[31]);
+        update(8, tri[32]);
+        update(9, tri[33]);
+        if (setting[49] && setting[52]) update(69, tri[30]);
     }
-    let alltri = false;
-    if (melds.length >= 5 && isAllTri(melds)) alltri = true;
-    if (setting[40] && melds.length >= 5 && isFiveColors(melds))
-        (() => {
-            if (setting[42] && !alltri) return false;
-            if (setting[43] && head !== wind6) return false;
-            if (setting[42] && JPScoreArray1[67] > 2) alltri = false;
-            update(67);
-        })();
+    if (!has34 && C >= 3 && JPGetActiveFan(22, ans.yakuman, setting, mq)) {
+        if (!tsumo) init_fus();
+        const anko = ck + (tsumo ? rawCp : cp);
+        if (anko >= 3) update(22, Math.floor(anko / 3));
+    }
+    let pruned;
+    if ((pruned = checkPrune(1)) !== null) return pruned;
+
+    // Stage 2: sequence-based yakus (#53, #52, #29, #11, #21, #19, #48)
+    if (seqCnt >= 2 && (ans.yakuman === 0 || M.hasSeqY)) {
+        const seq = Array(25).fill(0);
+        for (let i = 0; i < melds.length; ++i) if (melds[i].length === 3) ++seq[melds[i][0]];
+        const [v4, v3, v29, v11] = [JPGetActiveFan(53, ans.yakuman, setting, mq), JPGetActiveFan(52, ans.yakuman, setting, mq), JPGetActiveFan(29, ans.yakuman, setting, mq), JPGetActiveFan(11, ans.yakuman, setting, mq)];
+        if (v4 || v3 || v29 || v11) {
+            const scoreSame = (c) => jpTuple([[v4, c[0]], [v3, c[1]], [v29, c[2]], [v11, c[3]]], setting, ans.yakuman, ans.realyakuman);
+            const use29 = cmpJPTuple(scoreSame([0, 0, 1, 0]), scoreSame([0, 0, 0, 2])) > 0;
+            let dp = [[0, 0, 0, 0], null];
+            for (let i = 0; i < 25; ++i) {
+                const n = seq[i];
+                if (n < 2) continue;
+                const opts = [[0, 0, n >> 1]];
+                if (v3 && n >= 3) opts.push([0, Math.floor(n / 3), Math.min(n >> 1, n - 3)]);
+                if (v4 && n >= 4) {
+                    let [bj4, bj3, bsc] = [1, v3 ? Math.floor((n - 4) / 3) : 0, null];
+                    bsc = jpTuple([[v4, bj4], [v3, bj3]], setting, ans.yakuman, ans.realyakuman);
+                    for (let j4 = 2; j4 <= Math.floor(n / 4); ++j4) {
+                        const j3 = v3 ? Math.floor((n - 4 * j4) / 3) : 0;
+                        const sc = jpTuple([[v4, j4], [v3, j3]], setting, ans.yakuman, ans.realyakuman);
+                        if (cmpJPTuple(sc, bsc) > 0) [bj4, bj3, bsc] = [j4, j3, sc];
+                    }
+                    opts.push([bj4, bj3, Math.min(n >> 1, n - 4)]);
+                }
+                let ndp = [null, null];
+                for (const [j4, j3, s] of opts)
+                    for (let par = 0; par < 2; ++par) {
+                        const cur = dp[par];
+                        if (!cur) continue;
+                        const tot = par + s, npar = use29 ? tot & 1 : 0;
+                        const cand = [cur[0] + j4, cur[1] + j3, cur[2] + (use29 ? tot >> 1 : 0), use29 ? cur[3] : cur[3] + s];
+                        if (!ndp[npar] || cmpJPTuple(scoreSame(cand), scoreSame(ndp[npar])) > 0) ndp[npar] = cand;
+                    }
+                dp = ndp;
+            }
+            let best = dp[0];
+            if (dp[1]) {
+                const fin1 = [dp[1][0], dp[1][1], dp[1][2], dp[1][3] + 1];
+                if (!best || cmpJPTuple(scoreSame(fin1), scoreSame(best)) > 0) best = fin1;
+            }
+            (update(53, best[0]), update(52, best[1]), update(29, best[2]), update(11, best[3]));
+        }
+        if (seqCnt >= 3) {
+            let itsu = 0;
+            for (let i = 0; i < 3; ++i) itsu += Math.min(seq[i * 9], seq[i * 9 + 3], seq[i * 9 + 6]);
+            update(21, itsu);
+            let sanshoku = 0;
+            for (let i = 0; i < 7; ++i) sanshoku += Math.min(seq[i], seq[i + 9], seq[i + 18]);
+            update(19, sanshoku);
+            if (JPGetFanValue(48, mq)) {
+                const r = [seq[0] + seq[3] + seq[6], seq[9] + seq[12] + seq[15], seq[18] + seq[21] + seq[24]];
+                const c = [seq[0] + seq[9] + seq[18], seq[3] + seq[12] + seq[21], seq[6] + seq[15] + seq[24]];
+                const tot = r[0] + r[1] + r[2];
+                let santsu = Math.min(r[0], r[1], r[2], c[0], c[1], c[2]);
+                for (let i = 0; i < 3; ++i) for (let j = 0; j < 3; ++j) santsu = Math.min(santsu, tot - r[i] - c[j] + seq[i * 9 + j * 3]);
+                update(48, santsu);
+            }
+        }
+    }
+    if ((pruned = checkPrune(2)) !== null) return pruned;
+
+    // Stage 3: rare structural yakuman & mutual-exclusion flags (#47/#46, #45, #49/#44, #39, #67, #18)
+    const marr = M5 ? flattenMelds(melds) : null;
+    has46 = seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && ninegate(melds) && ((setting[1] && ninegateListen(ColorFirstArray[ColorArray[melds[0][0]]], tiles, wint) && hit(47)) || hit(46));
+    has45 = M5 && seqCnt === 0 && isMask(marr, TerminalArray) && hit(45);
+    if (M5 && isMask(marr, GreenArray)) {
+        const pureG = isMask(marr, PureGreenArray);
+        has44 = !(pureG && setting[18] === 1) && ((pureG && setting[1] && hit(49)) || hit(44));
+    }
+    has39 = M5 && seqCnt === 0 && isMask(marr, HonorArray) && hit(39);
+    let alltri = M5 && seqCnt === 0;
+    if (JPGetFanValue(67, mq) && M5 && isFiveColors(melds))
+        if ((!setting[42] || alltri) && (!setting[43] || head === wind6))
+            if (hit(67) && setting[42] && JPGetFanValue(67, mq) > 2) alltri = false;
     if (alltri) update(18);
+    if ((pruned = checkPrune(3)) !== null) return pruned;
+
+    // Stage 4: suit/terminal/simple conditions & final fu + #10 pinfu (#31, #28, #25, #27, #24, #4, #2, #68, #10)
+    const has31 = !has46 && !has39 && M5 && isSameColor(melds) && hit(31, 1);
+    if (!has46 && !has39 && !has44 && !has31 && M5 && isSameColorWithHonor(melds)) update(28, 1);
+    const has25 = !has45 && !has39 && M5 && isMask(marr, OrphanArray) && hit(25);
+    const has27 = !has45 && M5 && isContains19(melds) && isMask(marr, NoHonorArray) && hit(27, 1);
+    if (!has45 && !has39 && !has25 && !has27 && M5 && isContains19(melds)) update(24, 1);
+    if (M5 && (mq || setting[4]) && isMask(marr, NoOrphanArray)) update(4);
+    if (mq && tsumo) update(2);
+    if (aids[0].length === 2 && aids[1].length >= 4 && ck === 0) update(68);
+    init_fus();
     let realfus, pinfu;
     ({ fus, valfus, realfus, pinfu } = JPGetFusRemain(ans.yakuman, infoans, tsumo, fus, valfus, listen_type, bilisten, setting, mq));
-    if (ans.yakuman > 0) return getJPAnsUnion(setting, ans, fus, valfus, realfus);
-    if (gans.yakuman > 0) return eans_jp;
-    let [must_hunyise, must_quandai] = [false, false];
-    if (melds.length >= 5 && isSameColor(melds)) (update(31, 1), (must_hunyise = true));
-    init_seq();
-    const [v4, v3, vp, vs] = [JPGetFanValue(53, mq), JPGetFanValue(52, mq), JPGetFanValue(29, mq), JPGetFanValue(11, mq)];
-    if (v4 > 0 || v3 > 0) {
-        let dpl = [[0, 0, 0, 0, 0], null];
-        const fusame = (x, i, j, k, s) => {
-            if (!x) return x;
-            const dv = i * v4 + j * v3 + k * vp + s * vs;
-            if (dv === 0) return x;
-            return [x[0] + dv, x[1] + i, x[2] + j, x[3] + k, x[4] + s];
-        };
-        const cmpsame = (x, y) => x[0] - y[0];
-        const frsame = (x, y) => (!x ? y : !y ? x : cmpsame(x, y) > 0 ? x : y);
-        for (let i = 0; i < 25; ++i) {
-            if (seq[i] < 2) continue;
-            let dpr = [[0, 0, 0, 0, 0], null];
-            const max4 = v4 > 0 ? Math.floor(seq[i] / 4) : 0;
-            for (let j4 = 0; j4 <= max4; ++j4) {
-                const [u4, s4] = [j4 * 4, j4 >> 1];
-                const max3 = v3 > 0 ? Math.floor((seq[i] - u4) / 3) : 0;
-                for (let j3 = 0; j3 <= max3; ++j3) {
-                    const [u3, s3] = [j3 * 3, j3 >> 1];
-                    let [s, p, pot, free, sb] = [0, 0, u4 + u3, seq[i] - u4 - u3, s4 * 4 + s3 * 3];
-                    ((s += sb), (pot -= sb * 2));
-                    if (j4 % 2 && j3 % 2) ((s += 3), (pot -= 6));
-                    const sfp = Math.min(pot, free);
-                    ((s += sfp), (free -= sfp), (s += free >> 1), (p = s >> 1), (s &= 1));
-                    if (s === 1) {
-                        dpr[0] = [dpr[0], fusame(dpl[0], j4, j3, p, 0), fusame(dpl[1], j4, j3, p + 1, -1)].reduce(frsame);
-                        dpr[1] = [dpr[1], fusame(dpl[0], j4, j3, p, 1), fusame(dpl[1], j4, j3, p, 0)].reduce(frsame);
-                    } else {
-                        dpr[0] = [dpr[0], fusame(dpl[0], j4, j3, p, 0)].reduce(frsame);
-                        dpr[1] = [dpr[1], fusame(dpl[1], j4, j3, p, 0)].reduce(frsame);
-                    }
-                }
-            }
-            dpl = dpr;
-        }
-        let ansame = dpl.reduce(frsame);
-        (update(53, ansame[1]), update(52, ansame[2]), update(29, ansame[3]), update(11, ansame[4]));
-    } else {
-        let s = 0;
-        for (let i = 0; i < 25; ++i) s += seq[i] >> 1;
-        (update(29, s >> 1), update(11, s & 1));
-    }
-    if (melds.length >= 5 && !must_hunyise && isSameColorWithHonor(melds)) update(28, 1);
-    if (melds.length >= 5 && isMask(marr, OrphanArray)) (update(25), (must_quandai = true));
-    if (melds.length >= 5 && isContains19(melds))
-        if (isMask(marr, NoHonorArray)) update(27, 1);
-        else if (!must_quandai) update(24, 1);
-    if (ColorArray[head] === 4) {
-        ++dragoncount[head - 31];
-        if (Math.min(...dragoncount) > bgdragon) update(26);
-    }
-    if (ck + ek >= 3) update(23, Math.floor((ck + ek) / 3));
-    if (ck + cp >= 3) update(22, Math.floor((ck + cp) / 3));
-    let itsu = 0;
-    for (let i = 0; i < 3; ++i) itsu += Math.min(seq[i * 9], seq[i * 9 + 3], seq[i * 9 + 6]);
-    update(21, itsu);
-    let sanshoku = 0;
-    for (let i = 0; i < 7; ++i) sanshoku += Math.min(seq[i], seq[i + 9], seq[i + 18]);
-    update(19, sanshoku);
-    if (setting[17]) {
-        let santsu = 0;
-        for (let i = 0; i < 6; ++i) santsu += Math.min(seq[Permutation3[i][0] * 9], seq[Permutation3[i][1] * 9 + 3], seq[Permutation3[i][2] * 9 + 6]);
-        update(48, santsu);
-    }
-    let toukou = 0;
-    init_tri();
-    for (let i = 0; i < 9; ++i) toukou += Math.min(tri[i], tri[i + 9], tri[i + 18]);
-    update(20, toukou);
-    if (setting[19]) {
-        let tri3 = tri.slice();
-        let shift3 = 0;
-        for (let i = 0; i < 3; ++i)
-            for (let j = 0; j < 7; ++j) {
-                const idx = i * 9 + j; const cnt = Math.min(tri3[idx], tri3[idx + 1], tri3[idx + 2]);
-                for (let k = 0; k < 3; ++k) tri3[i * 9 + j + k] -= cnt;
-                shift3 += cnt;
-            }
-        update(50, shift3);
-    }
-    if (setting[54]) {
-        let winds = 0;
-        for (let i = 27; i <= 30; ++i) {
-            if (setting[55] && i === wind6) continue;
-            if (setting[56] && i === wind5) continue;
-            if (setting[57] && wind6 !== 27) continue;
-            winds += tri[i];
-        }
-        update(70, Math.floor(winds / 3));
-    }
-    update(5, tri[wind5]);
-    update(6, tri[wind6]);
-    update(7, tri[31]);
-    update(8, tri[32]);
-    update(9, tri[33]);
-    if (setting[49] && setting[52]) update(69, tri[30]);
-    if (melds.length >= 5 && (mq || setting[4]) && isMask(marr, NoOrphanArray)) update(4);
-    if (mq && tsumo) update(2);
-    if (setting[44] && aids[0].length === 2 && aids[1].length >= 4 && ck === 0) update(68);
     if (pinfu) update(10);
+    if (ans.yakuman > 0) return getJPAnsUnion(setting, ans, fus, valfus, realfus);
     let vaildora = nuki.slice();
     for (let i = 0; i < melds.length; ++i)
         if (melds[i].length === 3) for (let j = 0; j < 3; ++j) ++vaildora[melds[i][j]];
@@ -1611,19 +1793,19 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
 }
 function PairSelect(cot, ad, au, mask) {
     let [d, u] = [0, 0];
-    let backup = Array(7).fill([0, 0, 0]);
+    let backup = Array(7).fill([-1, 0, 0]);
     for (let i = 0; i < 7; ++i) if (cot[i] < sizeUT) ((d += ad[cot[i]]), (u += au[cot[i]]), (backup[i] = [cot[i], ad[cot[i]], au[cot[i]]]), (ad[cot[i]] = au[cot[i]] = -Infinity));
     for (let i = 0; i < 7; ++i)
         if (cot[i] >= sizeUT) {
             let [sj, sdu] = [-1, -Infinity];
             const [jl, jr] = JokerRange[cot[i]];
             for (let j = jl; j < jr; ++j) if (!mask || mask[j]) if (ad[j] + au[j] > sdu) ((sj = j), (sdu = ad[j] + au[j]));
-            if (sj > 0) ((d += ad[sj]), (u += au[sj]), (backup[i] = [sj, ad[sj], au[sj]]), (ad[sj] = au[sj] = -Infinity));
+            if (sj >= 0) ((d += ad[sj]), (u += au[sj]), (backup[i] = [sj, ad[sj], au[sj]]), (ad[sj] = au[sj] = -Infinity));
             else [d, u] = [-Infinity, -Infinity];
         }
     for (let i = 0; i < 7; ++i) {
         const [j, d, u] = backup[i];
-        [ad[j], au[j]] = [d, u];
+        if (j >= 0) [ad[j], au[j]] = [d, u];
     }
     ((d *= 2), (u *= 2));
     return [d, u];
@@ -1685,35 +1867,28 @@ const SameColorArray = [0, 1, 2].map((j) => ColorArray.map((x) => (x === j ? 1 :
 const SameColorWithHonorsArray = [0, 1, 2].map((j) => ColorArray.map((x, i) => (x === j || HonorArray[i] ? 1 : 0)));
 const SameColorNoOrphanArray = [0, 1, 2].map((j) => ColorArray.map((x, i) => (x === j && !OrphanArray[i] ? 1 : 0)));
 const SameColorAllOrphansArray = [0, 1, 2].map((j) => SameColorWithHonorsArray[j].map((x, i) => x && OrphanArray[i]));
+const Shift17Array = [0, 1, 2].map((j) => ColorArray.map((x, i) => (x === j && NumberArray[i] <= 6 ? 1 : 0)));
+const Shift39Array = [0, 1, 2].map((j) => ColorArray.map((x, i) => (x === j && NumberArray[i] >= 2 ? 1 : 0)));
+const JP_WHEEL_DEFS = [
+    [54, 1, true], [55, 2, true], [56, 0, true],
+    [57, 1, false], [58, 2, false], [59, 0, false],
+];
 function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
     if (setting[49] && PairStep(getTiles(tids), true, guse3p) !== -1) return eans_jp;
     const ot = PairOutput(getTiles(tids)).map((x) => x[0]);
     let gans = ansCopy(infoans);
-    let [valfus, realfus, fus] = [25, 25, [10]];
-    valfus = realfus = JPFuArray[10] = [25, 50, 100][setting[8]];
+    let [valfus, realfus, fus] = [JPFuArray[10], JPFuArray[10], [10]];
     let tsuiso = true;
     for (let i = 0; tsuiso && i < 7; ++i)
         if (ot[i] < sizeUT && NoHonorArray[ot[i]]) tsuiso = false;
         else if (ot[i] >= 43 && ot[i] <= 46) tsuiso = false;
-    if (tsuiso) JPUpdateFan(gans, setting, setting[1] && setting[10] ? 40 : 39);
-    let [sp, sped] = [tsuiso ? null : isShiftPairs(ot), false];
-    if (sp) {
-        let sarr = [[28, 56, 31, 59], [26, 54, 29, 57], [27, 55, 30, 58]];
-        if (setting[49]) sarr[0][0] = sarr[0][2] = -1;
-        const c = sp.color;
-        const [l, r] = c === -1 ? [0, 3] : [c, c + 1];
-        for (let i = l; i < r && !sped; ++i) if (setting[sarr[i][0]] && sp.large) (JPUpdateFan(gans, setting, sarr[i][1]), (sped = true));
-        for (let i = l; i < r && !sped; ++i) if (setting[sarr[i][2]]) (JPUpdateFan(gans, setting, sarr[i][3]), (sped = true));
-    }
+    const sp = isShiftPairs(ot);
+    const wheels = sp
+        ? JP_WHEEL_DEFS.filter(([id, c, large]) => !(setting[49] && c === 0) && (sp.color === -1 || sp.color === c) && (!large || sp.large) && JPGetActiveFan(id, 0, setting, true) !== 0)
+        : [];
     const { c5ot, c5cnt } = PairFiveColorArray(ot);
     let c5check = !setting[41] && !setting[42] && !setting[43] && c5cnt.every(Boolean);
-    if (!tsuiso && !sped && c5check && JPScoreArray0[67] < 0) JPUpdateFan(gans, setting, 67);
-    if (gans.yakuman > 0) return getJPAnsUnion(setting, gans, fus, valfus, realfus);
-    JPScoreArray0[17] = [2, 1, 0][setting[8]];
-    if (setting[48] === 2) (--JPScoreArray0[31], --JPScoreArray0[28]);
-    JPUpdateFan(gans, setting, 17);
     if (tsumo) JPUpdateFan(gans, setting, 2);
-    const mv = gans.valfan;
     let tan19 = true;
     for (let i = 0; tan19 && i < 7; ++i)
         if (ot[i] < sizeUT && OrphanArray[ot[i]]) tan19 = false;
@@ -1723,8 +1898,9 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
     const arr19 = PairHun19Array(ot);
     const hun19 = arr19 && arr19[0] <= 2 && arr19[1] <= 2 && arr19[2] <= 2 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 6;
     const hunhun = arr19 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 2;
-    c5check &&= JPScoreArray0[67] > 0;
-    let [gv, gd, gu, gf, gyk] = [0, 0, 0, [], false];
+    c5check &&= JPGetActiveFan(67, 0, setting, true) !== 0;
+    const infoDel = infoans.delete ?? 0;
+    let [bestAns, bestYaku] = [null, false];
     let selected = Array(7).fill(0);
     const doraf = [
         { id: 43, range: [0, 9], joker: [0, 9], fid: (i) => i },
@@ -1740,40 +1916,62 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
         if (depth === 8) {
             let [nd, nu] = [0, 0];
             for (let i = 0; i < sizeUT; ++i) if (nuki[i]) ((nd += nuki[i] * doras[i]), (nu += nuki[i] * uras[i]));
-            const fv = setting[12] ? (v, d) => v + d : (v) => v;
             let limit = setting[0];
             if (setting[11])
                 if (!setting[3]) limit = Infinity;
                 else limit = Math.max(limit, 13);
             function update(af, ad, au) {
                 if (ad + au === -Infinity) return;
-                const av = af.map((x) => JPScoreArray0[x]).reduce((a, b) => a + b, 0);
                 ((ad += nd), (au += nu));
-                if (gyk && mv + fv(av, ad, au) >= limit && av + ad + au > gv) [gv, gd, gu, gf] = [av + ad + au, ad, au, af];
-                else if (!gyk && mv + fv(av, ad, au) >= limit) [gv, gd, gu, gf, gyk] = [av + ad + au, ad, au, af, true];
-                else if (!gyk && av + ad + au > gv) [gv, gd, gu, gf] = [av + ad + au, ad, au, af];
+                const cand = ansCopy(gans);
+                for (let i = 0; i < af.length; ++i) JPUpdateFan(cand, setting, af[i], 1, true);
+                if (!cand.yakuman) cand.valfan += ad + au;
+                const res = cand.yakuman ? getJPAnsUnion(setting, cand, fus, valfus, realfus) : getJPAnsUnion(setting, cand, fus, valfus, realfus, ad, au);
+                const yakuAri = Boolean(res.yakuman) || res.valfan - (setting[12] ? 0 : res.dora) - res.ura - infoDel >= limit;
+                const better =
+                    !bestAns ||
+                    (yakuAri && !bestYaku) ||
+                    (yakuAri === bestYaku &&
+                        (res.val > bestAns.val ||
+                            (res.val === bestAns.val &&
+                                (res.yakuman > bestAns.yakuman ||
+                                    (res.yakuman === bestAns.yakuman &&
+                                        (res.realyakuman > bestAns.realyakuman || (res.realyakuman === bestAns.realyakuman && res.valfan > bestAns.valfan)))))));
+                if (better) ((bestAns = res), (bestYaku = yakuAri));
             }
-            update([], ...PairSelect(ot, doras, uras));
-            if (tan19) update([4], ...PairSelect(ot, doras, uras, NoOrphanArray));
+            if (tsuiso) {
+                const hdu = PairSelect(ot, doras, uras, HonorArray);
+                if (setting[1] && JPGetActiveFan(40, 0, setting, true) !== 0) update([17, 40], ...hdu);
+                if (JPGetActiveFan(39, 0, setting, true) !== 0) update([17, 39], ...hdu);
+            }
+            for (const [id, c, large] of wheels) {
+                if (sp.large) update([id, 4], ...PairSelect(ot, doras, uras, SameColorNoOrphanArray[c]));
+                if (!large) {
+                    if (sp.maxp <= 6) update([id], ...PairSelect(ot, doras, uras, Shift17Array[c]));
+                    if (sp.minp >= 2) update([id], ...PairSelect(ot, doras, uras, Shift39Array[c]));
+                }
+            }
+            update([17], ...PairSelect(ot, doras, uras));
+            if (tan19) update([17, 4], ...PairSelect(ot, doras, uras, NoOrphanArray));
             if (sc !== null) {
-                let [l, r] = sc !== -1 ? [sc, sc + 1] : [0, 3];
-                if (sc !== -1) ((l = sc), (r = l + 1));
+                const [l, r] = sc !== -1 ? [sc, sc + 1] : [0, 3];
                 for (let i = l; i < r; ++i) {
-                    update([31], ...PairSelect(ot, doras, uras, SameColorArray[i]));
-                    if (tan19) update([4, 31], ...PairSelect(ot, doras, uras, SameColorNoOrphanArray[i]));
+                    update([17, 31], ...PairSelect(ot, doras, uras, SameColorArray[i]));
+                    if (tan19) update([17, 4, 31], ...PairSelect(ot, doras, uras, SameColorNoOrphanArray[i]));
                 }
             }
+            const id25 = JPGetActiveFan(25, 0, setting, true) !== 0 ? 25 : 24;
             if (scwh !== null) {
-                let [l, r] = scwh !== -1 ? [scwh, scwh + 1] : [0, 3];
+                const [l, r] = scwh !== -1 ? [scwh, scwh + 1] : [0, 3];
                 for (let i = l; i < r; ++i) {
-                    update([28], ...PairSelect(ot, doras, uras, SameColorWithHonorsArray[i]));
-                    if (hunhun) update([25, 28], ...PairSelect(ot, doras, uras, SameColorAllOrphansArray[i]));
+                    update([17, 28], ...PairSelect(ot, doras, uras, SameColorWithHonorsArray[i]));
+                    if (hunhun) update([17, id25, 28], ...PairSelect(ot, doras, uras, SameColorAllOrphansArray[i]));
                 }
             }
-            if (hun19) update([25], ...PairSelect(ot, doras, uras, OrphanArray));
+            if (hun19) update([17, id25], ...PairSelect(ot, doras, uras, OrphanArray));
             if (c5check) {
-                update([67], ...PairSelect(c5ot, doras, uras));
-                if (hun19) update([25, 67], ...PairSelect(c5ot, doras, uras, OrphanArray));
+                update([17, 67], ...PairSelect(c5ot, doras, uras));
+                if (hun19) update([17, id25, 67], ...PairSelect(c5ot, doras, uras, OrphanArray));
             }
             return;
         }
@@ -1796,9 +1994,7 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
         }
     }
     dorakernel();
-    ((gans.valfan += gv), gans.fan.push(...gf));
-    if (setting[48] === 2) (++JPScoreArray0[31], ++JPScoreArray0[28]);
-    return getJPAnsUnion(setting, gans, fus, valfus, realfus, gd, gu);
+    return bestAns ?? getJPAnsUnion(setting, gans, fus, valfus, realfus);
 }
 function getJPAnsUnion(setting, ans, fus, valfus, realfus, dora = 0, ura = 0) {
     return getJPAns(setting, ans.fan, ans.valfan, dora, ura, fus, valfus, realfus, ans.yakuman, ans.realyakuman);
@@ -1816,9 +2012,10 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
     return { val: pt, ...ans };
 }
 const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 52, 17, 7, 8, 9, 6, 5, 69, 4, 24, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
-const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 2, -2, 2, -1, 0, 0, -1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1, 0, 1, 1, 0, 2];
-const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 2, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 1, -2, 2, -1, 0, 0, -1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1, 0, 1, 1, 0, 2];
+const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
 const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+rebuildJPMaxYakuman();
 const GeneralArray = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
 function SichuanZeroAns() {
     return { val: 0, fan: Array(18).fill(0) };
@@ -1826,28 +2023,28 @@ function SichuanZeroAns() {
 function SichuanKernel(melds, sp, aids, infoans, ck, ek, setting) {
     const n = countLack(melds);
     const ans = SichuanZeroAns();
-    const update = (a, b, n = 1) => (a > 0 ? ((ans.val += a * n), (ans.fan[b] += n), (SCScoreArray[b] = a)) : undefined);
-    if (n === 2) update(2, 1);
+    const update = (b, n = 1) => (SCScoreArray[b] > 0 ? ((ans.val += SCScoreArray[b] * n), (ans.fan[b] += n)) : undefined);
+    if (n === 2) update(1);
     const marr = flattenMelds(melds);
     let g = false;
-    if (isMask(marr, GeneralArray)) {
-        if (!sp && setting[1]) (update(2, 2), (g = true));
-        if (sp && setting[2]) (update(2, 2), (g = true));
+    if (SCScoreArray[2] > 0 && isMask(marr, GeneralArray)) {
+        if (!sp && setting[1]) (update(2), (g = true));
+        if (sp && setting[2]) (update(2), (g = true));
     }
-    if (setting[4] && isContains19(melds) && (!sp || setting[5])) update(setting[4], 3);
-    if (sp) update(2, 4);
-    if (!sp && isAllTri(melds)) update(1, 5);
-    if (aids[0].length <= 2) update(1, 6, g && !setting[3] ? 0 : 1);
-    update(1, 7, countHog(melds) + ck + ek);
+    if (SCScoreArray[3] > 0 && isContains19(melds) && (!sp || setting[5])) update(3);
+    if (sp) update(4);
+    if (!sp && isAllTri(melds)) update(5);
+    if (aids[0].length <= 2) update(6, g && !setting[3] ? 0 : 1);
+    update(7, countHog(melds) + ck + ek);
     infoans.forEach((x) => {
-        if (x >= 8 && x <= 11) update(1, x);
+        if (x >= 8 && x <= 11) update(x);
     });
-    if (infoans.includes(12)) update(setting[6], 12);
-    if (infoans.includes(13)) update(setting[7], 13);
-    if (aids[1].length === ck && setting[8] && !(sp && !setting[14])) update(1, 14);
-    if (isMask(marr, NoOrphanArray) && setting[9] && !(g && !setting[10])) update(1, 15);
+    if (infoans.includes(12)) update(12);
+    if (infoans.includes(13)) update(13);
+    if (aids[1].length === ck && SCScoreArray[14] > 0 && !(sp && !setting[14])) update(14);
+    if (isMask(marr, NoOrphanArray) && SCScoreArray[15] > 0 && !(g && !setting[10])) update(15);
     return ans;
 }
-const SCScoreArray = [];
+const SCScoreArray = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 
 

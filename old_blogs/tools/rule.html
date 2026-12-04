@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title data-i18n="rule_page_title">规则管理</title>
+	<link rel="stylesheet" href="mahjong.css?v=202611121110" />
+	<link rel="stylesheet" href="rule.css?v=202611121110" />
+	<script>
+		try {
+			const savedTheme = localStorage.getItem("mahjong-theme");
+			if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+		} catch (e) {}
+	</script>
+	<link rel="icon" href="head.ico" type="image/x-icon" />
+	<link rel="shortcut icon" href="head.ico" type="image/x-icon" />
+</head>
+
+<body>
+	<aside class="desktop-nav-rail" aria-label="应用导航">
+		<a href="mahjong.html" class="rail-item link-to-calc" data-app="calc">
+			<span class="rail-icon">🧮</span>
+			<span class="rail-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html" class="rail-item link-to-sim" data-app="sim">
+			<span class="rail-icon">🎲</span>
+			<span class="rail-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="javascript:void(0)" class="rail-item active" data-app="rule">
+			<span class="rail-icon">⚖️</span>
+			<span class="rail-label" data-i18n="nav_rule">规则</span>
+		</a>
+		<div class="rail-divider"></div>
+		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
+			<span class="rail-icon">🏠</span>
+			<span class="rail-label" data-i18n="nav_main_site">主站</span>
+		</a>
+	</aside>
+
+	<div class="language-bar">
+		<div>
+			<div class="custom-select">
+				<button class="select-trigger" type="button">雀魂牌画</button>
+				<div class="select-options">
+					<div class="select-option" data-value="jp" data-i18n="skin_jp">雀魂牌画</div>
+					<div class="select-option" data-value="qq" data-i18n="skin_qq">腾讯牌画</div>
+					<div class="select-option" data-value="hk" data-i18n="skin_hk">开台喇牌画</div>
+					<div class="select-option" data-value="tw" data-i18n="skin_tw">神来也牌画</div>
+					<div class="select-option" data-value="op" data-i18n="skin_op">园研牌画</div>
+					<div class="select-option" data-value="gb" data-i18n="skin_gb">雀渣牌画</div>
+					<div class="select-option" data-value="qqold" data-i18n="skin_qqold">腾讯大众麻将</div>
+					<div class="select-option" data-value="nn" data-i18n="skin_nn">暖暖牌画</div>
+					<div class="select-option" data-value="saki-zenkoku" data-i18n="skin_saki_zenkoku">天才麻将少女全国篇</div>
+					<div class="select-option" data-value="saki-ver2.0" data-i18n="skin_saki_ver2">天才麻将少女Ver.2.0</div>
+					<div class="select-option" data-value="dm" data-i18n="skin_dm">最终幻想XIV牌画</div>
+				</div>
+			</div>
+		</div>
+		<div class="theme-group">
+			<button class="theme-dot" data-theme="pink" data-no-ref data-i18n-title="theme_pink" data-i18n-aria-label="theme_pink" title="粉色" aria-label="粉色"></button>
+			<button class="theme-dot" data-theme="green" data-no-ref data-i18n-title="theme_green" data-i18n-aria-label="theme_green" title="绿色" aria-label="绿色"></button>
+			<button class="theme-dot" data-theme="blue" data-no-ref data-i18n-title="theme_blue" data-i18n-aria-label="theme_blue" title="蓝色" aria-label="蓝色"></button>
+			<button class="theme-dot" data-theme="dark" data-no-ref data-i18n-title="theme_dark" data-i18n-aria-label="theme_dark" title="深色" aria-label="深色"></button>
+		</div>
+		<div class="lang-group">
+			<a href="javascript:void(0)" class="lang-btn active" data-lang="cn">简体中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="tw">正體中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="hk">粵語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="ja">日本語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="en">English</a>
+		</div>
+	</div>
+
+	<h1 data-i18n="rule_page_title">规则管理</h1>
+
+	<main class="output-box" id="rule-main-box">
+		<div class="tabs" id="rule-mode-tabs" role="tablist">
+			<button class="tab active" type="button" role="tab" id="tab-rule-gb" data-ruletabid="0" data-rule="gb" aria-controls="panel-gb" aria-selected="true" data-i18n="rule_tab_gb">国标麻将</button>
+			<button class="tab" type="button" role="tab" id="tab-rule-jp" data-ruletabid="1" data-rule="jp" aria-controls="panel-jp" aria-selected="false" data-i18n="rule_tab_jp">立直麻将</button>
+			<button class="tab" type="button" role="tab" id="tab-rule-sc" data-ruletabid="2" data-rule="sc" aria-controls="panel-sc" aria-selected="false" data-i18n="rule_tab_sc">四川麻将</button>
+		</div>
+
+		<div class="rule-action-bar">
+			<div class="output-option-group">
+				<button type="button" id="btn-rule-save" data-i18n="rule_action_save">保存配置</button>
+				<button type="button" id="btn-rule-export" data-i18n="rule_action_export">导出规则</button>
+				<button type="button" id="btn-rule-import" data-i18n="rule_action_import">导入规则</button>
+				<button type="button" id="btn-rule-reset" data-i18n="rule_action_reset">恢复默认</button>
+				<input type="file" id="rule-import-file" accept=".json,application/json" hidden />
+			</div>
+			<div class="rule-scope-wrap">
+				<span class="rule-scope-label"><span data-i18n="rule_scope_label">作用范围</span><span data-i18n="colon">：</span></span>
+				<div class="custom-select" id="rule-scope-select" data-select-role="scope" data-value="single">
+					<button class="select-trigger" type="button">单一规则</button>
+					<div class="select-options">
+						<div class="select-option selected" data-value="single" data-i18n="rule_scope_single">单一规则</div>
+						<div class="select-option" data-value="all" data-i18n="rule_scope_all">全部规则</div>
+					</div>
+				</div>
+			</div>
+			<div class="rule-action-status" id="rule-action-status" role="status" aria-live="polite" hidden></div>
+		</div>
+
+		<div class="tab-panel active" id="panel-gb" role="tabpanel" aria-labelledby="tab-rule-gb">
+			<div class="output-options">
+				<span data-i18n="rule_quick_start">快速设置</span>
+				<div class="output-option-group">
+					<button type="button" onclick="processGBSetting(0)" data-i18n="rule_name_gb_mil">MIL规则</button>
+					<button type="button" onclick="processGBSetting(1)" data-i18n="rule_name_gb_wmo">世麻规则</button>
+					<button type="button" onclick="processGBSetting(2)" data-i18n="rule_name_gb_jmsa">JMSA规则</button>
+					<button type="button" onclick="processGBSetting(3)" data-i18n="rule_name_gb_tziakcha">雀渣</button>
+					<button type="button" onclick="processGBSetting(4)" data-i18n="rule_name_gb_nikki">无限暖暖街坊麻将</button>
+				</div>
+				<span data-slot-label="gb" data-i18n="rule_custom_slots" hidden>自定义规则</span>
+				<div class="output-option-group rule-slot-group" data-slot-group="gb" hidden></div>
+				<div></div>
+				<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设定时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+			</div>
+			<div class="rule-unset-banner" id="rule-unset-banner-gb" hidden>
+				<span class="rule-unset-banner-text"></span>
+				<button type="button" class="rule-unset-dismiss" data-unset-dismiss="gb" data-no-ref data-i18n-aria-label="rule_unset_dismiss" aria-label="关闭提示">×</button>
+			</div>
+			<details open>
+				<summary data-i18n="rule_settings_summary">规则设置</summary>
+				<div class="output-options">
+					<span data-i18n="rule_gb_r0_label" data-i18n-title="rule_gb_r0_title">不求人复合</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="19" /><span data-i18n="rule_gb_opt_19">九莲宝灯/四暗刻</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="41" /><span data-i18n="rule_gb_opt_41">七对/连七对</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="42" /><span class="fan" data-i18n="GB_FANNAME_7"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="43" /><span data-i18n="rule_gb_opt_43">七星不靠/全不靠</span></label>
+					</div>
+					<span data-i18n="rule_gb_r1_label" data-i18n-title="rule_gb_r1_title">七对复合</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="5" checked /><span class="fan" data-i18n="GB_FANNAME_22"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="10" checked /><span class="fan" data-i18n="GB_FANNAME_49"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="1" checked /><span class="fan" data-i18n="GB_FANNAME_3"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="6" checked /><span data-i18n="rule_gb_opt_6">全大/全中/全小</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="7" checked /><span data-i18n="rule_gb_opt_7">大于五/小于五</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="9" checked /><span class="fan" data-i18n="GB_FANNAME_40"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="11" checked /><span class="fan" data-i18n="GB_FANNAME_51"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="3" checked /><span class="fan" data-i18n="GB_FANNAME_11"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="2" checked /><span class="fan" data-i18n="GB_FANNAME_8"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="4" checked /><span class="fan" data-i18n="GB_FANNAME_18"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="40" checked /><span class="fan" data-i18n="GB_FANNAME_55"></span></label>
+						<label data-i18n-title="rule_gb_opt_8_title"><input type="checkbox" name="score-gb-setting" value="8" checked /><span class="fan" data-i18n="GB_FANNAME_31"></span></label>
+						<label data-i18n-title="rule_gb_opt_12_title"><input type="checkbox" name="score-gb-setting" value="12" /><span class="fan" data-i18n="GB_FANNAME_21"></span></label>
+						<label data-i18n-title="rule_gb_opt_45_title"><input type="checkbox" name="score-gb-setting" value="45" checked /><span data-i18n="rule_gb_opt_45">必然的四归一</span></label>
+						<label id="gb-wallet-pairs" style="display: none;"><input type="checkbox" name="score-gb-setting" value="71" checked /><span class="fan" data-i18n="GB_FANNAME_90"></span></label>
+						<label id="gb-purple-pairs" style="display: none;"><input type="checkbox" name="score-gb-setting" value="74" checked /><span class="fan" data-i18n="GB_FANNAME_91"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_82">明暗杠</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-gb-setting-2" value="0" checked /><span class="fan" data-i18n="GB_FANNAME_82">明暗杠</span></label>
+						<label data-i18n-title="rule_gb_opt_24_2_title"><input type="radio" name="score-gb-setting-2" value="24,2" /><span data-i18n="rule_gb_opt_24_2">明杠+暗杠</span></label>
+						<label data-i18n-title="rule_gb_opt_24_3_title"><input type="radio" name="score-gb-setting-2" value="24,3" /><span data-i18n="rule_gb_opt_24_3">双明杠+暗杠</span></label>
+					</div>
+					<span data-i18n="rule_gb_r4_label">三杠四杠</span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_title_used_mil_jmsa"><input type="radio" name="score-gb-setting-6" value="0" checked /><span data-i18n="rule_gb_opt_30_0">加计暗刻不计暗杠</span></label>
+						<label data-i18n-title="rule_gb_title_used_faq_wmo"><input type="radio" name="score-gb-setting-6" value="30,1" /><span data-i18n="rule_gb_opt_30_1">加计暗刻和暗杠</span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_46"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="31,1" /><span data-i18n="rule_gb_opt_31_1">不计明杠</span></label>
+						<label data-i18n-title="rule_gb_title_used_ec"><input type="checkbox" name="score-gb-setting" value="31,2" /><span data-i18n="rule_gb_opt_31_2">不计明杠且暗杠减 1 番</span></label>
+						<label data-i18n-title="rule_gb_title_used_faq_mil_jmsa"><input type="checkbox" name="score-gb-setting" value="32" checked /><span data-i18n="rule_gb_opt_32">可复合妙手回春</span></label>
+					</div>
+					<span data-i18n="rule_gb_r6_label">不计幺九刻</span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_title_used_ec"><input type="checkbox" name="score-gb-setting" value="33" /><span data-i18n="rule_gb_opt_33">圈风刻/门风刻/箭刻减 1 番</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="34" /><span data-i18n="rule_gb_opt_34">三风刻加计幺九刻</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="35" /><span data-i18n="rule_gb_opt_35">小四喜加计幺九刻</span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_4"></span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_title_used_mil"><input type="radio" name="score-gb-setting-5" value="0" checked /><span data-i18n="rule_gb_opt_27_0">不计一个幺九刻</span></label>
+						<label><input type="radio" name="score-gb-setting-5" value="27" /><span data-i18n="rule_gb_opt_27_1">不计所有幺九刻</span></label>
+					</div>
+					<span data-i18n="rule_gb_r8_label" data-i18n-title="rule_gb_r8_title">缺一门复合</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="13" checked /><span class="fan" data-i18n="GB_FANNAME_2"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="14" checked /><span class="fan" data-i18n="GB_FANNAME_10"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="15" checked /><span class="fan" data-i18n="GB_FANNAME_38"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="16" checked /><span class="fan" data-i18n="GB_FANNAME_14"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="44" checked /><span class="fan" data-i18n="GB_FANNAME_16"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="17" checked /><span class="fan" data-i18n="GB_FANNAME_15"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="18" /><span class="fan" data-i18n="GB_FANNAME_40"></span></label>
+					</div>
+					<span data-i18n="rule_gb_r9_label" data-i18n-title="rule_gb_r9_title">混一色复合</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="20" checked /><span class="fan" data-i18n="GB_FANNAME_1"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="21" checked /><span class="fan" data-i18n="GB_FANNAME_9"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="22" /><span class="fan" data-i18n="GB_FANNAME_3"></span></label>
+						<label id="gb-wallet-flush" style="display: none;"><input type="checkbox" name="score-gb-setting" value="72" /><span class="fan" data-i18n="GB_FANNAME_90"></span></label>
+						<label id="gb-purple-flush" style="display: none;"><input type="checkbox" name="score-gb-setting" value="73" /><span class="fan" data-i18n="GB_FANNAME_91"></span></label>
+					</div>
+					<span data-i18n="rule_gb_r10_label">清幺九复合</span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_title_used_wmo_unused_faq_mil"><input type="checkbox" name="score-gb-setting" value="28" /><span class="fan" data-i18n="GB_FANNAME_65"></span></label>
+						<label data-i18n-title="rule_gb_opt_29_title"><input type="checkbox" name="score-gb-setting" value="29" checked /><span class="fan" data-i18n="GB_FANNAME_32"></span></label>
+					</div>
+					<span data-i18n="rule_gb_r11_label">组合龙和牌</span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_title_used_wmo"><input type="radio" name="score-gb-setting-3" value="25" /><span data-i18n="rule_gb_opt_25_0">和牌张可解释为组合龙部分时不计边张/坎张/单钓将</span></label>
+						<label data-i18n-title="rule_gb_title_used_mil"><input type="radio" name="score-gb-setting-3" value="0" checked /><span data-i18n="rule_gb_opt_25_1">和牌张可解释为顺子或雀头部分时可计边张/坎张/单钓将</span></label>
+					</div>
+					<span data-i18n="rule_gb_r12_label">多面听和牌</span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_gb_opt_26_0_title"><input type="radio" name="score-gb-setting-4" value="0" checked /><span data-i18n="rule_gb_opt_26_0">不计边张/坎张/单钓将</span></label>
+						<label><input type="radio" name="score-gb-setting-4" value="26" /><span data-i18n="rule_gb_opt_26_1">可计边张/坎张/单钓将</span></label>
+					</div>
+					<span data-i18n="rule_gb_r13_label">加杠全求人</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-gb-setting-7" value="0" checked /><span data-i18n="rule_gb_opt_36_0">开启</span></label>
+						<label><input type="radio" name="score-gb-setting-7" value="36" /><span data-i18n="rule_gb_opt_36_1">关闭</span></label>
+					</div>
+					<span data-i18n="rule_gb_r14_label">授受制</span>
+					<div class="output-option-group">
+						<label><span data-i18n="rule_gb_min_fan_pre"></span><input type="number" id="score-gb-setting-fan" value="8" min="0" /><span data-i18n="rule_gb_min_fan_suf">番起和</span></label>
+						<label><span data-i18n="rule_gb_blind_pre"></span><input type="number" id="score-gb-setting-blind" value="8" min="0" /><span data-i18n="rule_gb_blind_suf">番底分</span></label>
+						<span class="rule-check-input-pair" data-i18n-title="rule_gb_max_fan_title"><label><input type="checkbox" name="score-gb-setting" value="38" /><span data-i18n="rule_gb_max_fan_pre"></span></label><label><input type="number" id="score-gb-setting-maxfan" value="88" min="0" /><span data-i18n="rule_gb_max_fan_suf">番封顶</span></label></span>
+						<label><input type="checkbox" name="score-gb-setting" value="39" /><span data-i18n="rule_gb_opt_39">自摸分三</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="59" /><span data-i18n="rule_gb_opt_59">庄家幺二制</span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_86"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="47" /><span data-i18n="rule_gb_with_concealed">复合门前清</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="48" /><span data-i18n="rule_gb_with_fully_conc">复合不求人</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="49" /><span data-i18n="rule_gb_with_self_drawn">复合自摸</span></label>
+					</div>
+					<span data-i18n="rule_gb_r16_label">地牌和</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-gb-setting-15" value="62,1" /><span data-i18n="rule_gb_as_earth">算作地和</span></label>
+						<label><input type="radio" name="score-gb-setting-15" value="62,2" /><span data-i18n="rule_gb_as_man">算作人和</span></label>
+						<label data-i18n-title="rule_gb_opt_no_special_def_title"><input type="radio" name="score-gb-setting-15" value="0" checked /><span data-i18n="rule_gb_opt_no_special_def">无特别定义</span></label>
+						<label id="gb-earth-options" style="display: none;"><input type="checkbox" name="score-gb-setting" value="51" /><span data-i18n="rule_gb_with_concealed">复合门前清</span></label>
+					</div>
+					<span data-i18n="rule_gb_r17_label">一巡点和</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="53" /><span data-i18n="rule_gb_with_concealed">复合门前清</span></label>
+					</div>
+					<span data-i18n="rule_gb_r18_label">一巡自摸</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="56" /><span data-i18n="rule_gb_with_concealed">复合门前清</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="57" /><span data-i18n="rule_gb_with_fully_conc">复合不求人</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="58" /><span data-i18n="rule_gb_with_self_drawn">复合自摸</span></label>
+						<label><input type="radio" name="score-gb-setting-12" value="55" /><span data-i18n="rule_gb_as_earth">算作地和</span></label>
+						<label><input type="radio" name="score-gb-setting-12" value="0" checked /><span data-i18n="rule_gb_as_man">算作人和</span></label>
+					</div>
+					<span data-i18n="rule_gb_r22_label">和牌型限制</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="65" checked /><span data-i18n="normal"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="66" checked /><span data-i18n="pair7"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="67" checked /><span data-i18n="orphan13"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="68" checked /><span data-i18n="quanbukaoxing"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="69" checked /><span data-i18n="zuhelongxing"></span></label>
+					</div>
+				</div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_fan_table_title">番种表</summary>
+				<input type="search" class="fan-search-input" data-search-target="fan-table-gb" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+				<div class="fan-table" id="fan-table-gb"></div>
+			</details>
+		</div>
+
+		<div class="tab-panel" id="panel-jp" role="tabpanel" aria-labelledby="tab-rule-jp">
+			<div class="output-options">
+				<span data-i18n="rule_quick_start">快速设置</span>
+				<div class="output-option-group">
+					<button type="button" onclick="processJPSetting(0)" data-i18n="rule_name_jp_xjtu">XJTU规则</button>
+					<button type="button" onclick="processJPSetting(1)" data-i18n="rule_name_jp_xjtu7">XJTU七星杯</button>
+					<button type="button" onclick="processJPSetting(12)" data-i18n="rule_name_jp_shinhouchi">新报知规则</button>
+					<button type="button" onclick="processJPSetting(4)" data-i18n="rule_name_jp_saikouisen">最高位战</button>
+					<button type="button" onclick="processJPSetting(5)" data-i18n="rule_name_jp_saikouisen_classic">最高位战Classic规则</button>
+					<button type="button" onclick="processJPSetting(2)" data-i18n="rule_name_jp_jpml">联盟官方规则</button>
+					<button type="button" onclick="processJPSetting(3)" data-i18n="rule_name_jp_jpml_wrc">联盟WRC规则</button>
+					<button type="button" onclick="processJPSetting(13)" data-i18n="rule_name_jp_mu">μ规则</button>
+					<button type="button" onclick="processJPSetting(6)" data-i18n="rule_name_jp_clubnpm">协会规则</button>
+					<button type="button" onclick="processJPSetting(14)" data-i18n="rule_name_jp_rmu">RMU规则</button>
+					<button type="button" onclick="processJPSetting(15)" data-i18n="rule_name_jp_zendanshin">全段审规则</button>
+					<button type="button" onclick="processJPSetting(17)" data-i18n="rule_name_jp_kenko">健康麻将</button>
+					<button type="button" onclick="processJPSetting(18)" data-i18n="rule_name_jp_student">学雀连规则</button>
+					<button type="button" onclick="processJPSetting(7)" data-i18n="rule_name_jp_mleague">M.League</button>
+					<button type="button" onclick="processJPSetting(19)" data-i18n="rule_name_jp_saikyosen">麻将最强战</button>
+					<button type="button" onclick="processJPSetting(22)" data-i18n="rule_name_jp_mondo">MONDO TV</button>
+					<button type="button" onclick="processJPSetting(21)" data-i18n="rule_name_jp_jmf">日麻联立直</button>
+					<button type="button" onclick="processJPSetting(8)" data-i18n="rule_name_jp_ema">EMA规则</button>
+					<button type="button" onclick="processJPSetting(20)" data-i18n="rule_name_jp_wrc">WRC规则</button>
+					<button type="button" onclick="processJPSetting(9)" data-i18n="rule_name_jp_mjsoul">雀魂</button>
+					<button type="button" onclick="processJPSetting(10)" data-i18n="rule_name_jp_mjsoul_local">雀魂古役模式</button>
+					<button type="button" onclick="processJPSetting(11)" data-i18n="rule_name_jp_tenhou">天凤</button>
+					<button type="button" onclick="processJPSetting(16)" data-i18n="rule_name_jp_ff14">最终幻想XIV</button>
+				</div>
+				<span data-slot-label="jp" data-i18n="rule_custom_slots" hidden>自定义规则</span>
+				<div class="output-option-group rule-slot-group" data-slot-group="jp" hidden></div>
+				<div></div>
+				<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设定时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+			</div>
+			<div class="rule-unset-banner" id="rule-unset-banner-jp" hidden>
+				<span class="rule-unset-banner-text"></span>
+				<button type="button" class="rule-unset-dismiss" data-unset-dismiss="jp" data-no-ref data-i18n-aria-label="rule_unset_dismiss" aria-label="关闭提示">×</button>
+			</div>
+			<details open>
+				<summary data-i18n="rule_settings_summary">规则设置</summary>
+				<div class="output-options">
+					<span><span data-i18n="yakuman"></span><a href="#rule-comparison-title" data-no-ref data-i18n-title="rule_comparison_link_title" onclick="openRuleComparison()"><sup class="reference-sup" data-static-ref="1">[↓]</sup></a></span>
+					<div class="output-option-group">
+						<label id="debug-yakuman" style="display: none;"><input type="checkbox" name="score-jp-setting" value="46" checked /><span data-i18n="rule_jp_opt_yakuman_yaku">役满役</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="1" checked /><span data-i18n="times_2"></span><span data-i18n="yakuman"></span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="2" checked /><span data-i18n="rule_jp_opt_cumulative_yakuman">复合役满</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="3" checked /><span data-i18n="counted_yakuman"></span></label>
+					</div>
+					<span><span data-i18n="rule_cmp_double_wind">连风牌雀头</span><a href="#rule-comparison-title" data-no-ref data-i18n-title="rule_comparison_link_title" onclick="openRuleComparison()"><sup class="reference-sup" data-static-ref="1">[↓]</sup></a></span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-1" value="0" checked />4 <span data-i18n="JP_FU_unit"></span></label>
+						<label><input type="radio" name="score-jp-setting-1" value="5" />2 <span data-i18n="JP_FU_unit"></span></label>
+					</div>
+					<span><span data-i18n="kiri_mangan"></span><a href="#rule-comparison-title" data-no-ref data-i18n-title="rule_comparison_link_title" onclick="openRuleComparison()"><sup class="reference-sup" data-static-ref="1">[↓]</sup></a></span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-3" value="7" /><span data-i18n="rule_opt_on">开启</span></label>
+						<label><input type="radio" name="score-jp-setting-3" value="0" checked /><span data-i18n="rule_opt_off">关闭</span></label>
+					</div>
+					<span data-i18n="rule_jp_r3_label">食断</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-0" value="4" checked /><span data-i18n="rule_opt_on">开启</span></label>
+						<label><input type="radio" name="score-jp-setting-0" value="0" /><span data-i18n="rule_opt_off">关闭</span></label>
+					</div>
+					<span data-i18n="rule_jp_r4_label">门清自摸平和</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-2" value="6" checked /><span data-i18n="rule_jp_opt_pinfu_yaku">平和役</span></label>
+						<label><input type="radio" name="score-jp-setting-2" value="0" /><span data-i18n="rule_jp_opt_tsumo_fu">自摸符</span></label>
+					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_12">岭上开花</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-10" value="0" checked /><span data-i18n="rule_jp_opt_rinshan_with_fu">有自摸符</span></label>
+						<label><input type="radio" name="score-jp-setting-10" value="16" /><span data-i18n="rule_jp_opt_rinshan_no_fu">无自摸符</span></label>
+					</div>
+					<span data-i18n="rule_jp_r6_label">番缚</span>
+					<div class="output-option-group">
+						<label><input type="number" id="score-jp-setting-fan" value="1" min="0" /><span data-i18n="rule_jp_opt_fan_limit">番缚</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="11" /><span data-i18n="rule_jp_opt_yakuman_limit">役满缚</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="58" /><span data-i18n="rule_jp_opt_chiitoi_limit">七对子缚</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="12" /><span data-i18n="rule_jp_opt_incl_omote_dora">包含表宝牌</span></label>
+						<label data-i18n-title="rule_jp_opt_incl_ippatsu_title"><input type="checkbox" name="score-jp-setting" value="13" checked /><span data-i18n="rule_jp_opt_incl_ippatsu">包含一发</span></label>
+					</div>
+					<label><input type="checkbox" name="score-jp-setting" value="49" /><span data-i18n="rule_jp_r7_label">三人麻将</span></label>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-jp-setting" value="52" /><span data-i18n="rule_jp_opt_north_yaku">役牌-北</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="53" /><span class="fan" data-i18n="JP_YAKUNAME_100"></span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="0" checked /><span data-i18n="rule_jp_opt_tsumo_loss">自摸损</span></label>
+						<label data-i18n-title="rule_jp_opt_north_half_title"><input type="radio" name="score-jp-setting-22" value="50, 1" /><span data-i18n="rule_jp_opt_north_half">北家折半</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 3" /><span data-i18n="rule_jp_opt_north_dealer">北家庄付</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 2" /><span data-i18n="rule_jp_opt_half_pay">折半支付</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 6" /><span data-i18n="rule_jp_opt_21_pay">幺二比例支付</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 7" /><span data-i18n="rule_jp_opt_31_pay">幺三支付</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 4" /><span data-i18n="rule_jp_opt_tsumo_ron_loss">自摸荣和损</span></label>
+						<label><input type="radio" name="score-jp-setting-22" value="50, 8" /><span data-i18n="rule_jp_opt_mj3_pay">幺二比例(MJ3)</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="51" /><span data-i18n="rule_jp_opt_1000_fu">千点加符</span></label>
+					</div>
+					<span id="rule-jp-renhou-note" class="fan" data-i18n="JP_YAKUNAME_30" data-i18n-title="rule_jp_r8_title"></span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_jp_opt_renhou_indep_title"><input type="checkbox" name="score-jp-setting" value="39" /><span data-i18n="rule_jp_opt_renhou_indep">不与通常役复合</span></label>
+					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_49">无发绿一色</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-12" value="18,1" /><span data-i18n="rule_jp_opt_18_1">断幺九清一色</span></label>
+						<label><input type="radio" name="score-jp-setting-12" value="0" checked /><span data-i18n="rule_jp_opt_18_0">（无发）绿一色</span></label>
+					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_70"></span>
+					<div class="output-option-group">
+						<label data-i18n-title="rule_jp_opt_seat_wind_ban_title"><input type="checkbox" name="score-jp-setting" value="55" /><span data-i18n="rule_jp_opt_seat_wind_ban">自风刻禁止</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="56" /><span data-i18n="rule_jp_opt_prev_wind_ban">场风刻禁止</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="57" /><span data-i18n="rule_jp_opt_dealer_only">仅限庄家</span></label>
+					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_67"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-jp-setting" value="41" /><span data-i18n="rule_jp_opt_chiitoi_ban">七对子禁止</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="42" /><span data-i18n="rule_jp_opt_toitoi_only">仅限对对和</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="43" /><span data-i18n="rule_jp_opt_seat_pair_only">仅限自风牌雀头</span></label>
+					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_71">开立直</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-24" value="59,1" checked /><span data-i18n="rule_jp_opt_59_1">复合去底</span></label>
+						<label><input type="radio" name="score-jp-setting-24" value="59,2" /><span data-i18n="rule_jp_opt_59_2">复合带底</span></label>
+					</div>
+					<span data-i18n="rule_jp_r25_label">跳符</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-8" value="14" checked /><span data-i18n="rule_opt_on">开启</span></label>
+						<label><input type="radio" name="score-jp-setting-8" value="0" /><span data-i18n="rule_opt_off">关闭</span></label>
+					</div>
+					<span data-i18n="rule_jp_r26_label">基本点</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-19" value="45,1" /><span data-i18n="rule_jp_opt_round_ten">十位四舍六入</span></label>
+						<label><input type="radio" name="score-jp-setting-19" value="45,2" /><span data-i18n="rule_opt_ceil_100">百位上取整</span></label>
+						<label><input type="radio" name="score-jp-setting-19" value="0" checked /><span data-i18n="rule_opt_no_mod">不修改</span></label>
+					</div>
+					<span data-i18n="rule_jp_r27_label">支付点数</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-jp-setting-9" value="15" checked /><span data-i18n="rule_opt_ceil_100">百位上取整</span></label>
+						<label><input type="radio" name="score-jp-setting-9" value="0" /><span data-i18n="rule_opt_no_mod">不修改</span></label>
+					</div>
+					<span data-i18n="rule_jp_r28_label">副露平和型</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-jp-setting" value="25" /><span data-i18n="rule_jp_opt_allow_20_fu">允许 20 符</span></label>
+					</div>
+				</div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_yaku_table_title">役种表</summary>
+				<div class="fan-table-toolbar">
+					<input type="search" class="fan-search-input" data-search-target="fan-table-jp" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+					<div class="output-time" data-i18n="rule_jp_yaku_neg_note">注：负数表示役满倍数（如 -1 表示役满，-2 表示两倍役满）。</div>
+				</div>
+				<div class="fan-table" id="fan-table-jp"></div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_fu_table_title">符数表</summary>
+				<input type="search" class="fan-search-input" data-search-target="fan-table-jp-fu" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+				<div class="fan-table" id="fan-table-jp-fu"></div>
+			</details>
+		</div>
+
+		<div class="tab-panel" id="panel-sc" role="tabpanel" aria-labelledby="tab-rule-sc">
+			<div class="output-options">
+				<span data-i18n="rule_quick_start">快速设置</span>
+				<div class="output-option-group">
+					<button type="button" onclick="processSCSetting(0)" data-i18n="rule_name_sc_mil">国际麻将联盟</button>
+					<button type="button" onclick="processSCSetting(3)" data-i18n="rule_name_sc_jj">JJ麻将血战川麻</button>
+					<button type="button" onclick="processSCSetting(4)" data-i18n="rule_name_sc_qq">欢乐麻将血战到底</button>
+					<button type="button" onclick="processSCSetting(5)" data-i18n="rule_name_sc_weile">微乐麻将血战到底</button>
+					<button type="button" onclick="processSCSetting(1)" data-i18n="rule_name_sc_mjsoul">雀魂赤羽之战</button>
+					<button type="button" onclick="processSCSetting(2)" data-i18n="rule_name_sc_hime">雀姬川麻场</button>
+					<button type="button" onclick="processSCSetting(6)" data-i18n="rule_name_sc_nikki">无限暖暖巴适麻将</button>
+				</div>
+				<span data-slot-label="sc" data-i18n="rule_custom_slots" hidden>自定义规则</span>
+				<div class="output-option-group rule-slot-group" data-slot-group="sc" hidden></div>
+				<div></div>
+				<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设定时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+			</div>
+			<div class="rule-unset-banner" id="rule-unset-banner-sc" hidden>
+				<span class="rule-unset-banner-text"></span>
+				<button type="button" class="rule-unset-dismiss" data-unset-dismiss="sc" data-no-ref data-i18n-aria-label="rule_unset_dismiss" aria-label="关闭提示">×</button>
+			</div>
+			<details open>
+				<summary data-i18n="rule_settings_summary">规则设置</summary>
+				<div class="output-options">
+					<span class="fan" data-i18n="SC_FAN_NAME_16"></span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-sc-setting-1" value="11,2" checked /><span data-i18n="rule_sc_opt_tsumo_base">自摸加底</span></label>
+						<label><input type="radio" name="score-sc-setting-1" value="11,1" /><span data-i18n="rule_sc_opt_tsumo_double">自摸加倍</span></label>
+						<label><input type="radio" name="score-sc-setting-1" value="0" /><span data-i18n="rule_sc_opt_tsumo_none">自摸不加</span></label>
+					</div>
+					<span data-i18n="SC_max_fan"></span>
+					<div class="output-option-group">
+						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="12" checked /><span data-i18n="rule_sc_max_fan_pre"></span></label><label><input type="number" id="score-sc-setting-maxfan" value="3" min="0" /><span data-i18n="rule_sc_max_fan_suf">番封顶</span></label></span>
+						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="16" /><span data-i18n="rule_sc_linear_pre">封顶后每番</span></label><label><input type="number" id="score-sc-setting-fan-linear" value="4" min="0" /><span data-i18n="rule_sc_linear_suf">分</span></label></span>
+					</div>
+					<span class="fan" data-i18n="SC_FAN_NAME_2"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-sc-setting" value="1" /><span data-i18n="rule_sc_opt_1">将对</span></label>
+						<label><input type="checkbox" name="score-sc-setting" value="2" /><span data-i18n="rule_sc_opt_2">将七对</span></label>
+						<label><input type="checkbox" name="score-sc-setting" value="3" /><span data-i18n="rule_sc_opt_3">将金钩钓</span></label>
+					</div>
+					<span class="fan" data-i18n="SC_FAN_NAME_3"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-sc-setting" value="5" /><span data-i18n="rule_sc_opt_5">幺九七对</span></label>
+					</div>
+					<span class="fan" data-i18n="SC_FAN_NAME_14"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-sc-setting" value="14" /><span data-i18n="rule_sc_opt_14">复合七对</span></label>
+					</div>
+					<span class="fan" data-i18n="SC_FAN_NAME_15"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-sc-setting" value="10" /><span data-i18n="rule_sc_opt_10">复合将将和</span></label>
+					</div>
+					<span data-i18n="rule_sc_r8_label">死听</span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-sc-setting-7" value="13" /><span data-i18n="rule_sc_opt_13_1">死听算听牌</span></label>
+						<label><input type="radio" name="score-sc-setting-7" value="0" checked /><span data-i18n="rule_sc_opt_13_0">死听不算听</span></label>
+					</div>
+				</div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_sc_fan_table_title">番种表</summary>
+				<input type="search" class="fan-search-input" data-search-target="fan-table-sc" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+				<div class="fan-table" id="fan-table-sc"></div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_sc_combo_table_title">组合番种表</summary>
+				<input type="search" class="fan-search-input" data-search-target="fan-table-sc-combo" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+				<div class="fan-table" id="fan-table-sc-combo"></div>
+			</details>
+		</div>
+	</main>
+
+	<div class="reference-box">
+		<details>
+			<summary data-i18n="rule_notes_summary">注释</summary>
+			<div id="title-box"></div>
+			<div class="rule-comparison-title" id="rule-comparison-title" data-i18n="rule_cmp_title">立直麻将规则设置</div>
+			<div class="rule-comparison-wrapper">
+				<table class="rule-comparison-table" id="rule-comparison-table">
+					<thead>
+						<tr>
+							<th class="sticky-col"></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_xjtu">XJTU规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_xjtu7">XJTU七星杯</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_shinhouchi">新报知规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_saikouisen">最高位战</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_saikouisen_classic_short">最高位战Classic</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_jpml">联盟官方规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_jpml_wrc">联盟WRC规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_mu">μ规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_clubnpm">协会规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_rmu">RMU规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_zendanshin">全段审规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_kenko">健康麻将</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_student">学雀连规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_mleague">M.League</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_saikyosen">麻将最强战</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_mondo">MONDO TV</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_jmf">日麻联立直</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_ema">EMA规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_wrc">WRC规则</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_mjsoul">雀魂</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_tenhou">天凤</div></th>
+							<th class="th-angle"><div class="th-angle-inner" data-i18n="rule_name_jp_ff14">最终幻想XIV</div></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="sticky-col"><span data-i18n="times_2"></span><span data-i18n="yakuman"></span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+						</tr>
+						<tr>
+							<td class="sticky-col" data-i18n="rule_jp_opt_cumulative_yakuman">复合役满</td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+						</tr>
+						<tr>
+							<td class="sticky-col" data-i18n="counted_yakuman">累计役满</td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+						</tr>
+						<tr>
+							<td class="sticky-col" data-i18n="rule_cmp_double_wind">连风牌雀头</td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+							<td><span class="badge-fu-2" data-i18n="rule_cmp_fu2">2 符</span></td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+							<td><span class="badge-fu-4" data-i18n="rule_cmp_fu4">4 符</span></td>
+						</tr>
+						<tr>
+							<td class="sticky-col" data-i18n="kiri_mangan">切上满贯</td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-yes" data-i18n="rule_opt_on">开启</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+							<td><span class="badge-no" data-i18n="rule_opt_off">关闭</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</details>
+	</div>
+
+	<div class="reference-box">
+		<details open>
+			<summary data-i18n="rule_ref_summary">相关规则</summary>
+			<div class="reference-table-wrapper"></div>
+		</details>
+	</div>
+
+	<footer class="site-footer">
+		<div class="footer-line" data-i18n="main_footer_line1">v4.9.0 Ex · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
+	</footer>
+
+	<nav class="mobile-bottom-nav" aria-label="移动端应用导航">
+		<a href="mahjong.html" class="mobile-nav-item link-to-calc" data-app="calc">
+			<span class="mobile-nav-icon">🧮</span>
+			<span class="mobile-nav-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html" class="mobile-nav-item link-to-sim" data-app="sim">
+			<span class="mobile-nav-icon">🎲</span>
+			<span class="mobile-nav-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="javascript:void(0)" class="mobile-nav-item active" data-app="rule">
+			<span class="mobile-nav-icon">⚖️</span>
+			<span class="mobile-nav-label" data-i18n="nav_rule">规则</span>
+		</a>
+	</nav>
+
+	<script src="mahjong.js?v=202611121110"></script>
+	<script src="mahjong-generator.js?v=202611121110"></script>
+	<script src="mahjong-document.js?v=202611121110"></script>
+	<script src="mahjong-worker-lang.js?v=202611121110"></script>
+	<script src="rule-lang.js?v=202611121110"></script>
+	<script src="rule-desc-lang.js?v=202611121110"></script>
+	<script src="rule-reading-lang.js?v=202611121110"></script>
+	<script src="rule-example-generator.js?v=202611121110"></script>
+	<script src="rule.js?v=202611121110"></script>
+</body>
+
+</html>

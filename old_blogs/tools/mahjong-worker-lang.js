@@ -164,7 +164,7 @@ const loc_all = {
     loser: { cn: "点炮方", hk: "出銃者", tw: "放槍者", ja: "放銃者", en: "Discarder" },
     observer: { cn: "陪付方", hk: "陪輸者", tw: "陪付者", ja: "傍観者", en: "Observer" }, 
     note_dealer: { cn: "<sub>庄</sub>", hk: "<sub>莊</sub>", tw: "<sub>莊</sub>", ja: "<sub>親</sub>", en: "<sub>Dealer</sub>" },
-    note_non_dealer: { cn: "<sub>闲</sub>", hk: "<sub>閒</sub>", tw: "<sub>閒</sub>", ja: "<sub>子</sub>", en: "<sub>Non-D.</sub>" },
+    note_non_dealer: { cn: "<sub>闲</sub>", hk: "<sub>閒</sub>", tw: "<sub>平</sub>", ja: "<sub>子</sub>", en: "<sub>Non-D.</sub>" },
     GB_max_fan: { cn: "封顶", hk: "例牌", tw: "封頂", ja: "満貫", en: "Maximum" },
     comma: { cn: "，", hk: "，", tw: "，", ja: "，", en: ", " },
     JP_YAKUNAME_0: { cn: "流局满贯", hk: "流局滿貫", tw: "流局滿貫", ja: "流し満貫", en: "Nagashi Mangan" },
@@ -256,8 +256,8 @@ const loc_all = {
     JP_FUNAME_9: { cn: "门前清荣和", hk: "門前清榮和", tw: "門前清榮胡", ja: "門前清栄和", en: "Concealed on Discard" },
     JP_FUNAME_10: { cn: "七对子", hk: "七對子", tw: "七對子", ja: "七対子", en: "Seven Pairs" },
     JP_FUNAME_11: { cn: "自摸", hk: "自摸", tw: "自摸", ja: "ツモ", en: "Self-draw" },
-    JP_FUNAME_12: { cn: "雀头-场风牌", hk: "雀頭-場風牌", tw: "雀頭-場風牌", ja: "雀頭-場風牌", en: "Pair of Seat Wind" },
-    JP_FUNAME_13: { cn: "雀头-自风牌", hk: "雀頭-自風牌", tw: "雀頭-自風牌", ja: "雀頭-自風牌", en: "Pair of Prevailing Wind" },
+    JP_FUNAME_12: { cn: "雀头-场风牌", hk: "雀頭-場風牌", tw: "雀頭-場風牌", ja: "雀頭-場風牌", en: "Pair of Prevailing Wind" },
+    JP_FUNAME_13: { cn: "雀头-自风牌", hk: "雀頭-自風牌", tw: "雀頭-自風牌", ja: "雀頭-自風牌", en: "Pair of Seat Wind" },
     JP_FUNAME_14: { cn: "雀头-白", hk: "雀頭-白", tw: "雀頭-白", ja: "雀頭-白", en: "Pair of White Dragon" },
     JP_FUNAME_15: { cn: "雀头-发", hk: "雀頭-發", tw: "雀頭-發", ja: "雀頭-發", en: "Pair of Green Dragon" },
     JP_FUNAME_16: { cn: "雀头-中", hk: "雀頭-中", tw: "雀頭-中", ja: "雀頭-中", en: "Pair of Red Dragon" },
@@ -287,8 +287,6 @@ const loc_all = {
     JP_FU_unit: { cn: "符", hk: "符", tw: "分", ja: "符", en: "Minipoints" },
     kiri_mangan: { cn: "切上满贯", hk: "切上滿貫", tw: "切上滿貫", ja: "切り上げ満貫", en: "Rounded-Up Mangan" },
     wrong_win: { cn: "错和", hk: "錯和", tw: "錯胡", ja: "錯和", en: "False Win" },
-    _fanname_format_left: { cn: "", hk: "", tw: "", ja: "", en: "<span class='fan'>" },
-    _fanname_format_right: { cn: "", hk: "", tw: "", ja: "", en: "</span>" },
     auto_division: { cn: " ", hk: " ", tw: " ", ja: " ", en: "<span class='cmp-word-long'> </span><span class='cmp-word-short'><br></span>" },
     SC_FAN_NAME_1: { cn: "清一色", hk: "清一色", tw: "清一色", ja: "清一色", en: "Full Flush" }, 
     SC_FAN_NAME_2: { cn: "将将和", hk: "將將糊", tw: "將將和", ja: "将々和", en: "All Generals" }, 
@@ -344,7 +342,7 @@ const loc_all = {
     ui_maximum: { cn: "最大值", hk: "最大值", tw: "最大值", ja: "最大値", en: "Maximum" },
     ui_minimum: { cn: "最小值", hk: "最小值", tw: "最小值", ja: "最小値", en: "Minimum" },
     ui_win_status: { cn: "和牌状态", hk: "食糊狀態", tw: "和牌狀態", ja: "和了状態", en: "Winning Status" },
-    ui_first_turn: { cn: "第一巡目", hk: "第一巡目", tw: "第一巡目", ja: "第一巡目", en: "First Turn" },
+    ui_first_turn: { cn: "第一巡目", hk: "第一巡目", tw: "第一輪", ja: "第一巡目", en: "First Turn" },
     ui_last_tile: { cn: "最后一张", hk: "最後一張", tw: "最後一張", ja: "最後の牌", en: "Last Tile" },
     ui_earth_win: { cn: "地牌和", hk: "地牌和", tw: "地牌和", ja: "地牌和", en: "Claim of Earth Tile" },
 
@@ -367,11 +365,9 @@ const loc_all = {
     theme_dark: { cn: "深色", tw: "深色", hk: "深色", ja: "ダーク", en: "Dark" },
 
     nav_calculator: { cn: "牌理", tw: "牌理", hk: "牌理", ja: "牌理", en: "Calc" },
-    nav_sim: { cn: "{GB_FANNAME_86}", tw: "{GB_FANNAME_86}", hk: "{GB_FANNAME_86}", ja: "{GB_FANNAME_86}", en: "Tenhou" },
-    nav_calc_title: { cn: "麻将多功能计算器", tw: "麻將多功能計算機", hk: "麻雀多功能計算機", ja: "麻雀牌理・点数計算ツール", en: "Mahjong Calculator" },
-    nav_sim_title: { cn: "全规则{GB_FANNAME_86}模拟器", tw: "全規則{GB_FANNAME_86}模擬器", hk: "全規則{GB_FANNAME_86}模擬器", ja: "{GB_FANNAME_86}シミュレーター", en: "{GB_FANNAME_86} Simulator" },
+    nav_sim: { cn: "{GB_FANNAME_86}", tw: "{GB_FANNAME_86}", hk: "{GB_FANNAME_86}", ja: "{GB_FANNAME_86}", en: "Heaven" },
+    nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
-    nav_main_site_title: { cn: "访问 sanbaiman.com 主站", tw: "造訪 sanbaiman.com 主站", hk: "前往 sanbaiman.com 主站", ja: "sanbaiman.com メインサイトへ", en: "Visit sanbaiman.com" },
 
     main_footer_line1: {
         cn: "v4.9.0 Ex · © 2026 Sheauhaw Jang · 麻将多功能计算器",
@@ -388,7 +384,14 @@ const loc_all = {
         en: "Contact: <a href=\"https://x.com/akiko36000\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: inherit;\">Sanbaiman Automahime</a>"
     },
 
-    // --- Flower Tiles ---
+    // --- Suit, Wind & Flower Tiles ---
+    suit_m: { cn: "万子", tw: "萬子", hk: "萬子", ja: "萬子", en: "Characters" },
+    suit_p: { cn: "饼子", tw: "筒子", hk: "筒子", ja: "筒子", en: "Circles" },
+    suit_s: { cn: "条子", tw: "索子", hk: "索子", ja: "索子", en: "Bamboo" },
+    card_wind_27: { cn: "东", tw: "東", hk: "東", ja: "東", en: "East" },
+    card_wind_28: { cn: "南", tw: "南", hk: "南", ja: "南", en: "South" },
+    card_wind_29: { cn: "西", tw: "西", hk: "西", ja: "西", en: "West" },
+    card_wind_30: { cn: "北", tw: "北", hk: "北", ja: "北", en: "North" },
     flowers: { cn: "花牌", tw: "花牌", hk: "花牌", ja: "花牌", en: "Flowers" },
     card_flower_34: { cn: "春", tw: "春", hk: "春", ja: "春", en: "Spring" },
     card_flower_35: { cn: "夏", tw: "夏", hk: "夏", ja: "夏", en: "Summer" },
@@ -400,7 +403,7 @@ const loc_all = {
     card_flower_41: { cn: "竹", tw: "竹", hk: "竹", ja: "竹", en: "Bamboo" },
 
     // --- Mahjong Standard Rule Modes ---
-    mode_jp_name: { cn: "立直麻将标准型", tw: "立直麻將標準型", hk: "立直麻雀標準型", ja: "立直麻雀標準形", en: "JP Riichi Std-T" },
+    mode_jp_name: { cn: "立直麻将标准型", tw: "立直麻將標準型", hk: "立直麻雀標準型", ja: "立直麻雀標準形", en: "JP Riichi (RCR) Std-T" },
     mode_gb_name: { cn: "国标麻将标准型", tw: "國標麻將標準型", hk: "國標麻雀標準型", ja: "中国国標麻雀標準形", en: "CN Off. (MCR) Std-T" },
     mode_sc_name: { cn: "四川麻将", tw: "四川麻將", hk: "四川麻雀", ja: "四川麻雀(赤血の戦)", en: "Sichuan Mahjong" },
     mode_tw_name: { cn: "港式台湾麻将", tw: "港式台灣麻將", hk: "港式台灣牌", ja: "香港式台湾麻雀", en: "HK Style TW Maj." },
@@ -422,7 +425,7 @@ const loc_all = {
     tiles_info_type: { cn: "型", tw: "型", hk: "型", ja: "形", en: "Type" },
     tiles_info_req: {
         cn: "{win}需要 {meld} 个面子和 {pair} 个雀头",
-        tw: "和牌需要 {meld} 個面子和 {pair} 個雀頭",
+        tw: "{win}需要 {meld} 個面子和 {pair} 個雀頭",
         hk: "{win}需要 {meld} 個面子同埋 {pair} 對眼",
         ja: "{win}には {meld} 個の面子と {pair} 個の雀頭が必要です",
         en: "Winning needs {meld} melds and {pair} pairs"

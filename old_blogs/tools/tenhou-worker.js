@@ -35,13 +35,12 @@ function nextRng() {
     return r >>> 0;
 }
 
-const guseSC = guseall.map((_, i) => (i >= 27 ? Infinity : 0));
 const MODE_CONFIG = {
     jp4: { handSize: 14, guse: guseall, hasFlowers: false },
     jp3: { handSize: 14, guse: guse3p,  hasFlowers: false },
     shura: { handSize: 13, guse: guseall, hasFlowers: false },
     gb:  { handSize: 14, guse: guseall, hasFlowers: true },
-    sc:  { handSize: 14, guse: guseSC,  hasFlowers: false },
+    sc:  { handSize: 14, guse: guseSuitsOnly,  hasFlowers: false },
     tw:  { handSize: 17, guse: guseall, hasFlowers: true }
 };
 

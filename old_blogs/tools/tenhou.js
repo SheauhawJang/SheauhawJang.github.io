@@ -17,13 +17,12 @@
         // Mode configuration & metadata
     // dealerFreq: Average dealer hands per unit (GB: strict 4 deals/match no-repeat; SC: 0.25 deal/hand deal-by-deal)
     // matchMinutes: Average duration (minutes) based on online platform data (Quezha/Majsoul/Tenhou/Tencent/JJ)
-    const guseSC = guseall.map((_, i) => (i >= 27 ? Infinity : 0));
     const MODE_META = {
         jp4: { nameKey: "mode_jp4_name", handSize: 14, poolKey: "sim_pool_jp4", calcTab: 2, dealerFreq: 2.7, matchMinutes: 40, unitKey: "sim_unit_banzhuang", guse: guseall, hasFlowers: false, isYaku: true,  tianhuKey: "JP_YAKUNAME_32", winBadgeKey: "sim_hint_win_badge" },
         jp3: { nameKey: "mode_jp3_name", handSize: 14, poolKey: "sim_pool_jp3", calcTab: 2, dealerFreq: 3.5, matchMinutes: 25, unitKey: "sim_unit_banzhuang", guse: guse3p,  hasFlowers: false, isYaku: true,  tianhuKey: "JP_YAKUNAME_32", winBadgeKey: "sim_hint_win_badge" },
         shura: { nameKey: "mode_shura_name", handSize: 14, drawSize: 13, poolKey: "sim_pool_shura", handKey: "sim_hand_shura", calcTab: 2, dealerFreq: 2.7, matchMinutes: 15, unitKey: "sim_unit_banzhuang", guse: guseall, hasFlowers: false, hasWildcard: true, isYaku: true, tianhuKey: "JP_YAKUNAME_32", winBadgeKey: "sim_hint_win_badge" },
         gb:  { nameKey: "mode_gb_name", handSize: 14, poolKey: "sim_pool_gb", calcTab: 1, dealerFreq: 4.0, matchMinutes: 70, unitKey: "sim_unit_pan",       guse: guseall, hasFlowers: true,  isYaku: false, tianhuKey: "GB_FANNAME_86", winBadgeKey: "sim_hint_win_badge_gb" },
-        sc:  { nameKey: "mode_sc_name", handSize: 14, poolKey: "sim_pool_sc", calcTab: 4, dealerFreq: 0.25, matchMinutes: 4, unitKey: "sim_unit_ju",        guse: guseSC,  hasFlowers: false, isYaku: true,  tianhuKey: "SC_FAN_NAME_12", winBadgeKey: "sim_hint_win_badge" },
+        sc:  { nameKey: "mode_sc_name", handSize: 14, poolKey: "sim_pool_sc", calcTab: 4, dealerFreq: 0.25, matchMinutes: 4, unitKey: "sim_unit_ju",        guse: guseSuitsOnly,  hasFlowers: false, isYaku: true,  tianhuKey: "SC_FAN_NAME_12", winBadgeKey: "sim_hint_win_badge" },
         tw:  { nameKey: "mode_tw_name", handSize: 17, poolKey: "sim_pool_tw", calcTab: 3, dealerFreq: 4.5, matchMinutes: 90, unitKey: "sim_unit_zhuang",    guse: guseall, hasFlowers: true,  isYaku: true,  tianhuKey: "GB_FANNAME_86", winBadgeKey: "sim_hint_win_badge" }
     };
 
@@ -301,7 +300,7 @@
         if (count === 1) {
             return {
                 title: loc.eval_r1_title,
-                desc: `${loc.eval_first_desc} ${mean.toLocaleString()}`
+                desc: `${loc.eval_first_desc} 1 / ${mean.toLocaleString()}`
             };
         }
         let rank = 9;
@@ -740,10 +739,7 @@
         }
 
         if (worker) {
-            try {
-                worker.postMessage({ type: "stop" });
-                worker.terminate();
-            } catch (e) {}
+            worker.terminate();
             worker = null;
         }
 

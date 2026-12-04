@@ -3,12 +3,6 @@
 // across multiple rule variants (Standard, 7 Pairs, 13 Orphans, Knitted Dragon, etc.)
 
 (function (global) {
-    function rand(l, r) {
-        if (typeof random === "function") return random(l, r);
-        if (r === undefined) { r = l; l = 0; }
-        return l + Math.floor(Math.random() * (r - l));
-    }
-
     const C4 = [1, 4, 6, 4, 1];
     const W1 = [4, 1.5, 2 / 3, 0.25]; // C(4, c+1) / C(4, c)
     const W3 = [4, 0.25];             // C(4, c+3) / C(4, c)
@@ -38,8 +32,7 @@
         for (let i = 0; i < sizeUT; ++i) if (tiles[i] > 4) ((jokercount += tiles[i] - 4), (tiles[i] = 4));
         let hand = tiles.flatMap((count, i) => Array(count).fill(i));
         if (jokercount > 0) {
-            const jc = typeof JokerC !== "undefined" ? JokerC : 42;
-            hand.unshift(...Array(jokercount).fill(jc));
+            hand.unshift(...Array(jokercount).fill(JokerC));
         }
         return hand;
     }
@@ -54,26 +47,26 @@
             shuffle(plot);
             for (let i = 0; i < 7; ++i) hand.push(plot[i], plot[i]);
         } else {
-            for (let i = 0; i < 7; ++i) hand.push(...Array(2).fill(arr[rand(arr.length)]));
+            for (let i = 0; i < 7; ++i) hand.push(...Array(2).fill(arr[random(arr.length)]));
         }
         return hand;
     }
 
     function generateWinningOrphan() {
         let hand = Orphan13Array.slice();
-        hand.push(hand[rand(13)]);
+        hand.push(hand[random(13)]);
         return hand;
     }
 
     function generateWinningBukao() {
-        let hand = [...KnitDragonSave[rand(6)], ...ArraySeq(27, sizeUT)];
+        let hand = [...KnitDragonSave[random(6)], ...ArraySeq(27, sizeUT)];
         shuffle(hand);
         return [...hand.slice(0, 13).sort((a, b) => a - b), hand[13]];
     }
 
     function generateWinningKDragon(n = 14) {
         let tiles = generateWinningTiles(n - 9);
-        KnitDragonSave[rand(6)].forEach((x) => ++tiles[x]);
+        KnitDragonSave[random(6)].forEach((x) => ++tiles[x]);
         let hand = [];
         tiles.forEach((x, i) => hand.push(...Array(x).fill(i)));
         return hand;
@@ -81,14 +74,14 @@
 
     function generateWinningNiconico() {
         let hand = [];
-        for (let i = 0; i < 7; ++i) hand.push(...Array(2).fill(rand(sizeUT)));
-        hand.push(...Array(3).fill(rand(sizeUT)));
+        for (let i = 0; i < 7; ++i) hand.push(...Array(2).fill(random(sizeUT)));
+        hand.push(...Array(3).fill(random(sizeUT)));
         return hand;
     }
 
     function generateWinningOrphanMeld() {
         let hand = Orphan13Array.slice();
-        hand.push(hand[rand(13)], ...getMeld());
+        hand.push(hand[random(13)], ...getMeld());
         return hand;
     }
 
@@ -96,13 +89,13 @@
         let buda = [];
         for (let a = 0; a < 3; ++a) for (let b = a + 3; b < 6; ++b) for (let c = b + 3; c < 9; ++c) buda.push([a, b, c]);
         let hand = ArraySeq(27, sizeUT);
-        for (let i = 0; i < 3; ++i) hand.push(...buda[rand(buda.length)].map((x) => x + ColorFirstArray[i]));
-        hand.push(hand[rand(hand.length)]);
+        for (let i = 0; i < 3; ++i) hand.push(...buda[random(buda.length)].map((x) => x + ColorFirstArray[i]));
+        hand.push(hand[random(hand.length)]);
         return hand;
     }
 
     function generateWinningSC(i) {
-        if (i === undefined) i = rand(3);
+        if (i === undefined) i = random(3);
         if (Math.random() < 0.1) return generateWinningPairs(2, guseque[i]);
         const seqs = default_seqs.filter((_, idx) => idx < i * 7 || idx >= (i + 1) * 7);
         const tris = ArraySeq(0, 27).filter((_, idx) => idx < i * 9 || idx >= (i + 1) * 9);
@@ -286,7 +279,7 @@
             const melds = ArrayMap(M, () => getMeld(seqs, tris, guseall));
             melds.sort((a, b) => a[0] - b[0]);
             if (!P) return melds;
-            const pair = pairs[rand(pairs.length)];
+            const pair = pairs[random(pairs.length)];
             return [...melds, [pair, pair]];
         };
         let totalCap = 0;
@@ -427,30 +420,20 @@
     }
 
     const root = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : (typeof self !== "undefined" ? self : this));
-    root.getMeld = getMeld;
-    root.generateWinningTiles = generateWinningTiles;
-    root.generateWinningHand = generateWinningHand;
-    root.generateWinningGroups = generateWinningGroups;
-    root.generateWinningPairs = generateWinningPairs;
-    root.generateWinningOrphan = generateWinningOrphan;
-    root.generateWinningBukao = generateWinningBukao;
-    root.generateWinningKDragon = generateWinningKDragon;
-    root.generateWinningNiconico = generateWinningNiconico;
-    root.generateWinningOrphanMeld = generateWinningOrphanMeld;
-    root.generateWinningBuda = generateWinningBuda;
-    root.generateWinningSC = generateWinningSC;
-    if (typeof window !== "undefined" && root !== window) {
-        window.getMeld = getMeld;
-        window.generateWinningTiles = generateWinningTiles;
-        window.generateWinningHand = generateWinningHand;
-        window.generateWinningGroups = generateWinningGroups;
-        window.generateWinningPairs = generateWinningPairs;
-        window.generateWinningOrphan = generateWinningOrphan;
-        window.generateWinningBukao = generateWinningBukao;
-        window.generateWinningKDragon = generateWinningKDragon;
-        window.generateWinningNiconico = generateWinningNiconico;
-        window.generateWinningOrphanMeld = generateWinningOrphanMeld;
-        window.generateWinningBuda = generateWinningBuda;
-        window.generateWinningSC = generateWinningSC;
-    }
+    const exports = {
+        getMeld,
+        generateWinningTiles,
+        generateWinningHand,
+        generateWinningGroups,
+        generateWinningPairs,
+        generateWinningOrphan,
+        generateWinningBukao,
+        generateWinningKDragon,
+        generateWinningNiconico,
+        generateWinningOrphanMeld,
+        generateWinningBuda,
+        generateWinningSC
+    };
+    Object.assign(root, exports);
+    if (typeof window !== "undefined" && root !== window) Object.assign(window, exports);
 })(typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : (typeof self !== "undefined" ? self : this)));

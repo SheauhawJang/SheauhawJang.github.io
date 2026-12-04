@@ -88,7 +88,7 @@
 
     function makeOpenMeld(tiles, pos) {
         const d = tiles.slice();
-        const rloc = pos === 3 ? d.length - 1 : pos - 1;
+        const rloc = getRotatedLocation(pos, d.length);
         d[rloc] = { id: d[rloc], rot: true };
         return { display: d, open: Object.assign(tiles.slice(), { type: pos }) };
     }
@@ -144,39 +144,40 @@
             return `${joinHand(pickWinningTile([...ex.pungs.flatMap((t) => [t, t, t]), pair, pair], false, ex.win))}=0`;
         }
         cnt[pair] = 2;
-        const r = Math.random();
-        let m4Closed = null, m4Open = null;
-        if (r < 0.65) {
-            const seqs = default_seqs.filter((s) => cnt[s] < 4 && cnt[s + 1] < 4 && cnt[s + 2] < 4);
-            const s = seqs[random(seqs.length)];
-            if (r < 0.45) m4Closed = [s, s + 1, s + 2];
-            else m4Open = makeOpenMeld([s, s + 1, s + 2], 1);
-        } else {
-            const t4 = availTris.filter((t) => t !== pair)[random(availTris.length - 1)];
-            m4Open = makeOpenMeld(Array(r < 0.95 ? 3 : 4).fill(t4), random(3) + 1);
-        }
+        const { closedMelds, opens } = pickAnkoSupportMelds(cnt, 1);
+        const m4Closed = closedMelds[0];
         const closedTiles = [...ex.pungs.flatMap((t) => [t, t, t]), ...(m4Closed || []), pair, pair];
         const win = ex.mode === 1 ? ex.win : (m4Closed && Math.random() < 0.7 ? m4Closed[random(3)] : pair);
-        return `${joinHand(pickWinningTile(closedTiles, false, win))}${joinSubtiles(m4Open ? [m4Open.open] : [])}${ex.mode === 1 ? "=3" : ""}`;
+        return `${joinHand(pickWinningTile(closedTiles, false, win))}${joinSubtiles(opens)}${ex.mode === 1 ? "=3" : ""}`;
+    }
+
+    function pickSupportMeld(cnt, { seqProb, closedSeqProb = 0, kongProb, maxTriCnt = 1, addedKong = false, excludeSeqTile = -1 }) {
+        const r = Math.random();
+        const seqs = r < seqProb ? default_seqs.filter((s) => cnt[s] < 4 && cnt[s + 1] < 4 && cnt[s + 2] < 4 && !(r < closedSeqProb && excludeSeqTile >= s && excludeSeqTile <= s + 2)) : [];
+        if (seqs.length) {
+            const s = seqs[random(seqs.length)];
+            (++cnt[s], ++cnt[s + 1], ++cnt[s + 2]);
+            if (r < closedSeqProb) return { closed: [s, s + 1, s + 2] };
+            return makeOpenMeld([s, s + 1, s + 2], 1);
+        }
+        const tris4 = r >= 1 - kongProb ? default_tris.filter((t) => cnt[t] === 0) : [];
+        if (tris4.length) {
+            const t = tris4[random(tris4.length)];
+            cnt[t] += 4;
+            return addedKong ? makeKongMeld(t, 0.25 + Math.random() * 0.75) : makeOpenMeld([t, t, t, t], random(3) + 1);
+        }
+        const tris3 = default_tris.filter((t) => cnt[t] <= maxTriCnt);
+        const t = tris3[random(tris3.length)];
+        cnt[t] += 3;
+        return makeOpenMeld([t, t, t], random(3) + 1);
     }
 
     function pickAnkoSupportMelds(cnt, n, excludeTile = -1) {
         const closedMelds = [], opens = [];
         for (let i = 0; i < n; ++i) {
-            const r = Math.random();
-            if (r < 0.65) {
-                const seqs = default_seqs.filter((s) => cnt[s] < 4 && cnt[s + 1] < 4 && cnt[s + 2] < 4 && !(r < 0.45 && excludeTile >= s && excludeTile <= s + 2));
-                const s = seqs[random(seqs.length)];
-                ++cnt[s]; ++cnt[s + 1]; ++cnt[s + 2];
-                if (r < 0.45) closedMelds.push([s, s + 1, s + 2]);
-                else opens.push(makeOpenMeld([s, s + 1, s + 2], 1).open);
-            } else {
-                const tris = default_tris.filter((t) => cnt[t] === 0);
-                const t = tris[random(tris.length)];
-                const k = r < 0.95 ? 3 : 4;
-                cnt[t] += k;
-                opens.push(makeOpenMeld(Array(k).fill(t), random(3) + 1).open);
-            }
+            const m = pickSupportMeld(cnt, { seqProb: 0.65, closedSeqProb: 0.45, kongProb: 0.05, maxTriCnt: 0, excludeSeqTile: excludeTile });
+            if (m.closed) closedMelds.push(m.closed);
+            else opens.push(m.open);
         }
         return { closedMelds, opens };
     }
@@ -330,30 +331,9 @@
         return [...melds, pair];
     }
 
-    function genJuuNiRakudaiExample() {
+    function genJuuNiRakudaiExample(addedKong = true) {
         const cnt = guseall.slice();
-        const melds = [];
-        for (let i = 0; i < 4; ++i) {
-            const r = Math.random();
-            const seqs = r < 0.55 ? default_seqs.filter((s) => cnt[s] < 4 && cnt[s + 1] < 4 && cnt[s + 2] < 4) : [];
-            if (seqs.length) {
-                const s = seqs[random(seqs.length)];
-                (++cnt[s], ++cnt[s + 1], ++cnt[s + 2]);
-                melds.push(makeOpenMeld([s, s + 1, s + 2], 1));
-                continue;
-            }
-            const tris3 = default_tris.filter((t) => cnt[t] <= 1);
-            const tris4 = r >= 0.88 ? default_tris.filter((t) => cnt[t] === 0) : [];
-            if (tris4.length) {
-                const t = tris4[random(tris4.length)];
-                cnt[t] += 4;
-                melds.push(makeKongMeld(t, r < 0.94 ? 0.3 : 0.8));
-            } else {
-                const t = tris3[random(tris3.length)];
-                cnt[t] += 3;
-                melds.push(makeOpenMeld([t, t, t], random(3) + 1));
-            }
-        }
+        const melds = ArrayMap(4, () => pickSupportMeld(cnt, { seqProb: 0.55, kongProb: 0.12, maxTriCnt: 1, addedKong }));
         const avail = default_tris.filter((t) => cnt[t] <= 2);
         const pair = avail[random(avail.length)];
         return { groups: [[pair, pair], ...melds.map((m) => m.display)], opens: melds.map((m) => m.open), pair };
@@ -548,8 +528,13 @@
                 const windCmd = ex.gw !== undefined ? `+${WIND_REV[ex.gw]}-${WIND_REV[ex.mw]}` : "";
                 return `${joinHand(pickWinningTile(ex.groups.flat(), false, win))}${windCmd}`;
             }
-            case 12: // 岭上开花
-                return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}~K=3`;
+            case 12: { // 岭上开花
+                const t = random(sizeUT);
+                const kong = makeKongMeld(t);
+                const cnt = guseall.slice();
+                cnt[t] = 4;
+                return `${joinHand(pickWinningTile(generateWinningGroups(11, cnt).flat()))}${joinSubtiles([kong.open])}~K=3`;
+            }
             case 13: // 海底摸月
                 return `${joinHand(pickWinningTile(genWinHand(pairsRate)))}~L=3`;
             case 14: // 河底捞鱼
@@ -800,8 +785,6 @@
         39: 48, // 花龙 -> JP #48 三色通贯
         41: 19, // 三色三同顺 -> JP #19 三色同顺
         44: 13, // 妙手回春 -> JP #13 海底摸月
-        45: 14, // 海底捞月 -> JP #14 河底捞鱼
-        47: 15, // 抢杠和 -> JP #15 抢杠
         48: 18, // 碰碰和 -> JP #18 对对和
         49: 28, // 混一色 -> JP #28 混一色
         51: 67, // 五门齐 -> JP #67 五门齐
@@ -810,10 +793,9 @@
         68: 4,  // 断幺 -> JP #4 断幺九
         69: 11, // 一般高 -> JP #11 一杯口
         86: 32, // 天和 -> JP #32 天和
-        88: 30, // 一巡点和 -> JP #30 人和
         89: 33  // 一巡自摸 -> JP #33 地和
     };
-    const GB_JP_EXAMPLE_MAP = { 5: 43, 17: 23, 46: 12, 52: 68 }; // 仅复用牌例、拥有独立 GB_FANDESC_* 文案
+    const GB_JP_EXAMPLE_MAP = { 5: 43, 17: 23, 45: 14, 46: 12, 47: 15, 52: 68, 88: 30 }; // 仅复用牌例、拥有独立 GB_FANDESC_* 文案
     const GB_JP_FU_REF_MAP = { 77: 17, 78: 18, 79: 19 }; // 复用日麻符数定义与例牌生成器
     const GB_KONG_MODES = {
         53: () => [0, 0],         // 双暗杠
@@ -916,7 +898,13 @@
         }
     }
 
-    function generateGBCalcExample(id, displayExample) {
+    function generateGBCalcExample(id, displayExample, ruleData) {
+        if (id === 52) {
+            const noAddedKong = Boolean(ruleData?.setting?.[36]);
+            const hasAddedKong = noAddedKong && displayExample?.opens?.some((o) => o.type > 4);
+            const ex = (displayExample?.opens && !hasAddedKong) ? displayExample : genJuuNiRakudaiExample(!noAddedKong);
+            return `${joinHand([ex.pair, ex.pair])}${joinSubtiles(ex.opens)}=0`;
+        }
         const jpId = GB_JP_REF_MAP[id] ?? GB_JP_EXAMPLE_MAP[id] ?? (id === 60 ? 5 : id === 61 ? 6 : undefined);
         if (jpId !== undefined) return generateJPCalcExample(jpId, displayExample, undefined, false);
         const jpFuId = GB_JP_FU_REF_MAP[id];
@@ -1098,7 +1086,7 @@
 
     global.generateRuleCalcExample = function (rule, id, displayGroups, ruleData) {
         if (rule === "jp") return generateJPCalcExample(id, displayGroups, ruleData);
-        if (rule === "gb") return generateGBCalcExample(id, displayGroups);
+        if (rule === "gb") return generateGBCalcExample(id, displayGroups, ruleData);
         if (rule === "sc") return generateSCCalcExample(id, displayGroups);
         if (rule === "sc-combo") return generateSCComboCalcExample(id, displayGroups);
         if (rule === "jp-fu") return generateJPFuCalcExample(id, displayGroups, ruleData);

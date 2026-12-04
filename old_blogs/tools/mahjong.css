@@ -248,6 +248,7 @@ input[type="checkbox"]:focus-visible {
 
 /* 文字/數字輸入框：聚焦時直接改自身邊框顏色 */
 input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
 input[type="number"]:focus-visible {
   outline: none;
   border-color: var(--primary-strong);
@@ -282,7 +283,8 @@ h1 {
   margin-bottom: 10px;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="search"] {
   width: 100%;
   padding: 10px 12px;
   font-size: 16px;
@@ -295,7 +297,8 @@ input[type="text"] {
     box-shadow 0.15s;
 }
 
-input[type="text"]::placeholder {
+input[type="text"]::placeholder,
+input[type="search"]::placeholder {
   color: var(--text-subtle);
 }
 
@@ -2273,8 +2276,8 @@ html[data-theme="dark"] .desktop-nav-rail .rail-item:hover {
   color: #f1f5f9;
 }
 html[data-theme="dark"] .desktop-nav-rail .rail-item.active {
-  background: var(--theme-color, #10b981);
-  color: #ffffff;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   background: #334155;

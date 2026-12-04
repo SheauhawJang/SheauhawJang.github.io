@@ -99,19 +99,19 @@
           <p>About Bonus: <b>Spring<span data-i18n="slash"></span>Summer<span data-i18n="slash"></span>Autumn<span data-i18n="slash"></span>Winter<span data-i18n="slash"></span>Plum<span data-i18n="slash"></span>Orchid<span data-i18n="slash"></span>Chrysanthemum<span data-i18n="slash"></span>Bamboo</b> are represented by <b>1h2h3h4h5h6h7h8h</b> or <b>1f2f3f4f5f6f7f8f</b> in order. Some mahjong rules consider bonus as joker. This calculator does not have this function. Please convert them into joker if necessary.<br /></p>
           About Joker:
           <ul style="margin-top: 0">
-            <li>Non-directional Joker <img src="./cards/a1j.gif" style="vertical-align: middle" />: Can be considered as any suit or honor tile. Represented by <b>1j/J</b>.</li>
-            <li>Characters Joker <img src="./cards/a2j.gif" style="vertical-align: middle" />: Can be considered as any character tile. Represented by <b>2j/im/iw</b>.</li>
-            <li>Circle Joker <img src="./cards/a3j.gif" style="vertical-align: middle" />: Can be considered as any circle tile. Represented by <b>3j/ip/ib</b>.</li>
-            <li>Bamboo Joker <img src="./cards/a4j.gif" style="vertical-align: middle" />: Can be considered as any bamboo tile. Represented by <b>4j/is</b>.</li>
-            <li>Suits Joker <img src="./cards/a5j.gif" style="vertical-align: middle" />: Can be considered as any suit tile. Represented by <b>5j</b>.</li>
-            <li>Wind Joker <img src="./cards/a6j.gif" style="vertical-align: middle" />: Can be considered as any wind tile. Represented by <b>6j</b>.</li>
-            <li>Dragon Joker <img src="./cards/a7j.gif" style="vertical-align: middle" />: Can be considered as any dragon tile. Represented by <b>7j</b>.</li>
-            <li>Honor Joker <img src="./cards/a8j.gif" style="vertical-align: middle" />: Can be considered as any honor tile. Represented by <b>8j/iz</b>.</li>
-            <li>Bonus Joker <img src="./cards/a9j.gif" style="vertical-align: middle" />: Can be considered as any bonus tile. Represented by <b>9j/H/X/9h/9f/ih/if</b>.</li>
+            <li><span data-i18n="joker_any">Universal Joker</span> <img src="./cards/a1j.gif" style="vertical-align: middle" />: Can represent any suited tile or any of the <span data-i18n="suit_z">honor tiles</span>. Represented by <b>1j/J</b>.</li>
+            <li><span data-i18n="joker_m">Characters Joker</span> <img src="./cards/a2j.gif" style="vertical-align: middle" />: Can represent any <span data-i18n="suit_m">Characters</span> tile. Represented by <b>2j/im/iw</b>.</li>
+            <li><span data-i18n="joker_p">Circles Joker</span> <img src="./cards/a3j.gif" style="vertical-align: middle" />: Can represent any <span data-i18n="suit_p">Circles</span> tile. Represented by <b>3j/ip/ib</b>.</li>
+            <li><span data-i18n="joker_s">Bamboo Joker</span> <img src="./cards/a4j.gif" style="vertical-align: middle" />: Can represent any <span data-i18n="suit_s">Bamboo</span> tile. Represented by <b>4j/is</b>.</li>
+            <li><span data-i18n="joker_num">Suits Joker</span> <img src="./cards/a5j.gif" style="vertical-align: middle" />: Can represent any suited tile. Represented by <b>5j</b>.</li>
+            <li><span data-i18n="joker_wind">Wind Joker</span> <img src="./cards/a6j.gif" style="vertical-align: middle" />: Can represent any wind tile. Represented by <b>6j</b>.</li>
+            <li><span data-i18n="joker_dragon">Dragon Joker</span> <img src="./cards/a7j.gif" style="vertical-align: middle" />: Can represent any dragon tile. Represented by <b>7j</b>.</li>
+            <li><span data-i18n="joker_z">Honor Joker</span> <img src="./cards/a8j.gif" style="vertical-align: middle" />: Can represent any of the <span data-i18n="suit_z">honor tiles</span>. Represented by <b>8j/iz</b>.</li>
+            <li><span data-i18n="joker_flower">Flowers Joker</span> <img src="./cards/a9j.gif" style="vertical-align: middle" />: Can represent any of the <span data-i18n="flowers" data-i18n-case="lower">flowers</span>. Represented by <b>9j/H/X/9h/9f/ih/if</b>.</li>
           </ul>
           About Lain Down Melds:
           <ul style="margin-top: 0">
-            <li>Enclose some tiles with half-width square brackets <b>[]</b> to indicate a fixed lain down meld.
+            <li>Enclose some tiles with half-width square brackets <b>[]</b> to indicate a fixed lain down meld.</li>
             <li>For a Chow (sequence), append a half-width number after the tiles and separate with a half-width comma. The corresponding tile will be marked as obtained by Chow and placed horizontally at the leftmost position.</li>
             <li>For a Pung (triplet), append a half-width number after the tiles and separate with a half-width comma. The corresponding tile will be marked as obtained by Pung and placed horizontally.</li>
             <li>A fixed set of four tiles is considered a Conceal Kong (quad) by default.</li>
@@ -133,7 +133,7 @@
             <li><span data-i18n="gb_prevalent_wind">Prevalent Wind</span><span data-i18n="slash"> / </span><span data-i18n="jp_prevailing_wind">Prevailing Wind</span> is represented by half-width plus <b>+</b>: <b>+E/+S/+W/+N</b> for East/South/West/North, and <b>+0</b> for none.</li>
             <li><span data-i18n="gb_seat_wind">Seat Wind</span> is represented by half-width minus <b>-</b>: <b>-E/-S/-W/-N</b> for East/South/West/North.</li>
             <li><span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="ready">Ready</span> is represented by half-width exclamation mark <b>!</b> (uppercase to check, lowercase to forcibly uncheck): <b>!R/!r</b> for <span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="GB_FANNAME_84">Declare Ready</span> (<b>!r</b> for no Riichi), <b>!W/!w</b> for <span data-i18n="JP_YAKUNAME_16">Double Riichi</span>, <b>!O/!o</b> for <span data-i18n="JP_YAKUNAME_71">Open Riichi</span>, and <b>!I/!i</b> for <span data-i18n="JP_YAKUNAME_3">Ippatsu</span>.</li>
-            <li><span data-i18n="ui_win_way">Winning Way</span> and <span data-i18n="ui_dealer_claim">East Claim</span> are represented by half-width equal sign <b>=</b>: <b>=0/=R</b> for <span data-i18n="ui_claim">Claim</span>, <b>=1/=2/=3</b> for <span data-i18n="ui_draw">Draw</span> (from 1, 2, or 3 players), and <b>=E/=e</b> for <span data-i18n="ui_dealer_claim">East Claim</span> (uppercase to check, lowercase to forcibly uncheck; can be chained with winning way e.g. <b>=E=0</b>).</li>
+            <li><span data-i18n="ui_win_way">Winning Method</span> and <span data-i18n="ui_dealer_claim">East Claim</span> are represented by half-width equal sign <b>=</b>: <b>=0/=R</b> for <span data-i18n="ui_claim">Claim</span>, <b>=1/=2/=3</b> for <span data-i18n="ui_draw">Draw</span> (from 1, 2, or 3 players), and <b>=E/=e</b> for <span data-i18n="ui_dealer_claim">East Claim</span> (uppercase to check, lowercase to forcibly uncheck; can be chained with winning method e.g. <b>=E=0</b>).</li>
             <li><span data-i18n="ui_win_tile_judge">Winning Tile</span> Selection is represented by half-width caret <b>^</b>: <b>^R</b> for <span data-i18n="ui_rightmost">Rightmost</span>, <b>^L</b> for <span data-i18n="ui_leftmost">Leftmost</span>, <b>^X</b> for <span data-i18n="ui_maximum">Maximum</span>, and <b>^N</b> for <span data-i18n="ui_minimum">Minimum</span>.</li>
             <li><span data-i18n="ui_win_status">Winning Status</span> and Situational Yakus are represented by half-width tilde <b>~</b> (uppercase to check, lowercase to forcibly uncheck): <b>~F/~f</b> for <span data-i18n="ui_first_turn">First Turn</span>, <b>~A/~a</b> for Sichuan <span data-i18n="SC_FAN_NAME_12">Blessing of Heaven</span>, <b>~B/~b</b> for Sichuan <span data-i18n="SC_FAN_NAME_13">Blessing of Earth</span>, <b>~L/~l</b> for <span data-i18n="ui_last_tile">Last Tile</span> (<span data-i18n="JP_YAKUNAME_13">Under the Sea</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_14">Under the River</span>), <b>~K/~k</b> for <span data-i18n="GB_FANNAME_46">Out with Replacement Tile</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_12">After a Kong</span> (also bound to Qingque Kong), <b>~R/~r</b> for <span data-i18n="JP_YAKUNAME_15">Robbing the Kong</span>, <b>~S/~s</b> for <span data-i18n="SC_FAN_NAME_9">Shoot after Kong</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_61">Shoot After a Kong</span>, <b>~Q/~q</b> for <span data-i18n="GB_FANNAME_58">Last of its Kind</span>, <b>~E/~e</b> for <span data-i18n="ui_earth_win">Claim of Earth Tile</span>, and <b>~C/~c</b> for <span data-i18n="JP_YAKUNAME_60">Swallow Counter</span>.</li>
           </ul>
@@ -196,7 +196,7 @@
           <div class="output-option-group">
             <label><input type="checkbox" name="step-jp-types" value="0" onchange="restartInput(1); restartInput(4)" checked /><span data-i18n="normal"></span></label>
             <span><label><input type="checkbox" name="step-jp-types" value="1" onchange="restartInput(1); restartInput(4)" checked /><span data-i18n="pair7"></span></label><span class="text-link-btn" onclick="randomWinningPairs(true)">(e.g.)</span></span>
-            <span><label><input type="checkbox" name="step-jp-types" value="2" onchange="restartInput(1); restartInput(4)" checked /><span data-i18n="orphan13"></span></label><span class="text-link-btn" onclick="randomWinningOrphan()">(e.g.)</span></span>
+            <span><label><input type="checkbox" name="step-jp-types" value="2" onchange="restartInput(1); restartInput(4)" checked /><span data-i18n="kokushi"></span></label><span class="text-link-btn" onclick="randomWinningOrphan()">(e.g.)</span></span>
           </div>
           <div id="output-group-jp">
             <div class="output-context" id="output-jp"></div>
@@ -273,7 +273,7 @@
               <label><input type="radio" name="score-gb-local-wind" value="29" />West</label>
               <label><input type="radio" name="score-gb-local-wind" value="30" />North</label>
             </div>
-            <span>Winning Way</span>
+            <span>Winning Method</span>
             <div class="output-option-group">
               <label><input type="radio" name="score-gb-wintype" value="0" onchange="SwitchOption(this, 'gb-wint-details', [true], true); SwitchOption(this, 'gb-dealer-sub', [true])" checked />Claim</label>
               <label><input type="radio" name="score-gb-wintype" value="80" onchange="SwitchOption(this, 'gb-wint-details', [true]); SwitchOption(this, 'gb-dealer-sub', [true], true)" />Draw</label>
@@ -297,7 +297,7 @@
               <label id="gb-ready" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="84" /><span class="fan" data-i18n="GB_FANNAME_84"></span></label>
             </div>
             <button id="score-gb-button" onclick="processGBScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">Rules Settings</a></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">Rule Settings</a></div>
           </div>
           <div class="output-options">
             <span>Quick Start</span>
@@ -337,7 +337,7 @@
               <label><input type="radio" name="score-jp-local-wind" value="29">West</label>
               <label><input type="radio" name="score-jp-local-wind" value="30">North</label>
             </div>
-            <span>Winning Way</span>
+            <span>Winning Method</span>
             <div class="output-option-group">
               <label><input type="radio" name="score-jp-wintype" value="0" onchange="SwitchOption(this, 'jp-wint-details', [true], true)" checked>Claim</label>
               <label><input type="radio" name="score-jp-wintype" value="1" onchange="SwitchOption(this, 'jp-wint-details', [true])">Draw</label>
@@ -351,23 +351,23 @@
             </div>
             <span>Riichi Status</span>
             <div class="output-option-group">
-              <label><input type="checkbox" name="score-jp-wininfo" value="1"><span data-i18n="JP_YAKUNAME_1"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="16"><span data-i18n="JP_YAKUNAME_16"></span></label>
-              <label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span data-i18n="JP_YAKUNAME_71"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="3"><span data-i18n="JP_YAKUNAME_3"></span></label>
+              <label><input type="checkbox" name="score-jp-wininfo" value="1"><span class="fan" data-i18n="JP_YAKUNAME_1"></span></label>
+              <label><input type="checkbox" name="score-jp-wininfo" value="16"><span class="fan" data-i18n="JP_YAKUNAME_16"></span></label>
+              <label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span class="fan" data-i18n="JP_YAKUNAME_71"></span></label>
+              <label><input type="checkbox" name="score-jp-wininfo" value="3"><span class="fan" data-i18n="JP_YAKUNAME_3"></span></label>
             </div>
             <span>Winning Status</span>
             <div class="output-option-group">
               <label><input type="checkbox" name="score-jp-wininfo" value="32">First Turn</label>
               <label><input type="checkbox" name="score-jp-wininfo" value="13">Last Tile</label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="12"><span data-i18n="JP_YAKUNAME_12"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="15"><span data-i18n="JP_YAKUNAME_15"></span></label>
-              <label id="jp-tsubame-gaeshi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="60" /><span data-i18n="JP_YAKUNAME_60"></span></label>
-              <label id="jp-kan-buri" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="61" /><span data-i18n="JP_YAKUNAME_61"></span></label>
-              <label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span> Payment of <span data-i18n="JP_YAKUNAME_71"></span></span></label>
+              <label><input type="checkbox" name="score-jp-wininfo" value="12"><span class="fan" data-i18n="JP_YAKUNAME_12"></span></label>
+              <label><input type="checkbox" name="score-jp-wininfo" value="15"><span class="fan" data-i18n="JP_YAKUNAME_15"></span></label>
+              <label id="jp-tsubame-gaeshi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="60" /><span class="fan" data-i18n="JP_YAKUNAME_60"></span></label>
+              <label id="jp-kan-buri" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="61" /><span class="fan" data-i18n="JP_YAKUNAME_61"></span></label>
+              <label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span> Payment of <span class="fan" data-i18n="JP_YAKUNAME_71"></span></span></label>
             </div>
             <button id="score-jp-button" onclick="processJPScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">Rules Settings</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />3-Player Mahjong</label></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">Rule Settings</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />3-Player Mahjong</label></div>
           </div>
             <div class="output-options">
               <span>Quick Start</span>
@@ -417,7 +417,7 @@
         </div>
         <div id="options-output-score-sc">
           <div class="output-grid-div">
-            <span>Winning Way</span>
+            <span>Winning Method</span>
             <div class="output-option-group">
               <label><input type="radio" name="score-sc-wintype" value="0" checked />Claim</label>
               <label><input type="radio" name="score-sc-wintype" value="1" />Draw Against 1</label>
@@ -426,25 +426,25 @@
             </div>
             <span>Winning Status</span>
             <div class="output-option-group">
-              <label id="sc_heaven" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="12" /><span data-i18n="SC_FAN_NAME_12"></span></label>
-              <label id="sc_earth" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="13" /><span data-i18n="SC_FAN_NAME_13"></span></label>
-              <label><input type="checkbox" name="score-sc-wininfo" value="8" /><span data-i18n="SC_FAN_NAME_8"></span></label>
-              <label><input type="checkbox" name="score-sc-wininfo" value="9" /><span data-i18n="SC_FAN_NAME_9"></span></label>
-              <label><input type="checkbox" name="score-sc-wininfo" value="10" /><span data-i18n="SC_FAN_NAME_10"></span></label>
-              <label><input type="checkbox" name="score-sc-wininfo" value="11" /><span data-i18n="SC_FAN_NAME_11"></span></label>
+              <label id="sc_heaven" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="12" /><span class="fan" data-i18n="SC_FAN_NAME_12"></span></label>
+              <label id="sc_earth" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="13" /><span class="fan" data-i18n="SC_FAN_NAME_13"></span></label>
+              <label><input type="checkbox" name="score-sc-wininfo" value="8" /><span class="fan" data-i18n="SC_FAN_NAME_8"></span></label>
+              <label><input type="checkbox" name="score-sc-wininfo" value="9" /><span class="fan" data-i18n="SC_FAN_NAME_9"></span></label>
+              <label><input type="checkbox" name="score-sc-wininfo" value="10" /><span class="fan" data-i18n="SC_FAN_NAME_10"></span></label>
+              <label><input type="checkbox" name="score-sc-wininfo" value="11" /><span class="fan" data-i18n="SC_FAN_NAME_11"></span></label>
             </div>
             <button id="score-sc-button" onclick="processSCScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">Rules Settings</a></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">Rule Settings</a></div>
           </div>
           <div class="output-options">
             <span>Quick Start</span>
             <div class="output-option-group">
               <button onclick="processSCSetting(0)">MIL</button>
-              <button onclick="processSCSetting(1)">MahjongSoul Bloodshed Skirmish</button>
-              <button onclick="processSCSetting(2)">Mahjong Hime Sichuan Mode</button>
               <button onclick="processSCSetting(3)">JJ Mahjong Bloody SC</button>
               <button onclick="processSCSetting(4)">Tencent Mahjong Bloody</button>
               <button onclick="processSCSetting(5)">Weile Mahjong Bloody</button>
+              <button onclick="processSCSetting(1)">MahjongSoul Bloodshed Skirmish</button>
+              <button onclick="processSCSetting(2)">Mahjong Hime Sichuan Mode</button>
               <button onclick="processSCSetting(6)">Infinity Nikki Thrilling Mahjong</button>
             </div>
             <div></div>
@@ -468,7 +468,6 @@
         <summary>Related Rules</summary>
         <div class="reference-table-wrapper"></div>
       </details>
-    </div>
     </div>
   </div>
   	<footer class="site-footer">

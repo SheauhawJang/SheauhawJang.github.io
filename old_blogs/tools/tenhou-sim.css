@@ -120,8 +120,12 @@ body.tenhou-body {
   color: var(--text-normal);
   transition: all 0.18s ease;
   user-select: none;
-  outline: none;
   min-width: 0;
+}
+
+.tenhou-mode-tab:focus:not(:focus-visible),
+.tenhou-btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .tenhou-mode-tab:hover {
@@ -182,34 +186,11 @@ body.tenhou-body {
 }
 
 .tenhou-type-bar .output-option-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 6px 14px;
 }
 
 .tenhou-type-bar label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  color: var(--text-normal);
   font-size: 12.5px;
-  transition: color 0.15s ease;
-}
-
-.tenhou-type-bar label:hover {
-  color: var(--primary-strong);
-}
-
-.tenhou-type-bar input[type="checkbox"] {
-  cursor: pointer;
-  accent-color: var(--primary);
-  margin: 0;
-  width: 14px;
-  height: 14px;
 }
 
 .tenhou-type-bar.disabled-bar {
@@ -454,12 +435,8 @@ body.tenhou-body {
 
 /* Reusing standard .card-div from project with compact size matching the capsule */
 .table-mat-flowers .card-div {
-  position: relative;
-  display: inline-block;
   vertical-align: middle;
   width: 20px;
-  height: 32px;
-  aspect-ratio: 80 / 129;
   filter: drop-shadow(0 1px 2px var(--shadow-soft));
   margin: 0;
   flex: 0 0 20px;
@@ -533,10 +510,7 @@ body.tenhou-body {
 
 /* Individual Mahjong Tile inside Rack */
 .tenhou-tiles-rack .card-div {
-  position: relative;
-  display: inline-block;
   vertical-align: bottom;
-  aspect-ratio: 80 / 129;
   filter: drop-shadow(0 2px 3px var(--shadow-soft));
   margin: 0 1px;
   transition: transform 0.16s ease, filter 0.16s ease;
@@ -608,7 +582,6 @@ body.tenhou-body {
   font-weight: 600;
   cursor: pointer;
   border: 1.5px solid transparent;
-  outline: none;
   transition: all 0.18s ease;
   user-select: none;
   box-shadow: 0 2px 6px var(--shadow-soft);
@@ -634,15 +607,14 @@ body.tenhou-body {
 }
 
 .tenhou-btn-danger {
-  background: #ef4444 !important;
-  color: #ffffff !important;
-  border-color: #ef4444 !important;
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  background: var(--danger);
+  color: var(--danger-strong);
+  border-color: var(--danger-strong);
+  box-shadow: 0 4px 14px var(--shadow-soft);
 }
 
 .tenhou-btn-danger:hover {
-  background: #dc2626 !important;
-  border-color: #dc2626 !important;
+  filter: brightness(0.95);
 }
 
 .tenhou-btn-secondary {
@@ -790,18 +762,6 @@ body.tenhou-body {
 }
 
 /* ------------------------------------------------------------
-   Footer
-   ------------------------------------------------------------ */
-.tenhou-footer {
-  border-top: 1px solid var(--border-soft);
-  text-align: center;
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.8;
-  padding: 10px 0;
-}
-
-/* ------------------------------------------------------------
    Animations & Responsive Breakpoints
    ------------------------------------------------------------ */
 @keyframes pulse-dot {
@@ -899,7 +859,6 @@ body.tenhou-body {
 
   .table-mat-flowers .card-div {
     width: 17px;
-    height: 27px;
     flex: 0 0 17px;
     margin: 0;
   }

@@ -72,7 +72,7 @@ const RULE_READING_DATA = {
         JP_YAKUNAME_69: { ruby: "役[やく]牌[はい]-北[ペー]", romaji: "Yakuhai - Pē" },
         JP_YAKUNAME_70: { ruby: "三[サン]風[プー]刻[コー]", romaji: "Sanpūkō" },
         JP_YAKUNAME_70_EX: { ruby: "客[オタ]風[カゼ]三[サン]刻[コー]", romaji: "Otakaze Sankō" },
-        JP_YAKUNAME_71: { ruby: "オープン立直[リーチ]", romaji: "Ōpun Rīchi" }
+        JP_YAKUNAME_71: { ruby: "オープン立直[リーチ]", romaji: "Open Reach" }
     },
     gb: {
         GB_FANNAME_1: "Dà Sìxǐ",
@@ -160,7 +160,7 @@ const RULE_READING_DATA = {
         GB_FANNAME_84: "Bàotīng",
         GB_FANNAME_85: "Èrwǔbā Jiàng",
         GB_FANNAME_86: "Tiānhé",
-        rule_gb_r16_label: "Dìpái Hé",
+        ui_earth_win: "Dìpái Hé",
         rule_gb_r17_label: "Yīxún Diǎnhé",
         rule_gb_r18_label: "Yīxún Zìmō",
         GB_FANNAME_90: "Hébāo Gǔgǔ",

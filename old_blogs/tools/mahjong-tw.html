@@ -80,7 +80,7 @@
  <div class="section">
   <div class="title-button-container">
    <label for="inputText">請輸入手牌</label>
-   <button class="toggle-button toggle-button--action" id="inputButton" onclick="toggleInput()">開啟輸入面板 ▼</button>
+   <button class="toggle-button toggle-button--action" id="inputButton" onclick="toggleInput()">打開輸入面板 ▼</button>
   </div>
   <div class="input-area" id="textInput">
    <input type="text" id="inputText" placeholder="例如：1112345678999mE" />
@@ -99,15 +99,15 @@
      <p>關於花牌：<b>春夏秋冬梅蘭菊竹</b>依次使用<b>1h2h3h4h5h6h7h8h</b>或<b>1f2f3f4f5f6f7f8f</b>表示。部分地方麻將把花牌視作百搭牌，本計算機的花牌無此功能，如有需要請轉化為專門的百搭牌。<br /></p>
      關於百搭牌：
      <ul style="margin-top: 0">
-      <li>不定向百搭牌<img src="./cards/a1j.gif" style="vertical-align: middle" />：可以視作任何一張序數牌或字牌。使用<b>1j/J</b>表示。（部分地方麻將可能稱為癩子或者混兒）</li>
-      <li>萬子百搭牌 <img src="./cards/a2j.gif" style="vertical-align: middle" />：可以視作任何一張萬子。使用<b>2j/im/iw</b>表示。</li>
-      <li>餅子百搭牌 <img src="./cards/a3j.gif" style="vertical-align: middle" />：可以視作任何一張筒子/餅子。使用<b>3j/ip/ib</b>表示。</li>
-      <li>索子百搭牌 <img src="./cards/a4j.gif" style="vertical-align: middle" />：可以視作任何一張索子/條子。使用<b>4j/is</b>表示。</li>
-      <li>數牌百搭牌 <img src="./cards/a5j.gif" style="vertical-align: middle" />：可以視作任何一張序數牌。使用<b>5j</b>表示。</li>
-      <li>風牌百搭牌 <img src="./cards/a6j.gif" style="vertical-align: middle" />：可以視作<b>東南西北</b>中的任何一張。使用<b>6j</b>表示。</li>
-      <li>三元百搭牌 <img src="./cards/a7j.gif" style="vertical-align: middle" />：可以視作<b>白發中</b>中的任何一張。使用<b>7j</b>表示。</li>
-      <li>字牌百搭牌 <img src="./cards/a8j.gif" style="vertical-align: middle" />：可以視作任何一張字牌。使用<b>8j/iz</b>表示。</li>
-      <li>花牌百搭牌 <img src="./cards/a9j.gif" style="vertical-align: middle" />：可以視作任何一張花牌。使用<b>9j/H/X/9h/9f/ih/if</b>表示。</li>
+      <li><span data-i18n="joker_any">通用百搭牌</span> <img src="./cards/a1j.gif" style="vertical-align: middle" />：可以視作任何一張序數牌或<span data-i18n="suit_z">字牌</span>。使用<b>1j/J</b>表示。（部分地方麻將可能稱為癩子或者混兒）</li>
+      <li><span data-i18n="joker_m">萬子百搭牌</span> <img src="./cards/a2j.gif" style="vertical-align: middle" />：可以視作任何一張<span data-i18n="suit_m">萬子</span>。使用<b>2j/im/iw</b>表示。</li>
+      <li><span data-i18n="joker_p">筒子百搭牌</span> <img src="./cards/a3j.gif" style="vertical-align: middle" />：可以視作任何一張<span data-i18n="suit_p">筒子</span>。使用<b>3j/ip/ib</b>表示。</li>
+      <li><span data-i18n="joker_s">索子百搭牌</span> <img src="./cards/a4j.gif" style="vertical-align: middle" />：可以視作任何一張<span data-i18n="suit_s">索子</span>。使用<b>4j/is</b>表示。</li>
+      <li><span data-i18n="joker_num">數牌百搭牌</span> <img src="./cards/a5j.gif" style="vertical-align: middle" />：可以視作任何一張序數牌。使用<b>5j</b>表示。</li>
+      <li><span data-i18n="joker_wind">風牌百搭牌</span> <img src="./cards/a6j.gif" style="vertical-align: middle" />：可以視作<b>東南西北</b>裡的任何一張。使用<b>6j</b>表示。</li>
+      <li><span data-i18n="joker_dragon">三元百搭牌</span> <img src="./cards/a7j.gif" style="vertical-align: middle" />：可以視作<b>白發中</b>裡的任何一張。使用<b>7j</b>表示。</li>
+      <li><span data-i18n="joker_z">字牌百搭牌</span> <img src="./cards/a8j.gif" style="vertical-align: middle" />：可以視作任何一張<span data-i18n="suit_z">字牌</span>。使用<b>8j/iz</b>表示。</li>
+      <li><span data-i18n="joker_flower">花牌百搭牌</span> <img src="./cards/a9j.gif" style="vertical-align: middle" />：可以視作任何一張<span data-i18n="flowers">花牌</span>。使用<b>9j/H/X/9h/9f/ih/if</b>表示。</li>
      </ul>
      關於副露：
      <ul style="margin-top: 0">
@@ -133,9 +133,9 @@
        <li><span data-i18n="gb_prevalent_wind">圈風</span>與<span data-i18n="jp_prevailing_wind">場風</span>使用半形加號<b>+</b>表示：<b>+E/+S/+W/+N</b>依序表示<b>東南西北</b>，<b>+0</b>表示無圈風。</li>
        <li><span data-i18n="gb_seat_wind">門風</span>與<span data-i18n="jp_seat_wind">自風</span>使用半形減號<b>-</b>表示：<b>-E/-S/-W/-N</b>依序表示<b>東南西北</b>。</li>
        <li><span data-i18n="JP_YAKUNAME_1">立直</span>與<span data-i18n="ready">聽牌</span>使用半形驚嘆號<b>!</b>表示（大寫勾選、小寫強制不勾選）：<b>!R/!r</b>表示<span data-i18n="JP_YAKUNAME_1">立直</span>與<span data-i18n="GB_FANNAME_84">報聽</span>（<b>!r</b>為不立直），<b>!W/!w</b>表示<span data-i18n="JP_YAKUNAME_16">雙立直</span>，<b>!O/!o</b>表示<span data-i18n="JP_YAKUNAME_71">開立直</span>，<b>!I/!i</b>表示<span data-i18n="JP_YAKUNAME_3">一發</span>。</li>
-       <li><span data-i18n="ui_win_way">和牌方式</span>與<span data-i18n="ui_dealer_claim">東家點和</span>使用半形等號<b>=</b>表示：<b>=0/=R</b>表示<span data-i18n="ui_claim">點和</span>與<span data-i18n="ui_ron">榮和</span>，<b>=1/=2/=3</b>依序表示<span data-i18n="ui_draw">自摸</span>（自摸一家、兩家與三家），<b>=E/=e</b>表示<span data-i18n="ui_dealer_claim">東家點和</span>（大寫勾選、小寫強制不勾選，可與和牌方式連寫如<b>=E=0</b>）。</li>
-       <li><span data-i18n="ui_win_tile_judge">和牌張判定</span>使用半形脫字符<b>^</b>表示：<b>^R</b>表示<span data-i18n="ui_rightmost">最右側</span>，<b>^L</b>表示<span data-i18n="ui_leftmost">最左側</span>，<b>^X</b>表示<span data-i18n="ui_maximum">最大值</span>，<b>^N</b>表示<span data-i18n="ui_minimum">最小值</span>。</li>
-       <li><span data-i18n="ui_win_status">和牌狀態</span>使用半形波浪號<b>~</b>表示（大寫勾選、小寫強制不勾選）：<b>~F/~f</b>表示<span data-i18n="ui_first_turn">第一輪</span>，<b>~A/~a</b>表示川麻<span data-i18n="SC_FAN_NAME_12">天胡</span>，<b>~B/~b</b>表示川麻<span data-i18n="SC_FAN_NAME_13">地胡</span>，<b>~L/~l</b>表示<span data-i18n="ui_last_tile">最後一張</span>（<span data-i18n="JP_YAKUNAME_13">海底摸月</span>與<span data-i18n="JP_YAKUNAME_14">河底撈魚</span>），<b>~K/~k</b>表示<span data-i18n="GB_FANNAME_46">槓上開花</span>與<span data-i18n="JP_YAKUNAME_12">嶺上開花</span>（青雀開槓相關亦綁定此項），<b>~R/~r</b>表示<span data-i18n="JP_YAKUNAME_15">搶槓</span>，<b>~S/~s</b>表示<span data-i18n="SC_FAN_NAME_9">槓上放槍</span>與<span data-i18n="JP_YAKUNAME_61">槓振</span>，<b>~Q/~q</b>表示<span data-i18n="GB_FANNAME_58">胡絕張</span>，<b>~E/~e</b>表示<span data-i18n="ui_earth_win">地牌和</span>，<b>~C/~c</b>表示<span data-i18n="JP_YAKUNAME_60">燕返</span>。</li>
+       <li><span data-i18n="ui_win_way">胡牌方式</span>與<span data-i18n="ui_dealer_claim">東家點胡</span>使用半形等號<b>=</b>表示：<b>=0/=R</b>表示<span data-i18n="ui_claim">點胡</span>與<span data-i18n="ui_ron">榮胡</span>，<b>=1/=2/=3</b>依序表示<span data-i18n="ui_draw">自摸</span>（自摸一家、兩家與三家），<b>=E/=e</b>表示<span data-i18n="ui_dealer_claim">東家點胡</span>（大寫勾選、小寫強制不勾選，可與胡牌方式連寫如<b>=E=0</b>）。</li>
+       <li><span data-i18n="ui_win_tile_judge">胡牌張判定</span>使用半形脫字符<b>^</b>表示：<b>^R</b>表示<span data-i18n="ui_rightmost">最右側</span>，<b>^L</b>表示<span data-i18n="ui_leftmost">最左側</span>，<b>^X</b>表示<span data-i18n="ui_maximum">最大值</span>，<b>^N</b>表示<span data-i18n="ui_minimum">最小值</span>。</li>
+       <li><span data-i18n="ui_win_status">胡牌狀態</span>使用半形波浪號<b>~</b>表示（大寫勾選、小寫強制不勾選）：<b>~F/~f</b>表示<span data-i18n="ui_first_turn">第一輪</span>，<b>~A/~a</b>表示川麻<span data-i18n="SC_FAN_NAME_12">天胡</span>，<b>~B/~b</b>表示川麻<span data-i18n="SC_FAN_NAME_13">地胡</span>，<b>~L/~l</b>表示<span data-i18n="ui_last_tile">最後一張</span>（<span data-i18n="JP_YAKUNAME_13">海底摸月</span>與<span data-i18n="JP_YAKUNAME_14">河底撈魚</span>），<b>~K/~k</b>表示<span data-i18n="GB_FANNAME_46">槓上開花</span>與<span data-i18n="JP_YAKUNAME_12">嶺上開花</span>（青雀開槓相關亦綁定此項），<b>~R/~r</b>表示<span data-i18n="JP_YAKUNAME_15">搶槓</span>，<b>~S/~s</b>表示<span data-i18n="SC_FAN_NAME_9">槓上放槍</span>與<span data-i18n="JP_YAKUNAME_61">槓振</span>，<b>~Q/~q</b>表示<span data-i18n="GB_FANNAME_58">胡絕張</span>，<b>~E/~e</b>表示<span data-i18n="ui_earth_win">地牌胡</span>，<b>~C/~c</b>表示<span data-i18n="JP_YAKUNAME_60">燕返</span>。</li>
       </ul>
     </div>
    </div>
@@ -144,7 +144,7 @@
   <div style="text-align: center">
    <button onclick="processInput()" class="primary-button">計算</button>
    <button onclick="randomInput()" class="random-button"><input type="number" id="randomCardCount" value="17" min="1" max="99" /> 張隨機配牌</button>
-   <button onclick="randomWinning()" class="random-button"><input type="number" id="randomWinningCardCount" value="17" min="1" max="99" /> 張和牌示例</button>
+   <button onclick="randomWinning()" class="random-button"><input type="number" id="randomWinningCardCount" value="17" min="1" max="99" /> 張胡牌示例</button>
   </div>
   <div class="output-box-head">
    <div class="output-context" style="text-align: center" id="output-cnt"></div>
@@ -270,12 +270,12 @@
        <label><input type="radio" name="score-jp-local-wind" value="29">西</label>
        <label><input type="radio" name="score-jp-local-wind" value="30">北</label>
       </div>
-      <span>和牌方式</span>
+      <span>胡牌方式</span>
       <div class="output-option-group">
-       <label><input type="radio" name="score-jp-wintype" value="0" onchange="SwitchOption(this, 'jp-wint-details', [true], true)" checked>榮和</label>
+       <label><input type="radio" name="score-jp-wintype" value="0" onchange="SwitchOption(this, 'jp-wint-details', [true], true)" checked>榮胡</label>
        <label><input type="radio" name="score-jp-wintype" value="1" onchange="SwitchOption(this, 'jp-wint-details', [true])">自摸</label>
        <details id="jp-wint-details" style="display: none;">
-         <summary>和牌張判定</summary>
+         <summary>胡牌張判定</summary>
          <label><input type="radio" name="score-jp-setting-25" value="0" checked />最右側</label>
          <label><input type="radio" name="score-jp-setting-25" value="61,3" />最左側</label>
          <label data-title-ref="gb-wint-max"><input type="radio" name="score-jp-setting-25" value="61,1" />最大值</label>
@@ -289,7 +289,7 @@
        <label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span data-i18n="JP_YAKUNAME_71"></span></label>
        <label><input type="checkbox" name="score-jp-wininfo" value="3"><span data-i18n="JP_YAKUNAME_3"></span></label>
       </div>
-      <span>和牌狀態</span>
+      <span>胡牌狀態</span>
       <div class="output-option-group">
        <label><input type="checkbox" name="score-jp-wininfo" value="32">第一輪</label>
        <label><input type="checkbox" name="score-jp-wininfo" value="13">最後一張</label>
@@ -330,7 +330,7 @@
        <button onclick="processJPSetting(16)">最終幻想XIV</button>
       </div>
       <div></div>
-      <div class="output-time">使用快捷設定時，配置項和計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯繫作者。</div>
+      <div class="output-time">使用快捷設定時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。</div>
      </div>
      <div class="output-grid-div">
       <span><span data-i18n="JP_YAKUNAME_96"></span>指示牌</span>
@@ -367,23 +367,23 @@
        <label><input type="radio" name="score-gb-local-wind" value="29">西</label>
        <label><input type="radio" name="score-gb-local-wind" value="30">北</label>
       </div>
-      <span>和牌方式</span>
+      <span>胡牌方式</span>
       <div class="output-option-group">
-       <label><input type="radio" name="score-gb-wintype" value="0" onchange="SwitchOption(this, 'gb-wint-details', [true], true); SwitchOption(this, 'gb-dealer-sub', [true])" checked>點和</label>
+       <label><input type="radio" name="score-gb-wintype" value="0" onchange="SwitchOption(this, 'gb-wint-details', [true], true); SwitchOption(this, 'gb-dealer-sub', [true])" checked>點胡</label>
        <label><input type="radio" name="score-gb-wintype" value="80" onchange="SwitchOption(this, 'gb-wint-details', [true]); SwitchOption(this, 'gb-dealer-sub', [true], true)">自摸</label>
-       <label id="gb-dealer" style="display: none;"><span id="gb-dealer-sub"><input type="checkbox" name="score-gb-dealer" value="-1" />東家點和</span></label>
+       <label id="gb-dealer" style="display: none;"><span id="gb-dealer-sub"><input type="checkbox" name="score-gb-dealer" value="-1" />東家點胡</span></label>
        <details id="gb-wint-details" style="display: none;">
-         <summary>和牌張判定</summary>
+         <summary>胡牌張判定</summary>
          <label><input type="radio" name="score-gb-setting-16" value="0" checked />最右側</label>
          <label><input type="radio" name="score-gb-setting-16" value="75,3" />最左側</label>
          <label id="gb-wint-max" title="跳牌後自摸可選擇該選項。"><input type="radio" name="score-gb-setting-16" value="75,1" />最大值</label>
-         <label id="gb-wint-min" title="反則插入和牌張後自摸可選擇該選項。"><input type="radio" name="score-gb-setting-16" value="75,2" />最小值</label>
+         <label id="gb-wint-min" title="反則插入胡牌張後自摸可選擇該選項。"><input type="radio" name="score-gb-setting-16" value="75,2" />最小值</label>
        </details>
       </div>
-      <span>和牌狀態</span>
+      <span>胡牌狀態</span>
       <div class="output-option-group">
        <label id="gb-heaven" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="86">第一輪</label>
-       <label id="gb-earth" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="87">地牌和</label>
+       <label id="gb-earth" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="87">地牌胡</label>
        <label><input type="checkbox" name="score-gb-wininfo" value="44">最後一張</label>
        <label><input type="checkbox" name="score-gb-wininfo" value="46"><span data-i18n="GB_FANNAME_46"></span></label>
        <label><input type="checkbox" name="score-gb-wininfo" value="47"><span data-i18n="GB_FANNAME_47"></span></label>
@@ -403,7 +403,7 @@
        <button onclick="processGBSetting(4)">無限暖暖街坊麻將</button>
       </div>
       <div></div>
-      <div class="output-time">使用快捷設定時，配置項和計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯繫作者。</div>
+      <div class="output-time">使用快捷設定時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。</div>
      </div>
     </div>
     <div class="output-context" id="output-score-gb"></div>
@@ -417,14 +417,14 @@
     </div>
     <div id="options-output-score-sc">
      <div class="output-grid-div">
-      <span>和牌方式</span>
+      <span>胡牌方式</span>
       <div class="output-option-group">
-       <label><input type="radio" name="score-sc-wintype" value="0" checked />點和</label>
+       <label><input type="radio" name="score-sc-wintype" value="0" checked />點胡</label>
        <label><input type="radio" name="score-sc-wintype" value="1" />自摸一家</label>
        <label><input type="radio" name="score-sc-wintype" value="2" />自摸兩家</label>
        <label><input type="radio" name="score-sc-wintype" value="3" />自摸三家</label>
       </div>
-      <span>和牌狀態</span>
+      <span>胡牌狀態</span>
       <div class="output-option-group">
        <label id="sc_heaven" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="12" /><span data-i18n="SC_FAN_NAME_12"></span></label>
        <label id="sc_earth" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="13" /><span data-i18n="SC_FAN_NAME_13"></span></label>
@@ -440,15 +440,15 @@
       <span>快捷設定</span>
       <div class="output-option-group">
        <button onclick="processSCSetting(0)">國際麻將聯盟</button>
-       <button onclick="processSCSetting(1)">雀魂赤羽之戰</button>
-       <button onclick="processSCSetting(2)">雀姬川麻場</button>
        <button onclick="processSCSetting(3)">JJ麻將血戰川麻</button>
        <button onclick="processSCSetting(4)">歡樂麻將血戰到底</button>
        <button onclick="processSCSetting(5)">微樂麻將血戰到底</button>
-       <button onclick="processSCSetting(6)">無限暖暖巴适麻將</button>
+       <button onclick="processSCSetting(1)">雀魂赤羽之戰</button>
+       <button onclick="processSCSetting(2)">雀姬川麻場</button>
+       <button onclick="processSCSetting(6)">無限暖暖巴適麻將</button>
       </div>
       <div></div>
-      <div class="output-time">使用快捷設定時，配置項和計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯繫作者。</div>
+      <div class="output-time">使用快捷設定時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。</div>
       </div>
      </div>
      <div class="output-context" id="output-score-sc"></div>

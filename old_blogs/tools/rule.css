@@ -255,23 +255,7 @@ label.rule-unset-warn::after,
   width: min(100%, 340px);
   padding: 7px 14px;
   font-size: 13.5px;
-  color: var(--text-strong);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-
-.fan-search-input::placeholder {
-  color: var(--text-subtle);
-}
-
-.fan-search-input:focus-visible {
-  outline: none;
-  border-color: var(--primary-strong);
-  box-shadow: 0 0 0 2px var(--primary-soft);
 }
 
 .fan-table {

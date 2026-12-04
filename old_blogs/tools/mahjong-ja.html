@@ -85,7 +85,7 @@
   <div class="input-area" id="textInput">
     <input type="text" id="inputText" placeholder="例: 1112345678999mE" />
     <div class="input-note-wrapper">
-      <button class="toggle-button toggle-button--success" id="inputNoteButton" onclick="toggleNote()">入力説明を表示する ▼</button>
+      <button class="toggle-button toggle-button--success" id="inputNoteButton" onclick="toggleNote()">入力説明を表示 ▼</button>
     <div class="input-note" id="inputNote" style="display: none">
      入力欄は以下の形式を使用でき、以下の形式は混在可能である：
      <ol style="margin-top: 0">
@@ -99,15 +99,15 @@
      <p>花牌について：<b>春夏秋冬梅蘭菊竹</b>は順に<b>1h2h3h4h5h6h7h8h</b>または<b>1f2f3f4f5f6f7f8f</b>で表します。一部の麻雀ルールでは花牌を万能牌として扱いますが、本ツールの花牌にはその機能はありません。必要な場合は、専用の万能牌に変換してください。<br /></p>
      万能牌について：
      <ul style="margin-top: 0">
-      <li>不定向万能牌 <img src="./cards/a1j.gif" style="vertical-align: middle" />：任意の数牌または字牌として扱うことができます。<b>1j／J</b>で表します。（一部の麻雀ルールでは、これを「百搭牌」「オールマイティ牌」や「ジョーカー」と呼ぶことがあります。）</li>
-      <li>萬子万能牌 <img src="./cards/a2j.gif" style="vertical-align: middle" />：任意の萬子として扱うことができます。<b>2j／im／iw</b>で表します。</li>
-      <li>筒子万能牌 <img src="./cards/a3j.gif" style="vertical-align: middle" />：任意の筒子として扱うことができます。<b>3j／ip／ib</b>で表します。</li>
-      <li>索子万能牌 <img src="./cards/a4j.gif" style="vertical-align: middle" />：任意の索子として扱うことができます。<b>4j／is</b>で表します。</li>
-      <li>数牌万能牌 <img src="./cards/a5j.gif" style="vertical-align: middle" />：任意の数牌として扱うことができます。<b>5j</b>で表します。</li>
-      <li>風牌万能牌 <img src="./cards/a6j.gif" style="vertical-align: middle" />：<b>東南西北</b>のいずれかの牌として扱うことができます。<b>6j</b>で表します。</li>
-      <li>三元万能牌 <img src="./cards/a7j.gif" style="vertical-align: middle" />：<b>白発中</b>のいずれかの牌として扱うことができます。<b>7j</b>で表します。</li>
-      <li>字牌万能牌 <img src="./cards/a8j.gif" style="vertical-align: middle" />：任意の字牌として扱うことができます。<b>8j／iz</b>で表します。</li>
-      <li>花牌万能牌 <img src="./cards/a9j.gif" style="vertical-align: middle" />：任意の花牌として扱うことができます。<b>9j／H／X／9h／9f／ih／if</b>で表します。</li>
+      <li><span data-i18n="joker_any">汎用万能牌</span> <img src="./cards/a1j.gif" style="vertical-align: middle" />：任意の数牌または<span data-i18n="suit_z">字牌</span>として扱うことができます。<b>1j／J</b>で表します。（一部の麻雀ルールでは、これを「百搭牌」「オールマイティ牌」や「ジョーカー」と呼ぶことがあります。）</li>
+      <li><span data-i18n="joker_m">萬子万能牌</span> <img src="./cards/a2j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_m">萬子</span>として扱うことができます。<b>2j／im／iw</b>で表します。</li>
+      <li><span data-i18n="joker_p">筒子万能牌</span> <img src="./cards/a3j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_p">筒子</span>として扱うことができます。<b>3j／ip／ib</b>で表します。</li>
+      <li><span data-i18n="joker_s">索子万能牌</span> <img src="./cards/a4j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_s">索子</span>として扱うことができます。<b>4j／is</b>で表します。</li>
+      <li><span data-i18n="joker_num">数牌万能牌</span> <img src="./cards/a5j.gif" style="vertical-align: middle" />：任意の数牌として扱うことができます。<b>5j</b>で表します。</li>
+      <li><span data-i18n="joker_wind">風牌万能牌</span> <img src="./cards/a6j.gif" style="vertical-align: middle" />：<b>東南西北</b>のいずれかの牌として扱うことができます。<b>6j</b>で表します。</li>
+      <li><span data-i18n="joker_dragon">三元牌万能牌</span> <img src="./cards/a7j.gif" style="vertical-align: middle" />：<b>白発中</b>のいずれかの牌として扱うことができます。<b>7j</b>で表します。</li>
+      <li><span data-i18n="joker_z">字牌万能牌</span> <img src="./cards/a8j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_z">字牌</span>として扱うことができます。<b>8j／iz</b>で表します。</li>
+      <li><span data-i18n="joker_flower">花牌万能牌</span> <img src="./cards/a9j.gif" style="vertical-align: middle" />：任意の<span data-i18n="flowers">花牌</span>として扱うことができます。<b>9j／H／X／9h／9f／ih／if</b>で表します。</li>
      </ul>
      副露について：
      <ul style="margin-top: 0">
@@ -119,7 +119,7 @@
       <li>加槓（小明槓）を表す場合、四枚の牌の後ろに5〜8の半角数字を半角カンマで区切って追記すると、対応する位置の牌が「ポン」で得た牌であることが表示され、横向きに置かれます。</li>
      </ul>
      <p>補花／抜きドラについて：一部の牌を半角の丸括弧<b>()</b>で囲むことで、これらの牌が補花または抜きドラであることが表示されます。<br /></p>
-     <p>ドラについて：一部の牌を半角の山括弧<b>&lt;&gt;</b>で囲むことで、これらの牌がドラであることが表示されます。括弧内に半角カンマがある場合、カンマの左側の牌が表ドラ表示牌、右側の牌が裏ドラ表示牌であることが表示されます。<br /></p>
+     <p><span data-i18n="JP_YAKUNAME_96"></span>について：一部の牌を半角の山括弧<b>&lt;&gt;</b>で囲むことで、これらの牌が<span data-i18n="JP_YAKUNAME_96"></span>であることが表示されます。括弧内に半角カンマがある場合、カンマの左側の牌が<span data-i18n="JP_YAKUNAME_96_EX"></span>表示牌、右側の牌が<span data-i18n="JP_YAKUNAME_97"></span>表示牌であることが表示されます。<br /></p>
       河について：
       <ul style="margin-top: 0">
        <li>牌を半角の中括弧<b>{}</b>で囲むことで、河（捨て牌の並び）であることが表示されます。</li>
@@ -348,7 +348,7 @@
     </div>
     <div id="options-output-score-gb">
      <div class="output-grid-div">
-      <span>圈風</span>
+      <span>圏風</span>
       <div class="output-option-group">
        <label><input type="radio" name="score-gb-global-wind" value="27" />東</label>
        <label><input type="radio" name="score-gb-global-wind" value="28" />南</label>
@@ -438,11 +438,11 @@
        <span>簡単設定</span>
        <div class="output-option-group">
         <button onclick="processSCSetting(0)">国際麻雀連盟</button>
-        <button onclick="processSCSetting(1)">雀魂・赤血の戦</button>
-        <button onclick="processSCSetting(2)">姫麻雀・血戦麻雀</button>
         <button onclick="processSCSetting(3)">ＪＪ麻雀・血戦川麻</button>
         <button onclick="processSCSetting(4)">ＱＱ麻雀・血戦到底</button>
         <button onclick="processSCSetting(5)">微楽麻雀・血戦到底</button>
+        <button onclick="processSCSetting(1)">雀魂・赤血の戦</button>
+        <button onclick="processSCSetting(2)">姫麻雀・血戦麻雀</button>
         <button onclick="processSCSetting(6)">ニキ・快哉麻将</button>
        </div>
        <div></div>

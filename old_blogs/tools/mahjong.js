@@ -30,6 +30,17 @@ function ArrayMap(len, f) {
 function ArraySeq(l, r) {
     return ArrayMap(r - l, (_, i) => l + i);
 }
+function random(l, r) {
+    if (r === undefined) ((r = l), (l = 0));
+    return l + Math.floor(Math.random() * (r - l));
+}
+function shuffle(array, front = array.length) {
+    for (let i = 0; i < front; ++i) {
+        const j = random(i, array.length);
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
 function id(name) {
     const dictid = NAME_TO_ID[name];
     if (dictid >= 0 && dictid < sizeAT) return { id: dictid };
@@ -268,6 +279,7 @@ const NumberArray = [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 1,
 const HelperArray = [...NumberArray.slice(0, 27).map((x) => x + 1), "E", "S", "W", "N", "Wh", "G", "R", 1, 2, 3, 4, 1, 2, 3, 4, "J", "Ch", "Cir", "B", "Su", "Wi", "D", "H", "Fl"];
 const JokerColor = { 43: 0, 44: 1, 45: 2, 47: 3, 48: 4 };
 const JokerRange = { 42: [0, sizeUT], 43: [0, 9], 44: [9, 18], 45: [18, 27], 46: [0, 27], 47: [27, 31], 48: [31, 34], 49: [27, 34] };
+const guseSuitsOnly = Array.from({ length: sizeUT }, (_, i) => (i >= 27 ? Infinity : 0));
 
 function isNoJoker(tiles) {
     for (let i = 42; i < 50; ++i) if (tiles[i]) return false;

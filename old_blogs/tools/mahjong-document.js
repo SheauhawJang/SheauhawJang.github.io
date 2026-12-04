@@ -16,12 +16,6 @@ function sf(f) {
         f();
     } catch {}
 }
-function random(l, r) {
-    if (r === undefined) ((r = l), (l = 0));
-    let len = r - l;
-    let off = Math.floor(Math.random() * len);
-    return l + off;
-}
 const ui_debounce_delay = 500;
 let updateTaskOutput = ArrayMap(TASK_NUM, (_, i) =>
     debounce((text, needFixLang) => {
@@ -251,7 +245,9 @@ function tilesInfo(tcnt) {
     const pair = mod === 0 ? 0 : 1;
     const countLine = loc.tiles_info_count.replace("{cnt}", tcnt);
     const typeLabel = (mod === 0 ? "3n" : `3n+${mod}`) + " " + loc.tiles_info_type;
-    const reqLine = loc.tiles_info_req.replace("{meld}", meld).replace("{pair}", pair);
+    let reqLine = loc.tiles_info_req.replace("{meld}", meld).replace("{pair}", pair);
+    if (meld === 1) reqLine = reqLine.replace(/\b1 melds\b/, "1 meld");
+    if (pair === 1) reqLine = reqLine.replace(/\b1 pairs\b/, "1 pair");
     return `${countLine}\n${typeLabel}: ${reqLine}`;
 }
 window.tilesInfo = tilesInfo;
@@ -457,13 +453,6 @@ function updateInput(s, auto = true) {
     if (auto) subkey_info = "";
     //e.dispatchEvent(new Event("change"));
 }
-function shuffle(array, front = array.length) {
-    for (let i = 0; i < front; ++i) {
-        const j = random(i, array.length);
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
 function randomInputText(n = parseInt(document.getElementById("randomCardCount").value), m = 136) {
     let mount = new Array(m);
     for (let i = 0; i < mount.length; ++i) mount[i] = Math.floor(i / 4);
@@ -529,7 +518,7 @@ function randomWinningBukao() {
     processInput();
 }
 function randomWinningKDragon() {
-    const n = (typeof aids !== "undefined" && aids && aids[0] && aids[1]) ? Math.max(aids[0].length + aids[1].length * 3, 9) : 14;
+    const n = Math.max(aids[0].length + aids[1].length * 3, 9);
     submithand(generateWinningKDragon(n), isInputListening());
 }
 function randomWinningNiconico() {
@@ -545,7 +534,7 @@ function randomWinningSC(i) {
     if (Math.random() < 0.1) return randomWinningPairs(2, guseque[i]);
     const seqs = default_seqs.filter((_, idx) => idx < i * 7 || idx >= (i + 1) * 7);
     const tris = ArraySeq(0, 27).filter((_, idx) => idx < i * 9 || idx >= (i + 1) * 9);
-    const n = (typeof aids !== "undefined" && aids && aids[0] && aids[1]) ? (aids[0].length + aids[1].length * 3) : 14;
+    const n = aids[0].length + aids[1].length * 3;
     const tiles = generateWinningTiles(n, seqs, tris);
     submitjokerhand(tiles, isInputListening());
 }
@@ -571,35 +560,33 @@ function sakiSpecialInput() {
     return null;
 }
 function getUrlHandInput() {
-    try {
-        const search = window.location.search ? window.location.search.slice(1).split("#")[0] : "";
-        if (!search) return null;
-        const safeDecode = (str) => {
-            try {
-                return decodeURIComponent(str.replace(/\+/g, "%20"));
-            } catch (err) {
-                return str;
-            }
-        };
-        const keys = ["hand", "input", "q", "tiles", "cards", "h"];
-        for (const key of keys) {
-            const regex = new RegExp("(?:^|&)" + key + "=([^&]*)", "i");
-            const match = search.match(regex);
-            if (match && match[1] !== undefined) {
-                const val = safeDecode(match[1]).trim();
-                if (val !== "") return val;
-            }
+    const search = window.location.search ? window.location.search.slice(1).split("#")[0] : "";
+    if (!search) return null;
+    const safeDecode = (str) => {
+        try {
+            return decodeURIComponent(str.replace(/\+/g, "%20"));
+        } catch (err) {
+            return str;
         }
-        if (!search.includes("=")) {
-            const raw = search.split("&")[0];
-            const val = safeDecode(raw).trim();
+    };
+    const keys = ["hand", "input", "q", "tiles", "cards", "h"];
+    for (const key of keys) {
+        const regex = new RegExp("(?:^|&)" + key + "=([^&]*)", "i");
+        const match = search.match(regex);
+        if (match && match[1] !== undefined) {
+            const val = safeDecode(match[1]).trim();
             if (val !== "") return val;
         }
-    } catch (e) {}
+    }
+    if (!search.includes("=")) {
+        const raw = search.split("&")[0];
+        const val = safeDecode(raw).trim();
+        if (val !== "") return val;
+    }
     return null;
 }
 function loadInput() {
-    try { localStorage.removeItem("inputText"); } catch (e) {}
+    localStorage.removeItem("inputText");
     const u = getUrlHandInput();
     const t = sessionStorage.getItem("inputText");
     const e = document.getElementById("inputText");
@@ -622,9 +609,7 @@ function useHelper() {
     return Boolean(loc?.card_helper);
 }
 function useRightHelper(id) {
-    if (typeof card_helper_right !== "undefined" && card_helper_right) return true;
-    else
-        switch (localStorage.getItem("cardskin")) {
+    switch (localStorage.getItem("cardskin")) {
             case "qq":
                 return id >= sizeUT && id < JokerC;
             case "gb":
@@ -723,27 +708,33 @@ function getCardImage(id, t = "", onclick = "") {
 }
 function outputCardImage(tids, i, width, link) {
     const tile = typeof tids[i] === "object" ? tids[i] : { id: tids[i] };
+    if (tile.rot && !link) return outputCardImageRotated(tile, width);
     const styleAttr = (width !== undefined && !isNaN(width)) ? ` style="width: ${width}%;"` : "";
-    return `<div class="card-div"${styleAttr}>${link ? `<div class="card-overlay"></div>` : ""}${getCardHelperDiv(tile, width)}${getCardImage(tile, "", link ? `discard(${i})` : "")}</div>`;
+    const maskCls = tile.mask ? ` tile-mask-${tile.mask}` : "";
+    return `<div class="card-div${maskCls}"${styleAttr}>${link ? `<div class="card-overlay"></div>` : ""}${getCardHelperDiv(tile, width)}${getCardImage(tile, "", link ? `discard(${i})` : "")}</div>`;
 }
 function outputCardImageRotated(id, width) {
-    const w = (width * CARDSIZEWR) / CARDSIZEW;
-    if (Array.isArray(id) && id.length === 2) {
-        const [uId, lId] = id;
-        return `<div class="kong-container" style="width: ${w}%;">` +
-            `<div class="card-div rotated-tile" style="width: 100%;">${getCardHelperDiv(uId, width, undefined, "r")}${getCardImage(uId, "r")}</div>` +
-            `<div class="card-div rotated-tile" style="width: 100%;">${getCardHelperDiv(lId, width, undefined, "r")}${getCardImage(lId, "r")}</div>` +
-        `</div>`;
+    const hasWidth = width !== undefined && !isNaN(width);
+    const containerStyle = hasWidth ? ` style="width: ${(width * CARDSIZEWR) / CARDSIZEW}%;"` : "";
+    const toTile = (x) => (typeof x === "object" ? x : { id: x });
+    const rotCard = (x, styleAttr) => {
+        const tile = toTile(x);
+        const maskCls = tile.mask ? ` tile-mask-${tile.mask}` : "";
+        return `<div class="card-div rotated-tile${maskCls}"${styleAttr}>${getCardHelperDiv(tile, width, undefined, "r")}${getCardImage(tile, "r")}</div>`;
+    };
+    if (Array.isArray(id) && id.length > 1) {
+        const innerStyle = hasWidth ? ` style="width: 100%;"` : "";
+        return `<div class="kong-container"${containerStyle}>${id.map((x) => rotCard(x, innerStyle)).join("")}</div>`;
     }
-    const singleId = Array.isArray(id) ? id[0] : id;
-    return `<div class="card-div rotated-tile" style="width: ${w}%;">${getCardHelperDiv(singleId, width, undefined, "r")}${getCardImage(singleId, "r")}</div>`;
+    return rotCard(Array.isArray(id) ? id[0] : id, containerStyle);
 }
 function outputCardImageBack(width) {
     const styleAttr = (width !== undefined && !isNaN(width)) ? ` style="width: ${width}%;"` : "";
     return `<div class="card-div"${styleAttr}><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" class="card-fixed-image"></div>`;
 }
 function outputCardImageEmpty(width) {
-    return `<div class="card-div" style="width: ${width / 5}%;"></div>`;
+    if (width !== undefined && !isNaN(width)) return `<div class="card-div" style="width: ${width / 5}%;"></div>`;
+    return `<div class="card-div card-padding"></div>`;
 }
 function joinHand(ids) {
     let handname = [];
@@ -763,7 +754,6 @@ function joinHand(ids) {
 }
 function discard(i) {
     let tids = aids[0];
-    console.log(tids[i]);
     let river = aids[5][0].kawa;
     let mount = [];
     for (let i = 0; i < sizeUT; ++i) for (let j = 0; j < 4 - tiles[i] - subtiles[i]; ++j) mount.push(i);
@@ -1334,11 +1324,6 @@ function addWorkerCardHelper() {
         div.appendChild(numberSpan);
     });
 }
-function removeFanSpans(htmlString) {
-    const container = document.createElement("div");
-    container.innerHTML = htmlString;
-    return container.textContent;
-}
 const CALC_PAGE_MAP = {
     cn: "mahjong.html",
     tw: "mahjong-tw.html",
@@ -1384,8 +1369,8 @@ function getCalcPageUrl(curLang = lang) {
 }
 function getRulePageUrl(curLang = lang, rule = null) {
     const norm = normalizeAppLang(curLang) || "cn";
-    const qs = [norm !== "cn" ? `lang=${norm}` : "", rule ? `rule=${rule}` : ""].filter(Boolean).join("&");
-    return qs ? `rule.html?${qs}` : "rule.html";
+    const qs = [`lang=${norm}`, rule ? `rule=${rule}` : ""].filter(Boolean).join("&");
+    return `rule.html?${qs}`;
 }
 const APP_HTML_LANG_MAP = {
     cn: "zh-CN",
@@ -1396,7 +1381,7 @@ const APP_HTML_LANG_MAP = {
 };
 function syncCrossPageLinks(curLang = lang) {
     const norm = normalizeAppLang(curLang) || "cn";
-    const langSuffix = norm === "cn" ? "" : `?lang=${norm}`;
+    const langSuffix = `?lang=${norm}`;
     document.querySelectorAll(".link-to-calc").forEach((el) => el.setAttribute("href", getCalcPageUrl(norm)));
     document.querySelectorAll(".link-to-sim").forEach((el) => el.setAttribute("href", `tenhou.html${langSuffix}`));
     document.querySelectorAll(".link-to-rule").forEach((el) => el.setAttribute("href", getRulePageUrl(norm, el.dataset.rule)));
@@ -1460,7 +1445,7 @@ function addReferenceMark() {
         sup.className = "reference-sup";
         sup.textContent = `[${n}]`;
         e.appendChild(sup);
-        e.setAttribute("title", removeFanSpans(t));
+        e.setAttribute("title", stripHtml(t));
     });
     box.innerHTML = notes.join("<br/>");
     const details = box.closest("details");
@@ -1503,6 +1488,7 @@ const resolveI18nStr = (str) => {
     return str.replace(/(\$)?\{([A-Za-z0-9_]+)\}/g, (match, prefix, refKey) => loc[refKey] ?? match);
 };
 const stripHtml = (s) => (s || "").replace(/<[^>]*>/g, "");
+const resolveI18nText = (key) => stripHtml(resolveI18nStr(loc[key]));
 function translateNode(el) {
     const key = el.getAttribute("data-i18n");
     let text = loc[key];
@@ -1911,9 +1897,13 @@ const RULE_MODE_META = {
         inputs: [[0, "maxfan"], [15, "fan-linear"]]
     }
 };
+function parseRuleSettingPair(raw) {
+    const [a, b] = String(raw).trim().split(",").map(Number);
+    return [a, b];
+}
 function parseRuleRadioVal(sv, slot) {
-    const [a, b] = String(sv).trim().split(",");
-    return b !== undefined ? Number(b) : Number(a) === slot ? 1 : 0;
+    const [a, b] = parseRuleSettingPair(sv);
+    return Number.isFinite(b) ? b : a === slot ? 1 : 0;
 }
 function applyRuleRadios(rule, getRaw, clearUndefined = false, parseVal = parseRuleRadioVal) {
     for (const [rIdx, slot, ...targets] of RULE_RADIO_MAP[rule.mode]) {
@@ -2029,10 +2019,10 @@ function applyRulePresetToData(ruleData, preset) {
 }
 function repairGBWinTypes(rule) {
     const force = [65, 66, 67, 68, 69];
-    if (force.every((x) => !rule.setting[x])) {
-        force.forEach((x) => (rule.setting[x] = 1));
-        if (rule.fans[3] <= 0 && rule.fans[90] <= 0 && rule.fans[91] <= 0) rule.fans[3] = DEFAULT_GB_FANS[3];
-    }
+    if (!force.every((x) => !rule.setting[x])) return false;
+    force.forEach((x) => (rule.setting[x] = 1));
+    if (rule.fans[3] <= 0 && rule.fans[90] <= 0 && rule.fans[91] <= 0) rule.fans[3] = DEFAULT_GB_FANS[3];
+    return true;
 }
 function convertLegacyRuleStorage(mode, st = localStorage) {
     if (st.getItem(RULE_STORAGE_PREFIX + mode) !== null) return null;
@@ -2415,7 +2405,6 @@ async function convertQingque() {
 }
 let currentAudioController = null;
 async function playResultAudio(playList, character = "Ichihime") {
-    console.log(playList, character);
     if (currentAudioController) (currentAudioController.abort(), (currentAudioController = null));
     const controller = new AbortController();
     currentAudioController = controller;

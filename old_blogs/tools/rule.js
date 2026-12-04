@@ -8,13 +8,46 @@
         sc: ["fan-table-sc", "fan-table-sc-combo"]
     };
     const SETTING_INPUT_SELECTOR = 'input[name^="score-"], input[id^="score-"]';
-    const GB_VISIBILITY_GROUPS = [
-        [(r) => r.setting[62] > 0, ["gb-earth-options"]],
-        [(r) => r.fans[90] > 0, ["gb-wallet-flush", "gb-wallet-pairs"]],
-        [(r) => r.fans[91] > 0, ["gb-purple-flush", "gb-purple-pairs"]]
+    const GB_HIDDEN_SETTINGS = [
+        [71, "gb-wallet-pairs"],
+        [72, "gb-wallet-flush"],
+        [73, "gb-purple-flush"],
+        [74, "gb-purple-pairs"]
+    ];
+    const JP_COMPARISON_COLS = [
+        [0, "rule_name_jp_xjtu"],
+        [1, "rule_name_jp_xjtu7"],
+        [12, "rule_name_jp_shinhouchi"],
+        [4, "rule_name_jp_saikouisen"],
+        [5, "rule_name_jp_saikouisen_classic_short"],
+        [2, "rule_name_jp_jpml"],
+        [3, "rule_name_jp_jpml_wrc"],
+        [13, "rule_name_jp_mu"],
+        [6, "rule_name_jp_clubnpm"],
+        [14, "rule_name_jp_rmu"],
+        [15, "rule_name_jp_zendanshin"],
+        [17, "rule_name_jp_kenko"],
+        [18, "rule_name_jp_student"],
+        [7, "rule_name_jp_mleague"],
+        [19, "rule_name_jp_saikyosen"],
+        [22, "rule_name_jp_mondo"],
+        [21, "rule_name_jp_jmf"],
+        [8, "rule_name_jp_ema"],
+        [20, "rule_name_jp_wrc"],
+        [9, "rule_name_jp_mjsoul"],
+        [11, "rule_name_jp_tenhou"],
+        [16, "rule_name_jp_ff14"]
+    ];
+    const yesNoCell = (on) => (on ? `<span class="badge-yes" data-i18n="rule_opt_on"></span>` : `<span class="badge-no" data-i18n="rule_opt_off"></span>`);
+    const JP_COMPARISON_ROWS = [
+        [`<span data-i18n="times_2"></span><span data-i18n="yakuman"></span>`, (s) => yesNoCell(s[1] > 0)],
+        [`<span data-i18n="rule_jp_opt_cumulative_yakuman"></span>`, (s) => yesNoCell(s[2] > 0)],
+        [`<span data-i18n="counted_yakuman"></span>`, (s) => yesNoCell(s[3] > 0)],
+        [`<span data-i18n="rule_cmp_double_wind"></span>`, (s) => (s[5] ? `<span class="badge-fu-2" data-i18n="rule_cmp_fu2"></span>` : `<span class="badge-fu-4" data-i18n="rule_cmp_fu4"></span>`)],
+        [`<span data-i18n="kiri_mangan"></span>`, (s) => yesNoCell(s[7] > 0)]
     ];
     const GB_FAN_NAME_KEYS = {
-        87: "rule_gb_r16_label",
+        87: "ui_earth_win",
         88: "rule_gb_r17_label",
         89: "rule_gb_r18_label"
     };
@@ -74,8 +107,6 @@
     let lastHelperEnabled = null;
     let tileObserver = null;
 
-    const resolveText = (key) => stripHtml(resolveI18nStr(loc[key]));
-
     function evalSCCombo(combo, scRule) {
         const { setting, fans } = scRule;
         if (combo.reqSetting && !combo.reqSetting.every((s) => setting[s] > 0)) return { active: false, sum: 0 };
@@ -97,20 +128,11 @@
         sc: { step: 4, score: 3 },
         "sc-combo": { step: 4, score: 3 }
     };
-    const DIVIDE_SPACE = `<div class="card-div card-padding"></div>`;
-
-    function renderCardDiv(x, isRot) {
-        const tile = typeof x === "object" ? x : { id: x };
-        const t = isRot ? "r" : "";
-        const cls = `${isRot ? " rotated-tile" : ""}${tile.mask ? ` tile-mask-${tile.mask}` : ""}`;
-        return `<div class="card-div${cls}">${getCardHelperDiv(tile, undefined, undefined, t)}${getCardImage(tile, t)}</div>`;
-    }
 
     function renderTileItem(group, i) {
         const tile = group[i];
         if (tile === -1 || tile?.back) return outputCardImageBack();
-        if (Array.isArray(tile)) return `<div class="kong-container">${tile.map((x) => renderCardDiv(x, true)).join("")}</div>`;
-        if (tile && typeof tile === "object") return renderCardDiv(tile, Boolean(tile.rot));
+        if (Array.isArray(tile)) return outputCardImageRotated(tile);
         return outputCardImage(group, i);
     }
 
@@ -119,7 +141,7 @@
         const sep = Array.isArray(example) ? null : example?.sep;
         const note = Array.isArray(example) ? null : example?.note;
         const hasTiles = Boolean(groups && groups.length);
-        const sepHtml = sep ? `<span class="fan-row-tile-sep">${sep}</span>` : DIVIDE_SPACE;
+        const sepHtml = sep ? `<span class="fan-row-tile-sep">${sep}</span>` : outputCardImageEmpty();
         let html = hasTiles
             ? groups.map((group) => group.map((_, i) => renderTileItem(group, i)).join("")).join(sepHtml)
             : "";
@@ -179,9 +201,9 @@
 
     function syncFanInputAriaLabels(root) {
         root.querySelectorAll('.fan-score-field input[type="number"][data-fan-name-key]').forEach((input) => {
-            const nameText = input.dataset.fanNameKey.split(",").map(resolveText).join("");
+            const nameText = input.dataset.fanNameKey.split(",").map(resolveI18nText).join("");
             const labelKey = input.dataset.fanLabelKey;
-            input.setAttribute("aria-label", labelKey ? `${nameText} - ${resolveText(labelKey)}` : nameText);
+            input.setAttribute("aria-label", labelKey ? `${nameText} - ${resolveI18nText(labelKey)}` : nameText);
         });
     }
 
@@ -295,13 +317,13 @@
     }
 
     function renderSingleFieldTable(containerId, { rule, unitKey, readonly = false, items }) {
-        renderFanTable(containerId, items.map(({ index, nameKey, noteKey, ruleSig, descKey, value, readonly: itemReadonly }) => ({
+        renderFanTable(containerId, items.map(({ index, nameKey, noteKey, ruleSig, descKey, defHtml, value, readonly: itemReadonly }) => ({
             rule,
             index,
             nameKey,
             ...(noteKey ? { noteKey } : {}),
             ...(ruleSig !== undefined ? { ruleSig } : {}),
-            descKey,
+            ...(defHtml !== undefined ? { defHtml } : { descKey }),
             fields: [{ value, min: 0, unitKey, readonly: itemReadonly ?? readonly }]
         })), { single: true });
     }
@@ -374,8 +396,8 @@
         4: "GB_FANDESC_19",
         5: "JP_YAKUDESC_18",
         8: "JP_YAKUDESC_12",
-        9: "JP_YAKUDESC_61",
-        10: "JP_YAKUDESC_15",
+        9: "SC_FANDESC_9",
+        10: "GB_FANDESC_47",
         12: "",
         13: "",
         14: "GB_FANDESC_62",
@@ -489,7 +511,7 @@
         const q = normalizeSearchText(query.trim());
         document.querySelectorAll(`#${containerId} .fan-row`).forEach((row) => {
             const nameSpan = row.querySelector(".fan-row-name [data-i18n]");
-            const baseName = nameSpan ? resolveText(nameSpan.dataset.i18n) : "";
+            const baseName = nameSpan ? resolveI18nText(nameSpan.dataset.i18n) : "";
             const rtText = Array.from(row.querySelectorAll(".fan-row-name rt"), (rt) => rt.textContent).join("");
             const readingText = row.querySelector(".fan-row-reading").textContent;
             const titleText = row.querySelector(".fan-row-title").textContent;
@@ -561,9 +583,10 @@
     function syncRulePanelVisibility(mode) {
         if (mode !== "gb") return;
         const rule = activeRules.gb;
-        GB_VISIBILITY_GROUPS.forEach(([pred, ids]) => {
-            const display = pred(rule) ? "" : "none";
-            ids.forEach((id) => (document.getElementById(id).style.display = display));
+        document.getElementById("gb-earth-options").style.display = rule.setting[62] > 0 ? "" : "none";
+        const inactive = getInactiveRuleSlots("gb", rule).setting;
+        GB_HIDDEN_SETTINGS.forEach(([slot, id]) => {
+            document.getElementById(id).style.display = inactive.has(slot) ? "none" : "";
         });
     }
 
@@ -575,13 +598,12 @@
                 idx >= 0 ? setting[idx] : (setting[38] >= 0 ? setting[38] : 88);
         });
         panel.querySelectorAll(`input[name="score-${mode}-setting"]`).forEach((cb) => {
-            const [a, b] = cb.value.split(",").map(Number);
+            const [a, b] = parseRuleSettingPair(cb.value);
             cb.checked = a === 38 ? setting[38] >= 0 : setting[a] === (b || 1);
         });
         RULE_RADIO_MAP[mode].forEach(([rIdx, slot]) => {
             panel.querySelectorAll(`input[name="score-${mode}-setting-${rIdx}"]`).forEach((r) => {
-                const [a, b] = r.value.split(",").map(Number);
-                r.checked = (a ? b || 1 : 0) === setting[slot];
+                r.checked = parseRuleRadioVal(r.value, slot) === setting[slot];
             });
         });
         syncRulePanelVisibility(mode);
@@ -604,7 +626,7 @@
         banner.hidden = count === 0;
         if (count > 0) {
             banner.querySelector(".rule-unset-banner-text").textContent =
-                resolveText("rule_unset_banner_msg").replace("%d", String(count));
+                resolveI18nText("rule_unset_banner_msg").replace("%d", String(count));
         }
     }
 
@@ -635,7 +657,7 @@
             const key = `s:${slot}`;
             const els = [];
             panel.querySelectorAll(`input[name="score-${mode}-setting"]`).forEach((cb) => {
-                if (Number(cb.value.split(",")[0]) === slot) els.push(cb.closest("label"));
+                if (parseRuleSettingPair(cb.value)[0] === slot) els.push(cb.closest("label"));
             });
             if (radioSlotToIdx.has(slot)) {
                 panel.querySelectorAll(`input[name="score-${mode}-setting-${radioSlotToIdx.get(slot)}"]`).forEach((r) => els.push(r.closest("label")));
@@ -674,7 +696,7 @@
         el.hidden = !lastStatus;
         el.classList.toggle("is-error", Boolean(lastStatus?.isError));
         if (!lastStatus) return (el.textContent = "");
-        const msg = resolveText(lastStatus.key);
+        const msg = resolveI18nText(lastStatus.key);
         el.textContent = lastStatus.arg !== undefined ? msg.replace("%s", () => String(lastStatus.arg)) : msg;
     }
 
@@ -690,7 +712,7 @@
         label.hidden = group.hidden = list.length === 0;
         group.innerHTML = "";
         const frag = document.createDocumentFragment();
-        const delLabel = resolveText("rule_slot_delete");
+        const delLabel = resolveI18nText("rule_slot_delete");
         for (const { name } of list) {
             const chip = document.createElement("span");
             chip.className = "rule-slot-chip";
@@ -721,7 +743,7 @@
 
     function getNextUnusedSlotName(modes) {
         const used = new Set(modes.flatMap((m) => loadCustomRules(m).map((e) => e.name)));
-        const prefix = resolveText("rule_custom_slot_prefix");
+        const prefix = resolveI18nText("rule_custom_slot_prefix");
         let n = 1;
         while (used.has(`${prefix}-${n}`)) ++n;
         return `${prefix}-${n}`;
@@ -760,7 +782,7 @@
     }
 
     function handleRuleSave() {
-        const raw = window.prompt(resolveText("rule_slot_prompt"), getDefaultSlotName(activeRuleMode));
+        const raw = window.prompt(resolveI18nText("rule_slot_prompt"), getDefaultSlotName(activeRuleMode));
         if (raw === null || !raw.trim()) return;
         const name = raw.trim();
         (currentScope === "all" ? RULE_MODES : [activeRuleMode]).forEach((m) => {
@@ -828,7 +850,7 @@
         }
         setting.fill(0);
         panel.querySelectorAll('input[name^="score-"]:checked').forEach((el) => {
-            const [a, b] = el.value.split(",").map(Number);
+            const [a, b] = parseRuleSettingPair(el.value);
             if (a) setting[a] = b || 1;
         });
         RULE_MODE_META[mode].inputs.forEach(([idx, suf]) => {
@@ -838,8 +860,7 @@
             if (idx >= 0) setting[idx] = v;
             else setting[38] = setting[38] ? v : -1;
         });
-        if (mode === "gb" && [65, 66, 67, 68, 69].every((x) => !setting[x])) {
-            [65, 66, 67, 68, 69].forEach((x) => (setting[x] = 1));
+        if (mode === "gb" && repairGBWinTypes(ruleData)) {
             syncRuleSettingsDOM("gb");
         } else {
             syncRulePanelVisibility(mode);
@@ -885,9 +906,15 @@
         refreshModeUI(mode);
     }
 
-    window.processGBSetting = (id) => applyQuickStartPreset("gb", id);
-    window.processJPSetting = (id) => applyQuickStartPreset("jp", id);
-    window.processSCSetting = (id) => applyQuickStartPreset("sc", id);
+    function renderJPComparisonTable() {
+        const table = document.getElementById("rule-comparison-table");
+        const presets = JP_COMPARISON_COLS.map(([id, key]) => ({ key, setting: getRulePreset("jp", id).setting }));
+        const headHtml = presets.map(({ key }) => `<th class="th-angle"><div class="th-angle-inner" data-i18n="${key}"></div></th>`).join("");
+        const bodyHtml = JP_COMPARISON_ROWS.map(([labelHtml, cellFn]) =>
+            `<tr><td class="sticky-col">${labelHtml}</td>${presets.map(({ setting }) => `<td>${cellFn(setting)}</td>`).join("")}</tr>`
+        ).join("");
+        table.innerHTML = `<thead><tr><th class="sticky-col"></th>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody>`;
+    }
 
     function ensureFanTableRendered(rule) {
         if (renderedFanTables.has(rule)) return;
@@ -973,6 +1000,7 @@
         initThemeSwitcher();
         initCustomSelects();
         updateCardSkin(localStorage.getItem("cardskin") || "jp");
+        renderJPComparisonTable();
         applyLanguage(getInitialAppLang(), false);
         RULE_MODES.forEach(syncRuleSettingsDOM);
         switchRuleTab(getInitialRuleMode(), false);
@@ -997,6 +1025,7 @@
         document.getElementById("btn-rule-reset").addEventListener("click", handleRuleReset);
         const mainBox = document.getElementById("rule-main-box");
         const clickRoutes = [
+            ["[data-preset-mode]", (b) => applyQuickStartPreset(b.dataset.presetMode, Number(b.dataset.presetId))],
             [".fan-refresh-btn", (b) => refreshExampleContainer(b.closest(".fan-row").querySelector(".card-container"))],
             [".fan-calc-btn", (b) => openExampleInCalculator(b.closest(".fan-row"))],
             [".fan-row-tiles", (el) => {

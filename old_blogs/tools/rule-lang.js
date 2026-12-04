@@ -4,22 +4,22 @@ const rule_loc_all = {
     rule_tab_gb: { cn: "国标麻将", tw: "國標麻將", hk: "國標麻雀", ja: "中国国標麻雀", en: "<span class='cmp-word-long'>Chinese Official Mahjong</span><span class='cmp-word-short'>MCR</span>" },
     rule_tab_jp: { cn: "立直麻将", tw: "立直麻將", hk: "立直麻雀", ja: "立直麻雀", en: "<span class='cmp-word-long'>Riichi Mahjong</span><span class='cmp-word-short'>RCR</span>" },
     rule_tab_sc: { cn: "四川麻将", tw: "四川麻將", hk: "四川麻雀", ja: "四川麻雀<small>(赤血の戦)</small>", en: "Sichuan<span class='cmp-word-long'> Mahjong</span>" },
-    rule_settings_summary: { cn: "规则设置", tw: "規則設定", hk: "規則設定", ja: "ルール設定", en: "Rules Settings" },
-    rule_notes_summary: { cn: "注释", tw: "註釋", hk: "注釋", ja: "注釈", en: "Notes" },
+    rule_settings_summary: { cn: "规则设置", tw: "規則設定", hk: "規則設定", ja: "ルール設定", en: "Rule Settings" },
+    rule_notes_summary: { cn: "注释", tw: "註釋", hk: "註釋", ja: "注釈", en: "Notes" },
     rule_ref_summary: { cn: "相关规则", tw: "相關規則", hk: "相關規則", ja: "関連ルール", en: "Related Rules" },
     rule_quick_start: { cn: "快速设置", tw: "快捷設定", hk: "快捷設定", ja: "簡単設定", en: "Quick Start" },
     rule_quick_start_disclaimer: {
-        cn: "使用快速设定时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。",
-        tw: "使用快捷設定時，配置項和計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯繫作者。",
-        hk: "用快捷設定嗰陣，設定同埋計算結果只供參考，請以官方結算結果為準。如果結果唔一樣請聯絡作者。",
-        ja: "簡単設定を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。",
-        en: "When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author."
+        cn: "使用{rule_quick_start}时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。",
+        tw: "使用{rule_quick_start}時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。",
+        hk: "用{rule_quick_start}嗰陣，設定同埋計算結果只供參考，請以官方結算結果為準。如果結果唔一樣請聯絡作者。",
+        ja: "{rule_quick_start}を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。",
+        en: "When using {rule_quick_start}, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author."
     },
-    rule_cmp_title: { cn: "立直麻将规则设置", tw: "立直麻將規則設定", hk: "立直麻雀規則設定", ja: "立直麻雀ルール設定", en: "Riichi Mahjong Rules Settings" },
+    rule_cmp_title: { cn: "立直麻将规则设置", tw: "立直麻將規則設定", hk: "立直麻雀規則設定", ja: "立直麻雀ルール設定", en: "Riichi Mahjong Rule Settings" },
     rule_comparison_link_title: {
         cn: "见注释区“{rule_cmp_title}”表格",
         tw: "見註釋區「{rule_cmp_title}」表格",
-        hk: "見注釋區「{rule_cmp_title}」表格",
+        hk: "見註釋區「{rule_cmp_title}」表格",
         ja: "注釈の「{rule_cmp_title}」表を参照",
         en: "See \"{rule_cmp_title}\" table in the notes section"
     },
@@ -28,7 +28,7 @@ const rule_loc_all = {
     rule_opt_on: { cn: "开启", tw: "開啟", hk: "開", ja: "あり", en: "ON" },
     rule_opt_off: { cn: "关闭", tw: "關閉", hk: "關", ja: "なし", en: "OFF" },
     rule_opt_no_mod: { cn: "不修改", tw: "不修改", hk: "唔修改", ja: "修正なし", en: "No modification" },
-    rule_opt_ceil_100: { cn: "百位上取整", tw: "百位上取整", hk: "百位上取整", ja: "100 単位で切り上げ", en: "Ceil to the nearest hundred" },
+    rule_opt_ceil_100: { cn: "百位上取整", tw: "百位上取整", hk: "百位上取整", ja: "100 単位で切り上げ", en: "Round up to the nearest hundred" },
 
     // --- Rule Names (Presets, Comparison Headers & Shared Reference Labels) ---
     rule_name_gb_mil: { cn: "MIL规则", tw: "MIL規則", hk: "MIL規則", ja: "MILルール", en: "MIL Rules" },
@@ -68,7 +68,7 @@ const rule_loc_all = {
     rule_name_sc_weile: { cn: "微乐麻将血战到底", tw: "微樂麻將血戰到底", hk: "微樂麻將血戰到底", ja: "微楽麻雀・血戦到底", en: "Weile Mahjong Bloody" },
     rule_name_sc_mjsoul: { cn: "雀魂赤羽之战", tw: "雀魂赤羽之戰", hk: "雀魂赤羽之戰", ja: "雀魂・赤血の戦", en: "MahjongSoul Bloodshed Skirmish" },
     rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
-    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴适麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
+    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
 
     // --- GB Settings: Shared Option Texts & Tooltips ---
     rule_gb_title_used_mil: { cn: "MIL规则采用。", tw: "MIL規則採用。", hk: "MIL規則採用。", ja: "MILルールでは適用される。", en: "Used in MIL Rules." },
@@ -76,7 +76,7 @@ const rule_loc_all = {
     rule_gb_title_used_wmo: { cn: "世麻规则采用。", tw: "世麻規則採用。", hk: "世麻規則採用。", ja: "WMOルールでは適用される。", en: "Used in WMO Rules." },
     rule_gb_title_used_mil_jmsa: { cn: "MIL规则、JMSA规则采用。", tw: "MIL規則、JMSA規則採用。", hk: "MIL規則、JMSA規則採用。", ja: "MILルール・JMSAルールでは適用される。", en: "Used in MIL Rules and JMSA Rules." },
     rule_gb_title_used_faq_wmo: { cn: "问答规则、世麻规则采用。", tw: "問答規則、世麻規則採用。", hk: "問答規則、世麻規則採用。", ja: "問答集ルール・WMOルールでは適用される。", en: "Used in Q&A Rules and WMO Rules." },
-    rule_gb_title_used_faq_mil_jmsa: { cn: "问答规则、MIL规则、JMSA规则采用。", tw: "問答規則、MIL規則、JMSA規則採用。", hk: "問答規則、MIL規則、JMSA規則採用。", ja: "問答集ルール、MILルール、JMSAルールでは適用される。", en: "Used in Q&A Rules, MIL Rules and JMSA Rules." },
+    rule_gb_title_used_faq_mil_jmsa: { cn: "问答规则、MIL规则、JMSA规则采用。", tw: "問答規則、MIL規則、JMSA規則採用。", hk: "問答規則、MIL規則、JMSA規則採用。", ja: "問答集ルール・MILルール・JMSAルールでは適用される。", en: "Used in Q&A Rules, MIL Rules and JMSA Rules." },
     rule_gb_title_used_wmo_unused_faq_mil: {
         cn: "世麻规则采用。问答规则、MIL规则不采用。",
         tw: "世麻規則採用。問答規則、MIL規則不採用。",
@@ -87,8 +87,8 @@ const rule_loc_all = {
     rule_gb_with_concealed: { cn: "复合{GB_FANNAME_62}", tw: "複合{GB_FANNAME_62}", hk: "複合{GB_FANNAME_62}", ja: "{GB_FANNAME_62}と複合する", en: "with <span class='fan'>{GB_FANNAME_62}</span>" },
     rule_gb_with_fully_conc: { cn: "复合{GB_FANNAME_56}", tw: "複合{GB_FANNAME_56}", hk: "複合{GB_FANNAME_56}", ja: "{GB_FANNAME_56}と複合する", en: "with <span class='fan'>{GB_FANNAME_56}</span>" },
     rule_gb_with_self_drawn: { cn: "复合{GB_FANNAME_80}", tw: "複合{GB_FANNAME_80}", hk: "複合{GB_FANNAME_80}", ja: "{GB_FANNAME_80}と複合する", en: "with <span class='fan'>{GB_FANNAME_80}</span>" },
-    rule_gb_as_earth: { cn: "算作{GB_FANNAME_8A}", tw: "算作{GB_FANNAME_8A}", hk: "算作{GB_FANNAME_8A}", ja: "{GB_FANNAME_8A}と呼ぶ", en: "as <span class='fan'>{GB_FANNAME_8A}</span>" },
-    rule_gb_as_man: { cn: "算作{GB_FANNAME_88}", tw: "算作{GB_FANNAME_88}", hk: "算作{GB_FANNAME_88}", ja: "{GB_FANNAME_88}と呼ぶ", en: "as <span class='fan'>{GB_FANNAME_88}</span>" },
+    rule_gb_as_earth: { cn: "算作{GB_FANNAME_8A}", tw: "算作{GB_FANNAME_8A}", hk: "算做{GB_FANNAME_8A}", ja: "{GB_FANNAME_8A}とする", en: "as <span class='fan'>{GB_FANNAME_8A}</span>" },
+    rule_gb_as_man: { cn: "算作{GB_FANNAME_88}", tw: "算作{GB_FANNAME_88}", hk: "算做{GB_FANNAME_88}", ja: "{GB_FANNAME_88}とする", en: "as <span class='fan'>{GB_FANNAME_88}</span>" },
 
     // --- GB Settings: Row 0 (Fully Concealed Hand with) ---
     rule_gb_r0_label: { cn: "{GB_FANNAME_56}复合", tw: "{GB_FANNAME_56}複合", hk: "{GB_FANNAME_56}複合", ja: "{GB_FANNAME_56}の複合", en: "<span class='fan'>Fully Conc. Hand</span> with" },
@@ -97,7 +97,7 @@ const rule_loc_all = {
         tw: "國標原文的{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則不允許{GB_FANNAME_56}複合下述所有台種。世麻規則允許{GB_FANNAME_56}複合下述所有台種。疑難解析建議允許{GB_FANNAME_56}複合下述所有台種。",
         hk: "國標原文嘅{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則唔准{GB_FANNAME_56}複合下述全部番種。世麻規則准許{GB_FANNAME_56}複合下述全部番種。疑難解析建議准許{GB_FANNAME_56}複合下述全部番種。",
         ja: "国標原文に記載された{GB_FANNAME_56}の定義は{normal}に限定される。問答集ルール・MILルール・JMSAルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可されない。WMOルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可される。疑問解説では{GB_FANNAME_56}と以下のすべての役との複合の許可が推奨される。",
-        en: "The definition of <span class='fan'>{GB_FANNAME_56}</span> in GB original is restricted to the normal type. <span class='fan'>{GB_FANNAME_56}</span> is disallowed to combine with following fan in Q&A Rules, MIL Rules and JMSA Rules. <span class='fan'>{GB_FANNAME_56}</span> is allowed to combine with following fan in WMO Rules. <span class='fan'>{GB_FANNAME_56}</span> is allowed to combine with following fan in GB Analysis' suggestion."
+        en: "The definition of <span class='fan'>{GB_FANNAME_56}</span> in the GB original is restricted to the normal type. <span class='fan'>{GB_FANNAME_56}</span> cannot combine with the following fan in Q&A Rules, MIL Rules and JMSA Rules. <span class='fan'>{GB_FANNAME_56}</span> may combine with the following fan in WMO Rules, and is allowed to combine with them as recommended in GB Analysis."
     },
     rule_gb_opt_19: { cn: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", tw: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", hk: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", ja: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", en: "<span class='fan'>{GB_FANNAME_4}</span>{slash}<span class='fan'>{GB_FANNAME_12}</span>" },
     rule_gb_opt_41: { cn: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", tw: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", hk: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", ja: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", en: "<span class='fan'>Seven (Shifted) Pairs</span>" },
@@ -108,21 +108,21 @@ const rule_loc_all = {
     rule_gb_r1_title: {
         cn: "国标原文的下述番种定义限定{normal}，但包含了{GB_FANNAME_19}复合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑难解析允许{GB_FANNAME_19}复合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。问答规则建议允许，MIL规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
         tw: "國標原文的下述台種定義限定{normal}，但包含了{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑難解析允許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議允許，MIL規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
-        hk: "國標原文嘅下述番種定義限定{normal}，但包含了{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}嘅牌例。疑難解析准許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議准許，MIL規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_18}。世麻規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_51}。JMSA規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_40}、{GB_FANNAME_11}到{GB_FANNAME_18}。",
+        hk: "國標原文嘅下述番種定義限定{normal}，但係包含咗{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}嘅牌例。疑難解析准許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議准許，MIL規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_18}。世麻規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_51}。JMSA規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_40}、{GB_FANNAME_11}到{GB_FANNAME_18}。",
         ja: "国標原文に記載された以下の役の定義は{normal}に限定されるが、{GB_FANNAME_19}と{GB_FANNAME_11}・{GB_FANNAME_8}との複合の牌例も記載される。疑問解説では{GB_FANNAME_19}と{GB_FANNAME_22}・{GB_FANNAME_49}・{GB_FANNAME_51}との複合が許可される。問答集ルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_18}までの各役との複合の許可が推奨され、MILルールでは上述の複合が正式に許可される。WMOルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_51}までの各役との複合が許可される。JMSAルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_40}まで及び{GB_FANNAME_11}から{GB_FANNAME_18}までの各役との複合が許可される。",
-        en: "The definitions of following fan in GB original are restricted to the normal type even if the examples of <span class='fan'>{GB_FANNAME_19}</span> combining with <span class='fan'>{GB_FANNAME_11}</span> or <span class='fan'>{GB_FANNAME_8}</span> are included in GB original. <span class='fan'>{GB_FANNAME_19}</span> is allowed to combine with <span class='fan'>{GB_FANNAME_22}</span>, <span class='fan'>{GB_FANNAME_49}</span> or <span class='fan'>{GB_FANNAME_51}</span> in GB Analysis. <span class='fan'>{GB_FANNAME_19}</span> is allowed to combine with following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> in Q&A Rules' suggestion and MIL Rules. <span class='fan'>{GB_FANNAME_19}</span> is allowed to combine with following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_51}</span> in WMO Rules. <span class='fan'>{GB_FANNAME_19}</span> is allowed to combine with following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> except <span class='fan'>{GB_FANNAME_51}</span>."
+        en: "The definitions of the following fan in the GB original are restricted to the normal type even though examples of <span class='fan'>{GB_FANNAME_19}</span> combining with <span class='fan'>{GB_FANNAME_11}</span> or <span class='fan'>{GB_FANNAME_8}</span> are included in the GB original. <span class='fan'>{GB_FANNAME_19}</span> may combine with <span class='fan'>{GB_FANNAME_22}</span>, <span class='fan'>{GB_FANNAME_49}</span> or <span class='fan'>{GB_FANNAME_51}</span> in GB Analysis. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> as recommended in Q&A Rules and used in MIL Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_51}</span> in WMO Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> except <span class='fan'>{GB_FANNAME_51}</span> in JMSA Rules."
     },
     rule_gb_opt_6: { cn: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", tw: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", hk: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", ja: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", en: "<span class='fan'>Upper/Middle/Lower Tiles</span>" },
     rule_gb_opt_7: { cn: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", tw: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", hk: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", ja: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", en: "<span class='fan'>Upper/Lower Four</span>" },
-    rule_gb_opt_8_title: { cn: "由于张数限制，不可能出现。", tw: "由於張數限制，不可能出現。", hk: "由於張數限制，唔可能出現。", ja: "枚数制限のため成立しない。", en: "Never appear due to the limitation on the number of tiles." },
-    rule_gb_opt_12_title: { cn: "现行规则均不允许。", tw: "現行規則均不允許。", hk: "現行規則冚唪唥都唔准。", ja: "現行の各ルールではいずれも許可されない。", en: "Disallowed in all exist rules." },
+    rule_gb_opt_8_title: { cn: "由于张数限制，不可能出现。", tw: "由於張數限制，不可能出現。", hk: "由於張數限制，唔可能出現。", ja: "枚数制限のため成立しない。", en: "Cannot occur due to tile count limits." },
+    rule_gb_opt_12_title: { cn: "现行规则均不允许。", tw: "現行規則均不允許。", hk: "現行規則冚唪唥都唔准。", ja: "現行の各ルールではいずれも許可されない。", en: "Disallowed in all current rulesets." },
     rule_gb_opt_45: { cn: "必然的{GB_FANNAME_64}", tw: "必然的{GB_FANNAME_64}", hk: "必然嘅{GB_FANNAME_64}", ja: "必然の{GB_FANNAME_64}", en: "Inevitable <span class='fan'>{GB_FANNAME_64}</span>" },
     rule_gb_opt_45_title: {
         cn: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有一个{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有两个{GB_FANNAME_64}。世麻规则不采用。",
         tw: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則不採用。",
         hk: "{GB_FANNAME_3}{GB_FANNAME_19}同埋{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則唔採用。",
         ja: "{GB_FANNAME_3}{GB_FANNAME_19}や{GB_FANNAME_8}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が1組含まれ、{GB_FANNAME_31}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が2組含まれる。WMOルールでは適用されない。",
-        en: "<span class='fan'>{GB_FANNAME_3}</span> <span class='fan'>{GB_FANNAME_19}</span> and <span class='fan'>{GB_FANNAME_8}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably include one <span class='fan'>{GB_FANNAME_64}</span>. <span class='fan'>{GB_FANNAME_31}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably includes two <span class='fan'>{GB_FANNAME_64}</span>. Unused in WMO Rules."
+        en: "<span class='fan'>{GB_FANNAME_3}</span> <span class='fan'>{GB_FANNAME_19}</span> and <span class='fan'>{GB_FANNAME_8}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably include one <span class='fan'>{GB_FANNAME_64}</span>. <span class='fan'>{GB_FANNAME_31}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably includes two instances of <span class='fan'>{GB_FANNAME_64}</span>. Unused in WMO Rules."
     },
 
     // --- GB Settings: Row 2 (Concealed and Melded Kong) ---
@@ -144,18 +144,18 @@ const rule_loc_all = {
 
     // --- GB Settings: Row 5 (Out with Replacement Tile) ---
     rule_gb_opt_31_1: { cn: "不计{GB_FANNAME_74}", tw: "不計{GB_FANNAME_74}", hk: "唔計{GB_FANNAME_74}", ja: "{GB_FANNAME_74}加算なし", en: "Combine without <span class='fan'>{GB_FANNAME_74}</span>" },
-    rule_gb_opt_31_2: { cn: "不计{GB_FANNAME_74}且{GB_FANNAME_67}减 1 {GB_FAN_unit}", tw: "不計{GB_FANNAME_74}且{GB_FANNAME_67}減 1 {GB_FAN_unit}", hk: "唔計{GB_FANNAME_74}且{GB_FANNAME_67}減 1 {GB_FAN_unit}", ja: "{GB_FANNAME_74}加算なし・{GB_FANNAME_67} 1 {GB_FAN_unit}除く", en: "1 point deducted in <span class='fan'>Melded/Concealed Kong</span>" },
+    rule_gb_opt_31_2: { cn: "不计{GB_FANNAME_74}且{GB_FANNAME_67}减 1 {GB_FAN_unit}", tw: "不計{GB_FANNAME_74}且{GB_FANNAME_67}減 1 {GB_FAN_unit}", hk: "唔計{GB_FANNAME_74}同埋{GB_FANNAME_67}減 1 {GB_FAN_unit}", ja: "{GB_FANNAME_74}加算なし・{GB_FANNAME_67} 1 {GB_FAN_unit}減算", en: "1 point deducted in <span class='fan'>Melded/Concealed Kong</span>" },
     rule_gb_opt_32: { cn: "可复合{GB_FANNAME_44}", tw: "可複合{GB_FANNAME_44}", hk: "可複合{GB_FANNAME_44}", ja: "{GB_FANNAME_44}と複合できる", en: "Combine with <span class='fan'>{GB_FANNAME_44}</span>" },
 
     // --- GB Settings: Row 6 (Omit Pung of Terminals or Honors) ---
     rule_gb_r6_label: { cn: "不计{GB_FANNAME_73}", tw: "不計{GB_FANNAME_73}", hk: "唔計{GB_FANNAME_73}", ja: "{GB_FANNAME_73}除外時", en: "Omit <span class='fan'>Pung of Term./Hon.</span>" },
-    rule_gb_opt_33: { cn: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}减 1 {GB_FAN_unit}", tw: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}減 1 {GB_FAN_unit}", hk: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}減 1 {GB_FAN_unit}", ja: "{GB_FANNAME_60}・{GB_FANNAME_61}・{GB_FANNAME_59}は 1 {GB_FAN_unit}を除く", en: "1 point deducted in <span class='fan'>{GB_FANNAME_60}</span>{slash}<span class='fan'>{GB_FANNAME_61}</span>{slash}<span class='fan'>{GB_FANNAME_59}</span>" },
+    rule_gb_opt_33: { cn: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}减 1 {GB_FAN_unit}", tw: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}減 1 {GB_FAN_unit}", hk: "{GB_FANNAME_60}{slash}{GB_FANNAME_61}{slash}{GB_FANNAME_59}減 1 {GB_FAN_unit}", ja: "{GB_FANNAME_60}・{GB_FANNAME_61}・{GB_FANNAME_59}は 1 {GB_FAN_unit}減算", en: "1 point deducted in <span class='fan'>{GB_FANNAME_60}</span>{slash}<span class='fan'>{GB_FANNAME_61}</span>{slash}<span class='fan'>{GB_FANNAME_59}</span>" },
     rule_gb_opt_34: { cn: "{GB_FANNAME_38}加计{GB_FANNAME_73}", tw: "{GB_FANNAME_38}加計{GB_FANNAME_73}", hk: "{GB_FANNAME_38}加計{GB_FANNAME_73}", ja: "{GB_FANNAME_38}と{GB_FANNAME_73}と複合する", en: "<span class='fan'>{GB_FANNAME_38}</span> does not omit" },
     rule_gb_opt_35: { cn: "{GB_FANNAME_9}加计{GB_FANNAME_73}", tw: "{GB_FANNAME_9}加計{GB_FANNAME_73}", hk: "{GB_FANNAME_9}加計{GB_FANNAME_73}", ja: "{GB_FANNAME_9}と{GB_FANNAME_73}と複合する", en: "<span class='fan'>{GB_FANNAME_9}</span> does not omit" },
 
     // --- GB Settings: Row 7 (Nine Gates) ---
     rule_gb_opt_27_0: { cn: "不计一个{GB_FANNAME_73}", tw: "不計一個{GB_FANNAME_73}", hk: "唔計一個{GB_FANNAME_73}", ja: "一つの{GB_FANNAME_73}を加算しない", en: "Omit one <span class='fan'>{GB_FANNAME_73}</span>" },
-    rule_gb_opt_27_1: { cn: "不计所有{GB_FANNAME_73}", tw: "不計所有{GB_FANNAME_73}", hk: "唔計全部{GB_FANNAME_73}", ja: "全ての{GB_FANNAME_73}を加算しない", en: "Omit all <span class='fan'>{GB_FANNAME_73}</span>" },
+    rule_gb_opt_27_1: { cn: "不计所有{GB_FANNAME_73}", tw: "不計所有{GB_FANNAME_73}", hk: "唔計全部{GB_FANNAME_73}", ja: "全ての{GB_FANNAME_73}を加算しない", en: "Omit every <span class='fan'>{GB_FANNAME_73}</span>" },
 
     // --- GB Settings: Row 8 (One Voided Suit with) ---
     rule_gb_r8_label: { cn: "{GB_FANNAME_75}复合", tw: "{GB_FANNAME_75}複合", hk: "{GB_FANNAME_75}複合", ja: "{GB_FANNAME_75}の複合", en: "<span class='fan'>{GB_FANNAME_75}</span> with" },
@@ -164,7 +164,7 @@ const rule_loc_all = {
         tw: "國標原文、問答規則、世麻規則、MIL規則允許{GB_FANNAME_75}複合{GB_FANNAME_2}至{GB_FANNAME_15}。",
         hk: "國標原文、問答規則、世麻規則、MIL規則准許{GB_FANNAME_75}複合{GB_FANNAME_2}到{GB_FANNAME_15}。",
         ja: "国標原文・問答集ルール・WMOルール・MILルールでは{GB_FANNAME_75}と{GB_FANNAME_2}から{GB_FANNAME_15}までの各役との複合が許可される。",
-        en: "<span class='fan'>{GB_FANNAME_75}</span> is allowed to combine with following fan from <span class='fan'>{GB_FANNAME_2}</span> to <span class='fan'>{GB_FANNAME_15}</span> in GB Original, Q&A Rules, WMO Rules and MIL Rules."
+        en: "<span class='fan'>{GB_FANNAME_75}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_2}</span> to <span class='fan'>{GB_FANNAME_15}</span> in the GB original, Q&A Rules, WMO Rules and MIL Rules."
     },
 
     // --- GB Settings: Row 9 (Half Flush with) ---
@@ -174,7 +174,7 @@ const rule_loc_all = {
         tw: "國標原文、問答規則、MIL規則允許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；不允許{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則允許{GB_FANNAME_49}複合下述所有台種。",
         hk: "國標原文、問答規則、MIL規則准許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；唔准{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則准許{GB_FANNAME_49}複合下述全部番種。",
         ja: "国標原文・問答集ルール・MILルールでは{GB_FANNAME_49}と{GB_FANNAME_1}・{GB_FANNAME_9}との複合が許可されており、{GB_FANNAME_49}と{GB_FANNAME_3}との複合が許可されない。WMOルールでは{GB_FANNAME_49}と以下のすべての役との複合が許可される。",
-        en: "<span class='fan'>{GB_FANNAME_49}</span> is allowed to combine with <span class='fan'>{GB_FANNAME_1}</span> or <span class='fan'>{GB_FANNAME_9}</span>, disallowed to combine with <span class='fan'>{GB_FANNAME_3}</span> in GB Original, Q&A Rules and MIL Rules. <span class='fan'>{GB_FANNAME_49}</span> is allowed to combine with all following fan in WMO Rules."
+        en: "<span class='fan'>{GB_FANNAME_49}</span> may combine with <span class='fan'>{GB_FANNAME_1}</span> or <span class='fan'>{GB_FANNAME_9}</span>, and cannot combine with <span class='fan'>{GB_FANNAME_3}</span> in the GB original, Q&A Rules and MIL Rules. <span class='fan'>{GB_FANNAME_49}</span> may combine with all of the following fan in WMO Rules."
     },
 
     // --- GB Settings: Row 10 (All Terminals with) ---
@@ -182,72 +182,71 @@ const rule_loc_all = {
     rule_gb_opt_29_title: {
         cn: "国标原文为“不计同刻”，若非笔误则不采用。",
         tw: "國標原文為「不計同刻」，若非筆誤則不採用。",
-        hk: "國標原文為「不計同刻」，如果唔係筆誤就唔採用。",
+        hk: "國標原文係「不計同刻」，如果唔係筆誤就唔採用。",
         ja: "国標原文では「同刻と複合しない」と記載されており、誤記でなければ適用されない。",
         en: "Unused in GB original if the text \"Omit <span class='fan'>Same Pung</span>\" in GB original is not a typographical error."
     },
 
     // --- GB Settings: Row 11 (Knitted Straight) ---
-    rule_gb_r11_label: { cn: "{GB_FANNAME_35}和牌", tw: "{GB_FANNAME_35}和牌", hk: "{GB_FANNAME_35}食糊", ja: "{GB_FANNAME_35}和了", en: "<span class='fan'>{GB_FANNAME_35}</span>" },
+    rule_gb_r11_label: { cn: "{GB_FANNAME_35}{win}", tw: "{GB_FANNAME_35}{win}", hk: "{GB_FANNAME_35}{win}", ja: "{GB_FANNAME_35}{win}", en: "<span class='fan'>{GB_FANNAME_35}</span>" },
     rule_gb_opt_25_0: {
         cn: "和牌张可解释为{GB_FANNAME_35}部分时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "和牌張可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "胡牌張可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
         hk: "食糊章可以解釋做{GB_FANNAME_35}部分嗰陣，唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
         ja: "和了牌が{GB_FANNAME_35}の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
-        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when winning tile can be considered as part of <span class='fan'>{GB_FANNAME_35}</span>"
+        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when the winning tile can be interpreted as part of <span class='fan'>{GB_FANNAME_35}</span>"
     },
     rule_gb_opt_25_1: {
         cn: "和牌张可解释为顺子或雀头部分时可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "和牌張可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "食糊章可以解釋做順子或者眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "和了牌が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しうる",
-        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when winning tile can be considered as part of chow or pair"
+        tw: "胡牌張可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "食糊章可以解釋做順子或者將眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "和了牌が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
+        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when the winning tile can be interpreted as part of chow or pair"
     },
 
     // --- GB Settings: Row 12 (Multi-Wait) ---
-    rule_gb_r12_label: { cn: "多面听和牌", tw: "多面聽和牌", hk: "叫多扉食糊", ja: "多面待ち和了", en: "Multi-Wait" },
+    rule_gb_r12_label: { cn: "多面听{win}", tw: "多面聽{win}", hk: "叫多扉{win}", ja: "多面待ち{win}", en: "Multi-Wait" },
     rule_gb_opt_26_0: { cn: "不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない", en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span>" },
     rule_gb_opt_26_0_title: {
         cn: "问答规则、世麻规则、MIL规则采用。疑难解析建议采用。",
         tw: "問答規則、世麻規則、MIL規則採用。疑難解析建議採用。",
         hk: "問答規則、世麻規則、MIL規則採用。疑難解析建議採用。",
         ja: "問答集ルール・WMOルール・MILルールでは適用される。疑問解説では適用が推奨される。",
-        en: "Used in Q&A Rules, WMO Rules and MIL Rules. Suggested using in GB Analysis."
+        en: "Used in Q&A Rules, WMO Rules, and MIL Rules. Recommended in GB Analysis."
     },
-    rule_gb_opt_26_1: { cn: "可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しうる", en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span>" },
+    rule_gb_opt_26_1: { cn: "可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる", en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span>" },
 
     // --- GB Settings: Row 13 (Extended Kong Melded Hand) ---
-    rule_gb_r13_label: { cn: "加杠{GB_FANNAME_52}", tw: "加槓{GB_FANNAME_52}", hk: "加槓{GB_FANNAME_52}", ja: "加槓{GB_FANNAME_52}", en: "<span class='fan'>{GB_FANNAME_52}</span>" },
+    rule_gb_r13_label: { cn: "{kb_extend_kong}{GB_FANNAME_52}", tw: "{kb_extend_kong}{GB_FANNAME_52}", hk: "{kb_extend_kong}{GB_FANNAME_52}", ja: "{kb_extend_kong}{GB_FANNAME_52}", en: "<span class='fan'>{GB_FANNAME_52}</span>" },
     rule_gb_opt_36_0: { cn: "开启", tw: "開啟", hk: "開", ja: "あり", en: "Extended Kong allowed" },
     rule_gb_opt_36_1: { cn: "关闭", tw: "關閉", hk: "關", ja: "なし", en: "Extended Kong disallowed" },
 
     // --- GB Settings: Row 14 (Payment Method) ---
     rule_gb_r14_label: { cn: "授受制", tw: "授受法", hk: "授受法", ja: "点数計算", en: "Payment Method" },
     rule_gb_min_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "Minimum limit " },
-    rule_gb_min_fan_suf: { cn: "{GB_FAN_unit}起和", tw: "{GB_FAN_unit}起和", hk: "{GB_FAN_unit}起糊", ja: "{GB_FAN_unit}縛り", en: " {GB_FAN_unit}" },
-    rule_gb_blind_pre: { cn: "", tw: "", hk: "", ja: "", en: "Extra {GB_FAN_unit} " },
-    rule_gb_blind_suf: { cn: "{GB_FAN_unit}底分", tw: "{GB_FAN_unit}底{GB_FAN_unit}", hk: "{GB_FAN_unit}底{GB_FAN_unit}", ja: "{GB_FAN_unit}底点", en: " points" },
+    rule_gb_min_fan_suf: { cn: "{GB_FAN_unit}起和", tw: "{GB_FAN_unit}起胡", hk: "{GB_FAN_unit}起糊", ja: "{GB_FAN_unit}縛り", en: " {GB_FAN_unit}" },
+    rule_gb_blind_pre: { cn: "", tw: "", hk: "", ja: "底点 ", en: "Extra " },
+    rule_gb_blind_suf: { cn: "{GB_FAN_unit}底分", tw: "{GB_FAN_unit}底分", hk: "{GB_FAN_unit}底分", ja: "{GB_FAN_unit}", en: " points" },
     rule_gb_max_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "Maximum limit " },
     rule_gb_max_fan_suf: { cn: "{GB_FAN_unit}{GB_max_fan}", tw: "{GB_FAN_unit}{GB_max_fan}", hk: "{GB_FAN_unit}{GB_max_fan}", ja: "{GB_FAN_unit}{GB_max_fan}", en: " points" },
-    rule_gb_max_fan_title: { cn: "JMSA规则采用 88 番封顶。", tw: "JMSA規則採用 88 台封頂。", hk: "JMSA規則採用 88 番例牌。", ja: "JMSAルールでは 88 点満貫制が適用される。", en: "JMSA Rules use 88 points as maximum limit." },
-    rule_gb_opt_39: { cn: "{GB_FANNAME_80}分三", tw: "{GB_FANNAME_80}分三", hk: "{GB_FANNAME_80}三家分", ja: "ツモ点数を三分割", en: "{GB_FAN_unit} divided by 3 on self-draw" },
-    rule_gb_opt_59: { cn: "庄家幺二制", tw: "莊家幺二制", hk: "莊家幺二制", ja: "幺二払い", en: "Dealer 1-2 System" },
+    rule_gb_max_fan_title: { cn: "JMSA规则采用 88 {GB_FAN_unit}{GB_max_fan}。", tw: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", hk: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", ja: "JMSAルールでは 88 {GB_FAN_unit}{GB_max_fan}制が適用される。", en: "JMSA Rules use 88 points as the maximum limit." },
+    rule_gb_opt_39: { cn: "{GB_FANNAME_80}分三", tw: "{GB_FANNAME_80}分三", hk: "{GB_FANNAME_80}三家分", ja: "{ui_draw}点数を三分割", en: "{GB_FAN_unit} divided by 3 on self-draw" },
+    rule_gb_opt_59: { cn: "庄家幺二制", tw: "莊家么二制", hk: "莊家幺二制", ja: "么二払い", en: "Dealer 1-2 System" },
 
     // --- GB Settings: Rows 16-18 (First-Turn Labels) ---
-    rule_gb_r16_label: { cn: "地牌和", tw: "地牌和", hk: "地牌和", ja: "地牌和", en: "Claim of Earth Tile" },
-    rule_gb_opt_no_special_def: { cn: "无特别定义", tw: "無特別定義", hk: "無特別定義", ja: "個別定義なし", en: "No special definition" },
+    rule_gb_opt_no_special_def: { cn: "无特别定义", tw: "無特別定義", hk: "冇特別定義", ja: "個別定義なし", en: "No special definition" },
     rule_gb_opt_no_special_def_title: {
-        cn: "即视作下述「{rule_gb_r17_label}」，使用相同的设定。",
+        cn: "即视作下述“{rule_gb_r17_label}”，使用相同的设置。",
         tw: "即視作下述「{rule_gb_r17_label}」，使用相同的設定。",
         hk: "即視同下面嘅「{rule_gb_r17_label}」，用一樣嘅設定。",
         ja: "下記の「{rule_gb_r17_label}」とみなし、同じ設定を適用する。",
         en: "Treat as the following <i>{rule_gb_r17_label}</i> and use the same settings."
     },
-    rule_gb_r17_label: { cn: "一巡点和", tw: "一輪點和", hk: "第一巡食出", ja: "一巡出アガリ", en: "Claim on First Turn" },
-    rule_gb_r18_label: { cn: "一巡自摸", tw: "一輪自摸", hk: "第一巡自摸", ja: "一巡ツモ", en: "Draw on First Turn" },
+    rule_gb_r17_label: { cn: "一巡{ui_claim}", tw: "一輪{ui_claim}", hk: "第一巡{ui_claim}", ja: "一巡{ui_claim}", en: "Claim on First Turn" },
+    rule_gb_r18_label: { cn: "一巡{ui_draw}", tw: "一輪{ui_draw}", hk: "第一巡{ui_draw}", ja: "一巡{ui_draw}", en: "Draw on First Turn" },
 
     // --- GB Settings: Row 22 ---
-    rule_gb_r22_label: { cn: "和牌型限制", tw: "和牌型限制", hk: "食糊牌型限制", ja: "和了形制限", en: "Available Winning Types" },
+    rule_gb_r22_label: { cn: "{win}型限制", tw: "{win}型限制", hk: "{win}牌型限制", ja: "{win}形制限", en: "Available Winning Types" },
 
     // --- JP Settings ---
     rule_jp_opt_yakuman_yaku: { cn: "{yakuman}役", tw: "{yakuman}役", hk: "{yakuman}役", ja: "{yakuman}役", en: "{yakuman} Yaku" },
@@ -257,9 +256,9 @@ const rule_loc_all = {
 
     rule_jp_r4_label: { cn: "{JP_FUNAME_11}{JP_YAKUNAME_10}", tw: "{JP_FUNAME_11}{JP_YAKUNAME_10}", hk: "{JP_FUNAME_11}{JP_YAKUNAME_10}", ja: "{JP_FUNAME_11}{JP_YAKUNAME_10}", en: "{JP_FUNAME_11} <span class='fan'>{JP_YAKUNAME_10}</span>" },
     rule_jp_opt_pinfu_yaku: { cn: "{JP_YAKUNAME_10}役", tw: "{JP_YAKUNAME_10}役", hk: "{JP_YAKUNAME_10}役", ja: "{JP_YAKUNAME_10}の役", en: "<span class='fan'>{JP_YAKUNAME_10}</span> Yaku" },
-    rule_jp_opt_tsumo_fu: { cn: "{JP_FUNAME_11}{JP_FU_unit}", tw: "{JP_FUNAME_11}{JP_FU_unit}", hk: "{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}の{JP_FU_unit}", en: "<span class='fan'>{JP_FUNAME_11} {JP_FU_unit}</span>" },
-    rule_jp_opt_rinshan_with_fu: { cn: "有{JP_FUNAME_11}{JP_FU_unit}", tw: "有{JP_FUNAME_11}{JP_FU_unit}", hk: "有{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}{JP_FU_unit}を加算する", en: "Add <span class='fan'>{JP_FUNAME_11} {JP_FU_unit}</span>" },
-    rule_jp_opt_rinshan_no_fu: { cn: "无{JP_FUNAME_11}{JP_FU_unit}", tw: "無{JP_FUNAME_11}{JP_FU_unit}", hk: "無{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}{JP_FU_unit}を認めない", en: "Omit <span class='fan'>{JP_FUNAME_11} {JP_FU_unit}</span>" },
+    rule_jp_opt_tsumo_fu: { cn: "{JP_FUNAME_11}{JP_FU_unit}", tw: "{JP_FUNAME_11}{JP_FU_unit}", hk: "{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}の{JP_FU_unit}", en: "<span class='fan'>{JP_FUNAME_11}</span> {JP_FU_unit}" },
+    rule_jp_opt_rinshan_with_fu: { cn: "有{JP_FUNAME_11}{JP_FU_unit}", tw: "有{JP_FUNAME_11}{JP_FU_unit}", hk: "有{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}{JP_FU_unit}を加算する", en: "Add <span class='fan'>{JP_FUNAME_11}</span> {JP_FU_unit}" },
+    rule_jp_opt_rinshan_no_fu: { cn: "无{JP_FUNAME_11}{JP_FU_unit}", tw: "無{JP_FUNAME_11}{JP_FU_unit}", hk: "冇{JP_FUNAME_11}{JP_FU_unit}", ja: "{JP_FUNAME_11}{JP_FU_unit}を認めない", en: "Omit <span class='fan'>{JP_FUNAME_11}</span> {JP_FU_unit}" },
 
     rule_jp_r6_label: { cn: "{JP_FAN_unit}缚", tw: "{JP_FAN_unit}縛", hk: "{JP_FAN_unit}縛", ja: "{JP_FAN_unit}縛り", en: "{JP_FAN_unit} Limit" },
     rule_jp_opt_fan_limit: { cn: "{JP_FAN_unit}缚", tw: "{JP_FAN_unit}縛", hk: "{JP_FAN_unit}縛", ja: "{JP_FAN_unit}縛り", en: " {JP_FAN_unit} Limit" },
@@ -267,39 +266,38 @@ const rule_loc_all = {
     rule_jp_opt_chiitoi_limit: { cn: "{JP_YAKUNAME_17}缚", tw: "{JP_YAKUNAME_17}縛", hk: "{JP_YAKUNAME_17}縛", ja: "{JP_YAKUNAME_17}縛り", en: "<span class='fan'>{JP_YAKUNAME_17}</span> Limit" },
     rule_jp_opt_incl_omote_dora: { cn: "包含{JP_YAKUNAME_96_EX}", tw: "包含{JP_YAKUNAME_96_EX}", hk: "包含{JP_YAKUNAME_96_EX}", ja: "{JP_YAKUNAME_96_EX}を含める", en: "<span class='fan'>{JP_YAKUNAME_96_EX}</span> Included" },
     rule_jp_opt_incl_ippatsu: { cn: "包含{JP_YAKUNAME_3}", tw: "包含{JP_YAKUNAME_3}", hk: "包含{JP_YAKUNAME_3}", ja: "{JP_YAKUNAME_3}を含める", en: "<span class='fan'>{JP_YAKUNAME_3}</span> Included" },
-    rule_jp_opt_incl_ippatsu_title: { cn: "雀魂番缚模式采用。", tw: "雀魂番縛模式採用。", hk: "雀魂番縛模式採用。", ja: "雀魂の飜縛りモードでは適用される。", en: "Used in MahjongSoul Han Limit Mode." },
+    rule_jp_opt_incl_ippatsu_title: { cn: "雀魂{rule_jp_r6_label}模式采用。", tw: "雀魂{rule_jp_r6_label}模式採用。", hk: "雀魂{rule_jp_r6_label}模式採用。", ja: "雀魂の{rule_jp_r6_label}モードでは適用される。", en: "Used in MahjongSoul {rule_jp_r6_label} Mode." },
 
     rule_jp_r7_label: { cn: "三人麻将", tw: "三人麻將", hk: "三人麻雀", ja: "三人麻雀", en: "3-Player Mahjong" },
-    rule_jp_opt_north_yaku: { cn: "{JP_YAKUNAME_69}", tw: "{JP_YAKUNAME_69}", hk: "{JP_YAKUNAME_69}", ja: "{JP_YAKUNAME_69}", en: "<span class='fan'>{JP_YAKUNAME_69}</span> Yaku" },
-    rule_jp_opt_tsumo_loss: { cn: "自摸损", tw: "自摸損", hk: "自摸損", ja: "ツモ損", en: "{JP_FUNAME_11} Loss" },
+    rule_jp_opt_tsumo_loss: { cn: "{ui_draw}损", tw: "{ui_draw}損", hk: "{ui_draw}損", ja: "{ui_draw}損", en: "{JP_FUNAME_11} Loss" },
     rule_jp_opt_north_half: { cn: "北家折半", tw: "北家折半", hk: "北家折半", ja: "北家折半", en: "North Half-Split" },
-    rule_jp_opt_north_half_title: { cn: "雀魂无自摸损模式采用。", tw: "雀魂無自摸損模式採用。", hk: "雀魂無自摸損模式採用。", ja: "雀魂のツモ損無効のモードでは適用される。", en: "Used in MahjongSoul Tsumo Loss Disabled Mode." },
+    rule_jp_opt_north_half_title: { cn: "雀魂无{rule_jp_opt_tsumo_loss}模式采用。", tw: "雀魂無{rule_jp_opt_tsumo_loss}模式採用。", hk: "雀魂無{rule_jp_opt_tsumo_loss}模式採用。", ja: "雀魂の{rule_jp_opt_tsumo_loss}無効のモードでは適用される。", en: "Used in MahjongSoul {rule_jp_opt_tsumo_loss} Disabled Mode." },
     rule_jp_opt_north_dealer: { cn: "北家庄付", tw: "北家莊付", hk: "北家莊付", ja: "北家親払い", en: "North Dealer-Cover" },
     rule_jp_opt_half_pay: { cn: "折半支付", tw: "折半支付", hk: "折半支付", ja: "折半払い", en: "1:1 of Total" },
-    rule_jp_opt_21_pay: { cn: "幺二比例支付", tw: "幺二比例支付", hk: "幺二比例支付", ja: "幺二比例払い", en: "2:1 of Total" },
-    rule_jp_opt_31_pay: { cn: "幺三支付", tw: "幺三支付", hk: "幺三支付", ja: "幺三払い", en: "3:1 of Total" },
-    rule_jp_opt_tsumo_ron_loss: { cn: "自摸荣和损", tw: "自摸榮和損", hk: "自摸榮和損", ja: "ツモ損・ロン損", en: "{JP_FUNAME_11} and Discard Loss" },
-    rule_jp_opt_mj3_pay: { cn: "幺二比例(MJ3)", tw: "幺二比例(MJ3)", hk: "幺二比例(MJ3)", ja: "幺二比例(MJ3)", en: "2:1 of Total (MJ3)" },
+    rule_jp_opt_21_pay: { cn: "幺二比例支付", tw: "么二比例支付", hk: "幺二比例支付", ja: "么二比例払い", en: "2:1 of Total" },
+    rule_jp_opt_31_pay: { cn: "幺三支付", tw: "么三支付", hk: "幺三支付", ja: "么三払い", en: "3:1 of Total" },
+    rule_jp_opt_tsumo_ron_loss: { cn: "{ui_draw}{ui_ron}损", tw: "{ui_draw}{ui_ron}損", hk: "{ui_draw}{ui_ron}損", ja: "{ui_draw}損・{ui_ron}損", en: "{JP_FUNAME_11} and Discard Loss" },
+    rule_jp_opt_mj3_pay: { cn: "幺二比例(MJ3)", tw: "么二比例(MJ3)", hk: "幺二比例(MJ3)", ja: "么二比例(MJ3)", en: "2:1 of Total (MJ3)" },
     rule_jp_opt_1000_fu: { cn: "千点加符", tw: "千點加符", hk: "千點加符", ja: "千点加符", en: "1000 {JP_FUNAME_11} Bonus" },
 
     rule_jp_r8_title: {
-        cn: "「荣和」和「第一巡目」同时选择时算作{JP_YAKUNAME_30}。由于{JP_YAKUNAME_30}的定义有差异，是否符合「第一巡目」请自行根据规则判断。",
-        tw: "「榮和」和「{ui_first_turn}」同時選擇時算做{JP_YAKUNAME_30}。由於{JP_YAKUNAME_30}的定義有差異，是否符合「{ui_first_turn}」請自行根據規則判斷。",
-        hk: "「榮和」同「第一巡目」同時揀嗰陣算做{JP_YAKUNAME_30}。由於{JP_YAKUNAME_30}嘅定義有差異，係咪符合「第一巡目」請自行根據規則判斷。",
-        ja: "只今「ロン」と「第一巡目」の両方が選択されている場合に{JP_YAKUNAME_30}として計算します。{JP_YAKUNAME_30}の定義には揺れがあるため、「第一巡目」に該当するかは採用ルールに応じて利用者ご自身で判断してください。",
-        en: "<span class='fan'>{JP_YAKUNAME_30}</span> will be counted when both <i>Claim</i> and <i>First Turn</i> are selected. Since the definition of <span class='fan'>{JP_YAKUNAME_30}</span> varies, whether it qualifies as <i>First Turn</i> should be determined by the user according to the rules being applied."
+        cn: "「{ui_ron}」和「{ui_first_turn}」同时选择时算作{JP_YAKUNAME_30}。由于{JP_YAKUNAME_30}的定义有差异，是否符合「{ui_first_turn}」请自行根据规则判断。",
+        tw: "「{ui_ron}」和「{ui_first_turn}」同時選擇時算作{JP_YAKUNAME_30}。由於{JP_YAKUNAME_30}的定義有差異，是否符合「{ui_first_turn}」請自行根據規則判斷。",
+        hk: "「{ui_ron}」同「{ui_first_turn}」同時揀嗰陣算做{JP_YAKUNAME_30}。由於{JP_YAKUNAME_30}嘅定義有差異，係咪符合「{ui_first_turn}」請自行根據規則判斷。",
+        ja: "「{ui_ron}」と「{ui_first_turn}」の両方が選択されている場合に{JP_YAKUNAME_30}として計算します。{JP_YAKUNAME_30}の定義には揺れがあるため、「{ui_first_turn}」に該当するかは採用ルールに応じて利用者ご自身で判断してください。",
+        en: "<span class='fan'>{JP_YAKUNAME_30}</span> will be counted when both <i>{ui_ron}</i> and <i>{ui_first_turn}</i> are selected. Since the definition of <span class='fan'>{JP_YAKUNAME_30}</span> varies, whether it qualifies as <i>{ui_first_turn}</i> should be determined by the user according to the rules being applied."
     },
     rule_jp_opt_renhou_indep: { cn: "不与通常役复合", tw: "不與通常役複合", hk: "唔同通常役複合", ja: "通常役と複合しない", en: "Calculate Independently" },
     rule_jp_opt_renhou_indep_title: { cn: "联盟规则、EMA规则采用。", tw: "聯盟規則、EMA規則採用。", hk: "聯盟規則、EMA規則採用。", ja: "連盟ルール・EMAルールでは適用される。", en: "Used in JPML Rules and EMA Rules." },
 
     rule_jp_opt_seat_wind_ban: { cn: "自风刻禁止", tw: "自風刻禁止", hk: "自風刻禁止", ja: "自風刻不可", en: "<span class='fan'>{JP_YAKUNAME_6}</span> Disallowed" },
-    rule_jp_opt_seat_wind_ban_title: { cn: "显示为{JP_YAKUNAME_70_EX}。", tw: "顯示為「{JP_YAKUNAME_70_EX}」。", hk: "顯示為「{JP_YAKUNAME_70_EX}」。", ja: "{JP_YAKUNAME_70_EX}と呼びます。", en: "Regarded as <span class='fan'>{JP_YAKUNAME_70_EX}</span>." },
+    rule_jp_opt_seat_wind_ban_title: { cn: "显示为{JP_YAKUNAME_70_EX}。", tw: "顯示為「{JP_YAKUNAME_70_EX}」。", hk: "顯示做「{JP_YAKUNAME_70_EX}」。", ja: "{JP_YAKUNAME_70_EX}として表示されます。", en: "Regarded as <span class='fan'>{JP_YAKUNAME_70_EX}</span>." },
     rule_jp_opt_prev_wind_ban: { cn: "场风刻禁止", tw: "場風刻禁止", hk: "場風刻禁止", ja: "場風刻不可", en: "<span class='fan'>{JP_YAKUNAME_5}</span> Disallowed" },
     rule_jp_opt_dealer_only: { cn: "仅限庄家", tw: "僅限莊家", hk: "只限莊家", ja: "親限定", en: "Dealer Only" },
 
     rule_jp_opt_chiitoi_ban: { cn: "{JP_YAKUNAME_17}禁止", tw: "{JP_YAKUNAME_17}禁止", hk: "{JP_YAKUNAME_17}禁止", ja: "{JP_YAKUNAME_17}不可", en: "<span class='fan'>{JP_YAKUNAME_17}</span> Disallowed" },
-    rule_jp_opt_toitoi_only: { cn: "仅限{JP_YAKUNAME_18}", tw: "僅限{JP_YAKUNAME_18}", hk: "只限{JP_YAKUNAME_18}", ja: "{JP_YAKUNAME_18}限定", en: "<span class='fan'>{JP_YAKUNAME_18}</span> Needed" },
-    rule_jp_opt_seat_pair_only: { cn: "仅限自风牌雀头", tw: "僅限自風牌雀頭", hk: "只限自風牌將眼", ja: "自風牌雀頭限定", en: "<span class='fan'>{JP_FUNAME_13}</span> Needed" },
+    rule_jp_opt_toitoi_only: { cn: "仅限{JP_YAKUNAME_18}", tw: "僅限{JP_YAKUNAME_18}", hk: "只限{JP_YAKUNAME_18}", ja: "{JP_YAKUNAME_18}限定", en: "<span class='fan'>{JP_YAKUNAME_18}</span> Required" },
+    rule_jp_opt_seat_pair_only: { cn: "仅限自风牌雀头", tw: "僅限自風牌雀頭", hk: "只限自風牌將眼", ja: "自風牌雀頭限定", en: "<span class='fan'>{JP_FUNAME_13}</span> Required" },
 
     rule_jp_opt_18_0: { cn: "（无发）{JP_YAKUNAME_44}", tw: "（無發）{JP_YAKUNAME_44}", hk: "（無發）{JP_YAKUNAME_44}", ja: "（発無し）{JP_YAKUNAME_44}", en: "<span class=\"fan\">{JP_YAKUNAME_44} (without Dragon)</span>" },
     rule_jp_opt_18_1: { cn: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", tw: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", hk: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", ja: "{JP_YAKUNAME_4}・{JP_YAKUNAME_31}", en: "<span class='fan'>{JP_YAKUNAME_31}</span> + <span class='fan'>{JP_YAKUNAME_4}</span>" },
@@ -310,7 +308,7 @@ const rule_loc_all = {
     rule_jp_r26_label: { cn: "基本点", tw: "基本分", hk: "基本分", ja: "基本点", en: "Base Value" },
     rule_jp_opt_round_ten: { cn: "十位四舍六入", tw: "十位四捨六入", hk: "十位四捨六入", ja: "10 単位で四捨六入", en: "Round to the nearest ten" },
     rule_jp_r27_label: { cn: "支付点数", tw: "支付分數", hk: "支付分數", ja: "負担額", en: "Scores Payment" },
-    rule_jp_r28_label: { cn: "副露{JP_YAKUNAME_10}型", tw: "副露{JP_YAKUNAME_10}型", hk: "副露{JP_YAKUNAME_10}型", ja: "副露{JP_YAKUNAME_10}形", en: "Open <span class='fan'>{JP_YAKUNAME_10}</span> Shape" },
+    rule_jp_r28_label: { cn: "{rule_fan_furo}{JP_YAKUNAME_10}型", tw: "{rule_fan_furo}{JP_YAKUNAME_10}型", hk: "{rule_fan_furo}{JP_YAKUNAME_10}型", ja: "{rule_fan_furo}{JP_YAKUNAME_10}形", en: "{rule_fan_furo} <span class='fan'>{JP_YAKUNAME_10}</span> Shape" },
     rule_jp_opt_allow_20_fu: { cn: "允许 20 {JP_FU_unit}", tw: "允許 20 {JP_FU_unit}", hk: "准許 20 {JP_FU_unit}", ja: "20 {JP_FU_unit}可能", en: "Allow 20 {JP_FU_unit}" },
 
     // --- SC Settings ---
@@ -319,15 +317,15 @@ const rule_loc_all = {
     rule_sc_opt_tsumo_none: { cn: "{SC_FAN_NAME_16}不加", tw: "{SC_FAN_NAME_16}不加", hk: "{SC_FAN_NAME_16}唔加", ja: "増しなし", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with no Bonus" },
     rule_sc_max_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "{SC_max_fan} " },
     rule_sc_max_fan_suf: { cn: "{SC_FAN_unit}{SC_max_fan}", tw: "{SC_FAN_unit}{SC_max_fan}", hk: "{SC_FAN_unit}{SC_max_fan}", ja: "{SC_FAN_unit}{SC_max_fan}", en: " {SC_FAN_unit}" },
-    rule_sc_linear_pre: { cn: "{SC_max_fan}后每{SC_FAN_unit}", tw: "{SC_max_fan}後每{SC_FAN_unit}", hk: "{SC_max_fan}後每{SC_FAN_unit}", ja: "{SC_max_fan}以降１{SC_FAN_unit}につき", en: "" },
-    rule_sc_linear_suf: { cn: "分", tw: "分", hk: "分", ja: "符加算", en: " Points per {SC_FAN_unit} after {SC_max_fan}" },
+    rule_sc_linear_pre: { cn: "{SC_max_fan}后每{SC_FAN_unit}", tw: "{SC_max_fan}後每{SC_FAN_unit}", hk: "{SC_max_fan}後每{SC_FAN_unit}", ja: "{SC_max_fan}以降 1 {SC_FAN_unit}につき", en: "" },
+    rule_sc_linear_suf: { cn: "分", tw: "分", hk: "分", ja: "符加算", en: " Points per Double after {SC_max_fan}" },
     rule_sc_opt_1: { cn: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_5}", tw: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_5}", hk: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_5}", ja: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_5}", en: "<span class='fan'>{SC_FAN_ADJ_2}</span> <span class='fan'>{SC_FAN_ADJ_5}</span>" },
     rule_sc_opt_2: { cn: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", tw: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", hk: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", ja: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", en: "<span class='fan'>{SC_FAN_ADJ_2}</span> <span class='fan'>{SC_FAN_ADJ_4}</span>" },
     rule_sc_opt_3: { cn: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", tw: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", hk: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", ja: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", en: "<span class='fan'>{SC_FAN_ADJ_2}</span> <span class='fan'>{SC_FAN_NAME_6}</span>" },
     rule_sc_opt_5: { cn: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", tw: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", hk: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", ja: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", en: "<span class='fan'>{SC_FAN_ADJ_3}</span> <span class='fan'>{SC_FAN_ADJ_4}</span>" },
     rule_sc_opt_14: { cn: "复合{SC_FAN_NAME_4}", tw: "複合{SC_FAN_NAME_4}", hk: "複合{SC_FAN_NAME_4}", ja: "{SC_FAN_NAME_4}と複合する", en: "Combine with <span class='fan'>{SC_FAN_NAME_4}</span>" },
     rule_sc_opt_10: { cn: "复合{SC_FAN_NAME_2}", tw: "複合{SC_FAN_NAME_2}", hk: "複合{SC_FAN_NAME_2}", ja: "{SC_FAN_NAME_2}と複合する", en: "Combine with <span class='fan'>{SC_FAN_NAME_2}</span>" },
-    rule_sc_r8_label: { cn: "死听", tw: "死聽", hk: "死叫", ja: "死聴", en: "Death Ready" },
+    rule_sc_r8_label: { cn: "死听", tw: "死聽", hk: "死叫", ja: "死聴", en: "Dead Wait" },
     rule_sc_opt_13_1: { cn: "{rule_sc_r8_label}算{ready}", tw: "{rule_sc_r8_label}算{ready}", hk: "{rule_sc_r8_label}算{ready}", ja: "{rule_sc_r8_label}は{ready}", en: "{rule_sc_r8_label} as {ready}" },
     rule_sc_opt_13_0: { cn: "{rule_sc_r8_label}不算{ready}", tw: "{rule_sc_r8_label}不算{ready}", hk: "{rule_sc_r8_label}唔算{ready}", ja: "{rule_sc_r8_label}は不聴", en: "{rule_sc_r8_label} as Unready" },
 
@@ -361,10 +359,10 @@ const rule_loc_all = {
     },
     rule_fan_refresh: { cn: "换一组", tw: "換一組", hk: "換一組", ja: "更新", en: "Refresh" },
     rule_fan_calc: { cn: "进入主计算器计算", tw: "進入主計算機計算", hk: "進入主計算機計算", ja: "計算ツールで計算", en: "Open in Calculator" },
-    rule_search_placeholder: { cn: "搜索名称、编号或定义...", tw: "搜尋名稱、編號或定義...", hk: "搜尋名稱、編號或定義...", ja: "名称・番号・条件を検索...", en: "Search by name, #ID, or definition..." },
+    rule_search_placeholder: { cn: "搜索名称、编号或定义...", tw: "搜尋名稱、編號或定義...", hk: "搜尋名稱、編號或者定義...", ja: "名称・番号・条件を検索...", en: "Search by name, #ID, or definition..." },
 
     // --- Quick Start Unset Slot Warnings ---
-    rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d setting(s) unspecified; previous values are kept and highlighted." },
+    rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d setting(s) unspecified; previous values are kept and highlighted." },
     rule_unset_dismiss: { cn: "关闭提示", tw: "關閉提示", hk: "關閉提示", ja: "メッセージを閉じる", en: "Dismiss notice" },
 
     // --- Rule Management Toolbar & Custom Slots ---
@@ -378,17 +376,17 @@ const rule_loc_all = {
     rule_custom_slots: { cn: "自定义规则", tw: "自訂規則", hk: "自訂規則", ja: "カスタムルール", en: "Custom Rules" },
     rule_custom_slot_prefix: { cn: "自定义规则", tw: "自訂規則", hk: "自訂規則", ja: "カスタム", en: "Custom" },
     rule_slot_prompt: { cn: "请输入自定义规则名称：", tw: "請輸入自訂規則名稱：", hk: "請輸入自訂規則名稱：", ja: "カスタムルール名を入力してください", en: "Enter a name for this custom rule:" },
-    rule_slot_delete: { cn: "删除此规则", tw: "刪除此規則", hk: "刪除此規則", ja: "このルールを削除", en: "Delete rule" },
-    rule_status_saved_single: { cn: "已保存为“%s”。", tw: "已儲存為「%s」。", hk: "已儲存為「%s」。", ja: "「%s」として保存しました。", en: "Saved as \"%s\"." },
-    rule_status_saved_all: { cn: "已将全部规则保存为“%s”。", tw: "已將全部規則儲存為「%s」。", hk: "已將全部規則儲存為「%s」。", ja: "すべてのルールを「%s」として保存しました。", en: "Saved all rules as \"%s\"." },
+    rule_slot_delete: { cn: "删除此规则", tw: "刪除此規則", hk: "刪除呢個規則", ja: "このルールを削除", en: "Delete rule" },
+    rule_status_saved_single: { cn: "已保存为“%s”。", tw: "已儲存為「%s」。", hk: "已儲存做「%s」。", ja: "「%s」として保存しました。", en: "Saved as \"%s\"." },
+    rule_status_saved_all: { cn: "已将全部规则保存为“%s”。", tw: "已將全部規則儲存為「%s」。", hk: "已將全部規則儲存做「%s」。", ja: "すべてのルールを「%s」として保存しました。", en: "Saved all rules as \"%s\"." },
     rule_status_slot_loaded: { cn: "已加载“%s”。", tw: "已載入「%s」。", hk: "已載入「%s」。", ja: "「%s」を読み込みました。", en: "Loaded \"%s\"." },
     rule_status_slot_deleted: { cn: "已删除“%s”。", tw: "已刪除「%s」。", hk: "已刪除「%s」。", ja: "「%s」を削除しました。", en: "Deleted \"%s\"." },
     rule_status_exported: { cn: "规则 JSON 已导出。", tw: "規則 JSON 已匯出。", hk: "規則 JSON 已匯出。", ja: "ルール設定を書き出しました。", en: "Rule settings exported." },
     rule_status_imported: { cn: "规则导入成功。", tw: "規則匯入成功。", hk: "規則匯入成功。", ja: "ルールを読み込みました。", en: "Rule settings imported." },
-    rule_status_import_mismatch: { cn: "导入失败：文件规则类型与当前标签页不一致，请切换标签页或将“{rule_scope_label}”改为“{rule_scope_all}”。", tw: "匯入失敗：檔案規則類型與目前頁籤不一致，請切換頁籤或將「{rule_scope_label}」改為「{rule_scope_all}」。", hk: "匯入失敗：檔案規則類型與目前分頁不一致，請切換分頁或將「{rule_scope_label}」改為「{rule_scope_all}」。", ja: "読み込み失敗：ファイルのルール種別が現在のタブと一致しません。タブを切り替えるか「{rule_scope_label}」を「{rule_scope_all}」にしてください。", en: "Import failed: this file does not match the active rule tab. Switch tabs or set \"{rule_scope_label}\" to \"{rule_scope_all}\"." },
-    rule_status_import_invalid: { cn: "导入失败：无效的规则 JSON 文件。", tw: "匯入失敗：無效的規則 JSON 檔案。", hk: "匯入失敗：無效的規則 JSON 檔案。", ja: "読み込み失敗：無効な JSON ファイルです。", en: "Import failed: invalid JSON file." },
-    rule_status_reset_single: { cn: "已恢复当前规则默认设置。", tw: "已恢復目前規則的預設設定。", hk: "已恢復目前規則的預設設定。", ja: "現在のルールを初期値に戻しました。", en: "Current rule reset to defaults." },
-    rule_status_reset_all: { cn: "已恢复全部规则默认设置。", tw: "已恢復全部規則的預設設定。", hk: "已恢復全部規則的預設設定。", ja: "すべてのルールを初期値に戻しました。", en: "All rules reset to defaults." }
+    rule_status_import_mismatch: { cn: "导入失败：文件规则类型与当前标签页不一致，请切换标签页或将“{rule_scope_label}”改为“{rule_scope_all}”。", tw: "匯入失敗：檔案規則類型與目前頁籤不一致，請切換頁籤或將「{rule_scope_label}」改為「{rule_scope_all}」。", hk: "匯入失敗：檔案規則類型同目前分頁唔一致，請切換分頁或者將「{rule_scope_label}」改做「{rule_scope_all}」。", ja: "読み込み失敗：ファイルのルール種別が現在のタブと一致しません。タブを切り替えるか「{rule_scope_label}」を「{rule_scope_all}」にしてください。", en: "Import failed: this file does not match the active rule tab. Switch tabs or set \"{rule_scope_label}\" to \"{rule_scope_all}\"." },
+    rule_status_import_invalid: { cn: "导入失败：无效的规则 JSON 文件。", tw: "匯入失敗：無效的規則 JSON 檔案。", hk: "匯入失敗：無效嘅規則 JSON 檔案。", ja: "読み込み失敗：無効な JSON ファイルです。", en: "Import failed: invalid JSON file." },
+    rule_status_reset_single: { cn: "已恢复当前规则默认设置。", tw: "已恢復目前規則的預設設定。", hk: "已恢復目前規則嘅預設設定。", ja: "現在のルールを初期値に戻しました。", en: "Current rule reset to defaults." },
+    rule_status_reset_all: { cn: "已恢复全部规则默认设置。", tw: "已恢復全部規則的預設設定。", hk: "已恢復全部規則嘅預設設定。", ja: "すべてのルールを初期値に戻しました。", en: "All rules reset to defaults." }
 };
 
 Object.assign(loc_all, rule_loc_all);

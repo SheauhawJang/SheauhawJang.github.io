@@ -624,9 +624,6 @@ function postDebugInfoGlobal(st, m, cm, output) {
     let debug = `Calculating...... / Calculated ${rate.toFixed(2)}% / Used ${t} ms / Estimated ${predict_t} ms / Remaining ${predict_t - t} ms`;
     postMessage({ debug, output });
 }
-function debugPermutation(p, title = "Permutation") {
-    console.log(title, p.nots, p.nsubots, p.nots * p.nsubots);
-}
 function applyGBFans(fans) {
     for (let i = 0; i < GBScoreArray.length; ++i) GBScoreArray[i] = fans[i] ?? undefined;
     GBScoreArray[81] = 0.01;
@@ -700,7 +697,7 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     const bless = settingBless(infof, setting);
     let [cm, m] = [0, 0];
     let p = Array(7).fill(null);
-    if (substeps[0] === -1 && setting[65]) ((p[6] = MeldsPermutation(aids, tiles)), debugPermutation(p[6]));
+    if (substeps[0] === -1 && setting[65]) p[6] = MeldsPermutation(aids, tiles);
     if (substeps[1] === -1 && setting[66]) ++m;
     if (substeps[2] === -1 && setting[67]) ++m;
     if (substeps[3] === -1 && setting[68]) ++m;
@@ -949,7 +946,6 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     let nukicnt = aids[2].length;
     const guse = setting[49] ? guse3p : guseall;
     const p = MeldsPermutation(aids, undefined, undefined, undefined, guse);
-    debugPermutation(p);
     const nmp = Math.ceil(aids[0].length / 3) + aids[1].length;
     const init_mq = nmp >= 5 && p.ck === aids[1].length;
     const infoupdate = (id) => JPUpdateFan(base_infoans, setting, id, 1, init_mq);
@@ -1270,7 +1266,6 @@ function SCScore(substeps, tsumo, info, setting) {
     for (let i = 0; i < 3; ++i) {
         if (substeps[i][0] === -1) {
             ps[i] = MeldsPermutation(aids, undefined, undefined, undefined, guseque[i], false);
-            debugPermutation(ps[i]);
             const { nots, nsubots } = ps[i];
             m += nots * nsubots;
         }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<meta name="description" content="麻将多功能计算器版本更新日志。" />
+	<title data-i18n="changelog_page_title">更新日志 - 麻将多功能计算器</title>
+	<link rel="stylesheet" href="mahjong.css?v=202612052330" />
+	<style>
+		.changelog-header {
+			text-align: center;
+			margin: 14px 0 22px;
+		}
+		.changelog-header h1 {
+			margin: 0 0 8px;
+		}
+		.changelog-subtitle {
+			margin: 0;
+			font-size: 14px;
+			color: var(--text-muted);
+			line-height: 1.6;
+		}
+		.changelog-list {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+		.changelog-entry {
+			background: var(--bg-surface);
+			border: 1px solid var(--border-soft);
+			border-radius: 10px;
+			padding: 12px 16px;
+			box-shadow: 0 2px 8px var(--shadow-soft);
+		}
+		.changelog-entry.is-latest {
+			border-color: var(--primary);
+		}
+		.changelog-entry-head {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-bottom: 6px;
+		}
+		.changelog-version {
+			font-size: 16px;
+			font-weight: 700;
+			color: var(--text-strong);
+			font-variant-numeric: tabular-nums;
+		}
+		.changelog-badge {
+			font-size: 11px;
+			font-weight: 600;
+			padding: 2px 8px;
+			border-radius: 999px;
+			background: var(--primary-soft);
+			color: var(--primary-strong);
+		}
+		.changelog-date {
+			margin-left: auto;
+			font-size: 12.5px;
+			color: var(--text-subtle);
+			font-variant-numeric: tabular-nums;
+		}
+		.changelog-items {
+			margin: 0;
+			padding-left: 1.25em;
+			font-size: 14px;
+			color: var(--text-normal);
+			line-height: 1.65;
+		}
+		.changelog-items li + li {
+			margin-top: 2px;
+		}
+		@media (width <= 512px) {
+			.changelog-entry {
+				padding: 11px 13px;
+			}
+		}
+	</style>
+	<script>
+		try {
+			const savedTheme = localStorage.getItem("mahjong-theme");
+			if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+		} catch (e) { }
+	</script>
+	<link rel="icon" href="head.ico" type="image/x-icon" />
+	<link rel="shortcut icon" href="head.ico" type="image/x-icon" />
+</head>
+
+<body>
+	<aside class="desktop-nav-rail" aria-label="应用导航">
+		<a href="mahjong.html" class="rail-item link-to-calc" data-app="calc">
+			<span class="rail-icon">🧮</span>
+			<span class="rail-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html?lang=cn" class="rail-item link-to-sim" data-app="sim">
+			<span class="rail-icon">🎲</span>
+			<span class="rail-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="rule.html?lang=cn" class="rail-item link-to-rule" data-app="rule">
+			<span class="rail-icon">⚖️</span>
+			<span class="rail-label" data-i18n="nav_rule">规则</span>
+		</a>
+		<div class="rail-divider"></div>
+		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
+			<span class="rail-icon">🏠</span>
+			<span class="rail-label" data-i18n="nav_main_site">主站</span>
+		</a>
+	</aside>
+
+	<div class="language-bar">
+		<div class="theme-group">
+			<button class="theme-dot" data-theme="pink" data-no-ref data-i18n-title="theme_pink" data-i18n-aria-label="theme_pink" title="粉色" aria-label="粉色"></button>
+			<button class="theme-dot" data-theme="green" data-no-ref data-i18n-title="theme_green" data-i18n-aria-label="theme_green" title="绿色" aria-label="绿色"></button>
+			<button class="theme-dot" data-theme="blue" data-no-ref data-i18n-title="theme_blue" data-i18n-aria-label="theme_blue" title="蓝色" aria-label="蓝色"></button>
+			<button class="theme-dot" data-theme="dark" data-no-ref data-i18n-title="theme_dark" data-i18n-aria-label="theme_dark" title="深色" aria-label="深色"></button>
+		</div>
+		<div class="lang-group">
+			<a href="javascript:void(0)" class="lang-btn active" data-lang="cn">简体中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="tw">正體中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="hk">粵語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="ja">日本語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="en">English</a>
+		</div>
+	</div>
+
+	<main>
+		<div class="changelog-header">
+			<h1 data-i18n="changelog_title">更新日志</h1>
+			<p class="changelog-subtitle" data-i18n="changelog_subtitle">记录主计算器、天和模拟器与规则管理页面的版本迭代历史。</p>
+		</div>
+		<section class="changelog-list" id="changelog-list"></section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.0.0 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
+	</footer>
+
+	<nav class="mobile-bottom-nav" aria-label="移动端应用导航">
+		<a href="mahjong.html" class="mobile-nav-item link-to-calc" data-app="calc">
+			<span class="mobile-nav-icon">🧮</span>
+			<span class="mobile-nav-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html?lang=cn" class="mobile-nav-item link-to-sim" data-app="sim">
+			<span class="mobile-nav-icon">🎲</span>
+			<span class="mobile-nav-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="rule.html?lang=cn" class="mobile-nav-item link-to-rule" data-app="rule">
+			<span class="mobile-nav-icon">⚖️</span>
+			<span class="mobile-nav-label" data-i18n="nav_rule">规则</span>
+		</a>
+	</nav>
+
+	<script src="mahjong.js?v=202612052330"></script>
+	<script src="mahjong-document.js?v=202612052330"></script>
+	<script src="mahjong-worker-lang.js?v=202612052330"></script>
+	<script src="changelog.js?v=202612052330"></script>
+</body>
+
+</html>

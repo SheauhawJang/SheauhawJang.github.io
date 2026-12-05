@@ -370,11 +370,11 @@ const loc_all = {
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
     main_footer_line1: {
-        cn: "v4.9.0 Ex · © 2026 Sheauhaw Jang · 麻将多功能计算器",
-        tw: "v4.9.0 · © 2026 Sheauhaw Jang · 麻將多功能計算機",
-        hk: "v4.9.0 · © 2026 Sheauhaw Jang · 麻雀多功能計算機",
-        ja: "v4.9.0 · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール",
-        en: "v4.9.0 · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator"
+        cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.0 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
+        tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.0</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
+        hk: "<a href=\"changelog.html?lang=hk\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.0</a> · © 2026 Sheauhaw Jang · 麻雀多功能計算機",
+        ja: "<a href=\"changelog.html?lang=ja\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.0</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール",
+        en: "<a href=\"changelog.html?lang=en\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.0</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator"
     },
     main_footer_line2: {
         cn: "功能建议/Bug反馈/交流QQ群 1021644248",
@@ -442,7 +442,61 @@ const loc_all = {
         hk: "{win}需要 {meld} 個面子同埋 {pair} 對眼",
         ja: "{win}には {meld} 組の面子と {pair} 組の雀頭が必要です",
         en: "Winning needs {meld} melds and {pair} pairs"
-    }
+    },
+
+    // --- Shared Quick Start Labels & JP Preset Names ---
+    rule_quick_start: { cn: "快速设置", tw: "快捷設定", hk: "快捷設定", ja: "簡単設定", en: "Quick Start" },
+    rule_quick_start_disclaimer: {
+        cn: "使用{rule_quick_start}时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。",
+        tw: "使用{rule_quick_start}時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。",
+        hk: "用{rule_quick_start}嗰陣，設定同埋計算結果只供參考，請以官方結算結果為準。如果結果唔一樣請聯絡作者。",
+        ja: "{rule_quick_start}を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。",
+        en: "When using {rule_quick_start}, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author."
+    },
+    rule_name_jp_xjtu: { cn: "XJTU规则", tw: "XJTU規則", hk: "XJTU規則", ja: "XJTUルール", en: "XJTU Rules" },
+    rule_name_jp_xjtu7: { cn: "XJTU七星杯", tw: "XJTU七星杯", hk: "XJTU七星杯", ja: "XJTU七星杯", en: "XJTU 7-stars" },
+    rule_name_jp_shinhouchi: { cn: "新报知规则", tw: "新報知規則", hk: "新報知規則", ja: "新報知ルール", en: "New Hōchi Rules" },
+    rule_name_jp_saikouisen: { cn: "最高位战", tw: "最高位戰", hk: "最高位戰", ja: "最高位戦ルール", en: "Saikouisen Rules" },
+    rule_name_jp_saikouisen_classic: { cn: "最高位战Classic规则", tw: "最高位戰Classic規則", hk: "最高位戰Classic規則", ja: "最高位戦Classicルール", en: "Saikouisen Classic Rules" },
+    rule_name_jp_saikouisen_classic_short: { cn: "最高位战Classic", tw: "最高位戰Classic", hk: "最高位戰Classic", ja: "最高位戦Classic", en: "Saikouisen Classic" },
+    rule_name_jp_jpml: { cn: "联盟官方规则", tw: "聯盟官方規則", hk: "聯盟官方規則", ja: "連盟公式ルール", en: "JPML Official Rules" },
+    rule_name_jp_jpml_wrc: { cn: "联盟WRC规则", tw: "聯盟WRC規則", hk: "聯盟WRC規則", ja: "連盟WRCルール", en: "JPML WRC Rules" },
+    rule_name_jp_mu: { cn: "μ规则", tw: "μ規則", hk: "μ規則", ja: "μルール", en: "μ Rules" },
+    rule_name_jp_clubnpm: { cn: "协会规则", tw: "協會規則", hk: "協會規則", ja: "協会ルール", en: "ClubNPM Rules" },
+    rule_name_jp_rmu: { cn: "RMU规则", tw: "RMU規則", hk: "RMU規則", ja: "RMUルール", en: "RMU Rules" },
+    rule_name_jp_zendanshin: { cn: "全段审规则", tw: "全段審規則", hk: "全段審規則", ja: "全段審ルール", en: "Zendanshin Rules" },
+    rule_name_jp_kenko: { cn: "健康麻将", tw: "健康麻將", hk: "健康麻將", ja: "健康麻将", en: "Kenko Mahjong" },
+    rule_name_jp_student: { cn: "学雀连规则", tw: "學雀連規則", hk: "學雀連規則", ja: "学雀連ルール", en: "Student Rules" },
+    rule_name_jp_mleague: { cn: "M.League", tw: "M.League", hk: "M.League", ja: "Mリーグ", en: "M.League" },
+    rule_name_jp_saikyosen: { cn: "麻将最强战", tw: "麻將最強戰", hk: "麻雀最強戰", ja: "麻雀最強戦", en: "Saikyosen" },
+    rule_name_jp_mondo: { cn: "MONDO TV", tw: "MONDO TV", hk: "MONDO TV", ja: "MONDO TV", en: "MONDO TV" },
+    rule_name_jp_jmf: { cn: "日麻联立直", tw: "日麻聯立直", hk: "日麻聯立直", ja: "日麻連リーチ", en: "JMF Riichi" },
+    rule_name_jp_jmf_22: { cn: "日麻联规则", tw: "日麻聯規則", hk: "日麻聯規則", ja: "日麻連ルール", en: "JMF Rules" },
+    rule_jp_group_authority: { cn: "权威规则", tw: "權威規則", hk: "權威規則", ja: "権威ルール", en: "Authoritative" },
+    rule_jp_group_org: { cn: "日本团体", tw: "日本團體", hk: "日本團體", ja: "麻雀団体", en: "Organizations" },
+    rule_jp_group_event: { cn: "日本赛事", tw: "日本賽事", hk: "日本賽事", ja: "麻雀大会", en: "Tournaments" },
+    rule_jp_group_world: { cn: "世界规则", tw: "世界規則", hk: "世界規則", ja: "世界ルール", en: "International" },
+    rule_jp_group_online: { cn: "线上对战", tw: "線上對戰", hk: "網上對戰", ja: "ネット麻雀", en: "Online Games" },
+    rule_jp_group_jmf: { cn: "日麻联", tw: "日麻聯", hk: "日麻聯", ja: "日麻連", en: "JMF" },
+    rule_name_jp_101: { cn: "101规则", tw: "101規則", hk: "101規則", ja: "101ルール", en: "101 Rules" },
+    rule_name_jp_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
+    rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
+    rule_name_jp_mjsoul: { cn: "雀魂", tw: "雀魂", hk: "雀魂", ja: "雀魂", en: "MahjongSoul" },
+    rule_name_jp_mjsoul_local: { cn: "雀魂古役模式", tw: "雀魂古役模式", hk: "雀魂古役模式", ja: "雀魂ﾛｰｶﾙ役モード", en: "MahjongSoul Local Yaku Mode" },
+    rule_name_jp_tenhou: { cn: "天凤", tw: "天鳳", hk: "天鳳", ja: "天鳳", en: "Tenhou" },
+    rule_name_jp_ff14: { cn: "最终幻想XIV", tw: "最終幻想XIV", hk: "最終幻想XIV", ja: "FF14", en: "Final Fantasy XIV" },
+    rule_name_gb_mil: { cn: "MIL规则", tw: "MIL規則", hk: "MIL規則", ja: "MILルール", en: "MIL Rules" },
+    rule_name_gb_wmo: { cn: "世麻规则", tw: "世麻規則", hk: "世麻規則", ja: "WMOルール", en: "WMO Rules" },
+    rule_name_gb_jmsa: { cn: "JMSA规则", tw: "JMSA規則", hk: "JMSA規則", ja: "JMSAルール", en: "JMSA Rules" },
+    rule_name_gb_tziakcha: { cn: "雀渣", tw: "雀渣", hk: "雀渣", ja: "雀渣", en: "Tziakcha" },
+    rule_name_gb_nikki: { cn: "无限暖暖街坊麻将", tw: "無限暖暖街坊麻將", hk: "無限暖暖街坊麻將", ja: "ニキ・街坊麻将", en: "Infinity Nikki Casual Mahjong" },
+    rule_name_sc_mil: { cn: "国际麻将联盟", tw: "國際麻將聯盟", hk: "國際麻將聯盟", ja: "国際麻雀連盟", en: "MIL" },
+    rule_name_sc_jj: { cn: "JJ麻将血战川麻", tw: "JJ麻將血戰川麻", hk: "JJ麻將血戰川麻", ja: "ＪＪ麻雀・血戦川麻", en: "JJ Mahjong Bloody SC" },
+    rule_name_sc_qq: { cn: "欢乐麻将血战到底", tw: "歡樂麻將血戰到底", hk: "歡樂麻將血戰到底", ja: "ＱＱ麻雀・血戦到底", en: "Tencent Mahjong Bloody" },
+    rule_name_sc_weile: { cn: "微乐麻将血战到底", tw: "微樂麻將血戰到底", hk: "微樂麻將血戰到底", ja: "微楽麻雀・血戦到底", en: "Weile Mahjong Bloody" },
+    rule_name_sc_mjsoul: { cn: "雀魂赤羽之战", tw: "雀魂赤羽之戰", hk: "雀魂赤羽之戰", ja: "雀魂・赤血の戦", en: "MahjongSoul Bloodshed Skirmish" },
+    rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
+    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" }
 };
 
 if (typeof lang !== "undefined") setLoc(lang);

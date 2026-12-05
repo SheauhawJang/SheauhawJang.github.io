@@ -253,6 +253,13 @@ function tilesInfo(tcnt) {
 window.tilesInfo = tilesInfo;
 function prepareInputUI(input = document.getElementById("inputText").value) {
     sessionStorage.setItem("inputText", input);
+    const nextSearch = getCalcSearch(input, false);
+    if (nextSearch !== (window.location.search || "")) {
+        const url = new URL(window.location.href);
+        url.search = nextSearch;
+        window.history.replaceState({}, "", url.toString());
+        syncCrossPageLinks(lang);
+    }
     aids = splitTiles(input);
     syncCmdToUI(aids.cmd || aids[6]);
     const tids = aids[0];
@@ -303,7 +310,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202611121110");
+    worker = new Worker("mahjong-worker.js?v=202612052330");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -436,7 +443,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202611121110");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612052330");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -559,33 +566,45 @@ function sakiSpecialInput() {
     }
     return null;
 }
-function getUrlHandInput() {
-    const search = window.location.search ? window.location.search.slice(1).split("#")[0] : "";
+const URL_HAND_KEYS = ["hand", "input", "q", "tiles", "cards", "h"];
+function getUrlHandParam() {
+    const search = (window.location.search || "").slice(1).split("#")[0];
     if (!search) return null;
-    const safeDecode = (str) => {
-        try {
-            return decodeURIComponent(str.replace(/\+/g, "%20"));
-        } catch (err) {
-            return str;
-        }
-    };
-    const keys = ["hand", "input", "q", "tiles", "cards", "h"];
-    for (const key of keys) {
-        const regex = new RegExp("(?:^|&)" + key + "=([^&]*)", "i");
-        const match = search.match(regex);
-        if (match && match[1] !== undefined) {
-            const val = safeDecode(match[1]).trim();
-            if (val !== "") return val;
-        }
+    const decode = (s) => { try { return decodeURIComponent(s.replace(/\+/g, "%20")).trim(); } catch { return s.trim(); } };
+    for (const k of URL_HAND_KEYS) {
+        const m = search.match(new RegExp(`(?:^|&)(${k})=([^&]*)`, "i"));
+        const val = m && decode(m[2]);
+        if (val) return { key: m[1], val };
     }
     if (!search.includes("=")) {
-        const raw = search.split("&")[0];
-        const val = safeDecode(raw).trim();
-        if (val !== "") return val;
+        const val = decode(search.split("&")[0]);
+        if (val) return { key: null, val };
     }
     return null;
 }
+const getUrlHandInput = () => getUrlHandParam()?.val ?? null;
+function getCalcSearch(inputVal, stripLang = true) {
+    let search = window.location.search || "";
+    if (!search) return "";
+    const match = getUrlHandParam();
+    if (match && inputVal !== undefined && inputVal !== match.val) {
+        if (!match.key) search = inputVal ? `?hand=${encodeURIComponent(inputVal)}` : "";
+        else {
+            const p = new URLSearchParams(search);
+            inputVal ? p.set(match.key, inputVal) : p.delete(match.key);
+            search = p.toString() ? `?${p}` : "";
+        }
+    }
+    if (stripLang && /(?:^\?|&)lang=/i.test(search)) {
+        const p = new URLSearchParams(search);
+        p.delete("lang");
+        search = p.toString() ? `?${p}` : "";
+    }
+    return search;
+}
+let langRedirecting = false;
 function loadInput() {
+    if (langRedirecting) return;
     localStorage.removeItem("inputText");
     const u = getUrlHandInput();
     const t = sessionStorage.getItem("inputText");
@@ -1170,7 +1189,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202611121110");
+    gb_worker = new Worker("mahjong-worker.js?v=202612052330");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1209,7 +1228,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202611121110");
+    jp_worker = new Worker("mahjong-worker.js?v=202612052330");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1225,7 +1244,7 @@ function processJPScore() {
         if (JPResult) sf(() => (document.getElementById("voice-button-jp").disabled = false));
         document.getElementById("time-output-score-jp").textContent = `Used ${e.data.time} ms`;
     };
-    jp_worker.postMessage({ task: "jp-score", aids, tiles, substeps: jp_worker_info, gw, mw, wt, info, setting: rule.setting, fan0: rule.fan0, fan1: rule.fan1, fus: rule.fus, wintMode, lang });
+    jp_worker.postMessage({ task: "jp-score", aids, tiles, substeps: jp_worker_info, gw, mw, wt, info, setting: rule.setting, fan0: rule.fan0, fan1: rule.fan1, fus: rule.fus, cap: rule.cap, wintMode, lang });
 }
 let sc_worker = null;
 let sc_worker_info;
@@ -1244,7 +1263,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202611121110");
+    sc_worker = new Worker("mahjong-worker.js?v=202612052330");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1324,13 +1343,14 @@ function addWorkerCardHelper() {
         div.appendChild(numberSpan);
     });
 }
-const CALC_PAGE_MAP = {
-    cn: "mahjong.html",
-    tw: "mahjong-tw.html",
-    hk: "mahjong-hk.html",
-    ja: "mahjong-ja.html",
-    en: "mahjong-en.html"
+const CALC_ROUTES = {
+    cn: ["mahjong.html", "/"],
+    tw: ["mahjong-tw.html", "/tw"],
+    hk: ["mahjong-hk.html", "/hk"],
+    ja: ["mahjong-ja.html", "/jp"],
+    en: ["mahjong-en.html", "/en"]
 };
+const isProxyHost = () => /^(?:mahjong|mj)\.(?:sanbaiman|sheauhaw)\.com$/i.test(window.location.hostname || "");
 const APP_LANG_ALIASES = {
     zh: "cn", cn: "cn", sg: "cn",
     tw: "tw",
@@ -1363,14 +1383,19 @@ function updateAppUrlParams(updates = {}) {
     });
     window.history.replaceState({}, "", url.toString());
 }
-function getCalcPageUrl(curLang = lang) {
+function getCalcPageUrl(curLang = lang, hand = null) {
     const norm = normalizeAppLang(curLang) || "cn";
-    return CALC_PAGE_MAP[norm] || "mahjong.html";
+    const base = (CALC_ROUTES[norm] || CALC_ROUTES.cn)[isProxyHost() ? 1 : 0];
+    return hand ? `${base}${base.includes("?") ? "&" : "?"}hand=${encodeURIComponent(hand)}` : base;
 }
 function getRulePageUrl(curLang = lang, rule = null) {
     const norm = normalizeAppLang(curLang) || "cn";
-    const qs = [`lang=${norm}`, rule ? `rule=${rule}` : ""].filter(Boolean).join("&");
-    return `rule.html?${qs}`;
+    const base = isProxyHost() ? "/rule" : "rule.html";
+    return `${base}?lang=${norm}${rule ? `&rule=${rule}` : ""}`;
+}
+function getChangelogPageUrl(curLang = lang) {
+    const norm = normalizeAppLang(curLang) || "cn";
+    return `changelog.html?lang=${norm}`;
 }
 const APP_HTML_LANG_MAP = {
     cn: "zh-CN",
@@ -1381,10 +1406,19 @@ const APP_HTML_LANG_MAP = {
 };
 function syncCrossPageLinks(curLang = lang) {
     const norm = normalizeAppLang(curLang) || "cn";
-    const langSuffix = `?lang=${norm}`;
+    const simBase = isProxyHost() ? "/tenhou" : "tenhou.html";
     document.querySelectorAll(".link-to-calc").forEach((el) => el.setAttribute("href", getCalcPageUrl(norm)));
-    document.querySelectorAll(".link-to-sim").forEach((el) => el.setAttribute("href", `tenhou.html${langSuffix}`));
+    document.querySelectorAll(".link-to-sim").forEach((el) => el.setAttribute("href", `${simBase}?lang=${norm}`));
     document.querySelectorAll(".link-to-rule").forEach((el) => el.setAttribute("href", getRulePageUrl(norm, el.dataset.rule)));
+    document.querySelectorAll(".link-to-changelog").forEach((el) => el.setAttribute("href", getChangelogPageUrl(norm)));
+    const langLinks = document.querySelectorAll(".lang-group a:not(.lang-btn):not(.active)");
+    if (langLinks.length) {
+        const search = getCalcSearch(aids ? document.getElementById("inputText")?.value : undefined);
+        langLinks.forEach((a) => {
+            const t = normalizeAppLang(a.getAttribute("lang"));
+            if (t) a.setAttribute("href", `${getCalcPageUrl(t)}${search}`);
+        });
+    }
 }
 function applyAppLanguage(rawLang, { updateUrl = true, syncSkin = true, onApplied = null } = {}) {
     const norm = normalizeAppLang(rawLang) || "cn";
@@ -1474,7 +1508,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202611121110`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612052330`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -1758,6 +1792,12 @@ function initThemeSwitcher() {
     setTheme(localStorage.getItem("mahjong-theme"));
 }
 function loadStorage() {
+    const urlLang = getUrlAppLang();
+    if (urlLang && urlLang !== lang) {
+        langRedirecting = true;
+        window.location.replace(`${getCalcPageUrl(urlLang)}${getCalcSearch()}`);
+        return;
+    }
     initThemeSwitcher();
     initCustomSelects();
     updateCardSkin(localStorage.getItem("cardskin"));
@@ -1775,7 +1815,7 @@ const RULE_STORAGE_PREFIX = "rule-active-";
 const RULE_CUSTOM_PREFIX = "rule-custom-";
 const RULE_DATA_KEYS = {
     gb: ["setting", "fans"],
-    jp: ["setting", "fan0", "fan1", "fus"],
+    jp: ["setting", "fan0", "fan1", "fus", "cap"],
     sc: ["setting", "fans"]
 };
 // prettier-ignore
@@ -1791,7 +1831,33 @@ function sanitizeJPConcealedOpenFans(rule) {
     for (const id of JP_CONCEALED_ONLY_YAKUS) rule.fan1[id] = 0;
     return rule;
 }
-const DEFAULT_JP_FUS = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+const DEFAULT_JP_FUS = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
+const DEFAULT_JP_CAP = {
+    baseHan: 2,
+    yakumanHan: 0,
+    tiers: [
+        [5, 2000, 2000],
+        [6, 0, 3000],
+        [8, 0, 4000],
+        [11, 0, 6000],
+        [13, 0, 8000]
+    ],
+    yakumanBase: 8000
+};
+function cloneJPCap(cap = DEFAULT_JP_CAP) {
+    return {
+        baseHan: cap.baseHan,
+        yakumanHan: cap.yakumanHan,
+        tiers: cap.tiers.map((row) => row.slice()),
+        yakumanBase: cap.yakumanBase
+    };
+}
+function deriveJPCapFromSetting(setting) {
+    const cap = cloneJPCap(DEFAULT_JP_CAP);
+    if (setting[7]) cap.tiers[0][1] = 1920;
+    if (!setting[3]) cap.tiers[4] = [0, 0, 0];
+    return cap;
+}
 const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
@@ -1804,31 +1870,34 @@ const GB_PRESETS = [
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
+const JP_SINGLE_YAKUMAN = { 35: 0, 37: 0, 41: -1, 47: 0 };
 // prettier-ignore
 const JP_PRESETS = [
-    [[1, 2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU (0)
-    [[3, 46], [1, 2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU 7 Stars (1)
-    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JPML (2)
-    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JPML WRC (3)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikouisen (4)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikouisen Classic (5)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // ClubNPM (6=4)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // M.League (7=4)
-    [[39, 46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // EMA (8)
-    [[1, 2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Mahjong Soul (9)
-    [[1, 2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0]], // Mahjong Soul Local Yaku (10)
-    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Tenhou (11)
-    [[46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Shinhouchi (12)
-    [[46], [1, 2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Mu (13=12)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // RMU (14=4)
-    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Zendanshin (15)
-    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // FF14 (16)
-    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Kenko Mahjong (17)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // GakuJanren (18=7)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // Saikyosen (19=4)
-    [[2, 3, 39, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // WRC (20=3)
-    [[46], [1, 2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // JMF / Nihon Majan (21=17)
-    [[2, 46], [1, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0]], // MONDO TV (22=4)
+    [[2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU (0)
+    [[3, 46], [2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // XJTU 7 Stars (1)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // JPML (2)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JPML WRC (3)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikouisen (4)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Saikouisen Classic (5)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // ClubNPM (6=4)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // M.League (7=4)
+    [[39, 46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // EMA (8)
+    [[2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Mahjong Soul (9)
+    [[2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0]], // Mahjong Soul Local Yaku (10)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // Tenhou (11)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Shinhouchi (12)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Mu (13=12)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // RMU (14=4)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Zendanshin (15)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // FF14 (16)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Kenko Mahjong (17)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // GakuJanren (18=7)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikyosen (19=4)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // WRC (20=3)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JMF / Nihon Majan (21=17)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // MONDO TV (22=4)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, "45,2", 0, "48,1", undefined, 0, 0], { 0: 0, 3: 0, 13: 0, 14: 0, 16: 0, 28: 2, 29: 2, 31: 5, 32: 0, 33: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 2, yakumanHan: 0, tiers: [[5, 1920, 2000], [6, 0, 3000], [8, 0, 4000], [0, 0, 0], [0, 0, 0]], yakumanBase: 8000 }], // 101 (23)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
 ];
 // prettier-ignore
 const SC_PRESETS = [
@@ -1853,7 +1922,7 @@ const RULE_RADIO_MAP = {
         [12, 55], [13, 60, ["fans", 84]], [14, 61, ["fans", 85]], [15, 62]
     ],
     jp: [
-        [0, 4], [1, 5], [2, 6], [3, 7],
+        [0, 4, ["fan1", 4, [0, 1]]], [1, 5], [2, 6], [3, 7],
         [4, 8, ["fan0", 17, [2, 1, 0]], ["fus", 10, [25, 50, 100]]],
         [5, 9, ["fan01", 30, [0, 5, -1, 4, 6, 8]]],
         [6, 10, ["fan0", 40, [0, -2]]],
@@ -1887,8 +1956,8 @@ const RULE_MODE_META = {
     },
     jp: {
         defaultMaxCb: 61,
-        defaultOnes: [0, 1, 2, 3, 4, 6, 13, 14, 15, 46, 59],
-        cbIndices: [1, 2, 3, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58],
+        defaultOnes: [0, 1, 2, 3, 6, 13, 14, 15, 46, 59],
+        cbIndices: [2, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58],
         inputs: [[0, "fan"]]
     },
     sc: {
@@ -1937,7 +2006,7 @@ function createDefaultRuleData(mode) {
     if (mode === "jp") {
         const setting = Array(60).fill(0);
         RULE_MODE_META.jp.defaultOnes.forEach((i) => (setting[i] = 1));
-        return { version: 1, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+        return { version: 1, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice(), cap: cloneJPCap() };
     }
     if (mode === "sc") {
         const setting = Array(17).fill(0);
@@ -1969,7 +2038,7 @@ function getRulePreset(mode, id) {
         return rule;
     }
     if (mode === "jp") {
-        const [positive, negative, radio] = JP_PRESETS[id];
+        const [positive, negative, radio, fansPatch, capPatch, fusPatch] = JP_PRESETS[id];
         const rule = { version: 1, mode, id, setting: Array(60), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
         rule.setting[0] = 1;
         for (let i = 26; i <= 38; ++i) {
@@ -1992,6 +2061,16 @@ function getRulePreset(mode, id) {
             } else rule.setting[n] = 1;
         }
         applyRuleRadios(rule, (i) => radio[i], true);
+        if (fansPatch) {
+            for (const [k, v] of Object.entries(fansPatch)) {
+                const fid = Number(k);
+                rule.fan0[fid] = v;
+                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = v;
+            }
+        }
+        rule.fus[21] = id === 0 || id === 1 ? 20 : undefined;
+        if (fusPatch) for (const [k, v] of Object.entries(fusPatch)) rule.fus[Number(k)] = v;
+        rule.cap = capPatch ? cloneJPCap(capPatch) : deriveJPCapFromSetting(rule.setting);
         return sanitizeJPConcealedOpenFans(rule);
     }
     if (mode === "sc") {
@@ -2015,6 +2094,10 @@ function applyRulePresetToData(ruleData, preset) {
             if (src[i] !== undefined && src[i] !== null) dst[i] = src[i];
         }
     }
+    if (preset.mode === "jp" && preset.fus && preset.fus[21] === undefined && !(ruleData.fus[21] > 0)) {
+        ruleData.fus[21] = DEFAULT_JP_FUS[21];
+    }
+    if (preset.cap) ruleData.cap = cloneJPCap(preset.cap);
     return ruleData;
 }
 function repairGBWinTypes(rule) {
@@ -2047,6 +2130,7 @@ function convertLegacyRuleStorage(mode, st = localStorage) {
             }
         }
         if (mode === "jp") {
+            if (3 < maxIdx) rule.setting[3] = cvs.has("3") ? 1 : 0;
             if (24 < maxIdx && cvs.has("24")) rule.fan1[10] = 1;
             for (let i = 26; i <= 38 && i < maxIdx; ++i) {
                 const fid = i + 28, score = cvs.has(String(i)) ? JP_ANCIENT_SCORES[i - 26] : 0;
@@ -2064,15 +2148,34 @@ function convertLegacyRuleStorage(mode, st = localStorage) {
         rule.setting[38] = cvs && 38 < maxIdx && cvs.has("38") ? Number(st.getItem("score-gb-setting-maxfan") ?? 88) : -1;
     }
     applyRuleRadios(rule, (i) => st.getItem(`${cbKey}-${i}`));
-    if (mode === "jp") sanitizeJPConcealedOpenFans(rule);
+    if (mode === "jp") {
+        sanitizeJPConcealedOpenFans(rule);
+        rule.cap = deriveJPCapFromSetting(rule.setting);
+    }
     return saveActiveRule(mode, rule, st);
+}
+function migrateJPLegacyDoubleYakuman(rule) {
+    if (rule.setting[1] !== 0) return rule;
+    for (let i = 0; i < rule.fan0.length; ++i) {
+        if (rule.fan0[i] < -1) rule.fan0[i] = -1;
+        if (rule.fan1[i] < -1) rule.fan1[i] = -1;
+    }
+    for (const id of [35, 37, 40, 47, 49]) rule.fan0[id] = rule.fan1[id] = 0;
+    rule.setting[1] = 1;
+    return rule;
 }
 function loadActiveRule(mode, st = localStorage) {
     const key = RULE_STORAGE_PREFIX + mode;
     if (st.getItem(key) === null) convertLegacyRuleStorage(mode, st);
     const raw = st.getItem(key);
     const rule = raw !== null ? JSON.parse(raw) : createDefaultRuleData(mode);
-    return mode === "jp" ? sanitizeJPConcealedOpenFans(rule) : rule;
+    if (mode === "jp") {
+        sanitizeJPConcealedOpenFans(rule);
+        migrateJPLegacyDoubleYakuman(rule);
+        if (rule.fus.length < DEFAULT_JP_FUS.length) rule.fus[22] = DEFAULT_JP_FUS[22];
+        if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
+    }
+    return rule;
 }
 function saveActiveRule(mode, ruleData, st = localStorage) {
     st.setItem(RULE_STORAGE_PREFIX + mode, JSON.stringify(ruleData));
@@ -2111,14 +2214,14 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => !r.setting[69], [25]]
     ],
     jp: [
-        [(r) => !r.setting[1], [], [35, 37, 40, 47, 49]],
         [(r) => r.setting[18] === 1, [], [49]],
         [(r) => !r.setting[49], [50, 51, 52, 53]],
         [(r) => !(r.setting[49] && r.setting[52]), [], [69]],
         [(r) => r.fan0[30] <= 0 && r.fan1[30] <= 0, [39]],
         [(r) => !r.fan0[67] && !r.fan1[67], [41, 42, 43]],
         [(r) => !r.fan0[70] && !r.fan1[70], [55, 56, 57]],
-        [(r) => r.fan0[71] <= 0, [59]]
+        [(r) => r.fan0[71] <= 0, [59]],
+        [(r) => r.fan0[3] <= 0 && r.fan1[3] <= 0, [13]]
     ],
     sc: [
         [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],
@@ -2145,10 +2248,13 @@ function getPresetUnsetSlots(mode, id, ruleData) {
     const managed = new Set(meta.cbIndices);
     for (const [idx] of meta.inputs) managed.add(idx >= 0 ? idx : 38);
     if (mode === "gb") managed.add(31);
-    if (mode === "jp") managed.delete(49);
     for (const [, slot, ...targets] of RULE_RADIO_MAP[mode]) {
         if (!targets.length) managed.add(slot);
         else for (const [k, idx] of targets) if (k === "setting") managed.add(idx);
+    }
+    if (mode === "jp") {
+        managed.delete(49);
+        managed.delete(7);
     }
     const inactive = getInactiveRuleSlots(mode, active);
     const setting = Array.from(managed)
@@ -2161,6 +2267,7 @@ function getPresetUnsetSlots(mode, id, ruleData) {
         for (let i = 0; i < arr.length; ++i) {
             if (mode === "gb" && key === "fans" && DEFAULT_GB_FANS[i] === undefined) continue;
             if (mode === "jp" && key === "fan1" && JP_CONCEALED_ONLY_SET.has(i)) continue;
+            if (mode === "jp" && key === "fus" && i === 21) continue;
             if (key !== "fus" && inactive.fans.has(i)) continue;
             if (arr[i] === undefined || arr[i] === null) fans.push({ key, id: i });
         }
@@ -2176,6 +2283,7 @@ function normalizeImportedRule(mode, rawRule) {
     assertRule(rawRule.mode === undefined || rawRule.mode === mode, `Rule mode mismatch: expected ${mode}, got ${rawRule.mode}`);
     const base = createDefaultRuleData(mode);
     for (const key of RULE_DATA_KEYS[mode]) {
+        if (key === "cap") continue;
         const src = rawRule[key], dst = base[key];
         assertRule(Array.isArray(src), `Missing or invalid array "${key}" for mode ${mode}`);
         for (let i = 0; i < Math.min(src.length, dst.length); ++i) {
@@ -2197,7 +2305,26 @@ function normalizeImportedRule(mode, rawRule) {
     if (mode === "gb") repairGBWinTypes(base);
     if (mode === "jp") {
         sanitizeJPConcealedOpenFans(base);
+        migrateJPLegacyDoubleYakuman(base);
         if (!base.setting[59]) base.setting[59] = 1;
+        if (rawRule.cap === undefined) {
+            base.cap = deriveJPCapFromSetting(base.setting);
+        } else {
+            const c = rawRule.cap;
+            assertRule(isPlainObj(c), "Invalid cap object for mode jp");
+            const checkNonNegInt = (v, label) => assertRule(typeof v === "number" && Number.isInteger(v) && v >= 0, `Invalid numeric value at jp.cap.${label}`);
+            checkNonNegInt(c.baseHan, "baseHan");
+            checkNonNegInt(c.yakumanHan, "yakumanHan");
+            checkNonNegInt(c.yakumanBase, "yakumanBase");
+            assertRule(Array.isArray(c.tiers) && c.tiers.length === 5, "Invalid jp.cap.tiers array");
+            const tiers = c.tiers.map((row, r) => {
+                assertRule(Array.isArray(row) && row.length === 3, `Invalid jp.cap.tiers[${r}]`);
+                return row.map((v, col) => (checkNonNegInt(v, `tiers[${r}][${col}]`), v));
+            });
+            base.cap = { baseHan: c.baseHan, yakumanHan: c.yakumanHan, tiers, yakumanBase: c.yakumanBase };
+            base.setting[3] = (tiers[4][0] > 0 || tiers[4][1] > 0) && tiers[4][2] > 0 ? 1 : 0;
+            base.setting[7] = tiers[0][1] > 0 && tiers[0][2] > 0 && tiers[0][1] < tiers[0][2] ? 1 : 0;
+        }
     }
     if (typeof rawRule.id === "string" || typeof rawRule.id === "number") base.id = rawRule.id;
     return base;
@@ -2237,6 +2364,13 @@ const MAIN_PAGE_CONTROL_RULES = {
         ["gb-ready", (r) => r.fans[84] > 0],
     ],
     jp: [
+        ["jp-riichi", (r) => r.fan0[1] !== 0],
+        ["jp-double-riichi", (r) => r.fan0[16] !== 0 || r.fan0[66] !== 0],
+        ["jp-ippatsu", (r) => r.fan0[3] !== 0],
+        ["jp-first-round", (r) => r.fan0[32] !== 0 || r.fan0[33] !== 0 || r.fan0[30] !== 0 || r.fan1[30] !== 0],
+        ["jp-last-tile", (r) => r.fan0[13] !== 0 || r.fan1[13] !== 0 || r.fan0[14] !== 0 || r.fan1[14] !== 0 || r.fan0[62] !== 0 || r.fan1[62] !== 0 || r.fan0[63] !== 0 || r.fan1[63] !== 0 || r.fan0[66] !== 0],
+        ["jp-rinshan", (r) => r.fan0[12] !== 0 || r.fan1[12] !== 0 || r.fan0[64] !== 0 || r.fan1[64] !== 0],
+        ["jp-chankan", (r) => r.fan0[15] !== 0 || r.fan1[15] !== 0 || r.fan0[65] !== 0 || r.fan1[65] !== 0],
         ["jp-tsubame-gaeshi", (r) => r.fan0[60] !== 0 || r.fan1[60] !== 0],
         ["jp-kan-buri", (r) => r.fan0[61] !== 0 || r.fan1[61] !== 0],
         ["jp-open-riichi", (r) => r.fan0[71] !== 0],
@@ -2269,6 +2403,25 @@ function applyMainPagePreset(mode, id) {
 function processGBSetting(id) { applyMainPagePreset("gb", id); }
 function processJPSetting(id) { applyMainPagePreset("jp", id); }
 function processSCSetting(id) { applyMainPagePreset("sc", id); }
+async function loadAllQuickStarts(onSelect) {
+    const containers = Array.from(document.querySelectorAll("[data-quick-start]"));
+    if (!containers.length) return;
+    const ver = document.querySelector('script[src*="mahjong-document.js"]')?.src.match(/\?[^#]*/)?.[0] || "";
+    const res = await fetch(`quick-start.html${ver}`);
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    for (const container of containers) {
+        const mode = container.dataset.quickStart;
+        const tpl = doc.querySelector(`template[data-quick-start="${mode}"]`);
+        container.prepend(tpl.content.cloneNode(true));
+        replacei18n(container);
+        if (onSelect) {
+            container.addEventListener("click", (e) => {
+                const btn = e.target.closest(`button[data-preset-mode="${mode}"]`);
+                if (btn) onSelect(mode, Number(btn.dataset.presetId));
+            });
+        }
+    }
+}
 function toggleOutput(id) {
     const d = document.getElementById(id), b = document.getElementById("toggle-" + id), s = document.getElementById("brief-" + id), o = document.getElementById("options-" + id);
     const v = d.style.display !== "none";
@@ -2476,6 +2629,7 @@ function bindListener() {
             subkey_info = inputText.value;
         });
         initCalculatorSpaRouter();
+        loadAllQuickStarts(applyMainPagePreset);
     }
     bindCrossRuleSyncListener();
     if (!mainPageRuleSyncBound) {
@@ -2517,6 +2671,7 @@ function snapshotCalculatorState() {
 }
 async function fetchAndSwapPageDOM(targetUrl, push) {
     const res = await fetch(targetUrl);
+    if (res.ok === false) throw new Error(`HTTP ${res.status}`);
     const doc = new DOMParser().parseFromString(await res.text(), "text/html");
     const langScript = Array.from(doc.querySelectorAll("script")).find((s) => s.textContent.includes("var lang"));
     const targetLang = langScript ? eval(`(() => { ${langScript.textContent}; return lang; })()`) : lang;
@@ -2525,7 +2680,7 @@ async function fetchAndSwapPageDOM(targetUrl, push) {
     document.body.innerHTML = doc.body.innerHTML;
     document.title = doc.title;
     document.documentElement.lang = doc.documentElement.lang;
-    if (push) history.pushState(null, "", res.url);
+    if (push) history.pushState(null, "", res.url || targetUrl);
     lang = targetLang;
     localStorage.setItem("mahjong-lang", lang);
     setLoc(lang);
@@ -2561,10 +2716,17 @@ function restoreCalculatorState(snapshot, targetLang) {
 }
 async function switchLanguage(targetUrl, push = true) {
     const snapshot = snapshotCalculatorState();
+    const urlHand = !push ? getUrlHandInput() : null;
+    const needRecalc = Boolean(!push && urlHand !== null && urlHand !== snapshot.inputText);
+    if (needRecalc) snapshot.inputText = urlHand;
     try {
         const targetLang = await fetchAndSwapPageDOM(targetUrl, push);
         if (!targetLang) return;
         restoreCalculatorState(snapshot, targetLang);
+        if (needRecalc) {
+            subkey_info = urlHand;
+            startWorkerCalculation();
+        }
     } catch (err) {
         console.error("Language switch fallback:", err);
         window.location.href = targetUrl;
@@ -2575,12 +2737,16 @@ function initCalculatorSpaRouter() {
     if (spaRouterInitialized) return;
     spaRouterInitialized = true;
     document.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const a = e.target.closest(".lang-group a");
         if (!a || a.classList.contains("lang-btn") || a.classList.contains("active")) return;
         const href = a.getAttribute("href");
         if (!href || href.startsWith("javascript:")) return;
+        const targetLang = normalizeAppLang(a.getAttribute("lang"));
+        const inputVal = aids ? document.getElementById("inputText")?.value : undefined;
+        const targetUrl = targetLang ? `${getCalcPageUrl(targetLang)}${getCalcSearch(inputVal)}` : href;
         e.preventDefault();
-        switchLanguage(href);
+        switchLanguage(targetUrl);
     });
     window.addEventListener("popstate", function () {
         switchLanguage(window.location.href, false);

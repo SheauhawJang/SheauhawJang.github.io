@@ -2,6 +2,17 @@
     "use strict";
 
     const RULE_MODES = ["gb", "jp", "sc"];
+    const LOCALE_TAB_ORDERS = {
+        cn: ["gb", "jp", "sc"],
+        en: ["gb", "jp", "sc"],
+        tw: ["jp", "gb", "sc"],
+        hk: ["jp", "gb", "sc"],
+        ja: ["jp", "gb", "sc"]
+    };
+
+    function getLocaleTabOrder(lang) {
+        return LOCALE_TAB_ORDERS[lang] || RULE_MODES;
+    }
     const RULE_TABLES = {
         gb: ["fan-table-gb"],
         jp: ["fan-table-jp", "fan-table-jp-fu"],
@@ -14,6 +25,7 @@
         [73, "gb-purple-flush"],
         [74, "gb-purple-pairs"]
     ];
+    const JP_CAP_TIER_KEYS = ["mangan", "haneman", "baiman", "sanbaiman", "counted_yakuman", "yakuman"];
     const JP_COMPARISON_COLS = [
         [0, "rule_name_jp_xjtu"],
         [1, "rule_name_jp_xjtu7"],
@@ -32,6 +44,7 @@
         [19, "rule_name_jp_saikyosen"],
         [22, "rule_name_jp_mondo"],
         [21, "rule_name_jp_jmf"],
+        [23, "rule_name_jp_101"],
         [8, "rule_name_jp_ema"],
         [20, "rule_name_jp_wrc"],
         [9, "rule_name_jp_mjsoul"],
@@ -183,9 +196,7 @@
             localStorage.setItem("steptab", tabs.step);
             localStorage.setItem("scoretab_usr", tabs.score);
         }
-        const baseUrl = getCalcPageUrl(lang);
-        const sep = baseUrl.includes("?") ? "&" : "?";
-        window.location.href = `${baseUrl}${sep}hand=${encodeURIComponent(handStr)}`;
+        window.location.href = getCalcPageUrl(lang, handStr);
     }
 
     function createTitleHtml(nameKey, sepKey) {
@@ -253,7 +264,7 @@
         }
     };
 
-    function createFanRowElement({ rule, index, nameKey, sepKey, noteKey, descKey, defHtml, ruleSig, titleRef, fields, scoreHtml }) {
+    function createFanRowElement({ rule, index, displayIndex = index, nameKey, sepKey, noteKey, descKey, defHtml, ruleSig, titleRef, fields, scoreHtml }) {
         const row = document.createElement("div");
         row.className = "fan-row";
         row.dataset.fanRule = rule;
@@ -273,7 +284,7 @@
 
         row.innerHTML =
             `<div class="fan-row-left">` +
-                `<div class="fan-row-title"><small class="fan-row-index">#${index}</small><span class="fan-row-name-wrap"><span class="fan-row-name">${createTitleHtml(nameKey, sepKey)}</span><span class="fan-row-reading" hidden></span></span></div>` +
+                `<div class="fan-row-title"><small class="fan-row-index">#${displayIndex}</small><span class="fan-row-name-wrap"><span class="fan-row-name">${createTitleHtml(nameKey, sepKey)}</span><span class="fan-row-reading" hidden></span></span></div>` +
                 `<div class="output-option-group fan-score-group">${fieldsHtml}</div>` +
             `</div>` +
             `<div class="fan-row-right">` +
@@ -312,14 +323,15 @@
         if (tileObserver) {
             container.querySelectorAll(".fan-row").forEach((el) => tileObserver.observe(el));
         }
-        const searchInput = document.querySelector(`.fan-search-input[data-search-target="${containerId}"]`);
-        if (searchInput && searchInput.value.trim()) filterFanTable(containerId, searchInput.value);
+        syncScoreFilterOptions(containerId);
+        filterFanTable(containerId);
     }
 
     function renderSingleFieldTable(containerId, { rule, unitKey, readonly = false, items }) {
-        renderFanTable(containerId, items.map(({ index, nameKey, noteKey, ruleSig, descKey, defHtml, value, readonly: itemReadonly }) => ({
+        renderFanTable(containerId, items.map(({ index, displayIndex, nameKey, noteKey, ruleSig, descKey, defHtml, value, readonly: itemReadonly }) => ({
             rule,
             index,
+            ...(displayIndex !== undefined ? { displayIndex } : {}),
             nameKey,
             ...(noteKey ? { noteKey } : {}),
             ...(ruleSig !== undefined ? { ruleSig } : {}),
@@ -371,22 +383,21 @@
     }
 
     function renderJPFuTable() {
-        const items = [];
-        for (let i = 0; i < 20; i++) {
-            items.push({
-                index: i,
-                nameKey: i < 8
-                    ? [
-                        i & 1 ? "JP_FUNAME_0_1" : "JP_FUNAME_0_0",
-                        i & 2 ? "JP_FUNAME_1_1" : "JP_FUNAME_1_0",
-                        i & 4 ? "JP_FUNAME_2_1" : "JP_FUNAME_2_0"
-                    ]
-                    : "JP_FUNAME_" + i,
-                descKey: "JP_FUDESC_" + i,
-                value: activeRules.jp.fus[i],
-                readonly: i !== 10
-            });
-        }
+        const order = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 21, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22];
+        const items = order.map((i, displayIndex) => ({
+            index: i,
+            displayIndex,
+            nameKey: i === 21 ? "JP_YAKUNAME_36" : i === 22 ? "JP_YAKUNAME_31" : i < 8
+                ? [
+                    i & 1 ? "JP_FUNAME_0_1" : "JP_FUNAME_0_0",
+                    i & 2 ? "JP_FUNAME_1_1" : "JP_FUNAME_1_0",
+                    i & 4 ? "JP_FUNAME_2_1" : "JP_FUNAME_2_0"
+                ]
+                : "JP_FUNAME_" + i,
+            descKey: i === 21 ? "JP_YAKUDESC_36" : i === 22 ? "JP_YAKUDESC_31" : "JP_FUDESC_" + i,
+            value: activeRules.jp.fus[i],
+            readonly: i !== 10 && i !== 21 && i !== 22
+        }));
         renderSingleFieldTable("fan-table-jp-fu", { rule: "jp-fu", unitKey: "JP_FU_unit", items });
     }
 
@@ -507,16 +518,83 @@
         });
     }
 
-    function filterFanTable(containerId, query) {
-        const q = normalizeSearchText(query.trim());
+    function formatScoreFilterLabel(containerId, val) {
+        if (val < 0) {
+            const mult = -val;
+            if (mult === 1) return loc.yakuman;
+            if (mult <= 12 && loc[`times_${mult}`]) return `${loc[`times_${mult}`]}${loc.yakuman}`;
+            return `${mult} ${loc.times_n}${loc.yakuman}`;
+        }
+        const unit = containerId === "fan-table-gb" ? loc.GB_FAN_unit : loc.JP_FAN_unit;
+        if (val === 0) return `0 ${unit}${loc.brace_left}${loc.rule_opt_off}${loc.brace_right}`;
+        return `${val} ${unit}`;
+    }
+
+    function syncScoreFilterTrigger(filterEl) {
+        const trigger = filterEl.querySelector(".select-trigger");
+        const checked = Array.from(filterEl.querySelectorAll('input[type="checkbox"]:checked'));
+        trigger.textContent = checked.length === 0
+            ? loc.rule_filter_all
+            : checked.map((cb) => cb.nextElementSibling.textContent).join(", ");
+    }
+
+    function syncScoreFilterOptions(containerId) {
+        const filterEl = document.querySelector(`.fan-score-filter[data-filter-target="${containerId}"]`);
+        if (!filterEl) return;
+        const prevSelected = new Set(Array.from(filterEl.querySelectorAll('input[type="checkbox"]:checked'), (cb) => cb.value));
+        const vals = new Set();
+        document.querySelectorAll(`#${containerId} .fan-row .fan-score-field input[type="number"]`).forEach((input) => {
+            vals.add(Number(input.value));
+        });
+        const sorted = Array.from(vals).sort((a, b) => {
+            if (a === 0 || b === 0) return a === 0 ? 1 : -1;
+            if (a < 0 && b < 0) return b - a; // -1, -2, ...
+            if (a < 0 || b < 0) return a < 0 ? -1 : 1;
+            return b - a;
+        });
+        const optionsBox = filterEl.querySelector(".select-options");
+        const quickBtns = [
+            `<button type="button" data-filter-preset="nonzero">${loc.rule_filter_nonzero}</button>`,
+            ...(containerId === "fan-table-jp" ? [`<button type="button" data-filter-preset="normal">${loc.rule_filter_normal_yaku}</button>`] : []),
+            `<button type="button" data-filter-preset="all">${loc.rule_filter_all}</button>`
+        ].join("");
+        optionsBox.innerHTML = `<div class="fan-filter-actions">${quickBtns}</div>` + sorted
+            .map((v) => {
+                const checked = prevSelected.has(String(v)) ? " checked" : "";
+                return `<label class="select-option"><input type="checkbox" value="${v}"${checked} /><span>${formatScoreFilterLabel(containerId, v)}</span></label>`;
+            })
+            .join("");
+        syncScoreFilterTrigger(filterEl);
+    }
+
+    function filterFanTable(containerId) {
+        const searchInput = document.querySelector(`.fan-search-input[data-search-target="${containerId}"]`);
+        const scoreFilter = document.querySelector(`.fan-score-filter[data-filter-target="${containerId}"]`);
+        const q = searchInput ? normalizeSearchText(searchInput.value.trim()) : "";
+        const selectedScores = scoreFilter
+            ? Array.from(scoreFilter.querySelectorAll('input[type="checkbox"]:checked'), (cb) => Number(cb.value))
+            : [];
         document.querySelectorAll(`#${containerId} .fan-row`).forEach((row) => {
-            const nameSpan = row.querySelector(".fan-row-name [data-i18n]");
-            const baseName = nameSpan ? resolveI18nText(nameSpan.dataset.i18n) : "";
-            const rtText = Array.from(row.querySelectorAll(".fan-row-name rt"), (rt) => rt.textContent).join("");
-            const readingText = row.querySelector(".fan-row-reading").textContent;
-            const titleText = row.querySelector(".fan-row-title").textContent;
-            const defText = row.querySelector(".fan-row-def-text").textContent;
-            row.hidden = Boolean(q) && !normalizeSearchText(`#${row.dataset.fanId} ${baseName} ${rtText} ${readingText} ${titleText} ${defText}`).includes(q);
+            let textMatch = true;
+            if (q) {
+                const nameSpan = row.querySelector(".fan-row-name [data-i18n]");
+                const baseName = nameSpan ? resolveI18nText(nameSpan.dataset.i18n) : "";
+                const rtText = Array.from(row.querySelectorAll(".fan-row-name rt"), (rt) => rt.textContent).join("");
+                const readingText = row.querySelector(".fan-row-reading").textContent;
+                const titleText = row.querySelector(".fan-row-title").textContent;
+                const defText = row.querySelector(".fan-row-def-text").textContent;
+                textMatch = normalizeSearchText(`#${row.dataset.fanId} ${baseName} ${rtText} ${readingText} ${titleText} ${defText}`).includes(q);
+            }
+            let scoreMatch = true;
+            if (selectedScores.length > 0) {
+                const inputs = Array.from(row.querySelectorAll('.fan-score-field input[type="number"]'));
+                scoreMatch = selectedScores.some((targetScore) =>
+                    targetScore === 0
+                        ? inputs.length > 0 && inputs.every((inp) => Number(inp.value) === 0)
+                        : inputs.some((inp) => Number(inp.value) === targetScore)
+                );
+            }
+            row.hidden = !textMatch || !scoreMatch;
         });
     }
 
@@ -556,8 +634,8 @@
             }
         }
         if (changed) {
-            const searchInput = document.querySelector(`.fan-search-input[data-search-target="${tableId}"]`);
-            if (searchInput && searchInput.value.trim()) filterFanTable(tableId, searchInput.value);
+            syncScoreFilterOptions(tableId);
+            filterFanTable(tableId);
         }
     }
 
@@ -576,6 +654,8 @@
                 });
                 syncRowOff(row, rowLocks);
             });
+            syncScoreFilterOptions(containerId);
+            filterFanTable(containerId);
         });
         if (mode === "sc") syncSCComboTable();
     }
@@ -588,6 +668,98 @@
         GB_HIDDEN_SETTINGS.forEach(([slot, id]) => {
             document.getElementById(id).style.display = inactive.has(slot) ? "none" : "";
         });
+    }
+
+    function renderJPCapEditor() {
+        const container = document.getElementById("jp-cap-editor");
+        const rowsHtml = JP_CAP_TIER_KEYS.map((key, i) => {
+            const isYm = i === 5;
+            const condCols = isYm
+                ? `<td colspan="3"></td>`
+                : `<td><span class="jp-cap-cell"><input type="number" min="0" step="1" data-cap-r="${i}" data-cap-c="0" /><span class="jp-cap-unit" data-i18n="JP_FAN_unit"></span></span></td>` +
+                  `<td class="jp-cap-or" data-i18n="rule_jp_cap_or"></td>` +
+                  `<td><span class="jp-cap-cell"><input type="number" min="0" step="10" data-cap-r="${i}" data-cap-c="1" /><span class="jp-cap-unit" data-i18n="rule_jp_cap_pt_unit"></span></span></td>`;
+            const outInput = isYm
+                ? `<input type="number" min="0" step="100" id="jp-cap-yakuman-base" />`
+                : `<input type="number" min="0" step="100" data-cap-r="${i}" data-cap-c="2" />`;
+            const tierLabel = i === 0
+                ? `<td><span data-i18n="${key}"></span><a href="#rule-comparison-title" data-no-ref data-i18n-title="rule_comparison_link_title" onclick="openRuleComparison()"><sup class="reference-sup" data-static-ref="1">[↓]</sup></a></td>`
+                : `<td data-i18n="${key}"></td>`;
+            return `<tr data-cap-row="${i}">` +
+                `${tierLabel}${condCols}` +
+                `<td><span class="jp-cap-cell">${outInput}<span class="jp-cap-unit" data-i18n="rule_jp_cap_pt_unit"></span></span></td>` +
+                `<td class="jp-cap-mono" data-cap-ko="${i}"></td>` +
+                `<td class="jp-cap-mono" data-cap-oya="${i}"></td>` +
+            `</tr>`;
+        }).join("");
+        container.innerHTML =
+            `<div class="jp-cap-params">` +
+                `<div class="jp-cap-param-row"><span data-i18n="rule_jp_cap_base_han"></span><span class="jp-cap-cell"><input type="number" min="0" step="1" id="jp-cap-base-han" /><span class="jp-cap-unit" data-i18n="JP_FAN_unit"></span></span></div>` +
+                `<div class="jp-cap-param-row"><span data-i18n="rule_jp_cap_yakuman_han"></span><span class="jp-cap-cell"><input type="number" min="0" step="1" id="jp-cap-yakuman-han" /><span class="jp-cap-unit" data-i18n="JP_FAN_unit"></span></span></div>` +
+            `</div>` +
+            `<div class="jp-cap-table-wrap"><table class="jp-cap-table">` +
+                `<thead><tr>` +
+                    `<th data-i18n="rule_jp_cap_col_tier"></th>` +
+                    `<th data-i18n="rule_jp_cap_col_han"></th>` +
+                    `<th></th>` +
+                    `<th data-i18n="rule_jp_r26_label"></th>` +
+                    `<th data-i18n="rule_jp_cap_col_out"></th>` +
+                    `<th data-i18n="rule_jp_cap_col_ko"></th>` +
+                    `<th data-i18n="rule_jp_cap_col_oya"></th>` +
+                `</tr></thead>` +
+                `<tbody>${rowsHtml}</tbody>` +
+            `</table></div>`;
+    }
+
+    function syncJPCapDOM(skipTarget = null) {
+        const container = document.getElementById("jp-cap-editor");
+        const cap = activeRules.jp.cap;
+        const setVal = (el, v) => { if (el !== skipTarget) el.value = v; };
+        setVal(document.getElementById("jp-cap-base-han"), cap.baseHan);
+        setVal(document.getElementById("jp-cap-yakuman-han"), cap.yakumanHan > 0 ? cap.yakumanHan : "");
+        setVal(document.getElementById("jp-cap-yakuman-base"), cap.yakumanBase);
+        for (let i = 0; i < 5; ++i) {
+            const [han, ptCond, outBase] = cap.tiers[i];
+            const row = container.querySelector(`tr[data-cap-row="${i}"]`);
+            setVal(row.querySelector('[data-cap-c="0"]'), han);
+            setVal(row.querySelector('[data-cap-c="1"]'), ptCond);
+            setVal(row.querySelector('[data-cap-c="2"]'), outBase);
+            const off = (han === 0 && ptCond === 0) || outBase === 0;
+            row.classList.toggle("is-off", off);
+            row.querySelector(`[data-cap-ko="${i}"]`).textContent = off ? "0" : String(outBase * 4);
+            row.querySelector(`[data-cap-oya="${i}"]`).textContent = off ? "0" : String(outBase * 6);
+        }
+        const ymRow = container.querySelector('tr[data-cap-row="5"]');
+        const ymOff = cap.yakumanBase === 0;
+        ymRow.classList.toggle("is-off", ymOff);
+        ymRow.querySelector('[data-cap-ko="5"]').textContent = ymOff ? "—" : String(cap.yakumanBase * 4);
+        ymRow.querySelector('[data-cap-oya="5"]').textContent = ymOff ? "—" : String(cap.yakumanBase * 6);
+    }
+
+    function updateJPCapFromInput(target, normalize) {
+        const raw = target.value.trim();
+        const isYmHan = target.id === "jp-cap-yakuman-han";
+        if (!normalize && raw === "" && !isYmHan) return;
+        const val = Math.max(0, Math.trunc(Number(raw) || 0));
+        if (normalize) target.value = isYmHan && val === 0 ? "" : val;
+        const rule = activeRules.jp;
+        const cap = rule.cap;
+        if (target.id === "jp-cap-base-han") cap.baseHan = val;
+        else if (isYmHan) cap.yakumanHan = val;
+        else if (target.id === "jp-cap-yakuman-base") cap.yakumanBase = val;
+        else {
+            const r = Number(target.dataset.capR), c = Number(target.dataset.capC);
+            cap.tiers[r][c] = val;
+            if (r === 4) {
+                rule.setting[3] = (cap.tiers[4][0] > 0 || cap.tiers[4][1] > 0) && cap.tiers[4][2] > 0 ? 1 : 0;
+            } else if (r === 0) {
+                rule.setting[7] = cap.tiers[0][1] > 0 && cap.tiers[0][2] > 0 && cap.tiers[0][1] < cap.tiers[0][2] ? 1 : 0;
+            }
+        }
+        rule.id = "custom";
+        saveActiveRule("jp", rule);
+        renderCustomSlots("jp");
+        syncJPCapDOM(normalize ? null : target);
     }
 
     function syncRuleSettingsDOM(mode) {
@@ -607,6 +779,7 @@
             });
         });
         syncRulePanelVisibility(mode);
+        if (mode === "jp") syncJPCapDOM();
     }
 
     // --- Unset Warning System ---
@@ -766,7 +939,9 @@
     function handleSlotLoad(mode, name) {
         const entry = loadCustomRules(mode).find((e) => e.name === name);
         if (!entry) return;
-        activeRules[mode] = saveActiveRule(mode, { ...entry.rule, id: `custom:${name}` });
+        const loaded = { ...entry.rule, id: `custom:${name}` };
+        if (mode === "jp" && !loaded.cap) loaded.cap = deriveJPCapFromSetting(loaded.setting);
+        activeRules[mode] = saveActiveRule(mode, loaded);
         refreshModeUI(mode);
         showActionStatus("rule_status_slot_loaded", name);
     }
@@ -865,10 +1040,10 @@
         } else {
             syncRulePanelVisibility(mode);
         }
+        const slot = target && getSettingSlotFromTarget(mode, target);
         ruleData.id = "custom";
         saveActiveRule(mode, ruleData);
         renderCustomSlots(mode);
-        const slot = target && getSettingSlotFromTarget(mode, target);
         if (slot !== undefined) clearUnsetKey(mode, `s:${slot}`);
         pruneInactiveUnsetWarnings(mode);
         if (mode === "gb" || mode === "jp") syncFanTableInputs(mode);
@@ -893,6 +1068,9 @@
         if (store.mode === "gb") syncRulePanelVisibility("gb");
         pruneInactiveUnsetWarnings(store.mode);
         if (store.mode === "sc") syncSCComboTable();
+        const tableId = target.closest(".fan-table").id;
+        syncScoreFilterOptions(tableId);
+        filterFanTable(tableId);
     }
 
     function applyQuickStartPreset(mode, id) {
@@ -935,6 +1113,10 @@
     }
 
     function syncRuleLocaleUi(norm) {
+        const tabList = document.getElementById("rule-mode-tabs");
+        getLocaleTabOrder(norm).forEach((mode) => {
+            tabList.appendChild(document.getElementById(`tab-rule-${mode}`));
+        });
         document.getElementById("rule-comparison-table").classList.toggle("abbr-wrap", norm === "en");
         syncCustomSelect(document.getElementById("rule-scope-select"), currentScope);
         addReferenceMark();
@@ -951,8 +1133,11 @@
                 syncFanInputAriaLabels(container);
             });
         });
+        document.querySelectorAll(".fan-score-filter").forEach((select) => {
+            syncScoreFilterOptions(select.dataset.filterTarget);
+        });
         document.querySelectorAll(".fan-search-input").forEach((input) => {
-            if (input.value.trim()) filterFanTable(input.dataset.searchTarget, input.value);
+            filterFanTable(input.dataset.searchTarget);
         });
         const nextHelperEnabled = useHelper();
         if (fanExampleHands.size > 0 && nextHelperEnabled !== lastHelperEnabled) {
@@ -965,7 +1150,7 @@
 
     function getInitialRuleMode() {
         const raw = new URLSearchParams(window.location.search).get("rule")?.trim().toLowerCase();
-        return RULE_MODES.includes(raw) ? raw : "gb";
+        return RULE_MODES.includes(raw) ? raw : getLocaleTabOrder(getInitialAppLang())[0];
     }
 
     function switchRuleTab(rule, updateUrl = true) {
@@ -1000,7 +1185,9 @@
         initThemeSwitcher();
         initCustomSelects();
         updateCardSkin(localStorage.getItem("cardskin") || "jp");
+        loadAllQuickStarts();
         renderJPComparisonTable();
+        renderJPCapEditor();
         applyLanguage(getInitialAppLang(), false);
         RULE_MODES.forEach(syncRuleSettingsDOM);
         switchRuleTab(getInitialRuleMode(), false);
@@ -1044,14 +1231,40 @@
         mainBox.addEventListener("input", (e) => {
             if (e.target.matches('.fan-score-field input[type="number"]')) {
                 updateFanScoreFromInput(e.target, false);
+            } else if (e.target.matches('#jp-cap-editor input[type="number"]')) {
+                updateJPCapFromInput(e.target, false);
             } else if (e.target.matches(".fan-search-input")) {
-                filterFanTable(e.target.dataset.searchTarget, e.target.value);
+                filterFanTable(e.target.dataset.searchTarget);
+            }
+        });
+        mainBox.addEventListener("click", (e) => {
+            if (e.target.closest(".fan-score-filter .select-options")) e.stopPropagation();
+            const presetBtn = e.target.closest(".fan-filter-actions button[data-filter-preset]");
+            if (presetBtn) {
+                const scoreFilter = presetBtn.closest(".fan-score-filter");
+                const mode = presetBtn.dataset.filterPreset;
+                scoreFilter.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+                    const v = Number(cb.value);
+                    cb.checked = mode === "nonzero" ? v !== 0 : mode === "normal" ? v > 0 : false;
+                });
+                syncScoreFilterTrigger(scoreFilter);
+                filterFanTable(scoreFilter.dataset.filterTarget);
             }
         });
         mainBox.addEventListener("change", (e) => {
             const target = e.target;
+            const scoreFilter = target.closest(".fan-score-filter");
+            if (scoreFilter && target.matches('input[type="checkbox"]')) {
+                syncScoreFilterTrigger(scoreFilter);
+                filterFanTable(scoreFilter.dataset.filterTarget);
+                return;
+            }
             if (target.matches('.fan-score-field input[type="number"]')) {
                 updateFanScoreFromInput(target, true);
+                return;
+            }
+            if (target.matches('#jp-cap-editor input[type="number"]')) {
+                updateJPCapFromInput(target, true);
                 return;
             }
             if (target.matches(SETTING_INPUT_SELECTOR)) {

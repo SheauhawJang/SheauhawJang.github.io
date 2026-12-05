@@ -94,7 +94,7 @@ const rule_desc_loc_all = {
     GB_FANDESC_31: {
         cn: "每一个面子均包含序数为 5 的牌，且雀头的序数为 5。",
         tw: "每一個面子均包含序數為 5 的牌，且雀頭的序數為 5。",
-        hk: "每一個面子都包含序數係 5 嘅牌，而且將眼嘅序數係 5。",
+        hk: "每個面子都包含序數係 5 嘅牌，而且將眼嘅序數係 5。",
         ja: "すべての面子が数 5 の牌を含み、かつ雀頭が数 5 の牌である。",
         en: "Every meld contains a tile of rank 5, and the pair consists of tiles of rank 5."
     },
@@ -558,7 +558,7 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_24: {
         cn: "每一个面子均包含幺九牌，且雀头由幺九牌组成。",
         tw: "每一個面子均包含么九牌，且雀頭由么九牌組成。",
-        hk: "每一個面子都包含幺九牌，而且將眼由幺九牌組成。",
+        hk: "每個面子都包含幺九牌，而且將眼由幺九牌組成。",
         ja: "すべての面子が么九牌を含み、かつ雀頭が么九牌で構成される。",
         en: "Every meld contains a terminal or honor tile, and the pair consists of terminals or honors."
     },
@@ -579,7 +579,7 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_27: {
         cn: "每一个面子均包含老头牌，且雀头由老头牌组成。",
         tw: "每一個面子均包含老頭牌，且雀頭由老頭牌組成。",
-        hk: "每一個面子都包含老頭牌，而且將眼由老頭牌組成。",
+        hk: "每個面子都包含老頭牌，而且將眼由老頭牌組成。",
         ja: "すべての面子が老頭牌を含み、かつ雀頭が老頭牌で構成される。",
         en: "Every meld contains a terminal tile, and the pair consists of terminals."
     },
@@ -635,21 +635,21 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_35: {
         cn: "暗刻或{kang}共 4 个，且所和牌在雀头中。",
         tw: "暗刻或{kang}共 4 個，且所胡牌在雀頭中。",
-        hk: "暗刻或者{kang}共 4 個，而且食糊章喺將眼入面。",
+        hk: "暗刻或者{kang}共 4 個，而且食糊章喺對眼入面。",
         ja: "暗刻または{kang}が計 4 組で、かつ和了牌が雀頭に含まれる。",
         en: "4 melds, each a concealed pung or concealed kong, with the winning tile in the pair."
     },
     JP_YAKUDESC_36: {
         cn: "手牌为 14 张，每一种幺九牌均有至少 1 张，且不含非幺九牌。",
         tw: "手牌為 14 張，每一種么九牌均有至少 1 張，且不含非么九牌。",
-        hk: "手牌係 14 張，每一種幺九牌都有至少 1 張，而且唔包含幺九牌以外嘅牌。",
+        hk: "手牌係 14 張，每種幺九牌都有至少 1 張，而且唔包含幺九牌以外嘅牌。",
         ja: "手牌が 14 枚で、すべての么九牌を少なくとも 1 枚ずつ含み、么九牌以外の牌を含まない。",
         en: "A 14-tile closed hand containing at least 1 of every terminal and honor tile, and no other tiles."
     },
     JP_YAKUDESC_37: {
         cn: "手牌为 14 张，每一种幺九牌均有至少 1 张，不含非幺九牌，且{ready}型包含所有幺九牌。",
         tw: "手牌為 14 張，每一種么九牌均有至少 1 張，不含非么九牌，且{ready}型包含所有么九牌。",
-        hk: "手牌係 14 張，每一種幺九牌都有至少 1 張，唔包含幺九牌以外嘅牌，而且{ready}型包含所有幺九牌。",
+        hk: "手牌係 14 張，每種幺九牌都有至少 1 張，唔包含幺九牌以外嘅牌，而且{ready}型包含所有幺九牌。",
         ja: "手牌が 14 枚で、すべての么九牌を少なくとも 1 枚ずつ含み、么九牌以外の牌を含まず、かつ待ち牌がすべての么九牌である。",
         en: "A 14-tile closed hand containing at least 1 of every terminal and honor tile and no other tiles, waiting on all terminal and honor tiles."
     },
@@ -1092,21 +1092,21 @@ const rule_desc_loc_all = {
     JP_FUDESC_17: {
         cn: "所和牌在一个顺子中，且该顺子序数组合为 123、所和牌序数为 3，或序数组合为 789、所和牌序数为 7。",
         tw: "所胡牌在一個順子中，且該順子序數組合為 123、所胡牌序數為 3，或序數組合為 789、所胡牌序數為 7。",
-        hk: "食糊章喺一個順子入面，而且嗰個順子序數組合係 123、食糊章序數係 3，或者序數組合係 789、食糊章序數係 7。",
+        hk: "食糊章喺個順子入面，而且嗰個順子序數組合係 123、食糊章序數係 3，或者序數組合係 789、食糊章序數係 7。",
         ja: "和了牌が順子に含まれ、その順子の数の並びが 123 で和了牌が 3、または 789 で和了牌が 7 である。",
         en: "The winning tile is the 3 of a 123 chow, or the 7 of a 789 chow."
     },
     JP_FUDESC_18: {
         cn: "所和牌在一个顺子中，且所和牌的序数为该顺子序数的中位数。",
         tw: "所胡牌在一個順子中，且所胡牌的序數為該順子序數的中位數。",
-        hk: "食糊章喺一個順子入面，而且食糊章嘅序數係嗰個順子序數嘅中位數。",
+        hk: "食糊章喺個順子入面，而且食糊章嘅序數係嗰個順子序數嘅中位數。",
         ja: "和了牌が順子に含まれ、その順子の中央の数である。",
         en: "The winning tile is in a chow and its rank is the median of the chow's ranks."
     },
     JP_FUDESC_19: {
         cn: "所和牌在雀头中。",
         tw: "所胡牌在雀頭中。",
-        hk: "食糊章喺將眼入面。",
+        hk: "食糊章喺對眼入面。",
         ja: "和了牌が雀頭に含まれる。",
         en: "The winning tile is in the pair."
     },

@@ -1,6 +1,6 @@
-importScripts("mahjong.js?v=202611121110");
-importScripts("mahjong-score.js?v=202611121110");
-importScripts("mahjong-worker-lang.js?v=202611121110");
+importScripts("mahjong.js?v=202612052330");
+importScripts("mahjong-score.js?v=202612052330");
+importScripts("mahjong-worker-lang.js?v=202612052330");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
@@ -629,15 +629,18 @@ function applyGBFans(fans) {
     GBScoreArray[81] = 0.01;
     rebuildGBStaticCatalogs();
 }
-function applyJPScores(fan0, fan1, fus, setting) {
+function applyJPScores(fan0, fan1, fus, setting, cap = null) {
     if (fan0) for (let i = 0; i < JPScoreArray0.length; ++i) JPScoreArray0[i] = fan0[i] ?? 0;
     if (fan1) for (let i = 0; i < JPScoreArray1.length; ++i) JPScoreArray1[i] = fan1[i] ?? 0;
-    if (fus) for (let i = 0; i < JPFuArray.length; ++i) JPFuArray[i] = fus[i] ?? 0;
-    if (!setting[1]) {
-        for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(-1, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(-1, JPScoreArray1[i])));
-        for (const id of [35, 37, 40, 47, 49]) JPScoreArray0[id] = JPScoreArray1[id] = 0;
-    }
+    if (fus) for (let i = 0; i < JPFuArray.length; ++i) JPFuArray[i] = fus[i] ?? (i === 21 ? 20 : 0);
+    JPCap = cap ?? null;
     if (!setting[46]) for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(0, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(0, JPScoreArray1[i])));
+    if (JPCap && JPCap.yakumanHan > 0) {
+        for (let i = 0; i < JPScoreArray0.length; ++i) {
+            if (JPScoreArray0[i] < 0) JPScoreArray0[i] = -JPScoreArray0[i] * JPCap.yakumanHan;
+            if (JPScoreArray1[i] < 0) JPScoreArray1[i] = -JPScoreArray1[i] * JPCap.yakumanHan;
+        }
+    }
     rebuildJPMaxYakuman();
     if (setting[55]) loc.JP_YAKUNAME_70 = loc.JP_YAKUNAME_70_EX;
 }
@@ -913,6 +916,8 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
         return `${s} ${loc.JP_FAN_unit}`;
     }
     function JPGetFuName(i) {
+        if (i === 21) return loc.JP_YAKUNAME_36;
+        if (i === 22) return loc.JP_YAKUNAME_31;
         if (i >= 8) return loc[`JP_FUNAME_${i}`];
         let opts = [i & 1 ? loc.JP_FUNAME_0_1 : loc.JP_FUNAME_0_0, i & 2 ? loc.JP_FUNAME_1_1 : loc.JP_FUNAME_1_0, i & 4 ? loc.JP_FUNAME_2_1 : loc.JP_FUNAME_2_0];
         return opts.join("");
@@ -961,7 +966,10 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     const has66 = Boolean(JPGetFanValue(66, init_mq) && info.includes(16) && info.includes(13) && infoupdate(66));
     if (has66) riichi = true;
     const openRiichi = JPScoreArray0[71];
-    if (openRiichi && info.includes(71) && info.includes(-71) && !tsumo) ((JPScoreArray0[71] = JPScoreArray1[71] = Math.min(-1, openRiichi)), infoupdate(71));
+    if (openRiichi && info.includes(71) && info.includes(-71) && !tsumo) {
+        JPScoreArray0[71] = JPScoreArray1[71] = JPCap && JPCap.yakumanHan > 0 ? JPCap.yakumanHan : Math.min(-1, openRiichi);
+        infoupdate(71);
+    }
     function canBeFixWin(t, wint) {
         if (wint === undefined) return false;
         return [t, JokerA[t], JokerB[t], JokerC].includes(wint);
@@ -1015,9 +1023,11 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     const postDebugInfo = () => postDebugInfoGlobal(st, m, cm, ``);
     function ansYakuAri(ans) {
         let limit = setting[0];
-        if (!ans.yakuman && setting[11])
-            if (!setting[3]) return false;
-            else limit = Math.max(limit, 13);
+        if (!ans.yakuman && setting[11]) {
+            const cyHan = getCountedYakumanHan(setting);
+            if (cyHan <= 0) return false;
+            limit = Math.max(limit, cyHan);
+        }
         return ans.yakuman || ans.valfan - (ans.fix ? 0 : (setting[12] ? 0 : ans.dora) + ans.ura + base_infoans.delete) >= limit;
     }
     function compareJPAns(a, b, mode) {
@@ -1067,7 +1077,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
             if (substeps[2] === -1 && !setting[58]) {
                 let tcp = getTileBuf(tiles, 0);
                 if (wint !== undefined) --tcp[wint];
-                let listen_13 = setting[1];
+                let listen_13 = JPGetFanValue(37, true) !== 0;
                 for (let i = 0; listen_13 && i < Orphan13Array.length; ++i) {
                     const rid = getRealId(tcp, Orphan13Array[i]);
                     if (rid === -1) listen_13 = false;
@@ -1081,7 +1091,8 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
                     if (!setting[42] && !setting[43]) hitKks(67);
                 }
                 if (tsumo) JPUpdateFan(kksans, setting, 2);
-                if (kksans.yakuman > 0) updateAns(getJPAnsUnion(setting, kksans, [8], 20, 20));
+                const kfu = JPFuArray[21];
+                if (kksans.yakuman > 0) updateAns(getJPAnsUnion(setting, kksans, [21], kfu, kfu));
                 else {
                     let [gd, gu] = [0, 0];
                     let vaildora = nukis.slice();
@@ -1095,7 +1106,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
                         --vaildora[Orphan13Array[i]];
                     }
                     kksans.valfan += gd + gu;
-                    updateAns(getJPAnsUnion(setting, kksans, [8], 20, 20, gd, gu));
+                    updateAns(getJPAnsUnion(setting, kksans, [21], kfu, kfu, gd, gu));
                 }
             }
             if (substeps[0] === -1 && !setting[58]) {
@@ -1106,7 +1117,8 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
         }
         function fixYakuSearch(fan, valfan, wint) {
             if (substeps[1] !== -1 && (setting[58] || (substeps[0] !== -1 && substeps[2] !== -1))) return;
-            let [gf, gvf, grf] = substeps[2] === -1 && !setting[58] ? [[8], 20, 20] : [[], 0, 0];
+            const kfu = JPFuArray[21];
+            let [gf, gvf, grf] = substeps[2] === -1 && !setting[58] ? [[21], kfu, kfu] : [[], 0, 0];
             function calfu(ots, ota, subots, ck, ek) {
                 const mq = ots.length + subots.length >= 5 && subots.length === ck;
                 let { listen_type, bilisten, valfus, fus } = JPGetFusMain([...ots, ...subots], aids, ck, gw, mw, tsumo, tiles, ota, setting, mq, wint);
@@ -1166,7 +1178,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
         sdebug[4] = [2000, 3000, 4000, 6000, 8000].map((x) => `${JPScoreCal(x, setting[45], setting[15], 1, mw === 27, [setting[50], setting[51]])[1]}`).join("\t");
         console.log(sdebug.join("\n").replace(/<[^>]*>/g, ""));
     }
-    let [score, exinfo] = JPScoreCal(gans.val, setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined);
+    let [score, exinfo] = JPScoreCal(getJPAnsExactBase(gans), setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined);
     if (tsumo) exinfo = loc.brace_left + exinfo + loc.brace_right;
     const ptchange = ansYakuAri(gans) ? `+${score} ${exinfo}` : `${loc.wrong_win}`;
     const namebrace = name === "" ? name : `${loc.brace_left}${name}${loc.brace_right}`;
@@ -1209,51 +1221,67 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     ((JPScoreArray0[71] = saved71), (JPScoreArray1[71] = saved71_1));
     return { output: opts.join(""), brief, audio };
 }
+function getJPAnsExactBase(gans) {
+    if (gans === eans_jp || gans.print) return BigInt(Math.round(gans.val));
+    const baseHan = JPCap ? JPCap.baseHan : 2;
+    if (gans.yakuman > 0) {
+        const yakumanBase = JPCap ? JPCap.yakumanBase : 8000;
+        return yakumanBase > 0 ? BigInt(yakumanBase) * BigInt(gans.yakuman) : BigInt(gans.valfus) << BigInt(baseHan + 13 * gans.yakuman);
+    }
+    return BigInt(gans.valfus) << BigInt(baseHan + gans.valfan);
+}
 function JPScoreCal(base, sbase, spt, tsumo, oya, s3p = undefined) {
-    if (sbase === 1) base = Math.round(base / 10) * 10;
-    else if (sbase === 2) base = Math.ceil(base / 100) * 100;
-    const fpt = spt ? (x) => Math.ceil(x / 100) * 100 : (x) => Math.round(x);
-    let [score, exinfo] = [0, ""];
-    function tsumopt(oya, ko, numko, f = (x) => x) {
-        if (oya === undefined) return [f(ko) * numko, `${f(ko)}∀`];
-        if (oya === ko) return [f(ko) * (numko + 1), `${f(ko)}∀`];
-        return [f(oya) + f(ko) * numko, `${f(ko)}${loc.slash}${f(oya)}`];
+    base = typeof base === "bigint" ? base : BigInt(Math.round(base));
+    if (sbase === 1) base = ((base + 5n) / 10n) * 10n;
+    else if (sbase === 2) base = ((base + 99n) / 100n) * 100n;
+    const fpt = spt
+        ? (num, den = 1n) => ((num + 100n * den - 1n) / (100n * den)) * 100n
+        : (num, den = 1n) => (num + den / 2n) / den;
+    let [score, exinfo] = [0n, ""];
+    function tsumopt(oyaAmt, koAmt, numko, f = (x) => x) {
+        if (oyaAmt === undefined) return [f(koAmt) * numko, `${f(koAmt)}∀`];
+        if (oyaAmt === koAmt) return [f(koAmt) * (numko + 1n), `${f(koAmt)}∀`];
+        return [f(oyaAmt) + f(koAmt) * numko, `${f(koAmt)}${loc.slash}${f(oyaAmt)}`];
     }
     if (s3p === undefined)
-        if (tsumo) [score, exinfo] = oya ? tsumopt(undefined, base * 2, 3, fpt) : tsumopt(base * 2, base, 2, fpt);
-        else score = oya ? fpt(base * 6) : fpt(base * 4);
+        if (tsumo) [score, exinfo] = oya ? tsumopt(undefined, [base * 2n], 3n, ([n, d = 1n]) => fpt(n, d)) : tsumopt([base * 2n], [base], 2n, ([n, d = 1n]) => fpt(n, d));
+        else score = oya ? fpt(base * 6n) : fpt(base * 4n);
     else if (tsumo) {
         let pt3 = [];
         switch (s3p[0]) {
             case 0:
             case 4:
-                pt3 = oya ? [undefined, base * 2, 2, fpt] : [base * 2, base, 1, fpt];
+                pt3 = oya ? [undefined, [base * 2n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[base * 2n], [base], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
             case 1:
-                pt3 = oya ? [undefined, fpt(base * 2) + fpt(base), 2] : [fpt(base * 2) + fpt(base / 2), fpt(base) + fpt(base / 2), 1];
+                pt3 = oya ? [undefined, fpt(base * 2n) + fpt(base), 2n] : [fpt(base * 2n) + fpt(base, 2n), fpt(base) + fpt(base, 2n), 1n];
                 break;
             case 3:
-                pt3 = oya ? [undefined, fpt(base * 2) + fpt(base), 2] : [fpt(base * 2) + fpt(base), fpt(base), 1];
+                pt3 = oya ? [undefined, fpt(base * 2n) + fpt(base), 2n] : [fpt(base * 2n) + fpt(base), fpt(base), 1n];
                 break;
             case 2:
-                pt3 = oya ? [undefined, base * 3, 2, fpt] : [base * 2, base * 2, 1, fpt];
+                pt3 = oya ? [undefined, [base * 3n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[base * 2n], [base * 2n], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
             case 5:
-                pt3 = oya ? [undefined, base * 3, 2, fpt] : [base * 2.5, base * 1.5, 1, fpt];
+                pt3 = oya ? [undefined, [base * 3n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[base * 5n, 2n], [base * 3n, 2n], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
             case 6:
-                pt3 = oya ? [undefined, base * 3, 2, fpt] : [(base * 8) / 3, (base * 4) / 3, 1, fpt];
+                pt3 = oya ? [undefined, [base * 3n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[base * 8n, 3n], [base * 4n, 3n], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
             case 8:
-                pt3 = oya ? [undefined, base * 3, 2, fpt] : [(fpt(base * 4) * 2) / 3, (fpt(base * 4) * 1) / 3, 1, fpt];
+                pt3 = oya ? [undefined, [base * 3n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[fpt(base * 4n) * 2n, 3n], [fpt(base * 4n), 3n], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
             case 7:
-                pt3 = oya ? [undefined, base * 3, 2, fpt] : [base * 3, base * 1, 1, fpt];
+                pt3 = oya ? [undefined, [base * 3n], 2n, ([n, d = 1n]) => fpt(n, d)] : [[base * 3n], [base], 1n, ([n, d = 1n]) => fpt(n, d)];
                 break;
         }
-        if (s3p[1]) ((pt3[0] = pt3[0] !== undefined ? pt3[0] + 1000 : undefined), (pt3[1] += 1000));
+        if (s3p[1]) {
+            const add1k = (x) => (Array.isArray(x) ? [x[0] + 1000n * (x[1] ?? 1n), x[1] ?? 1n] : x + 1000n);
+            pt3[0] = pt3[0] !== undefined ? add1k(pt3[0]) : undefined;
+            pt3[1] = add1k(pt3[1]);
+        }
         [score, exinfo] = tsumopt(...pt3);
-    } else score = oya ? (s3p[0] === 4 ? fpt(base * 4) : fpt(base * 6)) : s3p[0] === 4 ? fpt(base * 3) : fpt(base * 4);
+    } else score = oya ? (s3p[0] === 4 ? fpt(base * 4n) : fpt(base * 6n)) : s3p[0] === 4 ? fpt(base * 3n) : fpt(base * 4n);
     return [score, exinfo];
 }
 function SCScore(substeps, tsumo, info, setting) {
@@ -1398,8 +1426,8 @@ self.onmessage = function (e) {
             break;
         }
         case "jp-score": {
-            let { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, wintMode } = e.data;
-            applyJPScores(fan0, fan1, fus, setting);
+            let { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, cap, wintMode } = e.data;
+            applyJPScores(fan0, fan1, fus, setting, cap);
             if (full_tcnt === tcnt) result = JPScore(substeps, gw, mw, wt, info, setting, wintMode);
             else result = { output: ListenScore((substeps) => JPScore(substeps, gw, mw, wt, info, setting, wintMode), setting[49] ? JP3pStep : JPStep), brief: "" };
             break;

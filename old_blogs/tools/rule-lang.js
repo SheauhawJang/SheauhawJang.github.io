@@ -7,14 +7,6 @@ const rule_loc_all = {
     rule_settings_summary: { cn: "规则设置", tw: "規則設定", hk: "規則設定", ja: "ルール設定", en: "Rule Settings" },
     rule_notes_summary: { cn: "注释", tw: "註釋", hk: "註釋", ja: "注釈", en: "Notes" },
     rule_ref_summary: { cn: "相关规则", tw: "相關規則", hk: "相關規則", ja: "関連ルール", en: "Related Rules" },
-    rule_quick_start: { cn: "快速设置", tw: "快捷設定", hk: "快捷設定", ja: "簡単設定", en: "Quick Start" },
-    rule_quick_start_disclaimer: {
-        cn: "使用{rule_quick_start}时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。",
-        tw: "使用{rule_quick_start}時，設定項目與計算結果僅供參考，請以官方結算結果為準。若結果不一致請聯絡作者。",
-        hk: "用{rule_quick_start}嗰陣，設定同埋計算結果只供參考，請以官方結算結果為準。如果結果唔一樣請聯絡作者。",
-        ja: "{rule_quick_start}を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。",
-        en: "When using {rule_quick_start}, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author."
-    },
     rule_cmp_title: { cn: "立直麻将规则设置", tw: "立直麻將規則設定", hk: "立直麻雀規則設定", ja: "立直麻雀ルール設定", en: "Riichi Mahjong Rule Settings" },
     rule_comparison_link_title: {
         cn: "见注释区“{rule_cmp_title}”表格",
@@ -29,46 +21,6 @@ const rule_loc_all = {
     rule_opt_off: { cn: "关闭", tw: "關閉", hk: "關", ja: "なし", en: "OFF" },
     rule_opt_no_mod: { cn: "不修改", tw: "不修改", hk: "唔修改", ja: "修正なし", en: "No modification" },
     rule_opt_ceil_100: { cn: "百位上取整", tw: "百位上取整", hk: "百位上取整", ja: "100 単位で切り上げ", en: "Round up to the nearest hundred" },
-
-    // --- Rule Names (Presets, Comparison Headers & Shared Reference Labels) ---
-    rule_name_gb_mil: { cn: "MIL规则", tw: "MIL規則", hk: "MIL規則", ja: "MILルール", en: "MIL Rules" },
-    rule_name_gb_wmo: { cn: "世麻规则", tw: "世麻規則", hk: "世麻規則", ja: "WMOルール", en: "WMO Rules" },
-    rule_name_gb_jmsa: { cn: "JMSA规则", tw: "JMSA規則", hk: "JMSA規則", ja: "JMSAルール", en: "JMSA Rules" },
-    rule_name_gb_tziakcha: { cn: "雀渣", tw: "雀渣", hk: "雀渣", ja: "雀渣", en: "Tziakcha" },
-    rule_name_gb_nikki: { cn: "无限暖暖街坊麻将", tw: "無限暖暖街坊麻將", hk: "無限暖暖街坊麻將", ja: "ニキ・街坊麻将", en: "Infinity Nikki Casual Mahjong" },
-
-    rule_name_jp_xjtu: { cn: "XJTU规则", tw: "XJTU規則", hk: "XJTU規則", ja: "XJTUルール", en: "XJTU Rules" },
-    rule_name_jp_xjtu7: { cn: "XJTU七星杯", tw: "XJTU七星杯", hk: "XJTU七星杯", ja: "XJTU七星杯", en: "XJTU 7-stars" },
-    rule_name_jp_shinhouchi: { cn: "新报知规则", tw: "新報知規則", hk: "新報知規則", ja: "新報知ルール", en: "New Hōchi Rules" },
-    rule_name_jp_saikouisen: { cn: "最高位战", tw: "最高位戰", hk: "最高位戰", ja: "最高位戦ルール", en: "Saikouisen Rules" },
-    rule_name_jp_saikouisen_classic: { cn: "最高位战Classic规则", tw: "最高位戰Classic規則", hk: "最高位戰Classic規則", ja: "最高位戦Classicルール", en: "Saikouisen Classic Rules" },
-    rule_name_jp_saikouisen_classic_short: { cn: "最高位战Classic", tw: "最高位戰Classic", hk: "最高位戰Classic", ja: "最高位戦Classic", en: "Saikouisen Classic" },
-    rule_name_jp_jpml: { cn: "联盟官方规则", tw: "聯盟官方規則", hk: "聯盟官方規則", ja: "連盟公式ルール", en: "JPML Official Rules" },
-    rule_name_jp_jpml_wrc: { cn: "联盟WRC规则", tw: "聯盟WRC規則", hk: "聯盟WRC規則", ja: "連盟WRCルール", en: "JPML WRC Rules" },
-    rule_name_jp_mu: { cn: "μ规则", tw: "μ規則", hk: "μ規則", ja: "μルール", en: "μ Rules" },
-    rule_name_jp_clubnpm: { cn: "协会规则", tw: "協會規則", hk: "協會規則", ja: "協会ルール", en: "ClubNPM Rules" },
-    rule_name_jp_rmu: { cn: "RMU规则", tw: "RMU規則", hk: "RMU規則", ja: "RMUルール", en: "RMU Rules" },
-    rule_name_jp_zendanshin: { cn: "全段审规则", tw: "全段審規則", hk: "全段審規則", ja: "全段審ルール", en: "Zendanshin Rules" },
-    rule_name_jp_kenko: { cn: "健康麻将", tw: "健康麻將", hk: "健康麻將", ja: "健康麻将", en: "Kenko Mahjong" },
-    rule_name_jp_student: { cn: "学雀连规则", tw: "學雀連規則", hk: "學雀連規則", ja: "学雀連ルール", en: "Student Rules" },
-    rule_name_jp_mleague: { cn: "M.League", tw: "M.League", hk: "M.League", ja: "Mリーグ", en: "M.League" },
-    rule_name_jp_saikyosen: { cn: "麻将最强战", tw: "麻將最強戰", hk: "麻雀最強戰", ja: "麻雀最強戦", en: "Saikyosen" },
-    rule_name_jp_mondo: { cn: "MONDO TV", tw: "MONDO TV", hk: "MONDO TV", ja: "MONDO TV", en: "MONDO TV" },
-    rule_name_jp_jmf: { cn: "日麻联立直", tw: "日麻聯立直", hk: "日麻聯立直", ja: "日麻連リーチ", en: "JMF Riichi" },
-    rule_name_jp_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
-    rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
-    rule_name_jp_mjsoul: { cn: "雀魂", tw: "雀魂", hk: "雀魂", ja: "雀魂", en: "MahjongSoul" },
-    rule_name_jp_mjsoul_local: { cn: "雀魂古役模式", tw: "雀魂古役模式", hk: "雀魂古役模式", ja: "雀魂ﾛｰｶﾙ役モード", en: "MahjongSoul Local Yaku Mode" },
-    rule_name_jp_tenhou: { cn: "天凤", tw: "天鳳", hk: "天鳳", ja: "天鳳", en: "Tenhou" },
-    rule_name_jp_ff14: { cn: "最终幻想XIV", tw: "最終幻想XIV", hk: "最終幻想XIV", ja: "FF14", en: "Final Fantasy XIV" },
-
-    rule_name_sc_mil: { cn: "国际麻将联盟", tw: "國際麻將聯盟", hk: "國際麻將聯盟", ja: "国際麻雀連盟", en: "MIL" },
-    rule_name_sc_jj: { cn: "JJ麻将血战川麻", tw: "JJ麻將血戰川麻", hk: "JJ麻將血戰川麻", ja: "ＪＪ麻雀・血戦川麻", en: "JJ Mahjong Bloody SC" },
-    rule_name_sc_qq: { cn: "欢乐麻将血战到底", tw: "歡樂麻將血戰到底", hk: "歡樂麻將血戰到底", ja: "ＱＱ麻雀・血戦到底", en: "Tencent Mahjong Bloody" },
-    rule_name_sc_weile: { cn: "微乐麻将血战到底", tw: "微樂麻將血戰到底", hk: "微樂麻將血戰到底", ja: "微楽麻雀・血戦到底", en: "Weile Mahjong Bloody" },
-    rule_name_sc_mjsoul: { cn: "雀魂赤羽之战", tw: "雀魂赤羽之戰", hk: "雀魂赤羽之戰", ja: "雀魂・赤血の戦", en: "MahjongSoul Bloodshed Skirmish" },
-    rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
-    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
 
     // --- GB Settings: Shared Option Texts & Tooltips ---
     rule_gb_title_used_mil: { cn: "MIL规则采用。", tw: "MIL規則採用。", hk: "MIL規則採用。", ja: "MILルールでは適用される。", en: "Used in MIL Rules." },
@@ -311,6 +263,18 @@ const rule_loc_all = {
     rule_jp_r28_label: { cn: "{rule_fan_furo}{JP_YAKUNAME_10}型", tw: "{rule_fan_furo}{JP_YAKUNAME_10}型", hk: "{rule_fan_furo}{JP_YAKUNAME_10}型", ja: "{rule_fan_furo}{JP_YAKUNAME_10}形", en: "{rule_fan_furo} <span class='fan'>{JP_YAKUNAME_10}</span> Shape" },
     rule_jp_opt_allow_20_fu: { cn: "允许 20 {JP_FU_unit}", tw: "允許 20 {JP_FU_unit}", hk: "准許 20 {JP_FU_unit}", ja: "20 {JP_FU_unit}可能", en: "Allow 20 {JP_FU_unit}" },
 
+    // --- JP Ceiling / Limit Settings ---
+    rule_jp_cap_title: { cn: "天井设置", tw: "天井設定", hk: "天井設定", ja: "天井設定", en: "Limit Settings" },
+    rule_jp_cap_base_han: { cn: "场底{JP_FAN_unit}", tw: "場底{JP_FAN_unit}", hk: "場底{JP_FAN_unit}", ja: "場ゾロ", en: "Base {JP_FAN_unit}" },
+    rule_jp_cap_yakuman_han: { cn: "{yakuman}等价{JP_FAN_unit}数", tw: "{yakuman}等價{JP_FAN_unit}數", hk: "{yakuman}等價{JP_FAN_unit}數", ja: "{yakuman}換算{JP_FAN_unit}数", en: "{yakuman} Equivalent {JP_FAN_unit}" },
+    rule_jp_cap_col_tier: { cn: "档位", tw: "檔位", hk: "級別", ja: "段階", en: "Limit" },
+    rule_jp_cap_col_han: { cn: "{JP_FAN_unit}数", tw: "{JP_FAN_unit}數", hk: "{JP_FAN_unit}數", ja: "{JP_FAN_unit}数", en: "{JP_FAN_unit}" },
+    rule_jp_cap_or: { cn: "或", tw: "或", hk: "或", ja: "または", en: "or" },
+    rule_jp_cap_col_out: { cn: "→ {rule_jp_r26_label}", tw: "→ {rule_jp_r26_label}", hk: "→ {rule_jp_r26_label}", ja: "→ {rule_jp_r26_label}", en: "→ {rule_jp_r26_label}" },
+    rule_jp_cap_col_ko: { cn: "闲家{ui_ron}", tw: "平家{ui_ron}", hk: "閒家{ui_ron}", ja: "子{ui_ron}", en: "Non-D. {ui_ron}" },
+    rule_jp_cap_col_oya: { cn: "庄家{ui_ron}", tw: "莊家{ui_ron}", hk: "莊家{ui_ron}", ja: "親{ui_ron}", en: "Dealer {ui_ron}" },
+    rule_jp_cap_pt_unit: { cn: "点", tw: "分", hk: "分", ja: "点", en: "pt" },
+
     // --- SC Settings ---
     rule_sc_opt_tsumo_base: { cn: "{SC_FAN_NAME_16}加底", tw: "{SC_FAN_NAME_16}加底", hk: "{SC_FAN_NAME_16}加底", ja: "符増し", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with Base Point" },
     rule_sc_opt_tsumo_double: { cn: "{SC_FAN_NAME_16}加倍", tw: "{SC_FAN_NAME_16}加倍", hk: "{SC_FAN_NAME_16}加倍", ja: "飜増し", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with Double" },
@@ -330,6 +294,13 @@ const rule_loc_all = {
     rule_sc_opt_13_0: { cn: "{rule_sc_r8_label}不算{ready}", tw: "{rule_sc_r8_label}不算{ready}", hk: "{rule_sc_r8_label}唔算{ready}", ja: "{rule_sc_r8_label}は不聴", en: "{rule_sc_r8_label} as Unready" },
 
     // --- Rule Comparison Table ---
+    rule_jp_double_wind_label: {
+        cn: "连风牌雀头",
+        tw: "連風牌雀頭",
+        hk: "連風牌將眼",
+        ja: "連風牌雀頭",
+        en: "Double Wind Pair"
+    },
     rule_cmp_double_wind: {
         cn: "连风牌雀头",
         tw: "連風牌雀頭",
@@ -360,6 +331,10 @@ const rule_loc_all = {
     rule_fan_refresh: { cn: "换一组", tw: "換一組", hk: "換一組", ja: "更新", en: "Refresh" },
     rule_fan_calc: { cn: "进入主计算器计算", tw: "進入主計算機計算", hk: "進入主計算機計算", ja: "計算ツールで計算", en: "Open in Calculator" },
     rule_search_placeholder: { cn: "搜索名称、编号或定义...", tw: "搜尋名稱、編號或定義...", hk: "搜尋名稱、編號或者定義...", ja: "名称・番号・条件を検索...", en: "Search by name, #ID, or definition..." },
+    rule_filter_all: { cn: "全部", tw: "全部", hk: "全部", ja: "すべて", en: "All" },
+    rule_filter_nonzero: { cn: "大于 0", tw: "大於 0", hk: "大於 0", ja: "有効のみ", en: "> 0" },
+    rule_filter_normal_yaku: { cn: "普通役", tw: "普通役", hk: "普通役", ja: "通常役", en: "Normal" },
+    rule_filter_by_score: { cn: "按番数筛选", tw: "依番數篩選", hk: "按番數篩選", ja: "翻数で絞り込み", en: "Filter by score" },
 
     // --- Quick Start Unset Slot Warnings ---
     rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d setting(s) unspecified; previous values are kept and highlighted." },

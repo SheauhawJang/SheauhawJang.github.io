@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Supports Mahjong Theory calculation for Normal Type Mahjong, Chinese Official Mahjong (MCR), Japanese Riichi Mahjong (RCR), 16-tile Mahjong, Hong Kong Style Taiwanese Mahjong, and any-tile-count Mahjong. Supports Joker (wild tile, universal tile, laizi, magic tile, etc.). Supports point or score calculation for Chinese Official Mahjong (MCR) and Japanese Riichi Mahjong (RCR).">
   <title>Mahjong Theory & Score Calculator</title>
-  <link rel="stylesheet" href="mahjong.css?v=202611121110" />
+  <link rel="stylesheet" href="mahjong.css?v=202612052330" />
   <script>
     try {
       const savedTheme = localStorage.getItem("mahjong-theme");
@@ -154,10 +154,10 @@
     <div class="output-box">
       <div class="tabs">
         <button class="tab" data-steptabid="0" onclick="switchStepTab(0)"><span data-i18n="normal"></span></button>
-        <button class="tab" data-steptabid="1" onclick="switchStepTab(1)">CN Off. (MCR) Std-T</button>
-        <button class="tab" data-steptabid="2" onclick="switchStepTab(2)">JP Riichi (RCR) Std-T</button>
-        <button class="tab" data-steptabid="4" onclick="switchStepTab(4)">Sichuan</button>
-        <button class="tab" data-steptabid="3" onclick="switchStepTab(3)">HK Style TW Maj.</button>
+        <button class="tab" data-steptabid="1" onclick="switchStepTab(1)"><span class="cmp-word-long">Chinese Official (MCR) Std. Type</span><span class="cmp-word-short">CN Off. (MCR) Std-T</span></button>
+        <button class="tab" data-steptabid="2" onclick="switchStepTab(2)"><span class="cmp-word-long">Riichi (RCR) Std. Type</span><span class="cmp-word-short">JP Riichi (RCR) Std-T</span></button>
+        <button class="tab" data-steptabid="4" onclick="switchStepTab(4)">Sichuan<span class="cmp-word-long"> Mahjong</span></button>
+        <button class="tab" data-steptabid="3" onclick="switchStepTab(3)"><span class="cmp-word-long">HK Style Taiwanese Mahjong</span><span class="cmp-word-short">HK Style TW Maj.</span></button>
       </div>
       <div id="steps-global-viewer">
         <div class="tab-panel active" id="steps-std">
@@ -244,9 +244,9 @@
     </div>
     <div class="output-box" id="score-global" style="display: none;">
       <div class="tabs">
-        <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)">MCR <span data-i18n="GB_FAN_unit"></span> Calc.</button>
-        <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)">RCR Scores Calc.</button>
-        <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">Sichuan Calc.</button>
+        <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)"><span class="cmp-word-long">Chinese Official Mahjong</span><span class="cmp-word-short">MCR</span> <span data-i18n="GB_FAN_unit"></span> Calc.</button>
+        <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span class="cmp-word-long">Riichi Mahjong</span><span class="cmp-word-short">RCR</span> Scores Calc.</button>
+        <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">Sichuan<span class="cmp-word-long"> Mahjong</span> Calc.</button>
       </div>
       <div id="score-global-viewer">
         <div class="tab-panel" id="score-gb">
@@ -299,17 +299,9 @@
             <button id="score-gb-button" onclick="processGBScore()" class="score-button">Calculate</button>
             <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">Rule Settings</a></div>
           </div>
-          <div class="output-options">
-            <span>Quick Start</span>
-            <div class="output-option-group">
-              <button onclick="processGBSetting(0)">MIL Rules</button>
-              <button onclick="processGBSetting(1)">WMO Rules</button>
-              <button onclick="processGBSetting(2)">JMSA Rules</button>
-              <button onclick="processGBSetting(3)">Tziakcha</button>
-              <button onclick="processGBSetting(4)">Infinity Nikki Casual Mahjong</button>
-            </div>
+          <div class="output-options" data-quick-start="gb">
             <div></div>
-            <div class="output-time">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
+            <div class="output-time" data-i18n="rule_quick_start_disclaimer">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
           </div>
         </div>
         <div class="output-context" id="output-score-gb"></div>
@@ -351,17 +343,17 @@
             </div>
             <span>Riichi Status</span>
             <div class="output-option-group">
-              <label><input type="checkbox" name="score-jp-wininfo" value="1"><span class="fan" data-i18n="JP_YAKUNAME_1"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="16"><span class="fan" data-i18n="JP_YAKUNAME_16"></span></label>
+              <label id="jp-riichi"><input type="checkbox" name="score-jp-wininfo" value="1"><span class="fan" data-i18n="JP_YAKUNAME_1"></span></label>
+              <label id="jp-double-riichi"><input type="checkbox" name="score-jp-wininfo" value="16"><span class="fan" data-i18n="JP_YAKUNAME_16"></span></label>
               <label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span class="fan" data-i18n="JP_YAKUNAME_71"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="3"><span class="fan" data-i18n="JP_YAKUNAME_3"></span></label>
+              <label id="jp-ippatsu"><input type="checkbox" name="score-jp-wininfo" value="3"><span class="fan" data-i18n="JP_YAKUNAME_3"></span></label>
             </div>
             <span>Winning Status</span>
             <div class="output-option-group">
-              <label><input type="checkbox" name="score-jp-wininfo" value="32">First Turn</label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="13">Last Tile</label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="12"><span class="fan" data-i18n="JP_YAKUNAME_12"></span></label>
-              <label><input type="checkbox" name="score-jp-wininfo" value="15"><span class="fan" data-i18n="JP_YAKUNAME_15"></span></label>
+              <label id="jp-first-round"><input type="checkbox" name="score-jp-wininfo" value="32">First Turn</label>
+              <label id="jp-last-tile"><input type="checkbox" name="score-jp-wininfo" value="13">Last Tile</label>
+              <label id="jp-rinshan"><input type="checkbox" name="score-jp-wininfo" value="12"><span class="fan" data-i18n="JP_YAKUNAME_12"></span></label>
+              <label id="jp-chankan"><input type="checkbox" name="score-jp-wininfo" value="15"><span class="fan" data-i18n="JP_YAKUNAME_15"></span></label>
               <label id="jp-tsubame-gaeshi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="60" /><span class="fan" data-i18n="JP_YAKUNAME_60"></span></label>
               <label id="jp-kan-buri" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="61" /><span class="fan" data-i18n="JP_YAKUNAME_61"></span></label>
               <label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span> Payment of <span class="fan" data-i18n="JP_YAKUNAME_71"></span></span></label>
@@ -369,35 +361,8 @@
             <button id="score-jp-button" onclick="processJPScore()" class="score-button">Calculate</button>
             <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">Rule Settings</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />3-Player Mahjong</label></div>
           </div>
-            <div class="output-options">
-              <span>Quick Start</span>
-              <div class="output-option-group">
-                <button onclick="processJPSetting(0)">XJTU Rules</button>
-                <button onclick="processJPSetting(1)">XJTU 7-stars</button>
-                <button onclick="processJPSetting(12)">New Hōchi Rules</button>
-                <button onclick="processJPSetting(4)">Saikouisen Rules</button>
-                <button onclick="processJPSetting(5)">Saikouisen Classic Rules</button>
-                <button onclick="processJPSetting(2)">JPML Official Rules</button>
-                <button onclick="processJPSetting(3)">JPML WRC Rules</button>
-                <button onclick="processJPSetting(13)">μ Rules</button>
-                <button onclick="processJPSetting(6)">ClubNPM Rules</button>
-                <button onclick="processJPSetting(14)">RMU Rules</button>
-                <button onclick="processJPSetting(15)">Zendanshin Rules</button>
-                <button onclick="processJPSetting(17)">Kenko Mahjong</button>
-                <button onclick="processJPSetting(18)">Student Rules</button>
-                <button onclick="processJPSetting(7)">M.League</button>
-                <button onclick="processJPSetting(19)">Saikyosen</button>
-                <button onclick="processJPSetting(22)">MONDO TV</button>
-                <button onclick="processJPSetting(21)">JMF Riichi</button>
-                <button onclick="processJPSetting(8)">EMA Rules</button>
-                <button onclick="processJPSetting(20)">WRC Rules</button>
-                <button onclick="processJPSetting(9)">MahjongSoul</button>
-                <button onclick="processJPSetting(10)">MahjongSoul Local Yaku Mode</button>
-                <button onclick="processJPSetting(11)">Tenhou</button>
-                <button onclick="processJPSetting(16)">Final Fantasy XIV</button>
-              </div>
-              <div></div>
-              <div class="output-time">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
+            <div class="output-options jp-quick-start" data-quick-start="jp">
+              <div class="output-time" data-i18n="rule_quick_start_disclaimer">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
             </div>
           <div class="output-grid-div">
             <span><span data-i18n="JP_YAKUNAME_96"></span> Indicator</span>
@@ -436,19 +401,9 @@
             <button id="score-sc-button" onclick="processSCScore()" class="score-button">Calculate</button>
             <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">Rule Settings</a></div>
           </div>
-          <div class="output-options">
-            <span>Quick Start</span>
-            <div class="output-option-group">
-              <button onclick="processSCSetting(0)">MIL</button>
-              <button onclick="processSCSetting(3)">JJ Mahjong Bloody SC</button>
-              <button onclick="processSCSetting(4)">Tencent Mahjong Bloody</button>
-              <button onclick="processSCSetting(5)">Weile Mahjong Bloody</button>
-              <button onclick="processSCSetting(1)">MahjongSoul Bloodshed Skirmish</button>
-              <button onclick="processSCSetting(2)">Mahjong Hime Sichuan Mode</button>
-              <button onclick="processSCSetting(6)">Infinity Nikki Thrilling Mahjong</button>
-            </div>
+          <div class="output-options" data-quick-start="sc">
             <div></div>
-            <div class="output-time">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
+            <div class="output-time" data-i18n="rule_quick_start_disclaimer">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
           </div>
         </div>
         <div class="output-context" id="output-score-sc"></div>
@@ -471,14 +426,14 @@
     </div>
   </div>
   	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1">v4.9.0 · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=en" class="link-to-changelog" style="color: inherit;">v5.0.0</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
 		<div class="footer-line" data-i18n="main_footer_line2">Contact: <a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">Sanbaiman Automahime</a></div>
 	</footer>
   <script>var lang = "en";</script>
-  <script src="mahjong.js?v=202611121110"></script>
-  <script src="mahjong-generator.js?v=202611121110"></script>
-  <script src="mahjong-document.js?v=202611121110"></script>
-  <script src="mahjong-worker-lang.js?v=202611121110"></script>
+  <script src="mahjong.js?v=202612052330"></script>
+  <script src="mahjong-generator.js?v=202612052330"></script>
+  <script src="mahjong-document.js?v=202612052330"></script>
+  <script src="mahjong-worker-lang.js?v=202612052330"></script>
   <script>
     window.onload = function () {
       loadStorage();

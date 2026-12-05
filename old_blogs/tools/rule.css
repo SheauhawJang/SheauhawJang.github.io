@@ -225,6 +225,117 @@ label.rule-unset-warn::after,
   margin-top: 16px;
 }
 
+/* --- 立直麻将天井设置 --- */
+
+.jp-cap-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.jp-cap-params {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-normal);
+}
+
+.jp-cap-param-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text-strong);
+}
+
+.jp-cap-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jp-cap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.jp-cap-table th,
+.jp-cap-table td {
+  padding: 7px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-normal);
+  white-space: nowrap;
+}
+
+.jp-cap-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.jp-cap-table th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--bg-card);
+}
+
+.jp-cap-table th:first-child,
+.jp-cap-table td:first-child {
+  text-align: left;
+  padding-left: 14px;
+}
+
+.jp-cap-table td:first-child {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.jp-cap-table th:last-child,
+.jp-cap-table td:last-child {
+  padding-right: 14px;
+}
+
+.jp-cap-table tr.is-off td {
+  opacity: 0.42;
+}
+
+.jp-cap-table tr.is-off:hover td {
+  opacity: 0.85;
+}
+
+.jp-cap-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jp-cap-card input[type="number"] {
+  width: 68px;
+  margin: 0;
+  padding: 3px 6px;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-cap-or {
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 0 2px;
+}
+
+.jp-cap-unit {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.jp-cap-mono {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
 /* --- 番种表 / 役种表 / 符数表 / 组合番种表 --- */
 
 .fan-table-section {
@@ -256,6 +367,55 @@ label.rule-unset-warn::after,
   padding: 7px 14px;
   font-size: 13.5px;
   border-radius: 999px;
+}
+
+.fan-score-filter .select-trigger {
+  height: 33px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fan-score-filter .select-options {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.fan-score-filter label.select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.fan-score-filter label.select-option input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.fan-filter-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 2px 4px 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.fan-filter-actions button {
+  padding: 3px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.fan-filter-actions button:hover {
+  border-color: var(--accent);
 }
 
 .fan-table {
@@ -720,5 +880,29 @@ label.rule-unset-warn::after,
     height: 26px;
     margin: 0 3px;
     font-size: 14px;
+  }
+
+  .jp-cap-params {
+    padding: 8px 10px;
+  }
+
+  .jp-cap-table th,
+  .jp-cap-table td {
+    padding: 5px 5px;
+  }
+
+  .jp-cap-table th:first-child,
+  .jp-cap-table td:first-child {
+    padding-left: 10px;
+  }
+
+  .jp-cap-table th:last-child,
+  .jp-cap-table td:last-child {
+    padding-right: 10px;
+  }
+
+  .jp-cap-card input[type="number"] {
+    width: 56px;
+    padding: 2px 4px;
   }
 }

@@ -403,12 +403,13 @@ input[type="search"]::placeholder {
 .primary-button,
 .random-button {
   margin-bottom: 10px;
-  padding: 10px 20px;
+  padding: 10px 12px;
   font-size: 15px;
   border: 1.5px solid;
   border-radius: 8px;
   cursor: pointer;
   width: 200px;
+  white-space: nowrap;
 }
 
 .primary-button {
@@ -1179,6 +1180,41 @@ html {
   margin: 0;
 }
 
+.jp-quick-start-title {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.jp-quick-start > .jp-preset-groups,
+.jp-quick-start > .output-time {
+  grid-column: 1 / -1;
+}
+
+.jp-preset-groups {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+}
+
+.jp-preset-groups > .jp-preset-group-label,
+.jp-preset-groups > .output-option-group {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-normal);
+}
+
+.jp-preset-groups > .jp-preset-group-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 13px 14px 8px 0;
+  white-space: nowrap;
+}
+
+.jp-preset-groups > :nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
 .output-grid-div {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -1403,7 +1439,7 @@ details > .output-options .output-option-group,
 }
 
 .random-button input {
-  width: 48px;
+  width: 36px;
   padding: 1px 4px;
   margin: 0;
 }
@@ -2151,6 +2187,23 @@ a > .reference-sup {
   }
   .cmp-word-short {
     display: inline;
+  }
+
+  .jp-preset-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-preset-groups > .jp-preset-group-label {
+    border-bottom: none;
+    padding: 8px 0 2px;
+  }
+
+  .jp-preset-groups > .jp-preset-group-label:first-child {
+    padding-top: 2px;
+  }
+
+  .jp-preset-groups > .output-option-group {
+    padding-top: 2px;
   }
 
   .output-box .tabs {

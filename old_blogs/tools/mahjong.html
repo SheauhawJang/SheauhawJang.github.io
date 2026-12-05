@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="description" content="支持一般型麻将、国标麻将、立直麻将、十六张麻将、港式台湾麻将以及任意张麻将的牌理向听数计算。支持百搭牌（万能牌/癞子/混儿）。支持国标麻将算番、立直麻将算点。" />
 	<title>麻将多功能计算器</title>
-	<link rel="stylesheet" href="mahjong.css?v=202611121110" />
+	<link rel="stylesheet" href="mahjong.css?v=202612052330" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -300,17 +300,9 @@
 						<button id="score-gb-button" onclick="processGBScore()" class="score-button">计算</button>
 						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">规则设置</a></div>
 					</div>
-					<div class="output-options">
-						<span>快速设置</span>
-						<div class="output-option-group">
-							<button onclick="processGBSetting(0)">MIL规则</button>
-							<button onclick="processGBSetting(1)">世麻规则</button>
-							<button onclick="processGBSetting(2)">JMSA规则</button>
-							<button onclick="processGBSetting(3)">雀渣</button>
-							<button onclick="processGBSetting(4)">无限暖暖街坊麻将</button>
-						</div>
+					<div class="output-options" data-quick-start="gb">
 						<div></div>
-						<div class="output-time">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+						<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
 					</div>
 				</div>
 				<div class="output-context" id="output-score-gb"></div>
@@ -352,17 +344,17 @@
 						</div>
 						<span>立直状态</span>
 						<div class="output-option-group">
-							<label><input type="checkbox" name="score-jp-wininfo" value="1"><span data-i18n="JP_YAKUNAME_1"></span></label>
-							<label><input type="checkbox" name="score-jp-wininfo" value="16"><span data-i18n="JP_YAKUNAME_16"></span></label>
+							<label id="jp-riichi"><input type="checkbox" name="score-jp-wininfo" value="1"><span data-i18n="JP_YAKUNAME_1"></span></label>
+							<label id="jp-double-riichi"><input type="checkbox" name="score-jp-wininfo" value="16"><span data-i18n="JP_YAKUNAME_16"></span></label>
 							<label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span data-i18n="JP_YAKUNAME_71"></span></label>
-							<label><input type="checkbox" name="score-jp-wininfo" value="3"><span data-i18n="JP_YAKUNAME_3"></span></label>
+							<label id="jp-ippatsu"><input type="checkbox" name="score-jp-wininfo" value="3"><span data-i18n="JP_YAKUNAME_3"></span></label>
 						</div>
 						<span>和牌状态</span>
 						<div class="output-option-group">
-							<label><input type="checkbox" name="score-jp-wininfo" value="32" />第一巡目</label>
-							<label><input type="checkbox" name="score-jp-wininfo" value="13" />最后一张</label>
-							<label><input type="checkbox" name="score-jp-wininfo" value="12"><span data-i18n="JP_YAKUNAME_12"></span></label>
-							<label><input type="checkbox" name="score-jp-wininfo" value="15"><span data-i18n="JP_YAKUNAME_15"></span></label>
+							<label id="jp-first-round"><input type="checkbox" name="score-jp-wininfo" value="32" />第一巡目</label>
+							<label id="jp-last-tile"><input type="checkbox" name="score-jp-wininfo" value="13" />最后一张</label>
+							<label id="jp-rinshan"><input type="checkbox" name="score-jp-wininfo" value="12"><span data-i18n="JP_YAKUNAME_12"></span></label>
+							<label id="jp-chankan"><input type="checkbox" name="score-jp-wininfo" value="15"><span data-i18n="JP_YAKUNAME_15"></span></label>
 							<label id="jp-tsubame-gaeshi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="60" /><span data-i18n="JP_YAKUNAME_60"></span></label>
 							<label id="jp-kan-buri" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="61" /><span data-i18n="JP_YAKUNAME_61"></span></label>
 							<label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span><span data-i18n="JP_YAKUNAME_71"></span></span></label>
@@ -370,35 +362,8 @@
 						<button id="score-jp-button" onclick="processJPScore()" class="score-button">计算</button>
 						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">规则设置</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />三人麻将</label></div>
 					</div>
-					<div class="output-options">
-						<span>快速设置</span>
-						<div class="output-option-group">
-							<button onclick="processJPSetting(0)">XJTU规则</button>
-							<button onclick="processJPSetting(1)">XJTU七星杯</button>
-							<button onclick="processJPSetting(12)">新报知规则</button>
-							<button onclick="processJPSetting(4)">最高位战</button>
-							<button onclick="processJPSetting(5)">最高位战Classic规则</button>
-							<button onclick="processJPSetting(2)">联盟官方规则</button>
-							<button onclick="processJPSetting(3)">联盟WRC规则</button>
-							<button onclick="processJPSetting(13)">μ规则</button>
-							<button onclick="processJPSetting(6)">协会规则</button>
-							<button onclick="processJPSetting(14)">RMU规则</button>
-							<button onclick="processJPSetting(15)">全段审规则</button>
-							<button onclick="processJPSetting(17)">健康麻将</button>
-							<button onclick="processJPSetting(18)">学雀连规则</button>
-							<button onclick="processJPSetting(7)">M.League</button>
-							<button onclick="processJPSetting(19)">麻将最强战</button>
-							<button onclick="processJPSetting(22)">MONDO TV</button>
-							<button onclick="processJPSetting(21)">日麻联立直</button>
-							<button onclick="processJPSetting(8)">EMA规则</button>
-							<button onclick="processJPSetting(20)">WRC规则</button>
-							<button onclick="processJPSetting(9)">雀魂</button>
-							<button onclick="processJPSetting(10)">雀魂古役模式</button>
-							<button onclick="processJPSetting(11)">天凤</button>
-							<button onclick="processJPSetting(16)">最终幻想XIV</button>
-						</div>
-						<div></div>
-						<div class="output-time">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+					<div class="output-options jp-quick-start" data-quick-start="jp">
+						<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
 					</div>
 					<div class="output-grid-div">
 						<span><span data-i18n="JP_YAKUNAME_96"></span>指示牌</span>
@@ -481,19 +446,9 @@
 						<button id="score-sc-button" onclick="processSCScore()" class="score-button">计算</button>
 						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">规则设置</a></div>
 					</div>
-					<div class="output-options">
-						<span>快速设置</span>
-						<div class="output-option-group">
-							<button onclick="processSCSetting(0)">国际麻将联盟</button>
-							<button onclick="processSCSetting(3)">JJ麻将血战川麻</button>
-							<button onclick="processSCSetting(4)">欢乐麻将血战到底</button>
-							<button onclick="processSCSetting(5)">微乐麻将血战到底</button>
-							<button onclick="processSCSetting(1)">雀魂赤羽之战</button>
-							<button onclick="processSCSetting(2)">雀姬川麻场</button>
-							<button onclick="processSCSetting(6)">无限暖暖巴适麻将</button>
-						</div>
+					<div class="output-options" data-quick-start="sc">
 						<div></div>
-						<div class="output-time">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+						<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
 					</div>
 				</div>
 				<div class="output-context" id="output-score-sc"></div>
@@ -516,14 +471,14 @@
 		</div>
 	</div>
 		<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1">v4.9.0 Ex · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.0.0 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 	<script>var lang = "cn";</script>
-	<script src="mahjong.js?v=202611121110"></script>
-	<script src="mahjong-generator.js?v=202611121110"></script>
-	<script src="mahjong-document.js?v=202611121110"></script>
-	<script src="mahjong-worker-lang.js?v=202611121110"></script>
+	<script src="mahjong.js?v=202612052330"></script>
+	<script src="mahjong-generator.js?v=202612052330"></script>
+	<script src="mahjong-document.js?v=202612052330"></script>
+	<script src="mahjong-worker-lang.js?v=202612052330"></script>
 	<script>
 		window.onload = function () {
 			loadStorage();

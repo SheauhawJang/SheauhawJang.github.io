@@ -1461,7 +1461,7 @@ function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kong
     const y = M.y;
     let rem = 0;
     if (stage < 1) {
-        const y34 = C >= 4 ? (setting[1] && head !== -1 ? Math.max(y[34], y[35]) : y[34]) : 0;
+        const y34 = C >= 4 ? (head !== -1 ? Math.max(y[34], y[35]) : y[34]) : 0;
         const kMax = jpKnap43(kongs, y[43], y[23], comp);
         const wMax = triCnt >= 3 && (y[41] || y[42]) ? Math.max(triCnt >= 4 ? (comp ? Math.floor(triCnt / 4) * y[41] : y[41]) : 0, head >= 27 && head <= 30 ? y[42] + (comp ? Math.floor((triCnt - 3) / 4) * y[41] : 0) : 0) : 0;
         const dMax = triCnt >= 2 && (y[38] || y[26]) ? Math.max(triCnt >= 3 ? (comp ? Math.floor(triCnt / 3) * y[38] : y[38]) : 0, head >= 31 && head <= 33 ? y[26] + (comp ? Math.floor((triCnt - 2) / 3) * y[38] : 0) : 0) : 0;
@@ -1483,8 +1483,8 @@ function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kong
         rem = comp ? rem + s : Math.max(rem, s);
     }
     if (stage < 3) {
-        const y46 = head < 27 && seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 ? (setting[1] ? Math.max(y[46], y[47]) : y[46]) : 0;
-        const y44 = M5 && (head === -1 || GreenArray[head]) ? (setting[1] && setting[18] !== 1 && head !== 32 ? Math.max(y[44], y[49]) : y[44]) : 0;
+        const y46 = head < 27 && seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 ? Math.max(y[46], y[47]) : 0;
+        const y44 = M5 && (head === -1 || GreenArray[head]) ? (setting[18] !== 1 && head !== 32 ? Math.max(y[44], y[49]) : y[44]) : 0;
         const y45 = head === -1 || TerminalArray[head] ? y[45] : 0;
         const y39 = head === -1 || HonorArray[head] ? y[39] : 0;
         const y67 = M5 && !(seqCnt > 0 && setting[42]) ? y[67] : 0;
@@ -1498,7 +1498,7 @@ function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kong
         const y31_28 = M5 && (s3 || (!has46 && !has39)) ? Math.max(y[31], s3 || !has44 ? y[28] : 0) : 0;
         const y25 = M5 && seqCnt === 0 && (s3 || (!has45 && !has39)) ? y[25] : 0;
         const y27 = M5 && (s3 || !has45) ? y[27] : 0;
-        const yTerm = M5 ? Math.max(comp ? y25 + y27 : Math.max(y25, y27), s3 || (!has45 && !has39) ? y[24] : 0, mq || setting[4] ? y[4] : 0) : 0;
+        const yTerm = M5 ? Math.max(comp ? y25 + y27 : Math.max(y25, y27), s3 || (!has45 && !has39) ? y[24] : 0, y[4]) : 0;
         const y2 = mq && tsumo ? y[2] : 0;
         const y68 = aids[0].length === 2 && aids[1].length >= 4 && ck === 0 ? y[68] : 0;
         const y10 = (setting[6] || !tsumo) && seqCnt > 0 && triCnt === 0 ? y[10] : 0;
@@ -1593,7 +1593,7 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
     // Stage 1: kongs / anko / wind / dragon / tri-based yakus (#35/#34, #43/#23, #41/#42, #38/#26, #51/#50, #20, #70, #22, #5..#9, #69)
     let has34 = false;
     if (C >= 4) {
-        const try35 = setting[1] && head !== -1 && JPGetFanValue(35, mq);
+        const try35 = head !== -1 && JPGetFanValue(35, mq);
         if (JPGetFanValue(34, mq) || try35) {
             if (!tsumo || try35) init_fus();
             const anko = ck + (tsumo ? rawCp : cp);
@@ -1755,11 +1755,11 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
 
     // Stage 3: rare structural yakuman & mutual-exclusion flags (#47/#46, #45, #49/#44, #39, #67, #18)
     const marr = M5 ? flattenMelds(melds) : null;
-    has46 = seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && ninegate(melds) && ((setting[1] && ninegateListen(ColorFirstArray[ColorArray[melds[0][0]]], tiles, wint) && hit(47)) || hit(46));
+    has46 = seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && ninegate(melds) && ((ninegateListen(ColorFirstArray[ColorArray[melds[0][0]]], tiles, wint) && hit(47)) || hit(46));
     has45 = M5 && seqCnt === 0 && isMask(marr, TerminalArray) && hit(45);
     if (M5 && isMask(marr, GreenArray)) {
         const pureG = isMask(marr, PureGreenArray);
-        has44 = !(pureG && setting[18] === 1) && ((pureG && setting[1] && hit(49)) || hit(44));
+        has44 = !(pureG && setting[18] === 1) && ((pureG && hit(49)) || hit(44));
     }
     has39 = M5 && seqCnt === 0 && isMask(marr, HonorArray) && hit(39);
     let alltri = M5 && seqCnt === 0;
@@ -1775,13 +1775,18 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
     const has25 = !has45 && !has39 && M5 && isMask(marr, OrphanArray) && hit(25);
     const has27 = !has45 && M5 && isContains19(melds) && isMask(marr, NoHonorArray) && hit(27, 1);
     if (!has45 && !has39 && !has25 && !has27 && M5 && isContains19(melds)) update(24, 1);
-    if (M5 && (mq || setting[4]) && isMask(marr, NoOrphanArray)) update(4);
+    if (M5 && isMask(marr, NoOrphanArray)) update(4);
     if (mq && tsumo) update(2);
     if (aids[0].length === 2 && aids[1].length >= 4 && ck === 0) update(68);
     init_fus();
     let realfus, pinfu;
     ({ fus, valfus, realfus, pinfu } = JPGetFusRemain(ans.yakuman, infoans, tsumo, fus, valfus, listen_type, bilisten, setting, mq));
     if (pinfu) update(10);
+    if (has31 && JPFuArray[22] > 0) {
+        fus.push(22);
+        valfus += JPFuArray[22];
+        realfus += JPFuArray[22];
+    }
     if (ans.yakuman > 0) return getJPAnsUnion(setting, ans, fus, valfus, realfus);
     let vaildora = nuki.slice();
     for (let i = 0; i < melds.length; ++i)
@@ -1917,16 +1922,21 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
             let [nd, nu] = [0, 0];
             for (let i = 0; i < sizeUT; ++i) if (nuki[i]) ((nd += nuki[i] * doras[i]), (nu += nuki[i] * uras[i]));
             let limit = setting[0];
-            if (setting[11])
-                if (!setting[3]) limit = Infinity;
-                else limit = Math.max(limit, 13);
+            if (setting[11]) {
+                const cyHan = getCountedYakumanHan(setting);
+                limit = cyHan > 0 ? Math.max(limit, cyHan) : Infinity;
+            }
             function update(af, ad, au) {
                 if (ad + au === -Infinity) return;
                 ((ad += nd), (au += nu));
                 const cand = ansCopy(gans);
                 for (let i = 0; i < af.length; ++i) JPUpdateFan(cand, setting, af[i], 1, true);
                 if (!cand.yakuman) cand.valfan += ad + au;
-                const res = cand.yakuman ? getJPAnsUnion(setting, cand, fus, valfus, realfus) : getJPAnsUnion(setting, cand, fus, valfus, realfus, ad, au);
+                const hasChinitsuFu = JPFuArray[22] > 0 && cand.fan.includes(31);
+                const cfus = hasChinitsuFu ? [...fus, 22] : fus;
+                const cvalfus = valfus + (hasChinitsuFu ? JPFuArray[22] : 0);
+                const crealfus = realfus + (hasChinitsuFu ? JPFuArray[22] : 0);
+                const res = cand.yakuman ? getJPAnsUnion(setting, cand, cfus, cvalfus, crealfus) : getJPAnsUnion(setting, cand, cfus, cvalfus, crealfus, ad, au);
                 const yakuAri = Boolean(res.yakuman) || res.valfan - (setting[12] ? 0 : res.dora) - res.ura - infoDel >= limit;
                 const better =
                     !bestAns ||
@@ -1941,7 +1951,7 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
             }
             if (tsuiso) {
                 const hdu = PairSelect(ot, doras, uras, HonorArray);
-                if (setting[1] && JPGetActiveFan(40, 0, setting, true) !== 0) update([17, 40], ...hdu);
+                if (JPGetActiveFan(40, 0, setting, true) !== 0) update([17, 40], ...hdu);
                 if (JPGetActiveFan(39, 0, setting, true) !== 0) update([17, 39], ...hdu);
             }
             for (const [id, c, large] of wheels) {
@@ -1999,22 +2009,42 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
 function getJPAnsUnion(setting, ans, fus, valfus, realfus, dora = 0, ura = 0) {
     return getJPAns(setting, ans.fan, ans.valfan, dora, ura, fus, valfus, realfus, ans.yakuman, ans.realyakuman);
 }
+const JP_CAP_TIER_NAMES = ["mangan", "haneman", "baiman", "sanbaiman", "counted_yakuman"];
+let JPCap = null;
+function getCountedYakumanHan(setting) {
+    if (JPCap) {
+        const [han, , outBase] = JPCap.tiers[4];
+        return outBase > 0 && han > 0 ? han : 0;
+    }
+    return setting[3] ? 13 : 0;
+}
 function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman = 0, realyakuman = 0) {
     let ans = { yakuman, realyakuman, valfan, fan, dora, ura, valfus, realfus, fus };
-    if (yakuman > 0) return { val: 8000 * yakuman, ...ans, dora: 0, ura: 0 };
-    if (setting[3] && valfan >= 13) return { val: 8000, ...ans, print: "counted_yakuman" };
-    if (valfan >= 11) return { val: 6000, ...ans, print: "sanbaiman" };
-    if (valfan >= 8) return { val: 4000, ...ans, print: "baiman" };
-    if (valfan >= 6) return { val: 3000, ...ans, print: "haneman" };
-    const pt = valfus * (1 << (2 + valfan));
-    if (pt >= 2000) return { val: 2000, ...ans, print: "mangan" };
-    if (setting[7] && pt >= 1920) return { val: 2000, ...ans, print: "kiri_mangan" };
+    const baseHan = JPCap ? JPCap.baseHan : 2;
+    if (yakuman > 0) {
+        const yakumanBase = JPCap ? JPCap.yakumanBase : 8000;
+        const val = yakumanBase > 0 ? yakumanBase * yakuman : valfus * Math.pow(2, baseHan + 13 * yakuman);
+        return { val, ...ans, dora: 0, ura: 0 };
+    }
+    const pt = valfus * Math.pow(2, baseHan + valfan);
+    const tiers = JPCap
+        ? JPCap.tiers
+        : [[5, setting[7] ? 1920 : 2000, 2000], [6, 0, 3000], [8, 0, 4000], [11, 0, 6000], setting[3] ? [13, 0, 8000] : [0, 0, 0]];
+    for (let i = 4; i >= 0; --i) {
+        const [han, ptCond, outBase] = tiers[i];
+        if ((han <= 0 && ptCond <= 0) || outBase <= 0) continue;
+        const byHan = han > 0 && valfan >= han;
+        const byPt = ptCond > 0 && pt >= ptCond;
+        if (!byHan && !byPt) continue;
+        const print = i === 0 && !byHan && pt < outBase ? "kiri_mangan" : JP_CAP_TIER_NAMES[i];
+        return { val: outBase, ...ans, print };
+    }
     return { val: pt, ...ans };
 }
 const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 52, 17, 7, 8, 9, 6, 5, 69, 4, 24, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
 const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
 const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
-const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2];
+const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
 rebuildJPMaxYakuman();
 const GeneralArray = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
 function SichuanZeroAns() {

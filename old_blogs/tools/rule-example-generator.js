@@ -13,7 +13,6 @@
     const GUSE_TANYAO = makeGuse(Orphan13Array.map((i) => [i, Infinity]));
     const SIMPLE_TILES = ArraySeq(0, 27).filter((t) => !Orphan13Array.includes(t));
     const GUSE_NO_DRAGONS = makeGuse([[31, Infinity], [32, Infinity], [33, Infinity]]);
-    const GUSE_NO_HONORS = makeGuse(ArraySeq(27, 34).map((i) => [i, Infinity]));
     const CHANTA_SEQS = [0, 6, 9, 15, 18, 24];
     const TERMINAL_TRIS = [0, 8, 9, 17, 18, 26];
     const GUSE_HONRO = makeGuse(ArraySeq(0, 27).filter((i) => !TERMINAL_TRIS.includes(i)).map((i) => [i, Infinity]));
@@ -31,7 +30,7 @@
         36: makeGuse(ArraySeq(0, sizeUT).filter((i) => i >= 27 || i % 9 < 5).map((i) => [i, Infinity])),             // 大于五 (6/7/8/9)
         37: makeGuse(ArraySeq(0, sizeUT).filter((i) => i >= 27 || i % 9 > 3).map((i) => [i, Infinity])),             // 小于五 (1/2/3/4)
         40: makeGuse(ArraySeq(0, sizeUT).filter((i) => ![9, 10, 11, 12, 13, 16, 17, 19, 21, 22, 23, 25, 26, 31].includes(i)).map((i) => [i, Infinity])), // 推不倒
-        76: GUSE_NO_HONORS,                                                                                           // 无字
+        76: guseSuitsOnly,                                                                                            // 无字
         90: makeGuse(ArraySeq(0, sizeUT).filter((i) => !((i >= 9 && i <= 17) || i === 32)).map((i) => [i, Infinity])), // 荷包鼓鼓
         91: makeGuse(ArraySeq(0, sizeUT).filter((i) => !((i >= 18 && i <= 26) || i === 31 || i === 33)).map((i) => [i, Infinity])) // 万紫千红
     };
@@ -863,7 +862,7 @@
             case 61: // 门风刻
                 return genWindPungExample("gb_seat_wind");
             case 63: // 平和
-                return generateWinningGroups(14, GUSE_NO_HONORS, { tris: [] });
+                return generateWinningGroups(14, guseSuitsOnly, { tris: [] });
             case 64: { // 四归一
                 const t = random(27);
                 const suit = t - (t % 9);

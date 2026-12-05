@@ -694,7 +694,7 @@
 
         try {
             if (worker) worker.terminate();
-            worker = new Worker("tenhou-worker.js?v=202611121110");
+            worker = new Worker("tenhou-worker.js?v=202612060635");
             worker.onmessage = function (e) {
                 const data = e.data;
                 if (data.type === "progress") {
@@ -822,7 +822,7 @@
         if (!lastResultHand || lastResultHand.length < 14) return;
         saveHandToCalculatorStorage(currentMode);
 
-        window.location.href = getCalcPageUrl(currentLang);
+        window.location.href = getCalcPageUrl(currentLang, formatHandString(lastResultHand, lastResultFlowers));
     }
 
     function copyResult() {

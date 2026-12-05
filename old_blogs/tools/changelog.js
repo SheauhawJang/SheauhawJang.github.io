@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.1",
+            date: "2026-12-06",
+            items: {
+                cn: [
+                    "新增独立更新日志页面（changelog.html）与共用{rule_quick_start}模板（quick-start.html），立直{rule_quick_start}改为分组展示，并新增{rule_name_jp_101}与{rule_name_jp_jmf_22}。",
+                    "规则页（rule.html）新增立直天井与场底／役满等价番数设置、{JP_YAKUNAME_36} 20 符与{JP_YAKUNAME_31}加符配置，以及番种／役种表按番数复选筛选功能。",
+                    "立直点数结算改用 BigInt 精确计算并修正三麻均摊自摸格式化，同时按语系调整规则页默认标签顺序与完善旧版规则数据版本迁移。"
+                ],
+                tw: [
+                    "新增獨立更新日誌頁面（changelog.html）與共用{rule_quick_start}範本（quick-start.html），立直{rule_quick_start}改為分組顯示，並新增{rule_name_jp_101}與{rule_name_jp_jmf_22}。",
+                    "規則頁（rule.html）新增立直天井與場底／役滿等價翻數設定、{JP_YAKUNAME_36} 20 符與{JP_YAKUNAME_31}加符設定，以及台種／役種表依番數複選篩選功能。",
+                    "立直點數結算改用 BigInt 精確計算並修正三麻均攤自摸格式化，同時依語系調整規則頁預設分頁順序與完善舊版規則資料版本遷移。"
+                ],
+                hk: [
+                    "新增獨立更新日誌頁面（changelog.html）同共用{rule_quick_start}範本（quick-start.html），立直{rule_quick_start}改做分組顯示，並新增{rule_name_jp_101}同{rule_name_jp_jmf_22}。",
+                    "規則頁（rule.html）新增立直天井同場底／役滿等價番數設定、{JP_YAKUNAME_36} 20 符同{JP_YAKUNAME_31}加符設定，以及番種／役種表按番數複選篩選功能。",
+                    "立直點數結算改用 BigInt 精確計算並修正三麻均攤自摸格式化，同時按語系調整規則頁預設分頁順序同完善舊版規則資料版本遷移。"
+                ],
+                ja: [
+                    "独立した更新履歴ページ（changelog.html）と共通の{rule_quick_start}テンプレート（quick-start.html）を新設し、立直の{rule_quick_start}をグループ分けして{rule_name_jp_101}と{rule_name_jp_jmf_22}を追加。",
+                    "ルール管理ページ（rule.html）に立直の天井・場ゾロ・役満換算翻数設定、{JP_YAKUNAME_36}の 20 符および{JP_YAKUNAME_31}の加符設定、翻数による複数選択フィルターを追加。",
+                    "立直の点数計算を BigInt による厳密計算へ移行して三麻の均等ツモ表記を修正し、言語別の初期タブ順と旧版ルールデータのバージョン移行を整備。"
+                ],
+                en: [
+                    "Added dedicated Changelog page (changelog.html) and shared {rule_quick_start} templates (quick-start.html), grouped Riichi {rule_quick_start} presets, and added {rule_name_jp_101} and {rule_name_jp_jmf_22}.",
+                    "Added Riichi limit/ceiling, base-han, and yakuman-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20-fu and <span class='fan'>{JP_YAKUNAME_31}</span> bonus-fu options, plus multi-select score filtering on rule.html.",
+                    "Switched Riichi payout calculation to exact BigInt arithmetic, fixed 3-player equal-tsumo formatting, aligned locale default tab order, and added rule-version migration."
+                ]
+            }
+        },
+        {
             ver: "v5.0.0",
             date: "2026-12-05",
             items: {

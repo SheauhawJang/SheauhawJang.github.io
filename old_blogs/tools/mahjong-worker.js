@@ -1,6 +1,6 @@
-importScripts("mahjong.js?v=202612052330");
-importScripts("mahjong-score.js?v=202612052330");
-importScripts("mahjong-worker-lang.js?v=202612052330");
+importScripts("mahjong.js?v=202612060635");
+importScripts("mahjong-score.js?v=202612060635");
+importScripts("mahjong-worker-lang.js?v=202612060635");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
@@ -1239,9 +1239,11 @@ function JPScoreCal(base, sbase, spt, tsumo, oya, s3p = undefined) {
         : (num, den = 1n) => (num + den / 2n) / den;
     let [score, exinfo] = [0n, ""];
     function tsumopt(oyaAmt, koAmt, numko, f = (x) => x) {
-        if (oyaAmt === undefined) return [f(koAmt) * numko, `${f(koAmt)}∀`];
-        if (oyaAmt === koAmt) return [f(koAmt) * (numko + 1n), `${f(koAmt)}∀`];
-        return [f(oyaAmt) + f(koAmt) * numko, `${f(koAmt)}${loc.slash}${f(oyaAmt)}`];
+        const fk = f(koAmt);
+        if (oyaAmt === undefined) return [fk * numko, `${fk}∀`];
+        const fo = f(oyaAmt);
+        if (fo === fk) return [fk * (numko + 1n), `${fk}∀`];
+        return [fo + fk * numko, `${fk}${loc.slash}${fo}`];
     }
     if (s3p === undefined)
         if (tsumo) [score, exinfo] = oya ? tsumopt(undefined, [base * 2n], 3n, ([n, d = 1n]) => fpt(n, d)) : tsumopt([base * 2n], [base], 2n, ([n, d = 1n]) => fpt(n, d));

@@ -310,7 +310,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612052330");
+    worker = new Worker("mahjong-worker.js?v=202612060635");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -443,7 +443,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612052330");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612060635");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1189,7 +1189,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612052330");
+    gb_worker = new Worker("mahjong-worker.js?v=202612060635");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1228,7 +1228,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612052330");
+    jp_worker = new Worker("mahjong-worker.js?v=202612060635");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1263,7 +1263,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612052330");
+    sc_worker = new Worker("mahjong-worker.js?v=202612060635");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1508,7 +1508,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612052330`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612060635`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2006,7 +2006,7 @@ function createDefaultRuleData(mode) {
     if (mode === "jp") {
         const setting = Array(60).fill(0);
         RULE_MODE_META.jp.defaultOnes.forEach((i) => (setting[i] = 1));
-        return { version: 1, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice(), cap: cloneJPCap() };
+        return { version: 2, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice(), cap: cloneJPCap() };
     }
     if (mode === "sc") {
         const setting = Array(17).fill(0);
@@ -2039,7 +2039,7 @@ function getRulePreset(mode, id) {
     }
     if (mode === "jp") {
         const [positive, negative, radio, fansPatch, capPatch, fusPatch] = JP_PRESETS[id];
-        const rule = { version: 1, mode, id, setting: Array(60), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+        const rule = { version: 2, mode, id, setting: Array(60), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
         rule.setting[0] = 1;
         for (let i = 26; i <= 38; ++i) {
             const fid = i + 28;
@@ -2164,18 +2164,21 @@ function migrateJPLegacyDoubleYakuman(rule) {
     rule.setting[1] = 1;
     return rule;
 }
+function migrateJPRule(rule) {
+    if ((rule.version ?? 1) < 2) {
+        migrateJPLegacyDoubleYakuman(rule);
+        for (let i = rule.fus.length; i < DEFAULT_JP_FUS.length; ++i) rule.fus[i] = DEFAULT_JP_FUS[i];
+        rule.version = 2;
+    }
+    if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
+    return sanitizeJPConcealedOpenFans(rule);
+}
 function loadActiveRule(mode, st = localStorage) {
     const key = RULE_STORAGE_PREFIX + mode;
     if (st.getItem(key) === null) convertLegacyRuleStorage(mode, st);
     const raw = st.getItem(key);
     const rule = raw !== null ? JSON.parse(raw) : createDefaultRuleData(mode);
-    if (mode === "jp") {
-        sanitizeJPConcealedOpenFans(rule);
-        migrateJPLegacyDoubleYakuman(rule);
-        if (rule.fus.length < DEFAULT_JP_FUS.length) rule.fus[22] = DEFAULT_JP_FUS[22];
-        if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
-    }
-    return rule;
+    return mode === "jp" ? migrateJPRule(rule) : rule;
 }
 function saveActiveRule(mode, ruleData, st = localStorage) {
     st.setItem(RULE_STORAGE_PREFIX + mode, JSON.stringify(ruleData));
@@ -2279,7 +2282,7 @@ const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(
 function normalizeImportedRule(mode, rawRule) {
     assertRule(Object.hasOwn(RULE_DATA_KEYS, mode), `Unsupported rule mode: ${mode}`);
     assertRule(isPlainObj(rawRule), `Invalid rule object for mode: ${mode}`);
-    assertRule(rawRule.version === undefined || rawRule.version === 1, `Unsupported rule version: ${rawRule.version}`);
+    assertRule(rawRule.version === undefined || rawRule.version === 1 || rawRule.version === 2, `Unsupported rule version: ${rawRule.version}`);
     assertRule(rawRule.mode === undefined || rawRule.mode === mode, `Rule mode mismatch: expected ${mode}, got ${rawRule.mode}`);
     const base = createDefaultRuleData(mode);
     for (const key of RULE_DATA_KEYS[mode]) {

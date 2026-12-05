@@ -940,7 +940,7 @@
         const entry = loadCustomRules(mode).find((e) => e.name === name);
         if (!entry) return;
         const loaded = { ...entry.rule, id: `custom:${name}` };
-        if (mode === "jp" && !loaded.cap) loaded.cap = deriveJPCapFromSetting(loaded.setting);
+        if (mode === "jp") migrateJPRule(loaded);
         activeRules[mode] = saveActiveRule(mode, loaded);
         refreshModeUI(mode);
         showActionStatus("rule_status_slot_loaded", name);

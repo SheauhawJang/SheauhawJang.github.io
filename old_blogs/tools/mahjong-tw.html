@@ -58,10 +58,10 @@
    </div>
   </div>
   <div class="theme-group">
-   <button class="theme-dot" data-theme="pink" aria-label="粉色"></button>
-   <button class="theme-dot" data-theme="green" aria-label="綠色"></button>
-   <button class="theme-dot" data-theme="blue" aria-label="藍色"></button>
-   <button class="theme-dot" data-theme="dark" aria-label="深色"></button>
+   <button class="theme-dot" data-theme="pink" data-no-ref data-i18n-title="theme_pink" data-i18n-aria-label="theme_pink" title="粉色" aria-label="粉色"></button>
+   <button class="theme-dot" data-theme="green" data-no-ref data-i18n-title="theme_green" data-i18n-aria-label="theme_green" title="綠色" aria-label="綠色"></button>
+   <button class="theme-dot" data-theme="blue" data-no-ref data-i18n-title="theme_blue" data-i18n-aria-label="theme_blue" title="藍色" aria-label="藍色"></button>
+   <button class="theme-dot" data-theme="dark" data-no-ref data-i18n-title="theme_dark" data-i18n-aria-label="theme_dark" title="深色" aria-label="深色"></button>
   </div>
   <div class="lang-group">
    <a lang="zh-CN" href="mahjong.html">简体中文</a>
@@ -153,11 +153,11 @@
   </div>
   <div class="output-box">
    <div class="tabs">
-    <button class="tab" data-steptabid="0" , onclick="switchStepTab(0)"><span data-i18n="normal"></span>牌理</button>
-    <button class="tab" data-steptabid="3" , onclick="switchStepTab(3)">港式台灣麻將牌理</button>
-    <button class="tab" data-steptabid="2" , onclick="switchStepTab(2)">立直麻將標準型牌理</button>
-    <button class="tab" data-steptabid="1" , onclick="switchStepTab(1)">國標麻將標準型牌理</button>
-    <button class="tab" data-steptabid="4" , onclick="switchStepTab(4)">四川麻將牌理</button>
+    <button class="tab" data-steptabid="0" onclick="switchStepTab(0)"><span data-i18n="normal"></span>牌理</button>
+    <button class="tab" data-steptabid="3" onclick="switchStepTab(3)">港式台灣麻將牌理</button>
+    <button class="tab" data-steptabid="2" onclick="switchStepTab(2)">立直麻將標準型牌理</button>
+    <button class="tab" data-steptabid="1" onclick="switchStepTab(1)">國標麻將標準型牌理</button>
+    <button class="tab" data-steptabid="4" onclick="switchStepTab(4)">四川麻將牌理</button>
    </div>
     <div id="steps-global-viewer">
      <div class="tab-panel active" id="steps-std">
@@ -244,9 +244,9 @@
    </div>
    <div class="output-box" id="score-global" style="display: none;">
     <div class="tabs">
-     <button class="tab" data-scoretabid="1" , onclick="switchScoreTab(1)">立直麻將分數計算機</button>
-     <button class="tab" data-scoretabid="0" , onclick="switchScoreTab(0)">國標麻將<span data-i18n="GB_FAN_unit"></span>數計算機</button>
-     <button class="tab" data-scoretabid="3" , onclick="switchScoreTab(3)">四川麻將倍數計算機</button>
+     <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)">立直麻將分數計算機</button>
+     <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)">國標麻將<span data-i18n="GB_FAN_unit"></span>數計算機</button>
+     <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">四川麻將倍數計算機</button>
     </div>
     <div id="score-global-viewer">
      <div class="tab-panel" id="score-jp">

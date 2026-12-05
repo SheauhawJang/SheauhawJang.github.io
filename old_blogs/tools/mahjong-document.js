@@ -2100,15 +2100,15 @@ function deleteCustomRule(mode, name, st = localStorage) {
 }
 const INACTIVE_RULE_GUARDS = {
     gb: [
-        [(r) => r.setting[62] === 0 || r.fans[87] <= 0, [51]],
-        [(r) => r.setting[62] === 0, [], [87]],
+        [(r) => r.setting[62] === 0, [51], [87]],
         [(r) => r.fans[86] <= 0, [47, 48, 49]],
         [(r) => r.fans[88] <= 0, [53]],
         [(r) => r.fans[89] <= 0, [55, 56, 57, 58]],
         [(r) => r.fans[3] <= 0, [1, 22]],
         [(r) => r.fans[90] <= 0, [71, 72]],
         [(r) => r.fans[91] <= 0, [73, 74]],
-        [(r) => r.setting[24] !== 0, [], [82]]
+        [(r) => r.setting[24] !== 0, [], [82]],
+        [(r) => !r.setting[69], [25]]
     ],
     jp: [
         [(r) => !r.setting[1], [], [35, 37, 40, 47, 49]],
@@ -2118,7 +2118,7 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fan0[30] <= 0 && r.fan1[30] <= 0, [39]],
         [(r) => !r.fan0[67] && !r.fan1[67], [41, 42, 43]],
         [(r) => !r.fan0[70] && !r.fan1[70], [55, 56, 57]],
-        [(r) => r.fan0[71] <= 0 && r.fan1[71] <= 0, [59]]
+        [(r) => r.fan0[71] <= 0, [59]]
     ],
     sc: [
         [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],

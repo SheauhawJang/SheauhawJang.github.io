@@ -1080,7 +1080,7 @@
         if (rule === "gb") return generateGBDisplayExample(id);
         if (rule === "sc") return generateSCDisplayExample(id);
         if (rule === "sc-combo") return generateSCComboDisplayExample(id);
-        if (rule === "jp-fu") return generateJPFuDisplayExample(id, ruleData);
+        if (rule === "jp-fu") return generateJPFuDisplayExample(id);
         return [];
     };
 
@@ -1089,7 +1089,7 @@
         if (rule === "gb") return generateGBCalcExample(id, displayGroups, ruleData);
         if (rule === "sc") return generateSCCalcExample(id, displayGroups);
         if (rule === "sc-combo") return generateSCComboCalcExample(id, displayGroups);
-        if (rule === "jp-fu") return generateJPFuCalcExample(id, displayGroups, ruleData);
+        if (rule === "jp-fu") return generateJPFuCalcExample(id, displayGroups);
         return null;
     };
 

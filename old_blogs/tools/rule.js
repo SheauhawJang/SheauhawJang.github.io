@@ -185,7 +185,7 @@
         }
         const baseUrl = getCalcPageUrl(lang);
         const sep = baseUrl.includes("?") ? "&" : "?";
-        window.open(`${baseUrl}${sep}hand=${encodeURIComponent(handStr)}`, "_blank", "noopener");
+        window.location.href = `${baseUrl}${sep}hand=${encodeURIComponent(handStr)}`;
     }
 
     function createTitleHtml(nameKey, sepKey) {

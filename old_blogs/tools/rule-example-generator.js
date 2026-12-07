@@ -51,6 +51,21 @@
         return ArraySeq(b, b + 7).map((t) => [t, t]);
     }
 
+    function genMixedSuitedSpan(offsets, reqSuits, isTri = false) {
+        const maxStart = (isTri ? 8 : 6) - offsets[offsets.length - 1];
+        const n = random(maxStart + 1);
+        const suits = reqSuits === 3
+            ? shuffle([0, 1, 2, random(3)])
+            : (() => {
+                const s = shuffle([0, 1, 2]);
+                return shuffle([s[0], s[0], s[1]]);
+            })();
+        return offsets.map((o, i) => {
+            const st = suits[i] * 9 + n + o;
+            return isTri ? [st, st, st] : [st, st + 1, st + 2];
+        }).sort((a, b) => a[0] - b[0]);
+    }
+
     // 生成 n 个顺子或刻子：sameSuit 为 true 时同花色，false 时不同花色；q 为起始序数公差（或等概率候选数组）
     function genShiftMeld(n, q, sameSuit = true, isTri = false) {
         const step = Array.isArray(q) ? q[random(q.length)] : q;
@@ -892,6 +907,22 @@
                 const t = ColorFirstArray[random(3)] + [1, 4, 7][random(3)];
                 return [[t, t]];
             }
+            case 92: // 四方大发财
+                return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30], [32, 32]];
+            case 94: // 混四节
+                return genMixedSuitedSpan([0, 1, 2, 3], 3, true);
+            case 95: // 混四步
+                return genMixedSuitedSpan([0, 1, 2, 3], 3, false);
+            case 96: // 混三节
+                return genMixedSuitedSpan([0, 1, 2], 2, true);
+            case 97: // 混三步
+                return genMixedSuitedSpan([0, 1, 2], 2, false);
+            case 98: // 混龙
+                return genMixedSuitedSpan([0, 3, 6], 2, false);
+            case 99: { // 幺九头
+                const t = TERMINAL_TRIS[random(TERMINAL_TRIS.length)];
+                return [[t, t]];
+            }
             default:
                 return [];
         }
@@ -940,7 +971,24 @@
         }
         if (id === 84) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}!R`;
         if (id === 87) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}~E=0-${WIND_REV[28 + random(3)]}`;
-        if (id === 6 || id === 13 || id === 19 || id === 20 || id === 29 || id === 31 || id === 34 || id === 35 || id === 54 || id === 59 || id === 63 || id === 64 || id === 75 || id === 85 || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
+        if (id === 93) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}!W`;
+        if (id === 96 || id === 97 || id === 98) {
+            const ex = displayExample?.length ? displayExample : generateGBDisplayExample(id);
+            const flat = ex.flat();
+            const cnt = guseall.slice();
+            for (const t of flat) ++cnt[t];
+            const minR = Math.min(...ex.map((g) => g[0] % 9));
+            const opts = id === 96
+                ? { tris: default_tris.filter((t) => t >= 27 || t % 9 < minR - 1 || t % 9 > minR + 3) }
+                : { seqs: default_seqs.filter((sq) => (id === 98 ? (sq % 9 !== 0 && sq % 9 !== 3 && sq % 9 !== 6) : (sq % 9 < minR - 1 || sq % 9 > minR + 3))) };
+            return joinHand(pickWinningTile([...flat, ...generateWinningGroups(14 - flat.length, cnt, opts).flat()]));
+        }
+        if (id === 99) {
+            const ex = displayExample?.length ? displayExample : generateGBDisplayExample(99);
+            const t = ex[0][0];
+            return joinHand(pickWinningTile(fillGroups([], [t, t], makeGuse([[t, 2]]), { tris: SIMPLE_TILES }).flat()));
+        }
+        if (id === 6 || id === 13 || id === 19 || id === 20 || id === 29 || id === 31 || id === 34 || id === 35 || id === 54 || id === 59 || id === 63 || id === 64 || id === 75 || id === 85 || id === 92 || id === 94 || id === 95 || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
             return complete14CalcHand(displayExample?.length ? displayExample : generateGBDisplayExample(id));
         }
         return null;
@@ -1095,7 +1143,7 @@
     global.hasRuleCalcExample = function (rule, id) {
         return (
             (rule === "jp" && id !== 0) ||
-            (rule === "gb" && ([6, 13, 19, 20, 21, 29, 31, 34, 35, 54, 58, 59, 60, 61, 62, 63, 64, 66, 73, 75, 80, 81, 84, 85, 87].includes(id) || Boolean(GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
+            (rule === "gb" && ([6, 13, 19, 20, 21, 29, 31, 34, 35, 54, 58, 59, 60, 61, 62, 63, 64, 66, 73, 75, 80, 81, 84, 85, 87, 92, 93, 94, 95, 96, 97, 98, 99].includes(id) || Boolean(GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
             rule === "jp-fu"

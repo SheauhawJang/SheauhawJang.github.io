@@ -385,6 +385,62 @@ const rule_desc_loc_all = {
         ja: "すべての牌が{suit_s}・白・中のいずれかである。",
         en: "All tiles are {suit_s}, White Dragons, or Red Dragons."
     },
+    GB_FANDESC_92: {
+        cn: "由 4 种风牌的刻子与发的雀头组成的{win}。",
+        tw: "由 4 種風牌的刻子與發的雀頭組成的{win}。",
+        hk: "由 4 種風牌嘅刻子同發嘅將眼組成嘅{win}。",
+        ja: "4 種類すべての風牌の刻子と発の雀頭で構成される{win}。",
+        en: "A winning hand consisting of pungs of all 4 winds and a pair of Green Dragons."
+    },
+    GB_FANDESC_93: {
+        cn: "起手配牌后（庄家打出第一张牌时，或闲家首轮摸打前）即宣布{ready}并最终{win}。",
+        tw: "起手配牌後（莊家打出第一張牌時，或閒家首輪摸打前）即宣布{ready}並最終{win}。",
+        hk: "起手配牌之後（莊家打出第一張牌嗰陣，或者閒家首巡摸打前）就宣布{ready}並最終{win}。",
+        ja: "配牌後（親の第一打、または子の第一ツモ前）に{ready}を宣言して{win}する。",
+        en: "Winning after declaring ready right after the initial deal (on the dealer's first discard or before a non-dealer's first draw)."
+    },
+    GB_FANDESC_94: {
+        cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列。",
+        tw: "包含三種花色的 4 個刻子，各刻子的序數構成公差為 1 的等差數列。",
+        hk: "包含三種花色嘅 4 個刻子，各刻子嘅序數構成公差係 1 嘅等差數列。",
+        ja: "3 色すべてを含む 4 組の刻子で、各刻子の数が公差 1 の等差数列をなす。",
+        en: "4 pungs spanning all three suits whose ranks form an arithmetic progression with common difference 1."
+    },
+    GB_FANDESC_95: {
+        cn: "包含三种花色的 4 个顺子，各顺子序数的最小值构成公差为 1 的等差数列。",
+        tw: "包含三種花色的 4 個順子，各順子序數的最小值構成公差為 1 的等差數列。",
+        hk: "包含三種花色嘅 4 個順子，各順子序數嘅最小值構成公差係 1 嘅等差數列。",
+        ja: "3 色すべてを含む 4 組の順子で、各順子の最小の数が公差 1 の等差数列をなす。",
+        en: "4 chows spanning all three suits whose lowest ranks form an arithmetic progression with common difference 1."
+    },
+    GB_FANDESC_96: {
+        cn: "两种花色中的 3 个刻子，各刻子的序数构成公差为 1 的等差数列。",
+        tw: "兩種花色中的 3 個刻子，各刻子的序數構成公差為 1 的等差數列。",
+        hk: "兩種花色入面嘅 3 個刻子，各刻子嘅序數構成公差係 1 嘅等差數列。",
+        ja: "2 色の 3 組の刻子で、各刻子の数が公差 1 の等差数列をなす。",
+        en: "3 pungs in two suits whose ranks form an arithmetic progression with common difference 1."
+    },
+    GB_FANDESC_97: {
+        cn: "两种花色中的 3 个顺子，各顺子序数的最小值构成公差为 1 的等差数列。",
+        tw: "兩種花色中的 3 個順子，各順子序數的最小值構成公差為 1 的等差數列。",
+        hk: "兩種花色入面嘅 3 個順子，各順子序數嘅最小值構成公差係 1 嘅等差數列。",
+        ja: "2 色の 3 組の順子で、各順子の最小の数が公差 1 の等差数列をなす。",
+        en: "3 chows in two suits whose lowest ranks form an arithmetic progression with common difference 1."
+    },
+    GB_FANDESC_98: {
+        cn: "两种花色中的 3 个顺子，序数组合分别为 123、456 与 789。",
+        tw: "兩種花色中的 3 個順子，序數組合分別為 123、456 與 789。",
+        hk: "兩種花色入面嘅 3 個順子，序數組合分別係 123、456 同 789。",
+        ja: "2 色の 123・456・789 の順子 3 組。",
+        en: "3 chows of 123, 456, and 789 in two suits."
+    },
+    GB_FANDESC_99: {
+        cn: "雀头的序数为 1 或 9。",
+        tw: "雀頭的序數為 1 或 9。",
+        hk: "將眼嘅序數係 1 或者 9。",
+        ja: "雀頭が数 1 または 9 の数牌である。",
+        en: "The pair consists of suited tiles of rank 1 or 9."
+    },
 
     // --- JP Yaku Definitions (JP_YAKUDESC_0..71) ---
     JP_YAKUDESC_0: {

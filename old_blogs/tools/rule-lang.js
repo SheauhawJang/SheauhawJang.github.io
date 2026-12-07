@@ -39,6 +39,13 @@ const rule_loc_all = {
     rule_gb_with_concealed: { cn: "复合{GB_FANNAME_62}", tw: "複合{GB_FANNAME_62}", hk: "複合{GB_FANNAME_62}", ja: "{GB_FANNAME_62}と複合する", en: "with <span class='fan'>{GB_FANNAME_62}</span>" },
     rule_gb_with_fully_conc: { cn: "复合{GB_FANNAME_56}", tw: "複合{GB_FANNAME_56}", hk: "複合{GB_FANNAME_56}", ja: "{GB_FANNAME_56}と複合する", en: "with <span class='fan'>{GB_FANNAME_56}</span>" },
     rule_gb_with_self_drawn: { cn: "复合{GB_FANNAME_80}", tw: "複合{GB_FANNAME_80}", hk: "複合{GB_FANNAME_80}", ja: "{GB_FANNAME_80}と複合する", en: "with <span class='fan'>{GB_FANNAME_80}</span>" },
+    rule_gb_with_wait_fans: {
+        cn: "复合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "複合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "複合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}と複合する",
+        en: "with <span class='fan'>Edge/Closed/Pair Wait</span>"
+    },
     rule_gb_as_earth: { cn: "算作{GB_FANNAME_8A}", tw: "算作{GB_FANNAME_8A}", hk: "算做{GB_FANNAME_8A}", ja: "{GB_FANNAME_8A}とする", en: "as <span class='fan'>{GB_FANNAME_8A}</span>" },
     rule_gb_as_man: { cn: "算作{GB_FANNAME_88}", tw: "算作{GB_FANNAME_88}", hk: "算做{GB_FANNAME_88}", ja: "{GB_FANNAME_88}とする", en: "as <span class='fan'>{GB_FANNAME_88}</span>" },
 
@@ -167,6 +174,20 @@ const rule_loc_all = {
         en: "Used in Q&A Rules, WMO Rules, MIL Rules and EMA Rules. Recommended in GB Analysis."
     },
     rule_gb_opt_26_1: { cn: "可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる", en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span>" },
+    rule_gb_opt_26_2: {
+        cn: "两面听时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "兩面聽時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "兩面叫嗰陣唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "両面待ちのときは{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
+        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> on two-sided wait"
+    },
+    rule_gb_opt_26_2_title: {
+        cn: "两面听指等待顺子两端的两张牌。国标原文为：“手中有 12345 和 3、56789 和 7 不算和{GB_FANNAME_77}；手中有 45567 和 6 不算{GB_FANNAME_78}，以此类推。”{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}采用。",
+        tw: "兩面聽指等待順子兩端的兩張牌。國標原文為：「手中有 12345 胡 3、56789 胡 7 不算胡{GB_FANNAME_77}；手中有 45567 胡 6 不算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
+        hk: "兩面叫指等順子兩邊嗰兩隻牌。國標原文係：「手中有 12345 食 3、56789 食 7 唔算食{GB_FANNAME_77}；手中有 45567 食 6 唔算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
+        ja: "両面待ちとは順子の両端の 2 種を待つ形を指す。国標原文では「手中に 12345 があって 3 和了、56789 があって 7 和了の場合は{GB_FANNAME_77}としない；手中に 45567 があって 6 和了の場合は{GB_FANNAME_78}とせず、以下同様とする」と記載されている。{rule_name_gb_ourgame_old}・{rule_name_gb_ourgame}・{rule_name_gb_qq}で採用。",
+        en: "A two-sided wait is waiting on either end of two consecutive suited tiles to form a chow. The GB original states: \"Holding 12345 and winning on 3, or 56789 and winning on 7, does not count as <span class='fan'>{GB_FANNAME_77}</span>; holding 45567 and winning on 6 does not count as <span class='fan'>{GB_FANNAME_78}</span>, and so on.\" Used in {rule_name_gb_ourgame_old}, {rule_name_gb_ourgame}, and {rule_name_gb_qq}."
+    },
 
     // --- GB Settings: Row 13 (Extended Kong Melded Hand) ---
     rule_gb_r13_label: { cn: "{kb_extend_kong}{GB_FANNAME_52}", tw: "{kb_extend_kong}{GB_FANNAME_52}", hk: "{kb_extend_kong}{GB_FANNAME_52}", ja: "{kb_extend_kong}{GB_FANNAME_52}", en: "<span class='fan'>{GB_FANNAME_52}</span>" },
@@ -196,6 +217,24 @@ const rule_loc_all = {
     },
     rule_gb_r17_label: { cn: "一巡{ui_claim}", tw: "一輪{ui_claim}", hk: "第一巡{ui_claim}", ja: "一巡{ui_claim}", en: "Claim on First Turn" },
     rule_gb_r18_label: { cn: "一巡{ui_draw}", tw: "一輪{ui_draw}", hk: "第一巡{ui_draw}", ja: "一巡{ui_draw}", en: "Draw on First Turn" },
+
+    // --- GB Settings: Row 21 (Duplicate Components) ---
+    rule_gb_r_dup_label: { cn: "重复组分", tw: "重複組分", hk: "重複組分", ja: "重複構成", en: "Duplicate Components" },
+    rule_gb_r_dup_title: {
+        cn: "含{joker}或同种牌超过 4 张时，允许由相同牌的刻子或雀头构成下述番种。",
+        tw: "含{joker}或同種牌超過 4 張時，允許由相同牌的刻子或雀頭構成下述台種。",
+        hk: "有{joker}或者同款牌多過 4 張嗰陣，准許由相同牌嘅刻子或者將眼構成下述番種。",
+        ja: "{joker}を含む場合や同一牌が 4 枚を超える場合に、同一牌の刻子や雀頭で以下の役を構成することを許可する。",
+        en: "When {joker} tiles are present or more than 4 copies of a tile exist, allow identical-tile pungs or pairs to form the following fan."
+    },
+    rule_gb_opt_85: { cn: "字同刻", tw: "字同刻", hk: "字同刻", ja: "字同刻", en: "Honor <span class='fan'>Same Pung</span>" },
+    rule_gb_opt_85_title: {
+        cn: "允许相同的{suit_z}刻子构成{GB_FANNAME_65}或{GB_FANNAME_32}。",
+        tw: "允許相同的{suit_z}刻子構成{GB_FANNAME_65}或{GB_FANNAME_32}。",
+        hk: "准許相同嘅{suit_z}刻子構成{GB_FANNAME_65}或者{GB_FANNAME_32}。",
+        ja: "同一の{suit_z}刻子で{GB_FANNAME_65}または{GB_FANNAME_32}を構成することを許可する。",
+        en: "Allow identical pungs of {suit_z} to form <span class='fan'>{GB_FANNAME_65}</span> or <span class='fan'>{GB_FANNAME_32}</span>."
+    },
 
     // --- GB Settings: Row 22 ---
     rule_gb_r22_label: { cn: "{win}型限制", tw: "{win}型限制", hk: "{win}牌型限制", ja: "{win}形制限", en: "Available Winning Types" },

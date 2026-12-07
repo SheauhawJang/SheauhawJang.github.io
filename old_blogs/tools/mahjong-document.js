@@ -106,7 +106,7 @@ function updateScoreVisiable(id, visiable = "none", immediate = false) {
 }
 const RIICHI_UI_TARGETS = [
     { jp: "1", gb: "84" }, // R: 立直 / 報聽
-    { jp: "16" },          // W: 雙立直
+    { jp: "16", gb: "93" }, // W: 雙立直 / 天聽
     { jp: "71" },          // O: 開立直
     { jp: "3" }            // I: 一發
 ];
@@ -310,7 +310,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612072019");
+    worker = new Worker("mahjong-worker.js?v=202612080318");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -443,7 +443,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612072019");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612080318");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -682,6 +682,7 @@ function getCardImage(id, t = "", onclick = "") {
     let [name, overlay] = [cardName(id), null];
     if (cardskin === "qq" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./qqcards/${name}.png`, t);
     if (cardskin === "qqold" && hasGBCard(id)) overlay = getOverlay(`./qqolds/${name}.gif`, t);
+    if (cardskin === "lz" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./lzcards/${name}.png`, t);
     if (cardskin === "gb" && hasGBCard(id)) overlay = getOverlay(`./gbcards/${name}.gif`, t);
     if (cardskin === "hk" && hasGBCard(id)) overlay = getOverlay(`./hkcards/${name}.png`, t);
     if (cardskin === "op" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
@@ -1190,7 +1191,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612072019");
+    gb_worker = new Worker("mahjong-worker.js?v=202612080318");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1229,7 +1230,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612072019");
+    jp_worker = new Worker("mahjong-worker.js?v=202612080318");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1264,7 +1265,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612072019");
+    sc_worker = new Worker("mahjong-worker.js?v=202612080318");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1509,7 +1510,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612072019`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612080318`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -1820,7 +1821,7 @@ const RULE_DATA_KEYS = {
     sc: ["setting", "fans"]
 };
 // prettier-ignore
-const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0];
+const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 // prettier-ignore
 const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
 // prettier-ignore
@@ -1868,19 +1869,22 @@ for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
         GB_NIKKI_TWOSUIT_PATCH[i] = 0;
     }
 }
+const GB_DUP_DEFAULT_POS = [79, 82, 84, 85];
+const GB_DUP_DEFAULT_NEG = [77, 78, 80, 81, 83];
 // prettier-ignore
 const GB_PRESETS = [
-    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MIL (0)
-    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", 25, 0, undefined, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // WMO (1)
-    [[5, 10, 1, 6, 7, 9, 3, 2, 4, 32, 38, ...ArraySeq(65, 70)], [19, 41, 42, 43, 11, 12, "31,1", "31,2", 33, 39, 59], [undefined, 0, 0, undefined, undefined, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, 88]], // JMSA (2)
-    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 45, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, "46,3", "50,3", "52,4", "54,5", 0, 0, 0, "62,1"], [8, 8, undefined]], // Tziakcha (3)
-    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 39, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, 0, 0, undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], { 3: 0, 58: 0, 90: 16, 91: 12 }], // Infinity Nikki (4)
-    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 32, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 39, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, undefined, "24,2", undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], GB_NIKKI_TWOSUIT_PATCH], // Infinity Nikki Two-Suit (5)
-    [[5, 10, 1, 3, 2, 4, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [8, 12, 40, 45, 18, "31,1", "31,2", 33, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59], [undefined, 23, undefined, undefined, 0, 27, "30,1", 0, undefined, 0, undefined, undefined, 55, 0, 0, 0], [8, 8, undefined], { 82: 5 }], // Nantonaku Chuugoku Mahjong (6)
-    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", undefined, 0, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // EMA (7)
-    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", 0, 0, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahjongSoft (8)
-    [[1, 3, 5, 9, 10, 11, 20, 21, 32, 34, 45, ...ArraySeq(65, 70)], [19, 41, 42, 43, 2, 4, 6, 7, 8, 12, 40, 13, 14, 15, 16, 44, 17, 18, 22, 28, 29, "31,1", "31,2", 33, 35, 38, 39, 59], [undefined, 0, "24,2", undefined, undefined, undefined, 0, 0, 0, 0, 0, 0, 0, undefined, undefined, 0], [undefined, 0, undefined]], // Tencent Classic (9)
-    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70)], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59], [undefined, 0, "24,2", 0, undefined, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MIL (0)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, "24,1", 25, 0, undefined, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // WMO (1)
+    [[5, 10, 1, 6, 7, 9, 3, 2, 4, 32, 38, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [19, 41, 42, 43, 11, 12, "31,1", "31,2", 33, 39, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, 0, undefined, undefined, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, 88]], // JMSA (2)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [8, 19, 40, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59, 76, ...GB_DUP_DEFAULT_NEG], [undefined, 0, 0, 0, 0, 0, 0, 0, "46,3", "50,3", "52,4", "54,5", 0, 0, 0, "62,1"], [8, 8, undefined]], // Tziakcha (3)
+    [[5, 10, 1, 6, 7, 8, 9, 11, 3, 2, 4, 15, 20, 21, 29, 32, 38, 45, 58, 59, 65, 66, 67, 71, 74, 76, 79, 82, 83, 84], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 13, 14, 16, 44, 17, 18, 28, 39, 40, 47, 48, 49, 51, 53, 56, 57, 68, 69, 72, 73, 77, 78, 80, 81, 85], [undefined, 0, 0, undefined, 26, 0, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], { 3: 0, 20: 0, 34: 0, 35: 0, 58: 0, 60: 0, 90: 16, 91: 12 }], // Infinity Nikki (4)
+    [[5, 10, 1, 6, 7, 8, 9, 11, 3, 2, 4, 15, 20, 21, 29, 32, 38, 45, 49, 58, 65, 66, 71, 74, 76], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 13, 14, 16, 44, 17, 18, 28, 39, 40, 47, 48, 51, 53, 56, 57, 59, 67, 68, 69, 72, 73], [undefined, 0, "24,2", undefined, 26, 0, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, 0, 0, "62,1"], [0, 0, 88], GB_NIKKI_TWOSUIT_PATCH], // Infinity Nikki Two-Suit (5)
+    [[5, 10, 1, 3, 2, 4, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [8, 12, 40, 45, 18, "31,1", "31,2", 33, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, undefined, undefined, 0, 27, "30,1", 0, undefined, 0, undefined, undefined, 55, 0, 0, 0], [8, 8, undefined], { 82: 5 }], // Nantonaku Chuugoku Mahjong (6)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, "24,1", undefined, 0, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // EMA (7)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, "24,1", 0, 0, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahjongSoft (8)
+    [[1, 3, 5, 9, 10, 11, 20, 21, 32, 34, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [19, 41, 42, 43, 2, 4, 6, 7, 8, 12, 40, 13, 14, 15, 16, 44, 17, 18, 22, 28, 29, "31,1", "31,2", 33, 35, 38, 39, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, "24,2", undefined, "26,2", undefined, 0, 0, 0, 0, 0, 0, 0, undefined, undefined, 0], [undefined, 0, undefined]], // Tencent Classic (9)
+    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
+    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1 }], // Ourgame Classic / MajiangZS PC (11)
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
@@ -1922,7 +1926,7 @@ const SC_PRESETS = [
     [[12, 16], [1, 2, 3, 5], [undefined, 1, 0, 0, 0, 0, 0, 13], 3, 4], // JJ (3)
     [[12, 1, 2], [3, 5, 10, 16], [undefined, 1, 2, 5, 5, 0, 1, 13], 8], // QQ (4)
     [[1, 2, 3, 10, 14], [5, 12], [undefined, 1, 3, 3, 2, 1, 1, 13]], // Weile (5)
-    [[1, 2, 3, 12], [5, 10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
+    [[1, 2, 3, 5, 12], [10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {
@@ -1965,8 +1969,8 @@ const RULE_RADIO_MAP = {
 const RULE_MODE_META = {
     gb: {
         defaultMaxCb: 45,
-        defaultOnes: [...ArraySeq(1, 12), ...ArraySeq(13, 18), 20, 21, 29, 32, 40, 44, 45, ...ArraySeq(65, 70), 71, 74],
-        cbIndices: [...ArraySeq(1, 23), 28, 29, ...ArraySeq(32, 36), ...ArraySeq(39, 46), 47, 48, 49, 51, 53, ...ArraySeq(56, 60), ...ArraySeq(65, 70), ...ArraySeq(71, 75)],
+        defaultOnes: [...ArraySeq(1, 12), ...ArraySeq(13, 18), 20, 21, 29, 32, 40, 44, 45, ...ArraySeq(65, 70), 71, 74, ...GB_DUP_DEFAULT_POS],
+        cbIndices: [...ArraySeq(1, 23), 28, 29, ...ArraySeq(32, 36), ...ArraySeq(39, 46), 47, 48, 49, 51, 53, ...ArraySeq(56, 60), ...ArraySeq(65, 70), ...ArraySeq(71, 75), ...ArraySeq(76, 86)],
         inputs: [[0, "fan"], [37, "blind"], [-1, "maxfan"]]
     },
     jp: {
@@ -2013,7 +2017,7 @@ function applyRuleRadios(rule, getRaw, clearUndefined = false, parseVal = parseR
 }
 function createDefaultRuleData(mode) {
     if (mode === "gb") {
-        const setting = Array(75).fill(0);
+        const setting = Array(86).fill(0);
         ((setting[0] = 8), (setting[37] = 8), (setting[38] = -1));
         RULE_MODE_META.gb.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_GB_FANS.slice() };
@@ -2034,7 +2038,7 @@ function getRulePreset(mode, id) {
     if (mode === "gb") {
         const resolvedId = GB_PRESETS[id] ? id : 0;
         const [positive, negative, radio, score, fansPatch] = GB_PRESETS[resolvedId];
-        const rule = { version: 1, mode, id: resolvedId, setting: Array(75), fans: DEFAULT_GB_FANS.slice() };
+        const rule = { version: 1, mode, id: resolvedId, setting: Array(86), fans: DEFAULT_GB_FANS.slice() };
         if (score[0] !== undefined) rule.setting[0] = score[0];
         if (score[1] !== undefined) rule.setting[37] = score[1];
         for (const x of negative) {
@@ -2188,12 +2192,17 @@ function migrateJPRule(rule) {
     if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
     return sanitizeJPConcealedOpenFans(rule);
 }
+function migrateGBRule(rule) {
+    const def = createDefaultRuleData("gb").setting;
+    for (let i = rule.setting.length; i < def.length; ++i) rule.setting.push(def[i]);
+    return rule;
+}
 function loadActiveRule(mode, st = localStorage) {
     const key = RULE_STORAGE_PREFIX + mode;
     if (st.getItem(key) === null) convertLegacyRuleStorage(mode, st);
     const raw = st.getItem(key);
     const rule = raw !== null ? JSON.parse(raw) : createDefaultRuleData(mode);
-    return mode === "jp" ? migrateJPRule(rule) : rule;
+    return mode === "jp" ? migrateJPRule(rule) : mode === "gb" ? migrateGBRule(rule) : rule;
 }
 function saveActiveRule(mode, ruleData, st = localStorage) {
     st.setItem(RULE_STORAGE_PREFIX + mode, JSON.stringify(ruleData));
@@ -2222,14 +2231,23 @@ function deleteCustomRule(mode, name, st = localStorage) {
 const INACTIVE_RULE_GUARDS = {
     gb: [
         [(r) => r.setting[62] === 0, [51], [87]],
-        [(r) => r.fans[86] <= 0, [47, 48, 49]],
+        [(r) => r.fans[86] <= 0, [47, 48, 49, 76]],
         [(r) => r.fans[88] <= 0, [53]],
         [(r) => r.fans[89] <= 0, [55, 56, 57, 58]],
         [(r) => r.fans[3] <= 0, [1, 22]],
         [(r) => r.fans[90] <= 0, [71, 72]],
         [(r) => r.fans[91] <= 0, [73, 74]],
         [(r) => r.setting[24] !== 0, [], [82]],
-        [(r) => !r.setting[69], [25]]
+        [(r) => !r.setting[69], [25]],
+        [(r) => r.fans[1] <= 0, [77]],
+        [(r) => r.fans[9] <= 0, [78]],
+        [(r) => r.fans[38] <= 0, [79]],
+        [(r) => r.fans[2] <= 0, [80]],
+        [(r) => r.fans[10] <= 0, [81]],
+        [(r) => r.fans[54] <= 0, [82]],
+        [(r) => r.fans[32] <= 0, [83]],
+        [(r) => r.fans[65] <= 0, [84]],
+        [(r) => (r.fans[65] <= 0 || !r.setting[84]) && (r.fans[32] <= 0 || !r.setting[83]), [85]]
     ],
     jp: [
         [(r) => r.setting[18] === 1, [], [49]],
@@ -2380,6 +2398,7 @@ const MAIN_PAGE_CONTROL_RULES = {
         ["gb-heaven", (r) => r.fans[86] > 0 || r.fans[88] > 0 || r.fans[89] > 0],
         ["gb-earth", (r) => r.setting[62] > 0 && r.fans[87] > 0],
         ["gb-ready", (r) => r.fans[84] > 0],
+        ["gb-tianting", (r) => r.fans[93] > 0],
     ],
     jp: [
         ["jp-riichi", (r) => r.fan0[1] !== 0],

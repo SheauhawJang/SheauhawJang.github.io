@@ -164,7 +164,15 @@ const RULE_READING_DATA = {
         rule_gb_r17_label: "Yīxún Diǎnhé",
         rule_gb_r18_label: "Yīxún Zìmō",
         GB_FANNAME_90: "Hébāo Gǔgǔ",
-        GB_FANNAME_91: "Wànzǐ Qiānhóng"
+        GB_FANNAME_91: "Wànzǐ Qiānhóng",
+        GB_FANNAME_92: "Sìfāng Dàfācái",
+        GB_FANNAME_93: "Tiāntīng",
+        GB_FANNAME_94: "Hùn Sìjié",
+        GB_FANNAME_95: "Hùn Sìbù",
+        GB_FANNAME_96: "Hùn Sānjié",
+        GB_FANNAME_97: "Hùn Sānbù",
+        GB_FANNAME_98: "Hùn Lóng",
+        GB_FANNAME_99: "Yāojiǔ Tóu"
     }
 };
 

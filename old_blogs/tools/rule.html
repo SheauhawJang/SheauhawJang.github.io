@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612072019" />
-	<link rel="stylesheet" href="rule.css?v=202612072019" />
+	<link rel="stylesheet" href="mahjong.css?v=202612080318" />
+	<link rel="stylesheet" href="rule.css?v=202612080318" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -51,6 +51,7 @@
 					<div class="select-option" data-value="op" data-i18n="skin_op">园研牌画</div>
 					<div class="select-option" data-value="gb" data-i18n="skin_gb">雀渣牌画</div>
 					<div class="select-option" data-value="qqold" data-i18n="skin_qqold">腾讯大众麻将</div>
+					<div class="select-option" data-value="lz" data-i18n="skin_lz">联众牌画</div>
 					<div class="select-option" data-value="nn" data-i18n="skin_nn">暖暖牌画</div>
 					<div class="select-option" data-value="saki-zenkoku" data-i18n="skin_saki_zenkoku">天才麻将少女全国篇</div>
 					<div class="select-option" data-value="saki-ver2.0" data-i18n="skin_saki_ver2">天才麻将少女Ver.2.0</div>
@@ -204,6 +205,7 @@
 					<span data-i18n="rule_gb_r12_label">多面听和牌</span>
 					<div class="output-option-group">
 						<label data-i18n-title="rule_gb_opt_26_0_title"><input type="radio" name="score-gb-setting-4" value="0" checked /><span data-i18n="rule_gb_opt_26_0">不计边张／坎张／单钓将</span></label>
+						<label data-i18n-title="rule_gb_opt_26_2_title"><input type="radio" name="score-gb-setting-4" value="26,2" /><span data-i18n="rule_gb_opt_26_2">两面听时不计边张／坎张／单钓将</span></label>
 						<label><input type="radio" name="score-gb-setting-4" value="26" /><span data-i18n="rule_gb_opt_26_1">可计边张／坎张／单钓将</span></label>
 					</div>
 					<span data-i18n="rule_gb_r13_label">加杠全求人</span>
@@ -224,6 +226,7 @@
 						<label><input type="checkbox" name="score-gb-setting" value="47" /><span data-i18n="rule_gb_with_concealed">复合门前清</span></label>
 						<label><input type="checkbox" name="score-gb-setting" value="48" /><span data-i18n="rule_gb_with_fully_conc">复合不求人</span></label>
 						<label><input type="checkbox" name="score-gb-setting" value="49" /><span data-i18n="rule_gb_with_self_drawn">复合自摸</span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="76" /><span data-i18n="rule_gb_with_wait_fans">复合边张／坎张／单钓将</span></label>
 					</div>
 					<span data-i18n="ui_earth_win">地牌和</span>
 					<div class="output-option-group">
@@ -243,6 +246,18 @@
 						<label><input type="checkbox" name="score-gb-setting" value="58" /><span data-i18n="rule_gb_with_self_drawn">复合自摸</span></label>
 						<label><input type="radio" name="score-gb-setting-12" value="55" /><span data-i18n="rule_gb_as_earth">算作地和</span></label>
 						<label><input type="radio" name="score-gb-setting-12" value="0" checked /><span data-i18n="rule_gb_as_man">算作人和</span></label>
+					</div>
+					<span data-i18n="rule_gb_r_dup_label" data-i18n-title="rule_gb_r_dup_title">重复组分</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-gb-setting" value="77" /><span class="fan" data-i18n="GB_FANNAME_1"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="78" /><span class="fan" data-i18n="GB_FANNAME_9"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="79" checked /><span class="fan" data-i18n="GB_FANNAME_38"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="80" /><span class="fan" data-i18n="GB_FANNAME_2"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="81" /><span class="fan" data-i18n="GB_FANNAME_10"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="82" checked /><span class="fan" data-i18n="GB_FANNAME_54"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="83" /><span class="fan" data-i18n="GB_FANNAME_32"></span></label>
+						<label><input type="checkbox" name="score-gb-setting" value="84" checked /><span class="fan" data-i18n="GB_FANNAME_65"></span></label>
+						<label data-i18n-title="rule_gb_opt_85_title"><input type="checkbox" name="score-gb-setting" value="85" checked /><span data-i18n="rule_gb_opt_85">字同刻</span></label>
 					</div>
 					<span data-i18n="rule_gb_r22_label">和牌型限制</span>
 					<div class="output-option-group">
@@ -494,15 +509,15 @@
 		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612072019"></script>
-	<script src="mahjong-generator.js?v=202612072019"></script>
-	<script src="mahjong-document.js?v=202612072019"></script>
-	<script src="mahjong-worker-lang.js?v=202612072019"></script>
-	<script src="rule-lang.js?v=202612072019"></script>
-	<script src="rule-desc-lang.js?v=202612072019"></script>
-	<script src="rule-reading-lang.js?v=202612072019"></script>
-	<script src="rule-example-generator.js?v=202612072019"></script>
-	<script src="rule.js?v=202612072019"></script>
+	<script src="mahjong.js?v=202612080318"></script>
+	<script src="mahjong-generator.js?v=202612080318"></script>
+	<script src="mahjong-document.js?v=202612080318"></script>
+	<script src="mahjong-worker-lang.js?v=202612080318"></script>
+	<script src="rule-lang.js?v=202612080318"></script>
+	<script src="rule-desc-lang.js?v=202612080318"></script>
+	<script src="rule-reading-lang.js?v=202612080318"></script>
+	<script src="rule-example-generator.js?v=202612080318"></script>
+	<script src="rule.js?v=202612080318"></script>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
-importScripts("mahjong.js?v=202612072019");
-importScripts("mahjong-score.js?v=202612072019");
-importScripts("mahjong-worker-lang.js?v=202612072019");
+importScripts("mahjong.js?v=202612080318");
+importScripts("mahjong-score.js?v=202612080318");
+importScripts("mahjong-worker-lang.js?v=202612080318");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
@@ -649,7 +649,7 @@ function applySCFans(fans) {
 }
 function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     function GBFanArray(fan) {
-        let fans = new Array(100).fill(0);
+        let fans = new Array(GBScoreArray.length).fill(0);
         for (let i = 0; i < fan.length; ++i)
             if (fan[i] > 0) ++fans[fan[i]];
             else --fans[-fan[i]];
@@ -682,6 +682,7 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     if (setting[62] === 1) loc.GB_FANNAME_87 = loc.GB_FANNAME_8A;
     else if (setting[62] === 2) loc.GB_FANNAME_87 = loc.GB_FANNAME_88;
     if (info.includes(84)) updateInfo(84);
+    if (info.includes(93)) updateInfo(93);
     if (wt) {
         if (mw === 27 && GBScoreArray[86] > 0 && (info.includes(86) || (setting[62] && GBScoreArray[87] > 0 && info.includes(87)))) {
             updateInfo(86);
@@ -758,11 +759,14 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
             for (let i = 0; i < melds.length; ++i) for (let j = 0; j < melds[i].length; ++j) if (canBeListen(tiles, ta, tb, melds[i][j], x)) return true;
             return false;
         }
+        const allowWaitFan = !(infof.includes(86) && !setting[76]);
         function cal(ots, ota, subots, ck, ek, f, others = []) {
             let cp = 0;
             let wintf = 0;
             let bilisten = false;
             const otb = buildHand(tiles, ota, wint);
+            const localExcl = setting[26] === 2 && listen_cnt >= 2;
+            const hasSeqEdge = (x, atEnd) => localExcl && ots.some((m) => m.length === 3 && (atEnd ? m[2] === x : m[0] === x));
             for (let k = 0; k < ots.length; ++k)
                 if (ots[k].length === 1) ++cp;
                 else {
@@ -770,17 +774,19 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
                     if (ots[k].length === 2) {
                         if (canBeListen(tiles, ota, otb, ots[k][0], wint)) wintf = 79;
                     } else if (canBeListen(tiles, ota, otb, ots[k][0], wint))
-                        if (NumberArray[ots[k][0]] === 6) wintf = 77;
+                        if (NumberArray[ots[k][0]] === 6 && !hasSeqEdge(ots[k][0], true)) wintf = 77;
                         else bilisten = true;
-                    else if (canBeListen(tiles, ota, otb, ots[k][1], wint)) wintf = 78;
+                    else if (canBeListen(tiles, ota, otb, ots[k][1], wint))
+                        if (!hasSeqEdge(ots[k][1], false) && !hasSeqEdge(ots[k][1], true)) wintf = 78;
+                        else bilisten = true;
                     else if (canBeListen(tiles, ota, otb, ots[k][2], wint))
-                        if (NumberArray[ots[k][2]] === 2) wintf = 77;
+                        if (NumberArray[ots[k][2]] === 2 && !hasSeqEdge(ots[k][2], false)) wintf = 77;
                         else bilisten = true;
                 }
             if (wint !== undefined && !wt && !wintf && !bilisten && !inMelds(others, ota, otb, wint)) --cp;
             if (setting[25] && wint !== undefined && inMelds(others, ota, otb, wint)) wintf = 0;
             let info = { val: infov, fan: infof.slice() };
-            if (!must_single_listen && (listen_cnt < 2 || setting[26]) && wintf && GBScoreArray[wintf] > 0) ((info.val += GBScoreArray[wintf]), info.fan.push(wintf));
+            if (allowWaitFan && !must_single_listen && (listen_cnt < 2 || setting[26]) && wintf && GBScoreArray[wintf] > 0) ((info.val += GBScoreArray[wintf]), info.fan.push(wintf));
             let ans = f([...ots, ...subots, ...others], gans.val, aids, ck, ek, cp, gw, mw, wt, info, tiles, setting, wint);
             if (ans.val > gans.val) gans = ans;
             ++cm;

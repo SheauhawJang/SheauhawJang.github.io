@@ -137,7 +137,7 @@ const GBScoreArray = [
     undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32,
     24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12,
     8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 ];
 
 function GBGetFanValue(id) {
@@ -205,6 +205,15 @@ const BIND_OP_CODE = new Uint8Array(200);
 [59, 60, 61, 73, 83, 159, 160, 161, 183].forEach((v, i) => (BIND_OP_CODE[v] = i + 1));
 const BIND_SUIT_PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
 const BIND_SUIT_PAIRS = [[0, 1], [0, 2], [1, 2]];
+const [BIND_MIX3_2SUIT, BIND_MIX4_3SUIT] = [[], []];
+for (let x = 0; x < 81; ++x) {
+    const t = [x % 3, ((x / 3) | 0) % 3, ((x / 9) | 0) % 3, ((x / 27) | 0) % 3];
+    if (x < 27) {
+        const m3 = (1 << t[0]) | (1 << t[1]) | (1 << t[2]);
+        if (m3 === 3 || m3 === 5 || m3 === 6) BIND_MIX3_2SUIT.push(t.slice(0, 3));
+    }
+    if (((1 << t[0]) | (1 << t[1]) | (1 << t[2]) | (1 << t[3])) === 7) BIND_MIX4_3SUIT.push(t);
+}
 
 function makeBindPat(tiles, tmsk, baseVal, baseFan, opts) {
     const groups = [];
@@ -213,46 +222,67 @@ function makeBindPat(tiles, tmsk, baseVal, baseFan, opts) {
         else groups.push({ tile, cnt: 1 });
     return {
         tiles, groups, k: tiles.length, rank: tiles.length - 1, tmsk, baseVal, baseFan,
-        suit: -1, hunIdx: -1, queIdx: -1, pon1: 0, opMode: 0, opSkipIdx: -1, ...opts,
+        suit: -1, hunIdx: -1, queIdx: -1, pon1: 0, opMode: 0, opSkipIdx: -1, dupReqs: null, ...opts,
     };
 }
 
-// Spec: [scope (1=single-suit, 2=2-suit pair, 3=3-suit), maxN, k, step, baseVal, baseFan, tmsk, queIdx, pon1]
+// Spec: [scope (1=single-suit, 2=2-suit pair, 3=3-suit, 4=3-suit k=4, 5=2-suit k=3), maxN, k, step, baseVal, baseFan, tmsk, queIdx, pon1, dupReqs?]
 function buildSuitedCatalog(specs) {
     const pats = [];
-    for (const [scope, maxN, k, d, baseVal, baseFan, tmsk, queIdx, pon1] of specs)
+    for (const [scope, maxN, k, d, baseVal, baseFan, tmsk, queIdx, pon1, dupReqs = null] of specs)
         if (scope === 1)
             for (let st = 0; st < 3; ++st)
                 for (let n = 0; n <= maxN; ++n)
-                    pats.push(makeBindPat(Array.from({ length: k }, (_, j) => st * 9 + n + j * d), tmsk, baseVal, baseFan, { suit: st, queIdx, pon1 }));
+                    pats.push(makeBindPat(Array.from({ length: k }, (_, j) => st * 9 + n + j * d), tmsk, baseVal, baseFan, { suit: st, queIdx, pon1, dupReqs }));
         else
             for (let n = 0; n <= maxN; ++n)
                 if (scope === 2)
                     for (const [s0, s1] of BIND_SUIT_PAIRS)
-                        pats.push(makeBindPat([s0 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1 }));
-                else if (d === 0)
-                    pats.push(makeBindPat([n, 9 + n, 18 + n], tmsk, baseVal, baseFan, { queIdx, pon1 }));
+                        if (k === 2) pats.push(makeBindPat([s0 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs }));
+                        else {
+                            pats.push(makeBindPat([s0 * 9 + n, s0 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs, twoSuitCross: true }));
+                            pats.push(makeBindPat([s0 * 9 + n, s1 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs, twoSuitCross: true }));
+                        }
+                else if (scope === 4 || scope === 5) {
+                    const tuples = scope === 4 ? BIND_MIX4_3SUIT : BIND_MIX3_2SUIT;
+                    const extra = scope === 5 ? { queIdx, pon1, dupReqs, twoSuitCross: true } : { queIdx, pon1, dupReqs };
+                    for (const p of tuples)
+                        pats.push(makeBindPat(p.map((st, j) => st * 9 + n + j * d).sort((a, b) => a - b), tmsk, baseVal, baseFan, extra));
+                } else if (d === 0)
+                    pats.push(makeBindPat([n, 9 + n, 18 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs }));
                 else
                     for (const p of BIND_SUIT_PERMS)
-                        pats.push(makeBindPat([p[0] * 9 + n, p[1] * 9 + n + d, p[2] * 9 + n + 2 * d].sort((a, b) => a - b), tmsk, baseVal, baseFan, { queIdx, pon1 }));
+                        pats.push(makeBindPat([p[0] * 9 + n, p[1] * 9 + n + d, p[2] * 9 + n + 2 * d].sort((a, b) => a - b), tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs }));
     return pats;
 }
 
 let SEQ_STATIC_CATALOG, TRI_SUITED_CATALOG, HONOR_BIND_SPECS, TRI_WIND_CATALOG, TRI_DRAGON_CATALOG;
-function buildHonorCatalog(m, bigMsk, bigKind, smallMsk, smallKind, subMsk, subKind) {
-    const all = Array.from({ length: m }, (_, i) => i), pats = [];
-    const add = (tiles, tmsk, kind) => {
+function buildHonorCatalog(m, bigMsk, bigKind, smallMsk, smallKind, subMsk, subKind, bigDupIdx, smallDupIdx, subDupIdx) {
+    const pats = [];
+    const add = (tiles, tmsk, kind, dupReqs = null) => {
         const [baseVal, fanId, hunIdx, queIdx, pon1, opMode, opSkipIdx] = HONOR_BIND_SPECS[kind];
-        pats.push(makeBindPat(tiles, tmsk, baseVal, [fanId], { kind, hunIdx, queIdx, pon1, opMode, opSkipIdx }));
+        pats.push(makeBindPat(tiles, tmsk, baseVal, [fanId], { kind, hunIdx, queIdx, pon1, opMode, opSkipIdx, dupReqs }));
     };
-    add(all, bigMsk, bigKind);
-    for (let i = 0; i < m; ++i) add([...all.filter((x) => x !== i), i + m], smallMsk, smallKind);
-    const cur = [];
-    (function genSub(start) {
-        if (cur.length === m - 1) { add(cur.slice(), subMsk, subKind); return; }
-        for (let i = start; i < m; ++i) (cur.push(i), genSub(i), cur.pop());
-    })(0);
-    for (let i = 0; i < m; ++i) add([i, i], 1024, 6);
+    const genComb = (len, cb) => {
+        const cur = [];
+        (function dfs(start) {
+            if (cur.length === len) { cb(cur); return; }
+            for (let i = start; i < m; ++i) (cur.push(i), dfs(i), cur.pop());
+        })(0);
+    };
+    genComb(m, (cur) => add(cur.slice(), bigMsk, bigKind, new Set(cur).size === m ? null : [bigDupIdx]));
+    genComb(m - 1, (cur) => {
+        const subDist = new Set(cur).size === m - 1;
+        add(cur.slice(), subMsk, subKind, subDist ? null : [subDupIdx]);
+        for (let p = 0; p < m; ++p) {
+            const isDist = subDist && !cur.includes(p);
+            add([...cur, p + m], smallMsk, smallKind, isDist ? null : [smallDupIdx]);
+        }
+    });
+    for (let i = 0; i < m; ++i) {
+        add([i, i], 1024, 6, [84, 85]);
+        add([i, i, i], 64, 7, [83, 85]);
+    }
     return pats;
 }
 function rebuildGBStaticCatalogs() {
@@ -264,17 +294,25 @@ function rebuildGBStaticCatalogs() {
         [1, 3, 2, 3, GBScoreArray[71], [71], 1024, -1, 0], [1, 0, 2, 6, GBScoreArray[72], [72], 512, -1, 0],
         [3, 0, 3, 3, GBScoreArray[39], [39], 16, -1, 0], [3, 6, 3, 0, GBScoreArray[41], [41], 32, -1, 0], [3, 4, 3, 1, GBScoreArray[50], [50], 64, -1, 0],
         [2, 6, 2, 0, GBScoreArray[70], [70], 256, -1, 0],
+        [4, 3, 4, 1, GBScoreArray[95], [95], 4096, -1, 0], [5, 4, 3, 1, GBScoreArray[97], [97], 8192, -1, 0], [5, 0, 3, 3, GBScoreArray[98], [98], 16384, -1, 0],
     ]);
     TRI_SUITED_CATALOG = buildSuitedCatalog([
-        [1, 5, 4, 1, GBScoreArray[15], [15], 1, 17, 1], [1, 6, 3, 1, GBScoreArray[24], [24], 32, -1, 0], [1, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
+        [1, 5, 4, 1, GBScoreArray[15], [15], 1, 17, 1], [1, 6, 3, 1, GBScoreArray[24], [24], 32, -1, 0],
+        [1, 8, 3, 0, GBScoreArray[32], [32], 64, -1, 0, [83]], [2, 8, 3, 0, GBScoreArray[32], [32], 64, -1, 0, [83]],
+        [1, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0, [84]],
         [3, 8, 3, 0, GBScoreArray[32], [32], 64, -1, 0], [3, 6, 3, 1, GBScoreArray[42], [42], 256, -1, 0], [2, 8, 2, 0, GBScoreArray[65], [65], 1024, -1, 0],
+        [4, 5, 4, 1, GBScoreArray[94], [94], 2, -1, 0], [5, 6, 3, 1, GBScoreArray[96], [96], 4, -1, 0],
     ]);
     // Spec: [baseVal, fanId, hunIdx, queIdx, pon1, opMode, opSkipIdx]
     HONOR_BIND_SPECS = [
         [GBScoreArray[1], 1, 20, -1, 1, 1, -1], [GBScoreArray[9], 9, 21, -1, 0, 2, 35], [GBScoreArray[38], 38, -1, 15, 0, 2, 34],
-        [GBScoreArray[2], 2, -1, 13, 0, 3, -1], [GBScoreArray[10], 10, -1, 14, 0, 3, -1], [GBScoreArray[54], 54, -1, -1, 0, 3, -1], [GBScoreArray[65], 65, -1, -1, 0, 0, -1],
+        [GBScoreArray[2], 2, -1, 13, 0, 3, -1], [GBScoreArray[10], 10, -1, 14, 0, 3, -1], [GBScoreArray[54], 54, -1, -1, 0, 3, -1],
+        [GBScoreArray[65], 65, -1, -1, 0, 0, -1], [GBScoreArray[32], 32, -1, -1, 0, 0, -1],
     ];
-    [TRI_WIND_CATALOG, TRI_DRAGON_CATALOG] = [buildHonorCatalog(4, 2, 0, 4, 1, 128, 2), buildHonorCatalog(3, 8, 3, 16, 4, 512, 5)];
+    [TRI_WIND_CATALOG, TRI_DRAGON_CATALOG] = [
+        buildHonorCatalog(4, 2, 0, 4, 1, 128, 2, 77, 78, 79),
+        buildHonorCatalog(3, 8, 3, 16, 4, 512, 5, 80, 81, 82),
+    ];
     seqsave.clear();
     trisave.clear();
     refreshGBPredictBounds();
@@ -285,7 +323,7 @@ function instantiateBindCatalog(catalog, s, ma, numTiles, pon, setting) {
     let commonMa = -1;
     for (let i = 0; i < s.length; ++i) (++tileCnt[s[i]], (commonMa &= ma[i]));
     for (const p of catalog) {
-        if (commonMa & p.tmsk || p.groups.some((g) => tileCnt[g.tile] < g.cnt)) continue;
+        if (commonMa & p.tmsk || (p.dupReqs && p.dupReqs.some((idx) => !setting[idx])) || p.groups.some((g) => tileCnt[g.tile] < g.cnt)) continue;
         let val = p.baseVal;
         const extraFan = [];
         if (p.hunIdx >= 0 && !setting[p.hunIdx] && pon & 2) ((val -= GBScoreArray[49]), extraFan.push(-49));
@@ -321,21 +359,27 @@ function solveBindRankDP(items, capRank) {
     return dp;
 }
 
-function maxCrossRankVal(leftG, u0, u1, u2, profM3, c2Cap, c2Val) {
+function maxCrossRankVal(leftG, u0, u1, u2, profM3, profM4, c2Cap, c2Val, allowTwoSuitM3 = false) {
     if (leftG <= 0) return 0;
-    let cap01 = leftG, cap02 = leftG, cap12 = leftG, m3Lim = Math.min(leftG >> 1, profM3.length - 1);
-    const sub = u0 >= 0;
+    let cap01 = leftG, cap02 = leftG, cap12 = leftG;
+    const sub = u0 >= 0 && !allowTwoSuitM3;
     if (sub) {
         cap01 = u0 > 0 && u1 > 0 ? u0 + u1 - 1 : 0;
         cap02 = u0 > 0 && u2 > 0 ? u0 + u2 - 1 : 0;
         cap12 = u1 > 0 && u2 > 0 ? u1 + u2 - 1 : 0;
-        m3Lim = u0 > 0 && u1 > 0 && u2 > 0 ? Math.min(m3Lim, cap01, cap02, cap12) : 0;
     }
+    const m4Lim = profM4 ? Math.min(Math.floor(leftG / 3), profM4.length - 1, sub && (u0 <= 0 || u1 <= 0 || u2 <= 0) ? 0 : leftG) : 0;
     let best = 0;
-    for (let m3 = 0; m3 <= m3Lim; ++m3) {
-        const pairCap = sub ? Math.max(0, cap01 - m3) + Math.max(0, cap02 - m3) + Math.max(0, cap12 - m3) : leftG;
-        const v = profM3[m3] + Math.min(leftG - 2 * m3, c2Cap, pairCap) * c2Val;
-        if (v > best) best = v;
+    for (let m4 = 0; m4 <= m4Lim; ++m4) {
+        const remG = leftG - 3 * m4;
+        const useSub = sub && m4 === 0;
+        const m3Lim = Math.min(remG >> 1, profM3.length - 1, useSub ? Math.min(cap01, cap02, cap12) : remG);
+        const base4 = profM4 ? profM4[m4] : 0;
+        for (let m3 = 0; m3 <= m3Lim; ++m3) {
+            const pairCap = useSub ? Math.max(0, cap01 - m3) + Math.max(0, cap02 - m3) + Math.max(0, cap12 - m3) : remG;
+            const v = base4 + profM3[m3] + Math.min(remG - 2 * m3, c2Cap, pairCap) * c2Val;
+            if (v > best) best = v;
+        }
     }
     return best;
 }
@@ -358,7 +402,7 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
             (availByTile.fill(0), activeTileFlag.fill(0));
             for (let v = 0; v < n; ++v) if (!(usedType[v] & tmsk)) ++availByTile[s[v]];
             const copiesSuit = [0, 0, 0];
-            let crossCopies = 0;
+            let crossCopies = 0, cross3Suit = true;
             for (; i < mPat && activePats[i].val === val && activePats[i].tmsk === tmsk && activePats[i].rank === rk; ++i) {
                 const pat = activePats[i];
                 if (pat.rank > remRank) continue;
@@ -374,7 +418,7 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
                     copies = Math.min(copies, need === 1 ? av : Math.min((av / need) | 0, ((cCnt - 1) / (need - 1)) | 0));
                 }
                 if (copies <= 0) continue;
-                pat.suit >= 0 ? (copiesSuit[pat.suit] += copies) : (crossCopies += copies);
+                pat.suit >= 0 ? (copiesSuit[pat.suit] += copies) : ((crossCopies += copies), pat.twoSuitCross && (cross3Suit = false));
                 let rootG = -1, rootS = -1;
                 for (const { tile } of pat.groups) {
                     activeTileFlag[tile] = 1;
@@ -399,9 +443,13 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
             }
             if (crossCopies > 0) {
                 const cCap = k === 3
-                    ? Math.min(crossCopies, suitAv[0], suitAv[1], suitAv[2], (rGlobal / rk) | 0)
-                    : Math.min(crossCopies, totAv >> 1, totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]), rGlobal);
-                if (cCap > 0) (crossItems.push({ rank: rk, capCount: cCap, val }), (sumCap += cCap));
+                    ? (cross3Suit
+                        ? Math.min(crossCopies, suitAv[0], suitAv[1], suitAv[2], (rGlobal / rk) | 0)
+                        : Math.min(crossCopies, (totAv / 3) | 0, totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]), (rGlobal / rk) | 0))
+                    : k === 2
+                        ? Math.min(crossCopies, totAv >> 1, totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]), rGlobal)
+                        : Math.min(crossCopies, (totAv / k) | 0, suitAv[0], suitAv[1], suitAv[2], (rGlobal / rk) | 0);
+                if (cCap > 0) (crossItems.push({ rank: rk, capCount: cCap, val, twoSuit: !cross3Suit }), (sumCap += cCap));
             }
             if (sumCap > 0) {
                 const gCap = Math.min(sumCap, (totAv / k) | 0, (rGlobal / rk) | 0);
@@ -419,10 +467,13 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
         const profS = [0, 1, 2].map((st) =>
             extProfiles && !(touchedMask & (1 << st)) ? extProfiles[st] : solveBindRankDP(suitItems[st], Math.min(capR, rSuit[st])),
         );
-        const c3Items = [];
-        let c2Cap = 0, c2Val = 0;
+        const c4Items = [], c3Items = [];
+        let c2Cap = 0, c2Val = 0, hasTwoSuitM3 = false;
         for (const it of crossItems)
-            it.rank === 2 ? c3Items.push({ rank: 1, capCount: it.capCount, val: it.val }) : ((c2Cap += it.capCount), (c2Val = Math.max(c2Val, it.val)));
+            if (it.rank === 3) c4Items.push({ rank: 1, capCount: it.capCount, val: it.val });
+            else if (it.rank === 2) (c3Items.push({ rank: 1, capCount: it.capCount, val: it.val }), it.twoSuit && (hasTwoSuitM3 = true));
+            else ((c2Cap += it.capCount), (c2Val = Math.max(c2Val, it.val)));
+        const profM4 = c4Items.length ? solveBindRankDP(c4Items, Math.floor(capR / 3)) : null;
         const profM3 = solveBindRankDP(c3Items, capR >> 1);
         const jS = [0, 1, 2].map((st) => getJumpRanks(profS[st], capR));
         const submod = Boolean(extProfiles && !(touchedMask & 8));
@@ -436,8 +487,8 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
                     const leftG = capR - (dr0 + dr1 + dr2);
                     if (leftG < 0) break;
                     const cross = submod
-                        ? maxCrossRankVal(leftG, c0 - dr0, c1 - dr1, c2 - dr2, profM3, c2Cap, c2Val)
-                        : maxCrossRankVal(leftG, -1, -1, -1, profM3, c2Cap, c2Val);
+                        ? maxCrossRankVal(leftG, c0 - dr0, c1 - dr1, c2 - dr2, profM3, profM4, c2Cap, c2Val, hasTwoSuitM3)
+                        : maxCrossRankVal(leftG, -1, -1, -1, profM3, profM4, c2Cap, c2Val, hasTwoSuitM3);
                     const v = profS[0][dr0] + profS[1][dr1] + profS[2][dr2] + cross;
                     if (v > bestSplit) bestSplit = v;
                 }
@@ -499,7 +550,7 @@ function solveQuotientBB(s, initMa, activePats, cfg) {
                 const cEnc = compSize[cid] === 1 ? 0 : cid + 1;
                 const sKey = curOp
                     ? cEnc * 32768 + (((usedType[v] & rMask) << 4) | BIND_OP_CODE[curOp[v]])
-                    : cEnc * 4096 + (usedType[v] & rMask);
+                    : cEnc * 32768 + (usedType[v] & rMask);
                 if (sKey < minSK) continue;
                 let dup = false;
                 for (let ti = 0; ti < tLen; ++ti) if (tried[ti] === sKey) { dup = true; break; }
@@ -638,8 +689,12 @@ function solveSuitedTwoStage(s, initMa, feasible) {
 
     suitProfiles.ns = [suitVerts[0].length, suitVerts[1].length, suitVerts[2].length];
     const [c0, c1, c2] = suitProfiles.ns, jumps = [0, 1, 2].map((st) => getJumpRanks(suitProfiles[st]));
-    let maxC3Val = 0, maxC2Val = 0;
-    for (const p of crossPats) p.rank === 2 ? (maxC3Val = Math.max(maxC3Val, p.val)) : (maxC2Val = Math.max(maxC2Val, p.val));
+    let maxC4Val = 0, maxC3Val = 0, maxC2Val = 0, hasTwoSuitM3 = false;
+    for (const p of crossPats)
+        if (p.rank === 3) maxC4Val = Math.max(maxC4Val, p.val);
+        else if (p.rank === 2) ((maxC3Val = Math.max(maxC3Val, p.val)), p.twoSuitCross && (hasTwoSuitM3 = true));
+        else maxC2Val = Math.max(maxC2Val, p.val);
+    const stageProfM4 = maxC4Val ? Int32Array.from({ length: Math.floor((n - 1) / 3) + 1 }, (_, m) => m * maxC4Val) : null;
     const stageProfM3 = Int32Array.from({ length: ((n - 1) >> 1) + 1 }, (_, m) => m * maxC3Val), candidates = [];
 
     for (const r0 of jumps[0])
@@ -648,7 +703,7 @@ function solveSuitedTwoStage(s, initMa, feasible) {
                 const leftG = n - 1 - (r0 + r1 + r2);
                 if (leftG < 0) break;
                 const base = suitProfiles[0][r0] + suitProfiles[1][r1] + suitProfiles[2][r2];
-                const opt = base + maxCrossRankVal(leftG, c0 - r0, c1 - r1, c2 - r2, stageProfM3, n, maxC2Val);
+                const opt = base + maxCrossRankVal(leftG, c0 - r0, c1 - r1, c2 - r2, stageProfM3, stageProfM4, n, maxC2Val, hasTwoSuitM3);
                 candidates.push({ r0, r1, r2, base, leftG, opt });
             }
     candidates.sort((a, b) => b.opt - a.opt || b.base - a.base);
@@ -696,7 +751,7 @@ function GBSeqBind(s, ma, que = false, setting = []) {
 function GBTriBind(s, op, ma, pon = 0, setting = []) {
     ++tri_total;
     if (s.length < 2) return { val: 0, fan: [] };
-    const sBits = [13, 14, 15, 17, 20, 21, 33, 34, 35].reduce((acc, idx, b) => acc | (setting[idx] ? 1 << b : 0), 0);
+    const sBits = [13, 14, 15, 17, 20, 21, 33, 34, 35, 77, 78, 79, 80, 81, 82, 83, 84, 85].reduce((acc, idx, b) => acc | (setting[idx] ? 1 << b : 0), 0);
     const key = `${s.join(",")}|${op.join(",")}|${ma.join(",")}|${pon}|${sBits}`;
     if (trisave.has(key)) return trisave.get(key);
     ++tri_miss;
@@ -970,10 +1025,10 @@ function calcMaxHuchiScore() {
 let PREDICT_HUCHI_MAX = 0;
 
 function calcDynamicHonorMax() {
-    const [lfk, stk, sfk, dsx, xsx] = [Math.max(GBScoreArray[60] + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
+    const [lfk, stk, t3k, sfk, dsx, xsx] = [Math.max(GBScoreArray[60] + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[32], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
     const [jk, sjk, dsy, xsy] = [GBScoreArray[59] > 0 ? GBScoreArray[59] : GBScoreArray[73], GBScoreArray[54], GBScoreArray[2], GBScoreArray[10]];
-    const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk) + lfk * 3, Math.max(dsx, xsx + lfk * 3, sfk + stk + lfk * 4, stk * 2 + lfk * 4)];
-    const dragonmax = [0, jk, Math.max(sjk, stk + jk * 2), Math.max(dsy, xsy, sjk + stk + jk, stk + jk * 3)];
+    const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk, t3k) + lfk * 3, Math.max(dsx, xsx + lfk * 3, Math.max(sfk, t3k) + stk + lfk * 4, stk * 2 + lfk * 4)];
+    const dragonmax = [0, jk, Math.max(sjk, stk + jk * 2), Math.max(dsy, xsy, sjk + stk + jk, Math.max(stk, t3k) + jk * 3)];
     const [wind_slope, dragon_slope] = [
         Math.ceil(Math.max(...TRI_WIND_CATALOG.map((p) => p.baseVal / p.rank + (p.baseFan[0] === 1 ? 0 : lfk)))),
         Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => p.baseVal / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? 0 : jk)))),
@@ -1104,11 +1159,13 @@ function GBKPC(ck, ek, cp, setting, fourteen_type, info) {
     return { v: ans.val, f: ans.fan, val: ans.val, fan: ans.fan, must_menqing, must_pengpeng };
 }
 function settingBless(fan, setting) {
-    if (fan.includes(86)) return [setting[47], setting[48]];
-    if (fan.includes(87)) return [setting[51]];
-    if (fan.includes(88)) return [setting[53]];
-    if (fan.includes(89)) return [setting[56], setting[57]];
-    return [true, true];
+    let res = [true, true];
+    if (fan.includes(86)) res = [setting[47], setting[48]];
+    else if (fan.includes(87)) res = [setting[51]];
+    else if (fan.includes(88)) res = [setting[53]];
+    else if (fan.includes(89)) res = [setting[56], setting[57]];
+    if (fan.includes(93)) res[0] = false;
+    return res;
 }
 function GBZimo(setting, zimo, ans, bless, menqing = true, must_menqing = true) {
     const update = (id, n = 1) => GBUpdateFan(ans, id, n);
@@ -1121,6 +1178,15 @@ function GBZimo(setting, zimo, ans, bless, menqing = true, must_menqing = true) 
 function GeneralPair(melds, f = (x) => GeneralArray[x]) {
     for (let i = 0; i < melds.length; ++i) if (melds[i].length === 2) return f(melds[i][0]);
     return false;
+}
+function isBigFourWindsGreenPair(melds) {
+    if (!melds.some((m) => m.length === 2 && m[0] === 32)) return false;
+    let mask = 0;
+    for (let i = 0; i < melds.length; ++i) {
+        const t = melds[i][0];
+        if (melds[i].length === 1 && t >= 27 && t <= 30) mask |= 1 << (t - 27);
+    }
+    return mask === 15;
 }
 function GBKernel(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info, tiles, setting, wint = aids[0].at(-1)?.id) {
     let [must_hunyise, must_qingyise, must_quandai, must_hun19, must_pinghe, must_duan1, must_wuzi, must_quemen] = Array(8).fill(false);
@@ -1136,8 +1202,11 @@ function GBKernel(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info, til
     if (melds.length >= 5 && isMask(marr, PurpleArray) && update(91)) must_hunyise ||= !setting[73];
     if (aids[0].length === 14 && aids[1].length === 0 && ninegate(melds, tiles, wint) && update(4)) ((must_qingyise = true), (must_menqing = true), setting[27] ? (yaojiuke = false) : update(73, -1));
     ({ val: ans.val, fan: ans.fan, zimo } = GBZimo(setting[19], zimo, ans, settingBless(info.fan, setting), melds.length >= 5 && aids[1].length === ck, must_menqing));
-    if (melds.length >= 5 && isMask(marr, TerminalArray) && update(8)) ((must_hun19 = true), (must_wuzi = true), (can_2tong &&= setting[28]), (can_3tong &&= setting[29]));
-    if (melds.length >= 5 && isMask(marr, HonorArray) && update(11)) ((must_hun19 = true), (must_hunyise = true));
+    const has_4wind_green = Boolean(fourteen_type && isBigFourWindsGreenPair(melds) && update(92));
+    if (has_4wind_green) ((must_hun19 = true), (must_hunyise = true), (skip_bind = true));
+    const has_terminal_all = Boolean(melds.length >= 5 && isMask(marr, TerminalArray) && update(8));
+    if (has_terminal_all) ((must_hun19 = true), (must_wuzi = true), (can_2tong &&= setting[28]), (can_3tong &&= setting[29]));
+    if (melds.length >= 5 && !has_4wind_green && isMask(marr, HonorArray) && update(11)) ((must_hun19 = true), (must_hunyise = true));
     if (melds.length >= 5)
         if (isMask(marr, BigArray) && update(25)) must_wuzi = true;
         else if (isMask(marr, G5Array) && update(36)) must_wuzi = true;
@@ -1146,6 +1215,7 @@ function GBKernel(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info, til
         if (isMask(marr, LowArray) && update(27)) must_wuzi = true;
         else if (isMask(marr, L5Array) && update(37)) must_wuzi = true;
     if (GeneralPair(melds)) update(85);
+    if (!has_terminal_all && GeneralPair(melds, (x) => Boolean(TerminalArray[x]))) update(99);
     let predict_v = PREDICT_HUCHI_MAX + predictHog(melds) * GBScoreArray[64];
     if (!skip_bind) predict_v += predictBind(melds);
     predict_v = Math.max(predict_v, GBScoreArray[13], GBScoreArray[29]);
@@ -1202,6 +1272,7 @@ function GBKnitDragon(melds, gans, aids, ck, ek, cp, wind60, wind61, zimo, info,
     let [must_pinghe, must_wuzi] = [false, false];
     ({ val: ans.val, fan: ans.fan, zimo } = GBZimo(undefined, zimo, ans, settingBless(info.fan, setting), melds.length >= 5 && aids[1].length === ck, false));
     if (GeneralPair(melds)) update(85);
+    if (GeneralPair(melds, (x) => Boolean(TerminalArray[x]))) update(99);
     let predict_v = Math.max(GBScoreArray[51], GBScoreArray[63] + GBScoreArray[76]) + predictHog(melds) * GBScoreArray[64];
     predict_v += predictBind(melds);
     if (ans.val + predict_v <= gans) return { val: 0, fan: [] };

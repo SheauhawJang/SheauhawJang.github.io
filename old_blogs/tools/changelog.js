@@ -11,11 +11,11 @@
         },
         changelog_title: { cn: "更新日志", tw: "更新日誌", hk: "更新日誌", ja: "更新履歴", en: "Changelog" },
         changelog_subtitle: {
-            cn: "记录主计算器、{GB_FANNAME_86}模拟器与规则管理页面的版本迭代历史。",
-            tw: "記錄主計算機、{GB_FANNAME_86}模擬器與規則管理頁面的版本迭代歷史。",
-            hk: "記錄主計算機、{GB_FANNAME_86}模擬器同規則管理頁面嘅版本更新歷史。",
-            ja: "メイン計算機・{GB_FANNAME_86}シミュレーター・ルール管理ページの更新履歴です。",
-            en: "Release history for the main calculator, <span class='fan'>{GB_FANNAME_86}</span> simulator, and rule management page."
+            cn: "记录麻将多功能计算器、{GB_FANNAME_86}模拟器与规则管理页面的功能更新与性能改进。",
+            tw: "記錄麻將多功能計算機、{GB_FANNAME_86}模擬器與規則管理頁面的功能更新與效能改進。",
+            hk: "記錄麻雀多功能計算機、{GB_FANNAME_86}模擬器同規則管理頁面嘅功能更新同效能改進。",
+            ja: "麻雀計算ツール・{GB_FANNAME_86}シミュレーター・ルール管理ページの機能追加とパフォーマンス改善の履歴です。",
+            en: "Feature updates and performance improvements for the calculator, <span class='fan'>{GB_FANNAME_86}</span> simulator, and rule manager."
         },
         changelog_latest: { cn: "最新", tw: "最新", hk: "最新", ja: "最新", en: "Latest" }
     };
@@ -24,33 +24,90 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.3",
+            date: "2026-12-07",
+            items: {
+                cn: [
+                    "新增「{skin_ms_cat}」与「{skin_ms_mermaid}」两套牌画皮肤，主计算器、{GB_FANNAME_86}模拟器与规则管理页面均可切换使用。",
+                    "优化{rule_quick_start}预设角标、参考上标排版与部分界面字号，并为各工具页面补充规范链接与多语系关联标记。"
+                ],
+                tw: [
+                    "新增「{skin_ms_cat}」與「{skin_ms_mermaid}」兩套牌畫皮膚，主計算機、{GB_FANNAME_86}模擬器與規則管理頁面皆可切換使用。",
+                    "優化{rule_quick_start}預設角標、參考上標排版與部分介面字號，並為各工具頁面補充規範連結與多語系關聯標記。"
+                ],
+                hk: [
+                    "新增「{skin_ms_cat}」同「{skin_ms_mermaid}」兩套牌畫皮膚，主計算機、{GB_FANNAME_86}模擬器同規則管理頁面都可以切換使用。",
+                    "優化{rule_quick_start}預設角標、參考上標排版同部分介面字號，並為各工具頁面補充規範連結同多語系關聯標記。"
+                ],
+                ja: [
+                    "「{skin_ms_cat}」と「{skin_ms_mermaid}」の2種類の牌画スキンを追加し、計算ツール・{GB_FANNAME_86}シミュレーター・ルール管理ページで切り替え可能に。",
+                    "{rule_quick_start}ボタンの参照注記や上付き表記のレイアウト・文字サイズを調整し、各ツールページに正規URLと多言語リンク情報を追加。"
+                ],
+                en: [
+                    "Added two new tile skins ({skin_ms_cat} and {skin_ms_mermaid}) across the calculator, <span class='fan'>{GB_FANNAME_86}</span> simulator, and rule manager.",
+                    "Refined {rule_quick_start} reference superscripts and UI typography, and added canonical and hreflang metadata across tool pages."
+                ]
+            }
+        },
+        {
+            ver: "v5.0.2",
+            date: "2026-12-06",
+            items: {
+                cn: [
+                    "新增国标规则预设{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}与{rule_name_gb_nantonaku}，以及立直规则预设{rule_name_jp_jmf_1954}，并补充对应参考资料。",
+                    "修正国标杠子复合算{GB_FAN_unit}逻辑（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）与对应番种说明，并修复预设自定义{GB_FAN_unit}数被单选配置覆盖的问题。",
+                    "优化规则管理页{GB_FAN_unit}数／{JP_FAN_unit}数复选筛选器显示与停用项计数，停用项按 0 {GB_FAN_unit}／0 {JP_FAN_unit}处理。"
+                ],
+                tw: [
+                    "新增國標規則預設{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}與{rule_name_gb_nantonaku}，以及立直規則預設{rule_name_jp_jmf_1954}，並補充對應參考資料。",
+                    "修正國標槓子複合算{GB_FAN_unit}邏輯（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）與對應台種說明，並修復預設自訂{GB_FAN_unit}數被單選設定覆蓋的問題。",
+                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選器顯示與停用項計數，停用項依 0 {GB_FAN_unit}／0 {JP_FAN_unit}處理。"
+                ],
+                hk: [
+                    "新增國標規則預設{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}同{rule_name_gb_nantonaku}，以及立直規則預設{rule_name_jp_jmf_1954}，並補充對應參考資料。",
+                    "修正國標槓子複合計{GB_FAN_unit}邏輯（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）同對應番種說明，並修復預設自訂{GB_FAN_unit}數被單選設定覆蓋嘅問題。",
+                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選器顯示同停用項計數，停用項按 0 {GB_FAN_unit}／0 {JP_FAN_unit}處理。"
+                ],
+                ja: [
+                    "国標プリセットに{rule_name_gb_ema}・{rule_name_gb_mahjongsoft}・{rule_name_gb_qq}・{rule_name_gb_ourgame_old}・{rule_name_gb_nikki_twosuit}・{rule_name_gb_nantonaku}、立直プリセットに{rule_name_jp_jmf_1954}を追加し、参考資料を拡充。",
+                    "国標の槓子複合判定（{GB_FANNAME_53}・{GB_FANNAME_57}・{GB_FANNAME_67}・{GB_FANNAME_74}・{GB_FANNAME_82}）と解説文を修正し、プリセットの個別翻数補正がラジオ設定で上書きされる不具合を解消。",
+                    "ルール管理ページの翻数フィルター表示を改善し、無効化された項目を 0 扱いとして集計・絞り込みするよう調整。"
+                ],
+                en: [
+                    "Added MCR presets ({rule_name_gb_ema}, {rule_name_gb_mahjongsoft}, {rule_name_gb_qq}, {rule_name_gb_ourgame_old}, {rule_name_gb_nikki_twosuit}, {rule_name_gb_nantonaku}) and Riichi preset {rule_name_jp_jmf_1954}, along with reference links.",
+                    "Fixed MCR kong scoring logic and descriptions (<span class='fan'>{GB_FANNAME_53}</span>, <span class='fan'>{GB_FANNAME_57}</span>, <span class='fan'>{GB_FANNAME_67}</span>, <span class='fan'>{GB_FANNAME_74}</span>, <span class='fan'>{GB_FANNAME_82}</span>), and fixed preset score patches being overwritten by radio options.",
+                    "Improved score multi-select filter summaries in the rule manager and treated disabled entries as 0 during filtering."
+                ]
+            }
+        },
+        {
             ver: "v5.0.1",
             date: "2026-12-06",
             items: {
                 cn: [
-                    "新增独立更新日志页面（changelog.html）与共用{rule_quick_start}模板（quick-start.html），立直{rule_quick_start}改为分组展示，并新增{rule_name_jp_101}与{rule_name_jp_jmf_22}。",
-                    "规则页（rule.html）新增立直天井与场底／役满等价番数设置、{JP_YAKUNAME_36} 20 符与{JP_YAKUNAME_31}加符配置，以及番种／役种表按番数复选筛选功能。",
-                    "立直点数结算改用 BigInt 精确计算并修正三麻均摊自摸格式化，同时按语系调整规则页默认标签顺序与完善旧版规则数据版本迁移。"
+                    "新增独立更新日志页面，立直{rule_quick_start}改用分组展示并新增{rule_name_jp_101}与{rule_name_jp_jmf_22}。",
+                    "规则管理页新增立直天井、场底与{yakuman}等价{JP_FAN_unit}数设置，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}选项及按{JP_FAN_unit}数复选筛选。",
+                    "升级立直点数结算精度并修正三人麻将均摊自摸显示格式，按语系优化规则页默认标签顺序与旧版规则自动兼容。"
                 ],
                 tw: [
-                    "新增獨立更新日誌頁面（changelog.html）與共用{rule_quick_start}範本（quick-start.html），立直{rule_quick_start}改為分組顯示，並新增{rule_name_jp_101}與{rule_name_jp_jmf_22}。",
-                    "規則頁（rule.html）新增立直天井與場底／役滿等價翻數設定、{JP_YAKUNAME_36} 20 符與{JP_YAKUNAME_31}加符設定，以及台種／役種表依番數複選篩選功能。",
-                    "立直點數結算改用 BigInt 精確計算並修正三麻均攤自摸格式化，同時依語系調整規則頁預設分頁順序與完善舊版規則資料版本遷移。"
+                    "新增獨立更新日誌頁面，立直{rule_quick_start}改用分組顯示並新增{rule_name_jp_101}與{rule_name_jp_jmf_22}。",
+                    "規則管理頁新增立直天井、場底與{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及依番數複選篩選。",
+                    "升級立直點數結算精度並修正三人麻將均攤自摸顯示格式，依語系優化規則頁預設分頁順序與舊版規則自動相容。"
                 ],
                 hk: [
-                    "新增獨立更新日誌頁面（changelog.html）同共用{rule_quick_start}範本（quick-start.html），立直{rule_quick_start}改做分組顯示，並新增{rule_name_jp_101}同{rule_name_jp_jmf_22}。",
-                    "規則頁（rule.html）新增立直天井同場底／役滿等價番數設定、{JP_YAKUNAME_36} 20 符同{JP_YAKUNAME_31}加符設定，以及番種／役種表按番數複選篩選功能。",
-                    "立直點數結算改用 BigInt 精確計算並修正三麻均攤自摸格式化，同時按語系調整規則頁預設分頁順序同完善舊版規則資料版本遷移。"
+                    "新增獨立更新日誌頁面，立直{rule_quick_start}改做分組顯示並新增{rule_name_jp_101}同{rule_name_jp_jmf_22}。",
+                    "規則管理頁新增立直天井、場底同{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及按番數複選篩選。",
+                    "升級立直點數結算精度並修正三人麻雀均攤自摸顯示格式，按語系優化規則頁預設分頁順序同舊版規則自動兼容。"
                 ],
                 ja: [
-                    "独立した更新履歴ページ（changelog.html）と共通の{rule_quick_start}テンプレート（quick-start.html）を新設し、立直の{rule_quick_start}をグループ分けして{rule_name_jp_101}と{rule_name_jp_jmf_22}を追加。",
-                    "ルール管理ページ（rule.html）に立直の天井・場ゾロ・役満換算翻数設定、{JP_YAKUNAME_36}の 20 符および{JP_YAKUNAME_31}の加符設定、翻数による複数選択フィルターを追加。",
-                    "立直の点数計算を BigInt による厳密計算へ移行して三麻の均等ツモ表記を修正し、言語別の初期タブ順と旧版ルールデータのバージョン移行を整備。"
+                    "独立した更新履歴ページを追加し、立直の{rule_quick_start}をグループ表示に整理して{rule_name_jp_101}と{rule_name_jp_jmf_22}を追加。",
+                    "ルール管理ページに立直の天井・場ゾロ・{yakuman}換算{JP_FAN_unit}数設定、{JP_YAKUNAME_36} 20 {JP_FU_unit}・{JP_YAKUNAME_31}加{JP_FU_unit}、翻数による複数選択フィルターを追加。",
+                    "立直の点数計算精度を向上させて三麻の均等ツモ表記を修正し、言語別の初期タブ順と旧版ルール設定の自動引き継ぎに対応。"
                 ],
                 en: [
-                    "Added dedicated Changelog page (changelog.html) and shared {rule_quick_start} templates (quick-start.html), grouped Riichi {rule_quick_start} presets, and added {rule_name_jp_101} and {rule_name_jp_jmf_22}.",
-                    "Added Riichi limit/ceiling, base-han, and yakuman-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20-fu and <span class='fan'>{JP_YAKUNAME_31}</span> bonus-fu options, plus multi-select score filtering on rule.html.",
-                    "Switched Riichi payout calculation to exact BigInt arithmetic, fixed 3-player equal-tsumo formatting, aligned locale default tab order, and added rule-version migration."
+                    "Added a dedicated Changelog page, grouped Riichi {rule_quick_start} presets, and added {rule_name_jp_101} and {rule_name_jp_jmf_22}.",
+                    "Added Riichi ceiling, base-{JP_FAN_unit}, and {yakuman}-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20-{JP_FU_unit} and <span class='fan'>{JP_YAKUNAME_31}</span> bonus-{JP_FU_unit} options, plus multi-select score filtering.",
+                    "Upgraded Riichi payout calculation precision, fixed 3-player equal-tsumo formatting, aligned locale default tab order, and ensured automatic compatibility for older rule settings."
                 ]
             }
         },
@@ -59,29 +116,29 @@
             date: "2026-12-05",
             items: {
                 cn: [
-                    "新增独立规则设置与役番图鉴页面（rule.html），支持国标、立直与{mode_sc_name}完整规则自定义、预设对照表及 JSON 导入导出。",
-                    "新增各番种与役种详细说明、日麻役种假名读音标注与国标拼音标注，以及动态生成标准{win}例牌并一键带入主计算器。",
-                    "拆分五语系静态参考表（reference-table-*.html），强化算分规则停用联动保护并统一五语系术语与插值规范。"
+                    "新增独立「规则管理」页面，支持国标、立直与{mode_sc_name}规则自定义、常见赛事规则对照与配置导入导出。",
+                    "新增各番种与役种详细说明、读音标注及自动生成的标准{win}牌例，支持一键带入主计算器验算。",
+                    "优化多语言页面加载性能，并全面统一简中、繁中、粤语、日语与英语的麻将术语表达。"
                 ],
                 tw: [
-                    "新增獨立規則設定與台種／役種圖鑑頁面（rule.html），支援國標、立直與{mode_sc_name}完整規則自訂、對照表及 JSON 匯入匯出。",
-                    "新增各台種與役種詳細說明、日麻役種假名讀音標註與國標拼音標註，以及動態生成標準{win}例牌並一鍵帶入主計算機。",
-                    "拆分五語系靜態參考表（reference-table-*.html），強化算分規則停用連動保護並統一五語系術語與插值規範。"
+                    "新增獨立「規則管理」頁面，支援國標、立直與{mode_sc_name}規則自訂、常見賽事規則對照與設定匯入匯出。",
+                    "新增各台種與役種詳細說明、讀音標註及自動生成的標準{win}牌例，支援一鍵帶入主計算機驗算。",
+                    "優化多語言頁面載入效能，並全面統一各語系的麻將術語表達。"
                 ],
                 hk: [
-                    "新增獨立規則設定同番種／役種圖鑑頁面（rule.html），支援國標、立直同{mode_sc_name}完整規則自訂、對照表同 JSON 匯入匯出。",
-                    "新增各番種同役種詳細說明、日麻役種假名讀音標註同國標拼音標註，以及動態生成標準{win}例牌並一鍵帶入主計算機。",
-                    "拆分五語系靜態參考表（reference-table-*.html），強化算分規則停用連動保護並統一五語系術語同插值規範。"
+                    "新增獨立「規則管理」頁面，支援國標、立直同{mode_sc_name}規則自訂、常見賽事規則對照同設定匯入匯出。",
+                    "新增各番種同役種詳細說明、讀音標註同自動生成嘅標準{win}牌例，支援一鍵帶入主計算機驗算。",
+                    "優化多語言頁面載入效能，並全面統一各語系嘅麻雀術語表達。"
                 ],
                 ja: [
-                    "独立したルール管理・役一覧ページ（rule.html）を新設し、国標・立直・{mode_sc_name}の個別設定、公式ルール比較表、JSON 入出力に対応。",
-                    "各役・番種の詳細解説、立直役のルビ・ローマ字表記と国標ピンイン表記、さらに動的生成した{win}例題をワンクリックで計算機へ送る機能を追加。",
-                    "5言語の参照表（reference-table-*.html）を分離し、無効ルールの連動ガードと多言語用語・補間ルールを統一。"
+                    "独立した「ルール管理」ページを追加し、国標・立直・{mode_sc_name}のルール設定、公式ルール比較表、設定の保存・共有に対応。",
+                    "各役・番種の解説、読み仮名・ローマ字・ピンイン表記、動的な{win}牌例生成と計算ツールへのワンクリック連携を追加。",
+                    "多言語ページの読み込みを高速化し、5言語の麻雀用語表記を統一。"
                 ],
                 en: [
-                    "Added dedicated Rule Management & Reference page (rule.html) with full MCR, Riichi, and {mode_sc_name} customization, preset comparison, and JSON import/export.",
-                    "Added detailed scoring rules, Japanese readings/romaji and Chinese pinyin annotations, plus procedural {win} examples with one-click calculator launch.",
-                    "Extracted per-locale reference tables (reference-table-*.html), hardened inactive-rule guards, and unified 5-locale terminology."
+                    "Added a dedicated Rule Management page supporting MCR, Riichi, and {mode_sc_name} customization, preset comparison, and settings export/import.",
+                    "Added detailed rule descriptions, Japanese readings and Chinese pinyin annotations, plus generated {win} examples with one-click calculator launch.",
+                    "Improved multi-language page loading speed and unified Mahjong terminology across all 5 locales."
                 ]
             }
         },
@@ -90,24 +147,24 @@
             date: "2026-11-15",
             items: {
                 cn: [
-                    "新增{GB_FANNAME_86}模拟器（tenhou.html），支持四人立直、三人立直、万象修罗、{mode_gb_name}、{mode_sc_name}与{mode_tw_name}的蒙特卡洛牌山抽样统计。",
-                    "新增桌面端左侧导航栏与移动端底部导航栏，抽出纯函数例牌生成模块 mahjong-generator.js 与跨页页脚字典。"
+                    "新增「{GB_FANNAME_86}模拟器」页面，支持四人立直、三人立直、万象修罗、{mode_gb_name}、{mode_sc_name}与{mode_tw_name}的高速随机配牌模拟。",
+                    "新增桌面端左侧导航栏与移动端底部导航栏，在牌理计算、{GB_FANNAME_86}模拟与主站之间快速切换。"
                 ],
                 tw: [
-                    "新增{GB_FANNAME_86}模擬器（tenhou.html），支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}與{mode_tw_name}的蒙地卡羅牌山抽樣統計。",
-                    "新增桌面端左側導航欄與行動端底部導航欄，抽出純函式例牌生成模組 mahjong-generator.js 與跨頁頁腳字典。"
+                    "新增「{GB_FANNAME_86}模擬器」頁面，支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}與{mode_tw_name}的高速隨機配牌模擬。",
+                    "新增桌面端左側導航欄與行動端底部導航欄，在牌理計算、{GB_FANNAME_86}模擬與主站之間快速切換。"
                 ],
                 hk: [
-                    "新增{GB_FANNAME_86}模擬器（tenhou.html），支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}同{mode_tw_name}嘅蒙特卡洛牌山抽樣統計。",
-                    "新增桌面端左側導航欄同流動端底部導航欄，抽出純函式例牌生成模組 mahjong-generator.js 同跨頁頁腳字典。"
+                    "新增「{GB_FANNAME_86}模擬器」頁面，支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}同{mode_tw_name}嘅高速隨機配牌模擬。",
+                    "新增桌面端左側導航欄同流動端底部導航欄，喺牌理計算、{GB_FANNAME_86}模擬同主站之間快速切換。"
                 ],
                 ja: [
-                    "{GB_FANNAME_86}シミュレーター（tenhou.html）を新設し、四麻・三麻・万象修羅・{mode_gb_name}・{mode_sc_name}・{mode_tw_name}のモンテカルロ試行に対応。",
-                    "PC 用左ナビゲーションとモバイル用ボトムナビを追加し、純粋関数ジェネレーター mahjong-generator.js と共通フッター辞書を分離。"
+                    "「{GB_FANNAME_86}シミュレーター」を追加し、四麻・三麻・万象修羅・{mode_gb_name}・{mode_sc_name}・{mode_tw_name}の高速配牌シミュレーションに対応。",
+                    "PC 用サイドナビとモバイル用ボトムナビを追加し、各ツール間の切り替えを改善。"
                 ],
                 en: [
-                    "Added the <span class='fan'>{GB_FANNAME_86}</span> Simulator (tenhou.html) supporting Monte Carlo sampling across 4P/3P Riichi, Limitless Asura, MCR, {mode_sc_name}, and {mode_tw_name}.",
-                    "Added desktop side rail and mobile bottom navigation, and extracted pure hand generators into mahjong-generator.js."
+                    "Added the <span class='fan'>{GB_FANNAME_86}</span> Simulator supporting high-speed random deal simulation across 4P/3P Riichi, Limitless Asura, MCR, {mode_sc_name}, and {mode_tw_name}.",
+                    "Added desktop side rail and mobile bottom navigation for quick switching between tools."
                 ]
             }
         },
@@ -116,24 +173,24 @@
             date: "2026-10-29",
             items: {
                 cn: [
-                    "国标与立直计算器新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支持跳牌与反则插入后自摸判断。",
-                    "重写 mahjong-score.js 国标组合番种计算目录化与动态规划缓存引擎。"
+                    "国标与立直计算器新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支持跳牌或特殊插入场景下的精准结算。",
+                    "全面优化国标组合番种算分性能，复杂牌型的算番速度大幅提升。"
                 ],
                 tw: [
-                    "國標與立直計算機新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支援跳牌與反則插入後自摸判斷。",
-                    "重寫 mahjong-score.js 國標組合番種計算目錄化與動態規劃快取引擎。"
+                    "國標與立直計算機新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支援跳牌或特殊插入情境下的精準結算。",
+                    "全面優化國標組合台種算分效能，複雜牌型的算分速度大幅提升。"
                 ],
                 hk: [
-                    "國標同立直計算機新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支援跳牌同反則插入後自摸判斷。",
-                    "重寫 mahjong-score.js 國標組合番種計算目錄化同動態規劃快取引擎。"
+                    "國標同立直計算機新增「{ui_win_tile_judge}」（{ui_rightmost}／{ui_leftmost}／{ui_maximum}／{ui_minimum}），支援跳牌或者特殊插入情況下嘅精準結算。",
+                    "全面優化國標組合番種算分效能，複雜牌型嘅算番速度大幅提升。"
                 ],
                 ja: [
                     "国標・立直計算機に「{ui_win_tile_judge}」（{ui_rightmost}・{ui_leftmost}・{ui_maximum}・{ui_minimum}）を追加。",
-                    "mahjong-score.js の国標複合番計算カタログと DP キャッシュエンジンを全面刷新。"
+                    "国標の複合番計算エンジンを全面刷新し、複雑な手牌の計算速度を大幅に向上。"
                 ],
                 en: [
                     "Added {ui_win_tile_judge} options ({ui_rightmost}, {ui_leftmost}, {ui_maximum}, {ui_minimum}) for MCR and Riichi scoring.",
-                    "Rewrote the MCR composite-fan catalog and dynamic-programming cache engine in mahjong-score.js."
+                    "Significantly boosted MCR composite-fan calculation speed for complex hands."
                 ]
             }
         },
@@ -142,29 +199,29 @@
             date: "2026-10-18",
             items: {
                 cn: [
-                    "界面重构为分页标签面板并新增 4 套主题色切换（绿／粉／蓝／深色），统一牌面尺寸比例与叠加层，主牌画升级为 PNG。",
-                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}、{skin_dm}与雀魂补图资源。",
-                    "新增 MONDO TV 预设与 22 套立直规则对比表格。"
+                    "界面升级为分页标签布局并新增 4 套主题配色（绿／粉／蓝／深色），统一牌画显示比例并提升牌面清晰度。",
+                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}与{skin_dm}等多款牌画皮肤。",
+                    "新增 MONDO TV 规则预设及 22 套立直规则对比表格。"
                 ],
                 tw: [
-                    "介面重構為分頁標籤面板並新增 4 套主題色切換（綠／粉／藍／深色），統一牌面尺寸比例與疊加層，主牌畫升級為 PNG。",
-                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}、{skin_dm}與雀魂補圖資源。",
-                    "新增 MONDO TV 預設與 22 套立直規則對照表格。"
+                    "介面升級為分頁標籤佈局並新增 4 套主題配色（綠／粉／藍／深色），統一牌畫顯示比例並提升牌面清晰度。",
+                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}與{skin_dm}等多款牌畫皮膚。",
+                    "新增 MONDO TV 規則預設及 22 套立直規則對照表格。"
                 ],
                 hk: [
-                    "介面重構做分頁標籤面板並新增 4 套主題色切換（綠／粉／藍／深色），統一牌面尺寸比例同疊加層，主牌畫升級為 PNG。",
-                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}、{skin_dm}同雀魂補圖資源。",
-                    "新增 MONDO TV 預設同 22 套立直規則對照表格。"
+                    "介面升級做分頁標籤佈局並新增 4 套主題配色（綠／粉／藍／深色），統一牌畫顯示比例並提升牌面清晰度。",
+                    "新增{skin_saki_zenkoku}、{skin_saki_ver2}、{skin_qqold}同{skin_dm}等多款牌畫皮膚。",
+                    "新增 MONDO TV 規則預設同 22 套立直規則對照表格。"
                 ],
                 ja: [
-                    "タブパネル構造へ刷新し4色のテーマ切替を追加。牌サイズ比率とオーバーレイ描画を統一し、基本牌画像を PNG 化。",
+                    "タブレイアウトへ刷新して4色のテーマカラー（緑・ピンク・青・ダーク）を追加し、牌画像の比率と画質を向上。",
                     "{skin_saki_zenkoku}・{skin_saki_ver2}・{skin_qqold}・{skin_dm} などの牌画スキンを追加。",
-                    "MONDO TV プリセットと22種の立直ルール比較表を追加。"
+                    "MONDO TV プリセットと22団体の立直ルール比較表を追加。"
                 ],
                 en: [
-                    "Refactored output into tabbed panels with 4 color themes (Green, Pink, Blue, Dark), unified tile aspect ratios/overlays, and upgraded base tiles to PNG.",
+                    "Upgraded to a tabbed layout with 4 color themes (Green, Pink, Blue, Dark) and sharper, uniform tile rendering.",
                     "Added {skin_saki_zenkoku}, {skin_saki_ver2}, {skin_qqold}, and {skin_dm} tile skins.",
-                    "Added the MONDO TV preset and 22-ruleset Riichi comparison table."
+                    "Added the MONDO TV preset and a 22-ruleset Riichi comparison table."
                 ]
             }
         },
@@ -173,23 +230,23 @@
             date: "2026-09-03",
             items: {
                 cn: [
-                    "强化副露与手牌局部编辑及虚拟补牌处理，调整青雀代理分页与按钮样式。",
-                    "补充国标{GB_FANNAME_56}、暗刻暗杠与天地人相关规则提示。"
+                    "优化副露与手牌局部增删操作体验，并改进青雀代理分页与按钮视觉样式。",
+                    "补充国标{GB_FANNAME_56}、暗刻暗杠与天地人相关规则说明。"
                 ],
                 tw: [
-                    "強化副露與手牌局部編輯及虛擬補牌處理，調整按鈕樣式。",
-                    "補充國標{GB_FANNAME_56}、暗刻暗槓與天地人相關規則提示。"
+                    "優化副露與手牌局部增刪操作體驗，並改進按鈕視覺樣式。",
+                    "補充國標{GB_FANNAME_56}、暗刻暗槓與天地人相關規則說明。"
                 ],
                 hk: [
-                    "強化副露同手牌局部編輯及虛擬補牌處理，調整按鈕樣式。",
-                    "補充國標{GB_FANNAME_56}、暗刻暗槓同天地人相關規則提示。"
+                    "優化副露同手牌局部增刪操作體驗，並改進按鈕視覺樣式。",
+                    "補充國標{GB_FANNAME_56}、暗刻暗槓同天地人相關規則說明。"
                 ],
                 ja: [
-                    "副露と手牌の部分編集・仮想補牌処理を強化し、ボタンスタイルを調整。",
+                    "副露と手牌の部分編集の操作性を改善し、ボタンスタイルを調整。",
                     "国標の{GB_FANNAME_56}・暗刻暗槓および天地人関連のルール注釈を拡充。"
                 ],
                 en: [
-                    "Improved partial meld/hand editing and virtual padding, and refined button styling.",
+                    "Improved partial meld/hand editing convenience and button styling.",
                     "Expanded MCR <span class='fan'>{GB_FANNAME_56}</span>, concealed pung/kong, and blessing rule tooltips."
                 ]
             }
@@ -199,24 +256,24 @@
             date: "2026-08-08",
             items: {
                 cn: [
-                    "新增香港粤语版主页面（mahjong-hk.html），将字典升级为五语系对象结构。",
-                    "牌画皮肤切换改用自定义下拉菜单组件。"
+                    "正式上线香港粤语版计算器页面，多语言支持扩充至五套完整语系。",
+                    "牌画皮肤切换改用更简洁的下拉菜单。"
                 ],
                 tw: [
-                    "新增香港粵語版主頁面（mahjong-hk.html），將字典升級為五語系物件結構。",
-                    "牌畫皮膚切換改用自訂下拉選單元件。"
+                    "正式上線香港粵語版計算機頁面，多語言支援擴充至五套完整語系。",
+                    "牌畫皮膚切換改用更簡潔的下拉選單。"
                 ],
                 hk: [
-                    "新增香港粵語版主頁面（mahjong-hk.html），將字典升級做五語系物件結構。",
-                    "牌畫皮膚切換改用自訂下拉選單組件。"
+                    "正式上線香港粵語版計算機頁面，多語言支援擴充至五套完整語系。",
+                    "牌畫皮膚切換改用更簡潔嘅下拉選單。"
                 ],
                 ja: [
-                    "香港広東語版ページ（mahjong-hk.html）を追加し、辞書を5言語オブジェクト構造へ移行。",
-                    "牌画スキン選択をカスタムドロップダウンに変更。"
+                    "香港広東語版ページを正式公開し、5言語への対応を完了。",
+                    "牌画スキン選択をすっきりとしたドロップダウンメニューに改善。"
                 ],
                 en: [
-                    "Added Hong Kong Cantonese page (mahjong-hk.html) and migrated dictionary to a 5-locale object structure.",
-                    "Replaced the tile-skin selector with a custom dropdown component."
+                    "Launched the Hong Kong Cantonese page, completing full 5-locale support.",
+                    "Upgraded the tile-skin switcher to a cleaner dropdown menu."
                 ]
             }
         },
@@ -225,24 +282,24 @@
             date: "2026-08-06",
             items: {
                 cn: [
-                    "新增{skin_nn}皮肤，扩展立直役种语音库至 6 位角色。",
-                    "国标设置扩展至 74 项，新增庄家幺二制、无风场、{GB_FANNAME_8A}与{GB_FANNAME_91}等地方番种选项并修正对子判定。"
+                    "新增{skin_nn}皮肤，并将立直役种语音播报扩展至 6 位角色。",
+                    "国标算番新增庄家幺二制、无风场、{GB_FANNAME_8A}与{GB_FANNAME_91}等地方规则选项，并修正部分对子与川麻自摸默认判定。"
                 ],
                 tw: [
-                    "新增{skin_nn}皮膚，擴展立直役種語音庫至 6 位角色。",
-                    "國標設定擴展至 74 項，新增莊家幺二制、無風場、{GB_FANNAME_8A}與{GB_FANNAME_91}等地方番種選項並修正對子判定。"
+                    "新增{skin_nn}皮膚，並將立直役種語音播報擴展至 6 位角色。",
+                    "國標算分新增莊家幺二制、無風場、{GB_FANNAME_8A}與{GB_FANNAME_91}等地方規則選項，並修正部分對子與川麻自摸預設判定。"
                 ],
                 hk: [
-                    "新增{skin_nn}皮膚，擴展立直役種語音庫至 6 位角色。",
-                    "國標設定擴展至 74 項，新增莊家幺二制、無風場、{GB_FANNAME_8A}同{GB_FANNAME_91}等地方番種選項並修正對子判定。"
+                    "新增{skin_nn}皮膚，並將立直役種語音播報擴展至 6 位角色。",
+                    "國標算番新增莊家幺二制、無風場、{GB_FANNAME_8A}同{GB_FANNAME_91}等地方規則選項，並修正部分對子同川麻自摸預設判定。"
                 ],
                 ja: [
-                    "{skin_nn}スキンを追加し、役読み上げボイスを6キャラクターへ拡張。",
-                    "国標設定を74項目に拡張し、親幺二制・場風なし・{GB_FANNAME_8A}・{GB_FANNAME_91}等を追加。"
+                    "{skin_nn}スキンを追加し、役読み上げボイスを6キャラクターに拡充。",
+                    "国標計算に親幺二制・場風なし・{GB_FANNAME_8A}・{GB_FANNAME_91}等の地方ルールを追加し、一部判定を修正。"
                 ],
                 en: [
                     "Added {skin_nn} skin and expanded Riichi yaku voice lines to 6 characters.",
-                    "Expanded MCR settings to 74 slots including Dealer 1-2, no prevalent wind, <span class='fan'>{GB_FANNAME_8A}</span>, and <span class='fan'>{GB_FANNAME_91}</span>."
+                    "Added MCR options including Dealer 1-2, no prevalent wind, <span class='fan'>{GB_FANNAME_8A}</span>, and <span class='fan'>{GB_FANNAME_91}</span>."
                 ]
             }
         },
@@ -251,20 +308,20 @@
             date: "2026-01-28",
             items: {
                 cn: [
-                    "新增立直役种语音播报功能（首发一姬语音）。",
-                    "{mode_sc_name}新增死听判定开关并将 MIL 正名为国际麻将联盟；调整国标{GB_FANNAME_64}等选项。"
+                    "新增立直役种语音播报功能（首发一姬角色语音）。",
+                    "{mode_sc_name}新增死听判定选项；调整国标{GB_FANNAME_64}与全带么等相关规则设置。"
                 ],
                 tw: [
-                    "新增立直役種語音播報功能（首發一姬語音）。",
-                    "{mode_sc_name}新增死聽判定開關並將 MIL 正名為國際麻將聯盟；調整國標{GB_FANNAME_64}等選項。"
+                    "新增立直役種語音播報功能（首發一姬角色語音）。",
+                    "{mode_sc_name}新增死聽判定選項；調整國標{GB_FANNAME_64}與全帶么等相關規則設定。"
                 ],
                 hk: [
-                    "新增立直役種語音播報功能（首發一姬語音）。",
-                    "{mode_sc_name}新增死叫判定開關並將 MIL 正名做國際麻將聯盟；調整國標{GB_FANNAME_64}等選項。"
+                    "新增立直役種語音播報功能（首發一姬角色語音）。",
+                    "{mode_sc_name}新增死叫判定選項；調整國標{GB_FANNAME_64}同全帶么等相關規則設定。"
                 ],
                 ja: [
                     "立直役の音声読み上げ機能（一姫）を追加。",
-                    "{mode_sc_name}に死聴判定を追加し、国標の{GB_FANNAME_64}などの項目を調整。"
+                    "{mode_sc_name}に死聴判定を追加し、国標の{GB_FANNAME_64}などの設定を調整。"
                 ],
                 en: [
                     "Added Riichi yaku voice playback (starting with Ichihime).",
@@ -277,24 +334,24 @@
             date: "2026-01-25",
             items: {
                 cn: [
-                    "{mode_sc_name}倍数计算器上线，内置 6 套快速预设、点数支付与封顶设置。",
-                    "国标新增可调式封顶{GB_FAN_unit}数与必然{GB_FANNAME_64}；Worker 启用时间戳缓存版本。"
+                    "{mode_sc_name}倍数计算器上线，内置国际麻将联盟、雀魂赤羽之战、欢乐麻将等 6 套常用预设及点数支付选项。",
+                    "国标新增可调式封顶{GB_FAN_unit}数与必然{GB_FANNAME_64}选项。"
                 ],
                 tw: [
-                    "{mode_sc_name}倍數計算機上線，內建 6 套快捷預設、點數支付與封頂設定。",
-                    "國標新增可調式封頂{GB_FAN_unit}數與必然{GB_FANNAME_64}；Worker 啟用時間戳記快取版本。"
+                    "{mode_sc_name}倍數計算機上線，內建國際麻將聯盟、雀魂赤羽之戰、歡樂麻將等 6 套常用預設及點數支付選項。",
+                    "國標新增可調式封頂{GB_FAN_unit}數與必然{GB_FANNAME_64}選項。"
                 ],
                 hk: [
-                    "{mode_sc_name}倍數計算機上線，內建 6 套快捷預設、點數支付同例牌設定。",
-                    "國標新增可調式例牌{GB_FAN_unit}數同必然{GB_FANNAME_64}；Worker 啟用時間戳快取版本。"
+                    "{mode_sc_name}倍數計算機上線，內建國際麻將聯盟、雀魂赤羽之戰、歡樂麻將等 6 套常用預設及點數支付選項。",
+                    "國標新增可調式例牌{GB_FAN_unit}數同必然{GB_FANNAME_64}選項。"
                 ],
                 ja: [
-                    "{mode_sc_name}計算機を実装し、6種のプリセット・点数精算・満貫設定に対応。",
-                    "国標に可変上限設定と必然の{GB_FANNAME_64}を追加し、Worker にタイムスタンプ版数を導入。"
+                    "{mode_sc_name}計算機を実装し、6種の公式・プラットフォーム別プリセットと精算設定に対応。",
+                    "国標に可変上限設定と必然の{GB_FANNAME_64}を追加。"
                 ],
                 en: [
-                    "Launched the {mode_sc_name} multiplier calculator with 6 presets, payout modes, and fan caps.",
-                    "Added configurable MCR cap and inevitable <span class='fan'>{GB_FANNAME_64}</span>; added timestamped Worker cache versions."
+                    "Launched the {mode_sc_name} multiplier calculator with 6 presets and payout options.",
+                    "Added configurable MCR fan cap and inevitable <span class='fan'>{GB_FANNAME_64}</span> options."
                 ]
             }
         },
@@ -303,24 +360,24 @@
             date: "2026-01-20",
             items: {
                 cn: [
-                    "新增{mode_sc_name}牌理分页与 UI 防抖优化。",
-                    "扩展{pair7}、{kokushi}、全不靠与{GB_FANNAME_35}等专项随机{win}生成。"
+                    "新增{mode_sc_name}牌理计算分页，并优化连续输入时的界面防抖性能。",
+                    "新增{pair7}、{kokushi}、全不靠与{GB_FANNAME_35}等指定牌型的随机{win}生成。"
                 ],
                 tw: [
-                    "新增{mode_sc_name}牌理分頁與 UI 防抖優化。",
-                    "擴展{pair7}、{kokushi}、全不靠與{GB_FANNAME_35}等專項隨機{win}生成。"
+                    "新增{mode_sc_name}牌理計算分頁，並優化連續輸入時的介面防抖效能。",
+                    "新增{pair7}、{kokushi}、全不靠與{GB_FANNAME_35}等指定牌型的隨機{win}生成。"
                 ],
                 hk: [
-                    "新增{mode_sc_name}牌理分頁同 UI 防抖優化。",
-                    "擴展{pair7}、{kokushi}、全不靠同{GB_FANNAME_35}等專項隨機{win}生成。"
+                    "新增{mode_sc_name}牌理計算分頁，並優化連續輸入時嘅介面防抖效能。",
+                    "新增{pair7}、{kokushi}、全不靠同{GB_FANNAME_35}等指定牌型嘅隨機{win}生成。"
                 ],
                 ja: [
-                    "{mode_sc_name}の牌理タブと UI デバウンスを追加。",
-                    "{pair7}・{kokushi}・全不靠・{GB_FANNAME_35}などのランダム{win}生成を拡充。"
+                    "{mode_sc_name}の牌理タブを追加し、連続入力時の描画パフォーマンスを改善。",
+                    "{pair7}・{kokushi}・全不靠・{GB_FANNAME_35}などのランダム{win}生成を追加。"
                 ],
                 en: [
-                    "Added the {mode_sc_name} tile-efficiency tab and UI debouncing.",
-                    "Expanded specialized winning hand generators for {pair7}, {kokushi}, knitted hands, etc."
+                    "Added {mode_sc_name} tile-efficiency analysis and smoother input debouncing.",
+                    "Added random winning hand generators for {pair7}, {kokushi}, knitted hands, and more."
                 ]
             }
         },
@@ -328,11 +385,11 @@
             ver: "v4.8.2",
             date: "2026-01-19",
             items: {
-                cn: ["统一各输出区折叠按钮状态并整理随机生成函数。"],
-                tw: ["統一各輸出區摺疊按鈕狀態並整理隨機生成函式。"],
-                hk: ["統一各輸出區收埋按鈕狀態並整理隨機生成函式。"],
-                ja: ["各出力欄の折りたたみ表示とランダム生成関数を統一。"],
-                en: ["Unified output collapse toggles and cleaned up random hand helpers."]
+                cn: ["统一各计算结果区块的折叠／展开操作，优化随机牌例生成效率。"],
+                tw: ["統一各計算結果區塊的摺疊／展開操作，優化隨機牌例生成效率。"],
+                hk: ["統一各計算結果區塊嘅收埋／展開操作，優化隨機牌例生成效率。"],
+                ja: ["各結果パネルの折りたたみ操作を統一し、ランダム牌例生成を改善。"],
+                en: ["Unified collapse toggles across all result sections and improved hand generation."]
             }
         },
         {
@@ -340,24 +397,24 @@
             date: "2026-01-19",
             items: {
                 cn: [
-                    "新增三人立直麻将算点（含北宝牌、拔北与多种自摸损结算）及算分分页切换。",
-                    "移除旧版 mahjong-mmc.js 并在输入彩蛋中加入日期特例。"
+                    "新增三人立直麻将算点（支持北宝牌、拔北与多种自摸损结算规则）及算分分页切换。",
+                    "精简代理查询模块，并在随机输入中加入日期彩蛋特例。"
                 ],
                 tw: [
-                    "新增三人立直麻將算點（含北加分牌、拔北與多種自摸損結算）及算分分頁切換。",
-                    "移除舊版 mahjong-mmc.js 並在輸入彩蛋中加入日期特例。"
+                    "新增三人立直麻將算點（支援北加分牌、拔北與多種自摸損結算規則）及算分分頁切換。",
+                    "精簡內部模組，並在隨機輸入中加入日期彩蛋特例。"
                 ],
                 hk: [
-                    "新增三人立直麻雀算點（含北懸賞牌、拔北同多種自摸損結算）及算分分頁切換。",
-                    "移除舊版 mahjong-mmc.js 並喺輸入彩蛋加入日期特例。"
+                    "新增三人立直麻雀算點（支援北懸賞牌、拔北同多種自摸損結算規則）及算分分頁切換。",
+                    "精簡內部模組，並喺隨機輸入加入日期彩蛋特例。"
                 ],
                 ja: [
                     "三人立直麻雀の点数計算（北ドラ・抜きドラ・各種ツモ損精算）と計算タブ切替を追加。",
-                    "旧 mahjong-mmc.js を廃止。"
+                    "内部計算モジュールを整理。"
                 ],
                 en: [
                     "Added 3-Player Riichi scoring (North/Nuki Dora and tsumo-loss payout rules) and score tab switching.",
-                    "Removed legacy mahjong-mmc.js."
+                    "Streamlined internal scoring modules."
                 ]
             }
         },
@@ -366,23 +423,23 @@
             date: "2026-01-15",
             items: {
                 cn: [
-                    "牌理输出改为分页标签切换，引入 replacei18n() 动态多语系引擎。",
-                    "新增{skin_tw}、{skin_op}选项及{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷按键。"
+                    "牌理计算区改为分页标签切换，并支持页面文本的即时多语言更新。",
+                    "新增{skin_tw}、{skin_op}选项及{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷输入按键。"
                 ],
                 tw: [
-                    "牌理輸出改為分頁標籤切換，引入 replacei18n() 動態多語系引擎。",
-                    "新增{skin_tw}、{skin_op}選項及{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷按鍵。"
+                    "牌理計算區改為分頁標籤切換，並支援頁面文本的即時多語言更新。",
+                    "新增{skin_tw}、{skin_op}選項及{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷輸入按鍵。"
                 ],
                 hk: [
-                    "牌理輸出改為分頁標籤切換，引入 replacei18n() 動態多語系引擎。",
-                    "新增{skin_tw}、{skin_op}選項同{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷按鍵。"
+                    "牌理計算區改為分頁標籤切換，並支援頁面文本嘅即時多語言更新。",
+                    "新增{skin_tw}、{skin_op}選項同{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示快捷輸入按鍵。"
                 ],
                 ja: [
-                    "牌理結果をタブ切替式に変更し、replacei18n() 動的翻訳エンジンを導入。",
-                    "{skin_tw}・{skin_op}と{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示入力ボタンを追加。"
+                    "牌理結果をタブ切替式に刷新し、画面テキストの動的切り替えに対応。",
+                    "{skin_tw}・{skin_op}と{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示の入力ボタンを追加。"
                 ],
                 en: [
-                    "Switched tile-efficiency output to tabs and introduced the replacei18n() engine.",
+                    "Switched tile-efficiency output to clean tabs with dynamic text updates.",
                     "Added {skin_tw}, {skin_op}, and {JP_YAKUNAME_96}/{JP_YAKUNAME_97} indicator buttons."
                 ]
             }
@@ -391,20 +448,20 @@
             ver: "v4.7.14",
             date: "2025-12-04",
             items: {
-                cn: ["新增副露进张提示（{chi}／{pong}对比显示），牌理结果改为 Grid 布局。"],
-                tw: ["新增副露進張提示（{chi}／{pong}對比顯示），牌理結果改為 Grid 版面。"],
-                hk: ["新增副露進張提示（{chi}／{pong}對比顯示），牌理結果改為 Grid 佈局。"],
-                ja: ["副露（{chi}・{pong}）による受け入れ変化のヒントと Grid レイアウトを追加。"],
-                en: ["Added open-call ({chi}/{pong}) efficiency hints and Grid layout for analysis output."]
+                cn: ["新增副露进张提示（直观对比{chi}／{pong}后的牌理变化），牌理结果改为更整齐的网格排版。"],
+                tw: ["新增副露進張提示（直覺對比{chi}／{pong}後的牌理變化），牌理結果改為更整齊的網格排版。"],
+                hk: ["新增副露進張提示（直覺對比{chi}／{pong}之後嘅牌理變化），牌理結果改做更整齊嘅網格排版。"],
+                ja: ["副露（{chi}・{pong}）による受け入れ変化ヒントを追加し、牌理結果をグリッド表示に改善。"],
+                en: ["Added open-call ({chi}/{pong}) efficiency comparison hints and a cleaner grid layout."]
             }
         },
         {
             ver: "v4.7.13",
             date: "2025-12-03",
             items: {
-                cn: ["立直扩展 5／6 {JP_FAN_unit}（含副露减{JP_FAN_unit}）与点数尾数修正选项。"],
-                tw: ["立直擴充 5／6 {JP_FAN_unit}（含副露減{JP_FAN_unit}）與點數尾數修正選項。"],
-                hk: ["立直擴充 5／6 {JP_FAN_unit}（含副露減{JP_FAN_unit}）同點數尾數修正選項。"],
+                cn: ["立直算点扩展 5／6 {JP_FAN_unit}（含副露减{JP_FAN_unit}）与点数尾数修正选项。"],
+                tw: ["立直算點擴充 5／6 {JP_FAN_unit}（含副露減{JP_FAN_unit}）與點數尾數修正選項。"],
+                hk: ["立直算點擴充 5／6 {JP_FAN_unit}（含副露減{JP_FAN_unit}）同點數尾數修正選項。"],
                 ja: ["立直に 5・6 {JP_FAN_unit}（食い下がり含む）および点数端数処理オプションを追加。"],
                 en: ["Added 5/6 {JP_FAN_unit} (incl. open reduction) and score rounding options for Riichi."]
             }
@@ -413,22 +470,22 @@
             ver: "v4.7.12",
             date: "2025-12-01",
             items: {
-                cn: ["牌理演算加入{kang}进张评估；国标新增{GB_FANNAME_46}状态。"],
-                tw: ["牌理演算加入{kang}進張評估；國標新增{GB_FANNAME_46}狀態。"],
-                hk: ["牌理演算加入{kang}進張評估；國標新增{GB_FANNAME_46}狀態。"],
-                ja: ["牌理計算に{kang}による向聴・受け入れ評価を追加し、国標に{GB_FANNAME_46}状態を追加。"],
-                en: ["Added {kang} efficiency evaluation to theory worker and <span class='fan'>{GB_FANNAME_46}</span> status to MCR."]
+                cn: ["牌理演算支持评估{kang}后的进张与{steps}变化；国标新增{GB_FANNAME_46}状态。"],
+                tw: ["牌理演算支援評估{kang}後的進張與{steps}變化；國標新增{GB_FANNAME_46}狀態。"],
+                hk: ["牌理演算支援評估{kang}之後嘅進張同{steps}變化；國標新增{GB_FANNAME_46}狀態。"],
+                ja: ["牌理計算で{kang}時の向聴・受け入れ評価に対応し、国標に{GB_FANNAME_46}状態を追加。"],
+                en: ["Added {kang} efficiency evaluation to theory analysis and <span class='fan'>{GB_FANNAME_46}</span> status to MCR."]
             }
         },
         {
             ver: "v4.7.11",
             date: "2025-12-01",
             items: {
-                cn: ["牌理计算加入下一{steps}进张预览与排序对比；立直新增 4 {JP_FAN_unit}选项。"],
-                tw: ["牌理計算加入下一{steps}進張預覽與排序對比；立直新增 4 {JP_FAN_unit}選項。"],
-                hk: ["牌理計算加入下一{steps}進張預覽同排序對比；立直新增 4 {JP_FAN_unit}選項。"],
-                ja: ["次{steps}の有効牌プレビューとソート比較、立直 4 {JP_FAN_unit}オプションを追加。"],
-                en: ["Added next-step tile previews/sorting and a 4-{JP_FAN_unit} option for Riichi."]
+                cn: ["牌理结果新增下一{steps}进张预览与打牌优先级排序；立直新增 4 {JP_FAN_unit}选项。"],
+                tw: ["牌理結果新增下一{steps}進張預覽與打牌優先級排序；立直新增 4 {JP_FAN_unit}選項。"],
+                hk: ["牌理結果新增下一{steps}進張預覽同打牌優先級排序；立直新增 4 {JP_FAN_unit}選項。"],
+                ja: ["次{steps}の有効牌プレビューと打牌優先ソート、立直 4 {JP_FAN_unit}オプションを追加。"],
+                en: ["Added next-step tile previews, discard sorting, and a 4-{JP_FAN_unit} option for Riichi."]
             }
         },
         {
@@ -446,54 +503,54 @@
             ver: "v4.7.9",
             date: "2025-11-29",
             items: {
-                cn: ["立直新增地方役{JP_YAKUNAME_67}与限制选项，补齐竞技规则存档与站点图标。"],
-                tw: ["立直新增地方役{JP_YAKUNAME_67}與限制選項，補齊競技規則存檔與網站圖示。"],
-                hk: ["立直新增地方役{JP_YAKUNAME_67}同限制選項，補齊競技規則存檔同網站圖示。"],
-                ja: ["立直ローカル役「{JP_YAKUNAME_67}」と複合条件、公式ルール資料、サイトアイコンを追加。"],
-                en: ["Added local Riichi yaku <span class='fan'>{JP_YAKUNAME_67}</span>, rule archives, and site favicon."]
+                cn: ["立直新增地方役{JP_YAKUNAME_67}与复合条件设置，并补充多项日本竞技麻将公式规则参考。"],
+                tw: ["立直新增地方役{JP_YAKUNAME_67}與複合條件設定，並補充多項日本競技麻將公式規則參考。"],
+                hk: ["立直新增地方役{JP_YAKUNAME_67}同複合條件設定，並補充多項日本競技麻雀公式規則參考。"],
+                ja: ["立直ローカル役「{JP_YAKUNAME_67}」と複合条件、各団体の公式ルール資料を追加。"],
+                en: ["Added local Riichi yaku <span class='fan'>{JP_YAKUNAME_67}</span> and Japanese pro rule references."]
             }
         },
         {
             ver: "v4.7.8",
             date: "2025-11-21",
             items: {
-                cn: ["立直新增平成版麻雀新报知规则预设，重整常规点数输出函数。"],
-                tw: ["立直新增平成版麻雀新報知規則預設，重整一般點數輸出函式。"],
-                hk: ["立直新增平成版麻雀新報知規則預設，重整一般點數輸出函式。"],
-                ja: ["平成版麻雀新報知ルールプリセットを追加し、通常点数出力を整理。"],
-                en: ["Added New Hōchi Rules preset and refactored normal Riichi score formatting."]
+                cn: ["立直新增「平成版麻雀新报知规则」快速设置预设与规则书参考。"],
+                tw: ["立直新增「平成版麻雀新報知規則」快捷設定預設與規則書參考。"],
+                hk: ["立直新增「平成版麻雀新報知規則」快捷設定預設同規則書參考。"],
+                ja: ["平成版麻雀新報知ルールのプリセットと参照資料を追加。"],
+                en: ["Added the New Hōchi Rules preset and reference document."]
             }
         },
         {
             ver: "v4.7.7",
             date: "2025-11-21",
             items: {
-                cn: ["立直新增{JP_YAKUNAME_54}系列与{JP_YAKUNAME_60}／{JP_YAKUNAME_61}，新增点数展开折叠与联动控制。"],
-                tw: ["立直新增{JP_YAKUNAME_54}系列與{JP_YAKUNAME_60}／{JP_YAKUNAME_61}，新增點數展開摺疊與連動控制。"],
-                hk: ["立直新增{JP_YAKUNAME_54}系列同{JP_YAKUNAME_60}／{JP_YAKUNAME_61}，新增點數展開收埋同連動控制。"],
-                ja: ["{JP_YAKUNAME_54}系ローカル役・{JP_YAKUNAME_60}・{JP_YAKUNAME_61}、点数明細トグル、連動表示切替を追加。"],
-                en: ["Added <span class='fan'>{JP_YAKUNAME_54}</span> family yaku, <span class='fan'>{JP_YAKUNAME_60}</span>/<span class='fan'>{JP_YAKUNAME_61}</span>, and collapsible score details."]
+                cn: ["立直新增{JP_YAKUNAME_54}系列、{JP_YAKUNAME_60}与{JP_YAKUNAME_61}，支持点数明细折叠展开与选项联动显隐。"],
+                tw: ["立直新增{JP_YAKUNAME_54}系列、{JP_YAKUNAME_60}與{JP_YAKUNAME_61}，支援點數明細摺疊展開與選項連動顯隱。"],
+                hk: ["立直新增{JP_YAKUNAME_54}系列、{JP_YAKUNAME_60}同{JP_YAKUNAME_61}，支援點數明細收埋展開同選項連動顯隱。"],
+                ja: ["{JP_YAKUNAME_54}系ローカル役・{JP_YAKUNAME_60}・{JP_YAKUNAME_61}、点数明細の開閉、設定項目の連動表示を追加。"],
+                en: ["Added <span class='fan'>{JP_YAKUNAME_54}</span> family yaku, <span class='fan'>{JP_YAKUNAME_60}</span>/<span class='fan'>{JP_YAKUNAME_61}</span>, and collapsible score breakdowns."]
             }
         },
         {
             ver: "v4.7.6",
             date: "2025-11-11",
             items: {
-                cn: ["调整 mahjong-worker.js 牌理输出格式并修复细节。"],
-                tw: ["調整 mahjong-worker.js 牌理輸出格式並修正細節。"],
-                hk: ["調整 mahjong-worker.js 牌理輸出格式並修正細節。"],
-                ja: ["mahjong-worker.js の牌理出力フォーマットを調整。"],
-                en: ["Refined mahjong-worker.js output formatting."]
+                cn: ["优化牌理结果输出排版并修正显示细节。"],
+                tw: ["優化牌理結果輸出排版並修正顯示細節。"],
+                hk: ["優化牌理結果輸出排版並修正顯示細節。"],
+                ja: ["牌理結果の表示レイアウトと細部を改善。"],
+                en: ["Improved tile-efficiency output formatting and display details."]
             }
         },
         {
             ver: "v4.7.5",
             date: "2025-11-11",
             items: {
-                cn: ["界面正式开放「随机生成{win}」按钮并优化满手牌张数判定。"],
-                tw: ["介面正式開放「隨機生成{win}」按鈕並優化滿手牌張數判定。"],
-                hk: ["介面正式開放「隨機生成{win}」按鈕並優化滿手牌張數判定。"],
-                ja: ["「ランダム和了手生成」ボタンを正式公開し、手牌枚数判定を調整。"],
+                cn: ["界面正式开放「随机生成{win}」按钮并完善满手牌张数判定。"],
+                tw: ["介面正式開放「隨機生成{win}」按鈕並完善滿手牌張數判定。"],
+                hk: ["介面正式開放「隨機生成{win}」按鈕並完善滿手牌張數判定。"],
+                ja: ["「ランダム和了手生成」ボタンを公開し、手牌枚数の判定を改善。"],
                 en: ["Enabled the Random Winning Hand button and refined hand-size detection."]
             }
         },
@@ -501,21 +558,21 @@
             ver: "v4.7.4",
             date: "2025-11-10",
             items: {
-                cn: ["实现随机生成{win}核心逻辑（自动折算多余牌为{joker}）并扩展立直设置传递。"],
-                tw: ["實作隨機生成{win}核心邏輯（自動換算多餘牌為{joker}）並擴展立直設定傳遞。"],
-                hk: ["實作隨機生成{win}核心邏輯（自動換算多餘牌做{joker}）並擴展立直設定傳遞。"],
+                cn: ["新增随机生成{win}核心算法（自动将多余同名牌折算为{joker}）并完善立直地方役设置联动。"],
+                tw: ["新增隨機生成{win}核心演算法（自動將多餘同名牌換算為{joker}）並完善立直地方役設定連動。"],
+                hk: ["新增隨機生成{win}核心演算法（自動將多餘同名牌換算做{joker}）並完善立直地方役設定連動。"],
                 ja: ["ランダム和了生成ロジック（4枚超過分の{joker}変換含む）と立直設定連携を実装。"],
-                en: ["Implemented procedural winning-hand generation with excess-tile {joker} conversion."]
+                en: ["Implemented random winning-hand generation with automatic {joker} conversion."]
             }
         },
         {
             ver: "v4.7.3",
             date: "2025-10-26",
             items: {
-                cn: ["补充通用{joker}牌面图示并修正国标组合番种与牌理细节。"],
-                tw: ["補充通用{joker}牌面圖示並修正國標組合番種與牌理細節。"],
-                hk: ["補充通用{joker}牌面圖示並修正國標組合番種同牌理細節。"],
-                ja: ["汎用{joker}画像を追加し、国標複合番と牌理計算の細部を修正。"],
+                cn: ["补充通用{joker}牌面图标，并修正部分国标组合番种与牌理计算细节。"],
+                tw: ["補充通用{joker}牌面圖示，並修正部分國標組合台種與牌理計算細節。"],
+                hk: ["補充通用{joker}牌面圖示，並修正部分國標組合番種同牌理計算細節。"],
+                ja: ["汎用{joker}画像を追加し、一部国標複合番と牌理計算の精度を修正。"],
                 en: ["Added universal {joker} tile icons and fixed MCR composite-fan edge cases."]
             }
         },
@@ -523,75 +580,75 @@
             ver: "v4.7.2",
             date: "2025-10-22",
             items: {
-                cn: ["牌理改为多 Worker 并行与掩码重算架构，提升交互响应速度。"],
-                tw: ["牌理改為多 Worker 並行與遮罩重算架構，提升互動反應速度。"],
-                hk: ["牌理改為多 Worker 並行同遮罩重算架構，提升互動反應速度。"],
-                ja: ["複数 Worker 並列処理とマスク再計算アーキテクチャを導入し応答性を向上。"],
-                en: ["Moved tile-efficiency calculation to parallel Workers with masked incremental updates."]
+                cn: ["牌理计算升级为多线程并行加速与增量更新，显著提升弃牌及切换选项时的响应速度。"],
+                tw: ["牌理計算升級為多執行緒並行加速與增量更新，顯著提升打牌及切換選項時的反應速度。"],
+                hk: ["牌理計算升級做多執行緒並行加速同增量更新，顯著提升打牌及切換選項時嘅反應速度。"],
+                ja: ["牌理計算をマルチスレッド並列処理・差分更新化し、操作時の応答速度を大幅に向上。"],
+                en: ["Upgraded theory analysis with multi-threaded parallel calculation and incremental updates for much faster response."]
             }
         },
         {
             ver: "v4.7.1",
             date: "2025-10-10",
             items: {
-                cn: ["新增{skin_op}与日本三人麻将牌理，加入预设批量套用与单选状态记忆。"],
-                tw: ["新增{skin_op}與日本三人麻將牌理，加入預設批次套用與單選狀態記憶。"],
-                hk: ["新增{skin_op}同日本三人麻雀牌理，加入預設批次套用同單選狀態記憶。"],
-                ja: ["{skin_op}と三人立直牌理を追加し、プリセット一括適用と選択状態の保存に対応。"],
-                en: ["Added {skin_op}, 3-Player Riichi efficiency analysis, and radio state persistence."]
+                cn: ["新增{skin_op}与日本三人麻将牌理计算，支持快速预设与规则单选状态记忆。"],
+                tw: ["新增{skin_op}與日本三人麻將牌理計算，支援快捷預設與規則單選狀態記憶。"],
+                hk: ["新增{skin_op}同日本三人麻雀牌理計算，支援快捷預設同規則單選狀態記憶。"],
+                ja: ["{skin_op}と三人立直の牌理計算を追加し、プリセットと設定状態の保存に対応。"],
+                en: ["Added {skin_op}, 3-Player Riichi efficiency analysis, and rule preference persistence."]
             }
         },
         {
             ver: "v4.7.0",
             date: "2025-10-08",
             items: {
-                cn: ["手牌输入接入 sessionStorage 自动保存与恢复，并整理皮肤持久化逻辑。"],
-                tw: ["手牌輸入接入 sessionStorage 自動保存與恢復，並整理皮膚持久化邏輯。"],
-                hk: ["手牌輸入接入 sessionStorage 自動保存同恢復，並整理皮膚持久化邏輯。"],
-                ja: ["入力手牌の sessionStorage 自動保存・復元とスキン永続化を整理。"],
-                en: ["Added sessionStorage auto-save/restore for hand input and skin persistence."]
+                cn: ["支持自动记忆当前输入手牌，刷新页面后可自动恢复。"],
+                tw: ["支援自動記憶目前輸入手牌，重新整理頁面後可自動恢復。"],
+                hk: ["支援自動記憶目前輸入手牌，重新整理頁面之後可以自動恢復。"],
+                ja: ["入力中の手牌の自動保存・復元に対応。"],
+                en: ["Added automatic session save and restore for hand input."]
             }
         },
         {
             ver: "v4.6.3",
             date: "2025-09-07",
             items: {
-                cn: ["立直算点扩充三色通贯、三连刻、四连刻、一色三／四顺等古役与{JP_FU_unit}数重构，补齐英文国标选项。"],
-                tw: ["立直算點擴充三色通貫、三連刻、四連刻、一色三／四順等古役與{JP_FU_unit}數重構，補齊英文國標選項。"],
-                hk: ["立直算點擴充三色通貫、三連刻、四連刻、一色三／四順等古役同{JP_FU_unit}數重構，補齊英文國標選項。"],
-                ja: ["三色通貫・三連刻・四連刻・一色三順・一色四順などのローカル役追加と{JP_FU_unit}計算を再構成。"],
-                en: ["Added local Riichi yaku (Mixed Straight, Shifted Pungs, Pure Triple/Quadruple Chows) and refactored minipoints."]
+                cn: ["立直新增三色通贯、三连刻、四连刻、一色三／四顺等古役与{JP_FU_unit}数重构，补齐英文国标设置项。"],
+                tw: ["立直新增三色通貫、三連刻、四連刻、一色三／四順等古役與{JP_FU_unit}數重構，補齊英文國標設定項。"],
+                hk: ["立直新增三色通貫、三連刻、四連刻、一色三／四順等古役同{JP_FU_unit}數重構，補齊英文國標設定項。"],
+                ja: ["三色通貫・三連刻・四連刻・一色三順・一色四順などのローカル役追加と{JP_FU_unit}計算を改善。"],
+                en: ["Added local Riichi yaku (Mixed Straight, Shifted Pungs, Pure Triple/Quadruple Chows) and refined minipoints."]
             }
         },
         {
             ver: "v4.6.2",
             date: "2025-06-16",
             items: {
-                cn: ["补强国标特殊牌型与组合番种计算，完善官方规则文档存档。"],
-                tw: ["補強國標特殊牌型與組合番種計算，完善官方規則文件存檔。"],
-                hk: ["補強國標特殊牌型同組合番種計算，完善官方規則文件存檔。"],
-                ja: ["国標特殊役形・複合番判定を強化し、公式ルール参照アーカイブを拡充。"],
-                en: ["Enhanced MCR special/composite fan calculation and added official rule archives."]
+                cn: ["完善国标特殊牌型与组合番种判定准确性，扩充官方规则资料库。"],
+                tw: ["完善國標特殊牌型與組合台種判定準確性，擴充官方規則資料庫。"],
+                hk: ["完善國標特殊牌型同組合番種判定準確性，擴充官方規則資料庫。"],
+                ja: ["国標特殊役形・複合番の判定精度を向上し、公式ルール資料を拡充。"],
+                en: ["Improved MCR special and composite fan accuracy and expanded rule references."]
             }
         },
         {
             ver: "v4.6.1",
             date: "2025-06-15",
             items: {
-                cn: ["参数化国标起和{GB_FAN_unit}与封顶设置，补齐多项日本职业麻将联盟规则资料。"],
-                tw: ["參數化國標起胡{GB_FAN_unit}與封頂設定，補齊多項日本職業麻將聯盟規則資料。"],
-                hk: ["參數化國標起糊{GB_FAN_unit}同例牌設定，補齊多項日本職業麻雀聯盟規則資料。"],
-                ja: ["国標の最低点・上限設定のパラメータ化とプロ団体ルール資料を整備。"],
-                en: ["Parameterized MCR minimum/cap settings and added Japanese pro league rule references."]
+                cn: ["国标起和{GB_FAN_unit}与封顶规则支持自由配置，并补充日本各职业麻将联盟规则资料。"],
+                tw: ["國標起胡{GB_FAN_unit}與封頂規則支援自由設定，並補充日本各職業麻將聯盟規則資料。"],
+                hk: ["國標起糊{GB_FAN_unit}同例牌規則支援自由設定，並補充日本各職業麻雀聯盟規則資料。"],
+                ja: ["国標の最低点・上限設定をカスタマイズ可能にし、各プロ団体のルール資料を整備。"],
+                en: ["Made MCR minimum and cap values customizable and added pro league rule references."]
             }
         },
         {
             ver: "v4.6.0",
             date: "2025-06-10",
             items: {
-                cn: ["新增{skin_hk}；立直扩展两倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}与联盟预设链接。"],
-                tw: ["新增{skin_hk}；立直擴展雙倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}與聯盟預設連結。"],
-                hk: ["新增{skin_hk}；立直擴展兩倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}同聯盟預設連結。"],
+                cn: ["新增{skin_hk}；立直扩展两倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}与常见联盟预设链接。"],
+                tw: ["新增{skin_hk}；立直擴展雙倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}與常見聯盟預設連結。"],
+                hk: ["新增{skin_hk}；立直擴展兩倍{yakuman}、{JP_YAKUNAME_3}、{JP_YAKUNAME_15}同常見聯盟預設連結。"],
                 ja: ["{skin_hk}を追加し、立直のダブル{yakuman}・{JP_YAKUNAME_3}・{JP_YAKUNAME_15}等を拡充。"],
                 en: ["Added {skin_hk} and Riichi options for Double {yakuman}, <span class='fan'>{JP_YAKUNAME_3}</span>, and <span class='fan'>{JP_YAKUNAME_15}</span>."]
             }
@@ -600,31 +657,31 @@
             ver: "v4.5.0",
             date: "2025-06-08",
             items: {
-                cn: ["引入牌画皮肤切换体系（{skin_gb}、{skin_qq}）与英文角标开关，并接入青雀代理查询。"],
-                tw: ["引入牌畫皮膚切換體系（{skin_gb}、{skin_qq}）與英文角標開關，並改善渲染輔助。"],
-                hk: ["引入牌畫皮膚切換體系（{skin_gb}、{skin_qq}）同英文角標開關，並改善渲染輔助。"],
-                ja: ["牌画スキン切替システム（{skin_gb}・{skin_qq}）と角標表示切替を導入。"],
-                en: ["Introduced the tile skin system ({skin_gb}, {skin_qq}) and corner helper toggle."]
+                cn: ["上线牌画皮肤切换功能（首发{skin_gb}、{skin_qq}）与英文角标开关，并接入青雀计算器代理查询。"],
+                tw: ["上線牌畫皮膚切換功能（首發{skin_gb}、{skin_qq}）與英文角標開關。"],
+                hk: ["上線牌畫皮膚切換功能（首發{skin_gb}、{skin_qq}）同英文角標開關。"],
+                ja: ["牌画スキン切替機能（{skin_gb}・{skin_qq}）と角標表示スイッチを追加。"],
+                en: ["Launched tile skin switching ({skin_gb}, {skin_qq}) and corner helper toggle."]
             }
         },
         {
             ver: "v4.4.5",
             date: "2025-06-05",
             items: {
-                cn: ["新增规则注释自动编号系统（#title-box）与多项立直规则提示及累计{yakuman}选项。"],
-                tw: ["新增規則註釋自動編號系統（#title-box）與多項立直規則提示及{counted_yakuman}選項。"],
-                hk: ["新增規則註釋自動編號系統（#title-box）同多項立直規則提示及{counted_yakuman}選項。"],
-                ja: ["注釈の自動番号付け（#title-box）と各団体ルール解説・{counted_yakuman}設定を追加。"],
-                en: ["Added automatic footnote numbering (#title-box), league rule notes, and {counted_yakuman} toggles."]
+                cn: ["新增规则注释自动编号功能，补充日麻各赛事规则差异提示与{counted_yakuman}等选项。"],
+                tw: ["新增規則註釋自動編號功能，補充日麻各賽事規則差異提示與{counted_yakuman}等選項。"],
+                hk: ["新增規則註釋自動編號功能，補充日麻各賽事規則差異提示同{counted_yakuman}等選項。"],
+                ja: ["ルールの注釈自動番号付け、各団体のルール差異解説、{counted_yakuman}設定を追加。"],
+                en: ["Added automatic rule footnote numbering, league rule notes, and {counted_yakuman} toggles."]
             }
         },
         {
             ver: "v4.4.4",
             date: "2025-06-03",
             items: {
-                cn: ["新增英文版牌面角标提示与立直进阶规则记忆。"],
-                tw: ["新增英文版牌面角標提示與立直進階規則記憶。"],
-                hk: ["新增英文版牌面角標提示同立直進階規則記憶。"],
+                cn: ["新增英文版牌面角标辅助提示，并支持立直进阶规则设置保存。"],
+                tw: ["新增英文版牌面角標輔助提示，並支援立直進階規則設定儲存。"],
+                hk: ["新增英文版牌面角標輔助提示，並支援立直進階規則設定儲存。"],
                 ja: ["英語版向けの牌面角標ヘルパーと立直詳細設定の保存を追加。"],
                 en: ["Added tile corner helpers for English UI and Riichi setting persistence."]
             }
@@ -633,9 +690,9 @@
             ver: "v4.4.3",
             date: "2025-06-01",
             items: {
-                cn: ["新增{flowers}、{JP_YAKUNAME_96}与{JP_YAKUNAME_97}指示牌可视化输入区，并优化按钮字体自适应。"],
-                tw: ["新增{flowers}、{JP_YAKUNAME_96}與{JP_YAKUNAME_97}指示牌視覺化輸入區，並優化按鈕字體自適應。"],
-                hk: ["新增{flowers}、{JP_YAKUNAME_96}同{JP_YAKUNAME_97}指示牌視覺化輸入區，並優化按鈕字體自適應。"],
+                cn: ["新增{flowers}、{JP_YAKUNAME_96}与{JP_YAKUNAME_97}指示牌可视化输入栏，并优化按键自适应排版。"],
+                tw: ["新增{flowers}、{JP_YAKUNAME_96}與{JP_YAKUNAME_97}指示牌視覺化輸入欄，並優化按鍵自適應排版。"],
+                hk: ["新增{flowers}、{JP_YAKUNAME_96}同{JP_YAKUNAME_97}指示牌視覺化輸入欄，並優化按鍵自適應排版。"],
                 ja: ["{flowers}・{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示牌のビジュアル入力欄を追加。"],
                 en: ["Added visual input slots for {flowers}, {JP_YAKUNAME_96}, and {JP_YAKUNAME_97} indicators."]
             }
@@ -644,9 +701,9 @@
             ver: "v4.4.2",
             date: "2025-06-01",
             items: {
-                cn: ["强化立直算点内核，支持{joker}代入{JP_YAKUNAME_96}最大匹配与{JP_YAKUNAME_17}配对优化。"],
-                tw: ["強化立直算點核心，支援{joker}代入{JP_YAKUNAME_96}最大匹配與{JP_YAKUNAME_17}配對優化。"],
-                hk: ["強化立直算點核心，支援{joker}代入{JP_YAKUNAME_96}最大匹配同{JP_YAKUNAME_17}配對優化。"],
+                cn: ["强化立直算点引擎，支持{joker}代入{JP_YAKUNAME_96}最大匹配与{JP_YAKUNAME_17}配对优化。"],
+                tw: ["強化立直算點引擎，支援{joker}代入{JP_YAKUNAME_96}最大匹配與{JP_YAKUNAME_17}配對優化。"],
+                hk: ["強化立直算點引擎，支援{joker}代入{JP_YAKUNAME_96}最大匹配同{JP_YAKUNAME_17}配對優化。"],
                 ja: ["立直計算エンジンを強化し、{joker}の{JP_YAKUNAME_96}最大一致と{JP_YAKUNAME_17}最適化に対応。"],
                 en: ["Enhanced Riichi scoring with {joker} {JP_YAKUNAME_96} matching and <span class='fan'>{JP_YAKUNAME_17}</span> pair optimization."]
             }
@@ -655,11 +712,11 @@
             ver: "v4.4.1",
             date: "2025-05-31",
             items: {
-                cn: ["修订立直初版{JP_FU_unit}数与役种判定边界（连风雀头、风刻等）。"],
-                tw: ["修訂立直初版{JP_FU_unit}數與役種判定邊界（連風雀頭、風刻等）。"],
-                hk: ["修訂立直初版{JP_FU_unit}數同役種判定邊界（連風將眼、風刻等）。"],
-                ja: ["立直初期版の連風雀頭や風刻などの{JP_FU_unit}・役判定境界を修正。"],
-                en: ["Refined initial Riichi minipoints and wind-pair/pung edge cases."]
+                cn: ["修正立直算点中连风雀头、风刻等{JP_FU_unit}数与役种判定边界。"],
+                tw: ["修正立直算點中連風雀頭、風刻等{JP_FU_unit}數與役種判定邊界。"],
+                hk: ["修正立直算點中連風將眼、風刻等{JP_FU_unit}數同役種判定邊界。"],
+                ja: ["立直計算における連風雀頭や風刻などの{JP_FU_unit}・役判定境界を修正。"],
+                en: ["Fixed Riichi minipoints and wind-pair/pung edge cases."]
             }
         },
         {
@@ -677,10 +734,10 @@
             ver: "v4.3.5",
             date: "2025-05-29",
             items: {
-                cn: ["优化图形键盘副露按键禁用状态，补强国标顺子组合算{GB_FAN_unit}。"],
-                tw: ["優化圖形鍵盤副露按鍵禁用狀態，補強國標順子組合算{GB_FAN_unit}。"],
-                hk: ["優化圖形鍵盤副露按鍵禁用狀態，補強國標順子組合算{GB_FAN_unit}。"],
-                ja: ["入力キーボードの副露ボタン制御を改善し、国標順子複合の計算を補強。"],
+                cn: ["优化图形键盘副露按键禁用提示，补强国标顺子组合算{GB_FAN_unit}准确性。"],
+                tw: ["優化圖形鍵盤副露按鍵禁用提示，補強國標順子組合算{GB_FAN_unit}準確性。"],
+                hk: ["優化圖形鍵盤副露按鍵禁用提示，補強國標順子組合算{GB_FAN_unit}準確性。"],
+                ja: ["入力キーボードの副露ボタン制御を改善し、国標順子複合の計算精度を向上。"],
                 en: ["Improved tile-keyboard call button states and MCR sequence-combination scoring."]
             }
         },
@@ -688,10 +745,10 @@
             ver: "v4.3.1–v4.3.4",
             date: "2025-05-29",
             items: {
-                cn: ["连续修正国标算{GB_FAN_unit}计算器复合番种判定与界面重置问题。"],
-                tw: ["連續修正國標算{GB_FAN_unit}計算機複合番種判定與介面重置問題。"],
-                hk: ["連續修正國標算{GB_FAN_unit}計算機複合番種判定同介面重置問題。"],
-                ja: ["国標計算機の複合番判定および表示リセット処理の不具合を順次修正。"],
+                cn: ["连续修正国标算{GB_FAN_unit}中的复合番种判定与界面状态重置问题。"],
+                tw: ["連續修正國標算{GB_FAN_unit}中的複合台種判定與介面狀態重置問題。"],
+                hk: ["連續修正國標算{GB_FAN_unit}中嘅複合番種判定同介面狀態重置問題。"],
+                ja: ["国標計算機の複合番判定および画面状態リセットの不具合を修正。"],
                 en: ["Fixed MCR composite-fan evaluation and UI state reset issues."]
             }
         },
@@ -699,10 +756,10 @@
             ver: "v4.3.0",
             date: "2025-05-26",
             items: {
-                cn: ["国标麻将算{GB_FAN_unit}计算器上线，支持圈风、门风、{win}状态与点击移除副露单牌。"],
-                tw: ["國標麻將算{GB_FAN_unit}計算機上線，支援圈風、門風、{win}狀態與點擊移除副露單牌。"],
-                hk: ["國標麻雀算{GB_FAN_unit}計算機上線，支援圈風、門風、{win}狀態同點擊移除副露單牌。"],
-                ja: ["国標麻雀の点数計算機を公開し、圏風・門風・{win}状況や副露削除に対応。"],
+                cn: ["国标麻将算{GB_FAN_unit}计算器上线，支持圈风、门风、{win}状态及点击移除副露单牌。"],
+                tw: ["國標麻將算{GB_FAN_unit}計算機上線，支援圈風、門風、{win}狀態及點擊移除副露單牌。"],
+                hk: ["國標麻雀算{GB_FAN_unit}計算機上線，支援圈風、門風、{win}狀態及點擊移除副露單牌。"],
+                ja: ["国標麻雀の点数計算機を公開し、圏風・門風・{win}状況や副露編集に対応。"],
                 en: ["Launched the MCR fan calculator with wind/status options and interactive meld editing."]
             }
         },
@@ -710,11 +767,11 @@
             ver: "v4.2",
             date: "2025-05-25",
             items: {
-                cn: ["拆分为独立脚本与样式表，正式推出繁体中文、日语、英语平行页面。"],
-                tw: ["拆分為獨立腳本與樣式表，正式推出正體中文、日語、英語平行頁面。"],
-                hk: ["拆分為獨立腳本同埋樣式表，正式推出正體中文、日語、英語平行頁面。"],
-                ja: ["スクリプトと CSS を分離し、繁体字中国語・日本語・英語ページを正式公開。"],
-                en: ["Modularized scripts/styles and launched Traditional Chinese, Japanese, and English pages."]
+                cn: ["正式推出正体中文、日语与英语版本页面，扩展国际多语言支持。"],
+                tw: ["正式推出正體中文、日語與英語版本頁面，擴展國際多語言支援。"],
+                hk: ["正式推出正體中文、日語同英語版本頁面，擴展國際多語言支援。"],
+                ja: ["繁体字中国語・日本語・英語ページを正式公開し、多言語対応を拡充。"],
+                en: ["Launched Traditional Chinese, Japanese, and English pages."]
             }
         },
         {
@@ -732,10 +789,10 @@
             ver: "v4.0.2",
             date: "2025-05-22",
             items: {
-                cn: ["新增国标十三不靠／{quanbukaoxing}拆解显示与输出数量上限控制。"],
-                tw: ["新增國標十三不靠／{quanbukaoxing}拆解顯示與輸出數量上限控制。"],
-                hk: ["新增國標十三不靠／{quanbukaoxing}拆解顯示同輸出數量上限控制。"],
-                ja: ["国標の{quanbukaoxing}分解表示と出力上限制御を追加。"],
+                cn: ["新增国标十三不靠／{quanbukaoxing}拆解显示，并限制过多拆解时的输出长度。"],
+                tw: ["新增國標十三不靠／{quanbukaoxing}拆解顯示，並限制過多拆解時的輸出長度。"],
+                hk: ["新增國標十三不靠／{quanbukaoxing}拆解顯示，並限制過多拆解時嘅輸出長度。"],
+                ja: ["国標の{quanbukaoxing}分解表示と出力件数上限を追加。"],
                 en: ["Added {quanbukaoxing} decomposition output and display limit controls."]
             }
         },
@@ -743,10 +800,10 @@
             ver: "v4.0.1",
             date: "2025-05-21",
             items: {
-                cn: ["完善立直{pair7}、{kokushi}与{normal}{win}拆解显示流程。"],
-                tw: ["完善立直{pair7}、{kokushi}與{normal}{win}拆解顯示流程。"],
-                hk: ["完善立直{pair7}、{kokushi}同{normal}{win}拆解顯示流程。"],
-                ja: ["立直の{pair7}・{kokushi}・{normal}における{win}形分解表示を整備。"],
+                cn: ["完善立直{pair7}、{kokushi}与{normal}的{win}拆解显示。"],
+                tw: ["完善立直{pair7}、{kokushi}與{normal}的{win}拆解顯示。"],
+                hk: ["完善立直{pair7}、{kokushi}同{normal}嘅{win}拆解顯示。"],
+                ja: ["立直の{pair7}・{kokushi}・{normal}における{win}形分解表示を改善。"],
                 en: ["Completed Riichi {pair7}, {kokushi}, and {normal} winning-hand decomposition views."]
             }
         },
@@ -754,22 +811,22 @@
             ver: "v4.0",
             date: "2025-05-21",
             items: {
-                cn: ["{win}拆解引擎上线，支持{normal}面子与雀头拆解输出。"],
-                tw: ["{win}拆解引擎上線，支援{normal}面子與雀頭拆解輸出。"],
-                hk: ["{win}拆解引擎上線，支援{normal}面子同將眼拆解輸出。"],
-                ja: ["{win}形分解エンジンを公開し、{normal}の面子・雀頭分解に対応。"],
-                en: ["Launched the winning-hand decomposition engine for {normal} melds and pairs."]
+                cn: ["新增{win}牌型拆解功能，支持展示{normal}手牌的面子与雀头组合方式。"],
+                tw: ["新增{win}牌型拆解功能，支援展示{normal}手牌的面子與雀頭組合方式。"],
+                hk: ["新增{win}牌型拆解功能，支援展示{normal}手牌嘅面子同將眼組合方式。"],
+                ja: ["{win}形分解機能を追加し、{normal}の面子・雀頭構成を表示可能に。"],
+                en: ["Launched winning-hand decomposition to show {normal} melds and pairs."]
             }
         },
         {
             ver: "v3.12",
             date: "2025-05-12",
             items: {
-                cn: ["重整图形键盘按钮样式，强化各规则子项{ready}对比展示。"],
-                tw: ["重整圖形鍵盤按鈕樣式，強化各規則子項{ready}對比展示。"],
-                hk: ["重整圖形鍵盤按鈕樣式，強化各規則子項{ready}對比展示。"],
-                ja: ["牌入力キーボードのボタンデザインを刷新し、各ルールの{ready}比較を強化。"],
-                en: ["Refined tile keyboard styles and enhanced cross-rule {ready} comparisons."]
+                cn: ["优化图形键盘按键视觉样式，强化各规则特殊牌型{ready}对比展示。"],
+                tw: ["優化圖形鍵盤按鍵視覺樣式，強化各規則特殊牌型{ready}對比展示。"],
+                hk: ["優化圖形鍵盤按鍵視覺樣式，強化各規則特殊牌型{ready}對比展示。"],
+                ja: ["牌入力キーボードのデザインを刷新し、各ルールの{ready}比較を改善。"],
+                en: ["Refined tile keyboard styles and cross-rule {ready} comparisons."]
             }
         },
         {
@@ -778,8 +835,8 @@
             items: {
                 cn: ["新增有效进张改良统计、手牌点击弃牌与相同牌堆叠计数显示。"],
                 tw: ["新增有效進張改良統計、手牌點擊棄牌與相同牌堆疊計數顯示。"],
-                hk: ["新增有效進張改良統計、手牌點擊打牌同相同牌堆疊計數顯示。"],
-                ja: ["受け入れ改良枚数の集計、手牌クリック切り、同一牌の枚数バッジ表示を追加。"],
+                hk: ["新增有效進張改良統計、手牌點擊棄牌同相同牌堆疊計數顯示。"],
+                ja: ["受け入れ改良枚数の集計、手牌クリック切り、同一牌の枚数表示を追加。"],
                 en: ["Added tile-acceptance improvement stats, click-to-discard, and grouped tile counts."]
             }
         },
@@ -787,21 +844,21 @@
             ver: "v3.10",
             date: "2025-05-09",
             items: {
-                cn: ["微调界面排版、按钮样式与核心算法细节。"],
-                tw: ["微調介面排版、按鈕樣式與核心演算法細節。"],
-                hk: ["微調介面排版、按鈕樣式同核心演算法細節。"],
-                ja: ["レイアウト・ボタンスタイルおよび計算ロジックの細部を調整。"],
-                en: ["Polished layout, button styling, and core algorithm details."]
+                cn: ["微调页面布局与牌理计算细节，提升整体流畅度。"],
+                tw: ["微調頁面佈局與牌理計算細節，提升整體流暢度。"],
+                hk: ["微調頁面佈局同牌理計算細節，提升整體流暢度。"],
+                ja: ["レイアウトと計算処理の細部を調整し、使いやすさを向上。"],
+                en: ["Polished layout and calculation responsiveness."]
             }
         },
         {
             ver: "v3.9",
             date: "2025-05-08",
             items: {
-                cn: ["补充采谱记号与 Unicode 牌面输入说明，修正剩余{joker}计算公式。"],
-                tw: ["補充采譜記號與 Unicode 牌面輸入說明，修正剩餘{joker}計算公式。"],
-                hk: ["補充采譜記號同 Unicode 牌面輸入說明，修正剩餘{joker}計算公式。"],
-                ja: ["採譜記号・Unicode 入力の説明を追加し、残余{joker}計算式を修正。"],
+                cn: ["新增采谱记号与 Unicode 牌面输入说明，并修正剩余{joker}计算精度。"],
+                tw: ["新增采譜記號與 Unicode 牌面輸入說明，並修正剩餘{joker}計算精度。"],
+                hk: ["新增采譜記號同 Unicode 牌面輸入說明，並修正剩餘{joker}計算精度。"],
+                ja: ["採譜記号・Unicode 入力の説明を追加し、{joker}残数計算の精度を修正。"],
                 en: ["Added Kanji/circled-number and Unicode input formats and fixed {joker} bounds."]
             }
         },
@@ -853,44 +910,44 @@
             ver: "v3.4",
             date: "2025-05-07",
             items: {
-                cn: ["上线全部 9 种{joker}支持（通用、三色花色、数牌、风牌、三元、{suit_z}、{flowers}）。"],
-                tw: ["上線全部 9 種{joker}支援（通用、三色花色、數牌、風牌、三元、{suit_z}、{flowers}）。"],
-                hk: ["上線全部 9 種{joker}支援（通用、三色花色、數牌、風牌、三元、{suit_z}、{flowers}）。"],
-                ja: ["全9種類の{joker}（汎用・各花色・数牌・風牌・三元牌・{suit_z}・{flowers}）に対応。"],
-                en: ["Added support for all 9 {joker} types (universal, suit-specific, wind, dragon, honor, flower)."]
+                cn: ["支持全部 9 种{joker}（通用、三色花色、数牌、风牌、三元、{suit_z}、{flowers}）牌理计算。"],
+                tw: ["支援全部 9 種{joker}（通用、三色花色、數牌、風牌、三元、{suit_z}、{flowers}）牌理計算。"],
+                hk: ["支援全部 9 種{joker}（通用、三色花色、數牌、風牌、三元、{suit_z}、{flowers}）牌理計算。"],
+                ja: ["全9種類の{joker}（汎用・各花色・数牌・風牌・三元牌・{suit_z}・{flowers}）の牌理計算に対応。"],
+                en: ["Added tile-efficiency support for all 9 {joker} types."]
             }
         },
         {
             ver: "v3.3",
             date: "2025-05-03",
             items: {
-                cn: ["修正{pair7}对子计数逻辑与页面细节。"],
-                tw: ["修正{pair7}對子計數邏輯與頁面細節。"],
-                hk: ["修正{pair7}對子計數邏輯同頁面細節。"],
-                ja: ["{pair7}の対子カウント処理と細部を修正。"],
-                en: ["Fixed pair counting logic for {pair7}."]
+                cn: ["修正{pair7}对子计数偏差与页面显示细节。"],
+                tw: ["修正{pair7}對子計數偏差與頁面顯示細節。"],
+                hk: ["修正{pair7}對子計數偏差同頁面顯示細節。"],
+                ja: ["{pair7}の対子カウント処理と表示の細部を修正。"],
+                en: ["Fixed pair counting accuracy for {pair7}."]
             }
         },
         {
             ver: "v3.1",
             date: "2025-05-03",
             items: {
-                cn: ["支持{normal}、国标与立直牌理{steps}数计算、Web Worker 异步计算与图像化进张表格输出。"],
-                tw: ["支援{normal}、國標與立直牌理{steps}數計算、Web Worker 非同步計算與圖像化進張表格輸出。"],
-                hk: ["支援{normal}、國標同立直牌理{steps}數計算、Web Worker 非同步計算同圖像化進張表格輸出。"],
-                ja: ["{normal}・国標・立直の{steps}数計算、Web Worker 並列処理、画像付き受け入れ表を実装。"],
-                en: ["Added {normal}/MCR/Riichi tile-efficiency calculation, Web Worker execution, and visual wait tables."]
+                cn: ["支持{normal}、国标与立直牌理{steps}数计算，提供后台异步运算与图像化进张表格输出。"],
+                tw: ["支援{normal}、國標與立直牌理{steps}數計算，提供背景非同步運算與圖像化進張表格輸出。"],
+                hk: ["支援{normal}、國標同立直牌理{steps}數計算，提供背景非同步運算同圖像化進張表格輸出。"],
+                ja: ["{normal}・国標・立直の{steps}数計算に対応し、バックグラウンド非同期計算と画像付き受け入れ表を実装。"],
+                en: ["Added {normal}/MCR/Riichi tile-efficiency calculation, background async computation, and visual wait tables."]
             }
         },
         {
             ver: "v3.0",
             date: "2025-05-02",
             items: {
-                cn: ["计算器早期版本上线，并完成将内嵌脚本拆分为独立 Worker 模块。"],
-                tw: ["計算機早期版本上線，並完成將內嵌腳本拆分為獨立 Worker 模組。"],
-                hk: ["計算機早期版本上線，並完成將內嵌腳本拆分做獨立 Worker 模組。"],
-                ja: ["初期版を公開し、インライン計算スクリプトを Web Worker モジュールへ分離。"],
-                en: ["Initial release with inline calculation logic split into an independent Web Worker."]
+                cn: ["麻将计算器早期版本上线，支持后台异步牌理计算，提升复杂手牌运算流畅度。"],
+                tw: ["麻將計算機早期版本上線，支援背景非同步牌理計算，提升複雜手牌運算流暢度。"],
+                hk: ["麻雀計算機早期版本上線，支援背景非同步牌理計算，提升複雜手牌運算流暢度。"],
+                ja: ["初期版を公開し、バックグラウンド非同期処理により複雑な手牌でも快適に計算可能に。"],
+                en: ["Initial release with background async calculation for smooth evaluation on complex hands."]
             }
         }
     ];

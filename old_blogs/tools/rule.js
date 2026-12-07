@@ -493,27 +493,17 @@
             const nameSpan = row.querySelector(".fan-row-name [data-i18n]");
             const subEl = row.querySelector(".fan-row-reading");
             const key = nameSpan.dataset.i18n;
-            if (row.dataset.fanRule === "jp") {
-                const entry = RULE_READING_DATA.jp[key];
-                if (targetLang === "ja") {
-                    nameSpan.innerHTML = buildRubyHtml(entry.ruby);
-                    subEl.textContent = "";
-                    subEl.hidden = true;
-                } else if (targetLang === "en") {
-                    subEl.innerHTML = `<span class="fan">${entry.romaji}</span>`;
-                    subEl.hidden = false;
-                } else {
-                    subEl.textContent = "";
-                    subEl.hidden = true;
-                }
+            const isJp = row.dataset.fanRule === "jp";
+            if (isJp && targetLang === "ja") {
+                nameSpan.innerHTML = buildRubyHtml(RULE_READING_DATA.jp[key].ruby);
+            }
+            if (targetLang === "en") {
+                const reading = isJp ? RULE_READING_DATA.jp[key].romaji : RULE_READING_DATA.gb[key];
+                subEl.innerHTML = `<span class="fan">${reading}</span>`;
+                subEl.hidden = false;
             } else {
-                if (targetLang === "en") {
-                    subEl.textContent = RULE_READING_DATA.gb[key];
-                    subEl.hidden = false;
-                } else {
-                    subEl.textContent = "";
-                    subEl.hidden = true;
-                }
+                subEl.textContent = "";
+                subEl.hidden = true;
             }
         });
     }
@@ -532,10 +522,25 @@
 
     function syncScoreFilterTrigger(filterEl) {
         const trigger = filterEl.querySelector(".select-trigger");
-        const checked = Array.from(filterEl.querySelectorAll('input[type="checkbox"]:checked'));
-        trigger.textContent = checked.length === 0
-            ? loc.rule_filter_all
-            : checked.map((cb) => cb.nextElementSibling.textContent).join(", ");
+        const all = Array.from(filterEl.querySelectorAll('input[type="checkbox"]'));
+        const checked = all.filter((cb) => cb.checked);
+        if (checked.length === 0 || checked.length === all.length) {
+            trigger.textContent = loc.rule_filter_all;
+            return;
+        }
+        const checkedVals = new Set(checked.map((cb) => Number(cb.value)));
+        const allVals = all.map((cb) => Number(cb.value));
+        const isPreset = (pred) => {
+            const target = allVals.filter(pred);
+            return target.length > 0 && target.length === checkedVals.size && target.every((v) => checkedVals.has(v));
+        };
+        if (isPreset((v) => v !== 0)) {
+            trigger.textContent = loc.rule_filter_nonzero;
+        } else if (filterEl.dataset.filterTarget === "fan-table-jp" && isPreset((v) => v > 0)) {
+            trigger.textContent = loc.rule_filter_normal_yaku;
+        } else {
+            trigger.textContent = checked.map((cb) => cb.nextElementSibling.textContent).join(", ");
+        }
     }
 
     function syncScoreFilterOptions(containerId) {
@@ -544,7 +549,7 @@
         const prevSelected = new Set(Array.from(filterEl.querySelectorAll('input[type="checkbox"]:checked'), (cb) => cb.value));
         const vals = new Set();
         document.querySelectorAll(`#${containerId} .fan-row .fan-score-field input[type="number"]`).forEach((input) => {
-            vals.add(Number(input.value));
+            vals.add(input.disabled ? 0 : Number(input.value));
         });
         const sorted = Array.from(vals).sort((a, b) => {
             if (a === 0 || b === 0) return a === 0 ? 1 : -1;
@@ -588,10 +593,11 @@
             let scoreMatch = true;
             if (selectedScores.length > 0) {
                 const inputs = Array.from(row.querySelectorAll('.fan-score-field input[type="number"]'));
+                const effScore = (inp) => (inp.disabled ? 0 : Number(inp.value));
                 scoreMatch = selectedScores.some((targetScore) =>
                     targetScore === 0
-                        ? inputs.length > 0 && inputs.every((inp) => Number(inp.value) === 0)
-                        : inputs.some((inp) => Number(inp.value) === targetScore)
+                        ? inputs.length > 0 && inputs.every((inp) => effScore(inp) === 0)
+                        : inputs.some((inp) => effScore(inp) === targetScore)
                 );
             }
             row.hidden = !textMatch || !scoreMatch;

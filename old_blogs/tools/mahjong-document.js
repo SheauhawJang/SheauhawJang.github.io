@@ -310,7 +310,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612060635");
+    worker = new Worker("mahjong-worker.js?v=202612072019");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -443,7 +443,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612060635");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612072019");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -723,7 +723,8 @@ function getCardImage(id, t = "", onclick = "") {
     const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki"].filter(Boolean).join(" ");
     const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
     if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
-    return `${mask}<img src="./cards/${t}${name}.png"${fixedAttr}>`;
+    const skinDir = (cardskin === "ms-cat" || cardskin === "ms-mermaid") && hasJPCard(id) ? cardskin : "cards";
+    return `${mask}<img src="./${skinDir}/${t}${name}.png"${fixedAttr}>`;
 }
 function outputCardImage(tids, i, width, link) {
     const tile = typeof tids[i] === "object" ? tids[i] : { id: tids[i] };
@@ -1189,7 +1190,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612060635");
+    gb_worker = new Worker("mahjong-worker.js?v=202612072019");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1228,7 +1229,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612060635");
+    jp_worker = new Worker("mahjong-worker.js?v=202612072019");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1263,7 +1264,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612060635");
+    sc_worker = new Worker("mahjong-worker.js?v=202612072019");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1508,7 +1509,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612060635`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612072019`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -1860,13 +1861,26 @@ function deriveJPCapFromSetting(setting) {
 }
 const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
+const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
+const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
+for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
+    if (DEFAULT_GB_FANS[i] !== undefined && !GB_NIKKI_TWOSUIT_KEEP.has(i) && GB_NIKKI_TWOSUIT_PATCH[i] === undefined) {
+        GB_NIKKI_TWOSUIT_PATCH[i] = 0;
+    }
+}
 // prettier-ignore
 const GB_PRESETS = [
     [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MIL (0)
     [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", 25, 0, undefined, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // WMO (1)
     [[5, 10, 1, 6, 7, 9, 3, 2, 4, 32, 38, ...ArraySeq(65, 70)], [19, 41, 42, 43, 11, 12, "31,1", "31,2", 33, 39, 59], [undefined, 0, 0, undefined, undefined, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, 88]], // JMSA (2)
     [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 29, 45, ...ArraySeq(65, 70)], [19, 41, 42, 43, 12, "31,1", "31,2", 33, 34, 35, 18, 22, 28, 38, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59], [undefined, 0, 0, 0, 0, 0, 0, 0, "46,3", "50,3", "52,4", "54,5", 0, 0, 0, "62,1"], [8, 8, undefined]], // Tziakcha (3)
-    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, 0, 0, undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], { 3: 0, 90: 16, 91: 12 }], // Infinity Nikki (4)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 39, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, 0, 0, undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], { 3: 0, 58: 0, 90: 16, 91: 12 }], // Infinity Nikki (4)
+    [[5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 29, 32, 38, 49, 58, 59, 65, 66, 67, 71, 74, 15], [19, 41, 42, 43, 8, 12, "31,1", "31,2", 33, 34, 35, 14, 16, 44, 17, 18, 28, 39, 47, 48, 51, 53, 56, 57, 68, 69, 72, 73], [undefined, undefined, "24,2", undefined, 26, undefined, 0, 0, "46,1", "50,1", "52,2", "54,1", 55, "60,1", "61,1", "62,1"], [0, 0, 88], GB_NIKKI_TWOSUIT_PATCH], // Infinity Nikki Two-Suit (5)
+    [[5, 10, 1, 3, 2, 4, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [8, 12, 40, 45, 18, "31,1", "31,2", 33, 39, 47, 48, 49, 51, 53, 56, 57, 58, 59], [undefined, 23, undefined, undefined, 0, 27, "30,1", 0, undefined, 0, undefined, undefined, 55, 0, 0, 0], [8, 8, undefined], { 82: 5 }], // Nantonaku Chuugoku Mahjong (6)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", undefined, 0, undefined, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // EMA (7)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70)], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59], [undefined, 23, "24,1", 0, 0, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahjongSoft (8)
+    [[1, 3, 5, 9, 10, 11, 20, 21, 32, 34, 45, ...ArraySeq(65, 70)], [19, 41, 42, 43, 2, 4, 6, 7, 8, 12, 40, 13, 14, 15, 16, 44, 17, 18, 22, 28, 29, "31,1", "31,2", 33, 35, 38, 39, 59], [undefined, 0, "24,2", undefined, undefined, undefined, 0, 0, 0, 0, 0, 0, 0, undefined, undefined, 0], [undefined, 0, undefined]], // Tencent Classic (9)
+    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70)], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59], [undefined, 0, "24,2", 0, undefined, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
@@ -1898,6 +1912,7 @@ const JP_PRESETS = [
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // MONDO TV (22=4)
     [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, "45,2", 0, "48,1", undefined, 0, 0], { 0: 0, 3: 0, 13: 0, 14: 0, 16: 0, 28: 2, 29: 2, 31: 5, 32: 0, 33: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 2, yakumanHan: 0, tiers: [[5, 1920, 2000], [6, 0, 3000], [8, 0, 4000], [0, 0, 0], [0, 0, 0]], yakumanBase: 8000 }], // 101 (23)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1954 Standard Rules (25)
 ];
 // prettier-ignore
 const SC_PRESETS = [
@@ -2020,7 +2035,6 @@ function getRulePreset(mode, id) {
         const resolvedId = GB_PRESETS[id] ? id : 0;
         const [positive, negative, radio, score, fansPatch] = GB_PRESETS[resolvedId];
         const rule = { version: 1, mode, id: resolvedId, setting: Array(75), fans: DEFAULT_GB_FANS.slice() };
-        if (fansPatch) for (const [k, v] of Object.entries(fansPatch)) rule.fans[Number(k)] = v;
         if (score[0] !== undefined) rule.setting[0] = score[0];
         if (score[1] !== undefined) rule.setting[37] = score[1];
         for (const x of negative) {
@@ -2035,6 +2049,7 @@ function getRulePreset(mode, id) {
             else rule.setting[Number(x)] = 1;
         }
         applyRuleRadios(rule, (i) => radio[i], true);
+        if (fansPatch) for (const [k, v] of Object.entries(fansPatch)) rule.fans[Number(k)] = v;
         return rule;
     }
     if (mode === "jp") {
@@ -2424,6 +2439,7 @@ async function loadAllQuickStarts(onSelect) {
             });
         }
     }
+    addReferenceMark();
 }
 function toggleOutput(id) {
     const d = document.getElementById(id), b = document.getElementById("toggle-" + id), s = document.getElementById("brief-" + id), o = document.getElementById("options-" + id);

@@ -26,15 +26,15 @@ const rule_loc_all = {
     rule_gb_title_used_mil: { cn: "MIL规则采用。", tw: "MIL規則採用。", hk: "MIL規則採用。", ja: "MILルールでは適用される。", en: "Used in MIL Rules." },
     rule_gb_title_used_ec: { cn: "疑难解析采用。", tw: "疑難解析採用。", hk: "疑難解析採用。", ja: "疑問解説では適用される。", en: "Used in GB Analysis." },
     rule_gb_title_used_wmo: { cn: "世麻规则采用。", tw: "世麻規則採用。", hk: "世麻規則採用。", ja: "WMOルールでは適用される。", en: "Used in WMO Rules." },
-    rule_gb_title_used_mil_jmsa: { cn: "MIL规则、JMSA规则采用。", tw: "MIL規則、JMSA規則採用。", hk: "MIL規則、JMSA規則採用。", ja: "MILルール・JMSAルールでは適用される。", en: "Used in MIL Rules and JMSA Rules." },
+    rule_gb_title_used_mil_jmsa: { cn: "MIL规则、JMSA规则、EMA规则采用。", tw: "MIL規則、JMSA規則、EMA規則採用。", hk: "MIL規則、JMSA規則、EMA規則採用。", ja: "MILルール・JMSAルール・EMAルールでは適用される。", en: "Used in MIL Rules, JMSA Rules and EMA Rules." },
     rule_gb_title_used_faq_wmo: { cn: "问答规则、世麻规则采用。", tw: "問答規則、世麻規則採用。", hk: "問答規則、世麻規則採用。", ja: "問答集ルール・WMOルールでは適用される。", en: "Used in Q&A Rules and WMO Rules." },
     rule_gb_title_used_faq_mil_jmsa: { cn: "问答规则、MIL规则、JMSA规则采用。", tw: "問答規則、MIL規則、JMSA規則採用。", hk: "問答規則、MIL規則、JMSA規則採用。", ja: "問答集ルール・MILルール・JMSAルールでは適用される。", en: "Used in Q&A Rules, MIL Rules and JMSA Rules." },
     rule_gb_title_used_wmo_unused_faq_mil: {
-        cn: "世麻规则采用。问答规则、MIL规则不采用。",
-        tw: "世麻規則採用。問答規則、MIL規則不採用。",
-        hk: "世麻規則採用。問答規則、MIL規則唔採用。",
-        ja: "WMOルールでは適用される。問答集ルール・MILルールでは適用されない。",
-        en: "Used in WMO Rules. Unused in Q&A Rules and MIL Rules."
+        cn: "世麻规则、EMA规则采用。问答规则、MIL规则不采用。",
+        tw: "世麻規則、EMA規則採用。問答規則、MIL規則不採用。",
+        hk: "世麻規則、EMA規則採用。問答規則、MIL規則唔採用。",
+        ja: "WMOルール・EMAルールでは適用される。問答集ルール・MILルールでは適用されない。",
+        en: "Used in WMO Rules and EMA Rules. Unused in Q&A Rules and MIL Rules."
     },
     rule_gb_with_concealed: { cn: "复合{GB_FANNAME_62}", tw: "複合{GB_FANNAME_62}", hk: "複合{GB_FANNAME_62}", ja: "{GB_FANNAME_62}と複合する", en: "with <span class='fan'>{GB_FANNAME_62}</span>" },
     rule_gb_with_fully_conc: { cn: "复合{GB_FANNAME_56}", tw: "複合{GB_FANNAME_56}", hk: "複合{GB_FANNAME_56}", ja: "{GB_FANNAME_56}と複合する", en: "with <span class='fan'>{GB_FANNAME_56}</span>" },
@@ -45,11 +45,11 @@ const rule_loc_all = {
     // --- GB Settings: Row 0 (Fully Concealed Hand with) ---
     rule_gb_r0_label: { cn: "{GB_FANNAME_56}复合", tw: "{GB_FANNAME_56}複合", hk: "{GB_FANNAME_56}複合", ja: "{GB_FANNAME_56}の複合", en: "<span class='fan'>Fully Conc. Hand</span> with" },
     rule_gb_r0_title: {
-        cn: "国标原文的{GB_FANNAME_56}定义限定{normal}。问答规则、MIL规则、JMSA规则不允许{GB_FANNAME_56}复合下述所有番种。世麻规则允许{GB_FANNAME_56}复合下述所有番种。疑难解析建议允许{GB_FANNAME_56}复合下述所有番种。",
-        tw: "國標原文的{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則不允許{GB_FANNAME_56}複合下述所有台種。世麻規則允許{GB_FANNAME_56}複合下述所有台種。疑難解析建議允許{GB_FANNAME_56}複合下述所有台種。",
-        hk: "國標原文嘅{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則唔准{GB_FANNAME_56}複合下述全部番種。世麻規則准許{GB_FANNAME_56}複合下述全部番種。疑難解析建議准許{GB_FANNAME_56}複合下述全部番種。",
-        ja: "国標原文に記載された{GB_FANNAME_56}の定義は{normal}に限定される。問答集ルール・MILルール・JMSAルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可されない。WMOルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可される。疑問解説では{GB_FANNAME_56}と以下のすべての役との複合の許可が推奨される。",
-        en: "The definition of <span class='fan'>{GB_FANNAME_56}</span> in the GB original is restricted to the normal type. <span class='fan'>{GB_FANNAME_56}</span> cannot combine with the following fan in Q&A Rules, MIL Rules and JMSA Rules. <span class='fan'>{GB_FANNAME_56}</span> may combine with the following fan in WMO Rules, and is allowed to combine with them as recommended in GB Analysis."
+        cn: "国标原文的{GB_FANNAME_56}定义限定{normal}。问答规则、MIL规则、JMSA规则不允许{GB_FANNAME_56}复合下述所有番种。世麻规则、EMA规则允许{GB_FANNAME_56}复合下述所有番种。疑难解析建议允许{GB_FANNAME_56}复合下述所有番种。",
+        tw: "國標原文的{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則不允許{GB_FANNAME_56}複合下述所有台種。世麻規則、EMA規則允許{GB_FANNAME_56}複合下述所有台種。疑難解析建議允許{GB_FANNAME_56}複合下述所有台種。",
+        hk: "國標原文嘅{GB_FANNAME_56}定義限定{normal}。問答規則、MIL規則、JMSA規則唔准{GB_FANNAME_56}複合下述全部番種。世麻規則、EMA規則准許{GB_FANNAME_56}複合下述全部番種。疑難解析建議准許{GB_FANNAME_56}複合下述全部番種。",
+        ja: "国標原文に記載された{GB_FANNAME_56}の定義は{normal}に限定される。問答集ルール・MILルール・JMSAルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可されない。WMOルール・EMAルールでは{GB_FANNAME_56}と以下のすべての役との複合が許可される。疑問解説では{GB_FANNAME_56}と以下のすべての役との複合の許可が推奨される。",
+        en: "The definition of <span class='fan'>{GB_FANNAME_56}</span> in the GB original is restricted to the normal type. <span class='fan'>{GB_FANNAME_56}</span> cannot combine with the following fan in Q&A Rules, MIL Rules and JMSA Rules. <span class='fan'>{GB_FANNAME_56}</span> may combine with the following fan in WMO Rules and EMA Rules, and is allowed to combine with them as recommended in GB Analysis."
     },
     rule_gb_opt_19: { cn: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", tw: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", hk: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", ja: "{GB_FANNAME_4}{slash}{GB_FANNAME_12}", en: "<span class='fan'>{GB_FANNAME_4}</span>{slash}<span class='fan'>{GB_FANNAME_12}</span>" },
     rule_gb_opt_41: { cn: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", tw: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", hk: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", ja: "{GB_FANNAME_19}{slash}{GB_FANNAME_6}", en: "<span class='fan'>Seven (Shifted) Pairs</span>" },
@@ -58,11 +58,11 @@ const rule_loc_all = {
     // --- GB Settings: Row 1 (Seven Pairs with) ---
     rule_gb_r1_label: { cn: "{GB_FANNAME_19}复合", tw: "{GB_FANNAME_19}複合", hk: "{GB_FANNAME_19}複合", ja: "{GB_FANNAME_19}の複合", en: "<span class='fan'>{GB_FANNAME_19}</span> with" },
     rule_gb_r1_title: {
-        cn: "国标原文的下述番种定义限定{normal}，但包含了{GB_FANNAME_19}复合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑难解析允许{GB_FANNAME_19}复合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。问答规则建议允许，MIL规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
-        tw: "國標原文的下述台種定義限定{normal}，但包含了{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑難解析允許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議允許，MIL規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
-        hk: "國標原文嘅下述番種定義限定{normal}，但係包含咗{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}嘅牌例。疑難解析准許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議准許，MIL規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_18}。世麻規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_51}。JMSA規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_40}、{GB_FANNAME_11}到{GB_FANNAME_18}。",
-        ja: "国標原文に記載された以下の役の定義は{normal}に限定されるが、{GB_FANNAME_19}と{GB_FANNAME_11}・{GB_FANNAME_8}との複合の牌例も記載される。疑問解説では{GB_FANNAME_19}と{GB_FANNAME_22}・{GB_FANNAME_49}・{GB_FANNAME_51}との複合が許可される。問答集ルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_18}までの各役との複合の許可が推奨され、MILルールでは上述の複合が正式に許可される。WMOルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_51}までの各役との複合が許可される。JMSAルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_40}まで及び{GB_FANNAME_11}から{GB_FANNAME_18}までの各役との複合が許可される。",
-        en: "The definitions of the following fan in the GB original are restricted to the normal type even though examples of <span class='fan'>{GB_FANNAME_19}</span> combining with <span class='fan'>{GB_FANNAME_11}</span> or <span class='fan'>{GB_FANNAME_8}</span> are included in the GB original. <span class='fan'>{GB_FANNAME_19}</span> may combine with <span class='fan'>{GB_FANNAME_22}</span>, <span class='fan'>{GB_FANNAME_49}</span> or <span class='fan'>{GB_FANNAME_51}</span> in GB Analysis. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> as recommended in Q&A Rules and used in MIL Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_51}</span> in WMO Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> except <span class='fan'>{GB_FANNAME_51}</span> in JMSA Rules."
+        cn: "国标原文的下述番种定义限定{normal}，但包含了{GB_FANNAME_19}复合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑难解析允许{GB_FANNAME_19}复合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。问答规则建议允许，MIL规则、EMA规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA规则允许{GB_FANNAME_19}复合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
+        tw: "國標原文的下述台種定義限定{normal}，但包含了{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}的牌例。疑難解析允許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議允許，MIL規則、EMA規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_18}。世麻規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_51}。JMSA規則允許{GB_FANNAME_19}複合{GB_FANNAME_22}至{GB_FANNAME_40}、{GB_FANNAME_11}至{GB_FANNAME_18}。",
+        hk: "國標原文嘅下述番種定義限定{normal}，但係包含咗{GB_FANNAME_19}複合{GB_FANNAME_11}、{GB_FANNAME_8}嘅牌例。疑難解析准許{GB_FANNAME_19}複合{GB_FANNAME_22}、{GB_FANNAME_49}、{GB_FANNAME_51}。問答規則建議准許，MIL規則、EMA規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_18}。世麻規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_51}。JMSA規則准許{GB_FANNAME_19}複合{GB_FANNAME_22}到{GB_FANNAME_40}、{GB_FANNAME_11}到{GB_FANNAME_18}。",
+        ja: "国標原文に記載された以下の役の定義は{normal}に限定されるが、{GB_FANNAME_19}と{GB_FANNAME_11}・{GB_FANNAME_8}との複合の牌例も記載される。疑問解説では{GB_FANNAME_19}と{GB_FANNAME_22}・{GB_FANNAME_49}・{GB_FANNAME_51}との複合が許可される。問答集ルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_18}までの各役との複合の許可が推奨され、MILルール・EMAルールでは上述の複合が正式に許可される。WMOルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_51}までの各役との複合が許可される。JMSAルールでは{GB_FANNAME_19}と{GB_FANNAME_22}から{GB_FANNAME_40}まで及び{GB_FANNAME_11}から{GB_FANNAME_18}までの各役との複合が許可される。",
+        en: "The definitions of the following fan in the GB original are restricted to the normal type even though examples of <span class='fan'>{GB_FANNAME_19}</span> combining with <span class='fan'>{GB_FANNAME_11}</span> or <span class='fan'>{GB_FANNAME_8}</span> are included in the GB original. <span class='fan'>{GB_FANNAME_19}</span> may combine with <span class='fan'>{GB_FANNAME_22}</span>, <span class='fan'>{GB_FANNAME_49}</span> or <span class='fan'>{GB_FANNAME_51}</span> in GB Analysis. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> as recommended in Q&A Rules and used in MIL Rules and EMA Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_51}</span> in WMO Rules. <span class='fan'>{GB_FANNAME_19}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_22}</span> to <span class='fan'>{GB_FANNAME_18}</span> except <span class='fan'>{GB_FANNAME_51}</span> in JMSA Rules."
     },
     rule_gb_opt_6: { cn: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", tw: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", hk: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", ja: "{GB_FANNAME_25}{slash}{GB_FANNAME_26}{slash}{GB_FANNAME_27}", en: "<span class='fan'>Upper/Middle/Lower Tiles</span>" },
     rule_gb_opt_7: { cn: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", tw: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", hk: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", ja: "{GB_FANNAME_36}{slash}{GB_FANNAME_37}", en: "<span class='fan'>Upper/Lower Four</span>" },
@@ -70,11 +70,11 @@ const rule_loc_all = {
     rule_gb_opt_12_title: { cn: "现行规则均不允许。", tw: "現行規則均不允許。", hk: "現行規則冚唪唥都唔准。", ja: "現行の各ルールではいずれも許可されない。", en: "Disallowed in all current rulesets." },
     rule_gb_opt_45: { cn: "必然的{GB_FANNAME_64}", tw: "必然的{GB_FANNAME_64}", hk: "必然嘅{GB_FANNAME_64}", ja: "必然の{GB_FANNAME_64}", en: "Inevitable <span class='fan'>{GB_FANNAME_64}</span>" },
     rule_gb_opt_45_title: {
-        cn: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有一个{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有两个{GB_FANNAME_64}。世麻规则不采用。",
-        tw: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則不採用。",
-        hk: "{GB_FANNAME_3}{GB_FANNAME_19}同埋{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則唔採用。",
-        ja: "{GB_FANNAME_3}{GB_FANNAME_19}や{GB_FANNAME_8}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が1組含まれ、{GB_FANNAME_31}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が2組含まれる。WMOルールでは適用されない。",
-        en: "<span class='fan'>{GB_FANNAME_3}</span> <span class='fan'>{GB_FANNAME_19}</span> and <span class='fan'>{GB_FANNAME_8}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably include one <span class='fan'>{GB_FANNAME_64}</span>. <span class='fan'>{GB_FANNAME_31}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably includes two instances of <span class='fan'>{GB_FANNAME_64}</span>. Unused in WMO Rules."
+        cn: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有一个{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有两个{GB_FANNAME_64}。世麻规则、EMA规则不采用。",
+        tw: "{GB_FANNAME_3}{GB_FANNAME_19}和{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則、EMA規則不採用。",
+        hk: "{GB_FANNAME_3}{GB_FANNAME_19}同埋{GB_FANNAME_8}{GB_FANNAME_19}必然有{GB_FANNAME_64}，{GB_FANNAME_31}{GB_FANNAME_19}必然有兩個{GB_FANNAME_64}。世麻規則、EMA規則唔採用。",
+        ja: "{GB_FANNAME_3}{GB_FANNAME_19}や{GB_FANNAME_8}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が1組含まれ、{GB_FANNAME_31}{GB_FANNAME_19}は必然的に{GB_FANNAME_64}が2組含まれる。WMOルール・EMAルールでは適用されない。",
+        en: "<span class='fan'>{GB_FANNAME_3}</span> <span class='fan'>{GB_FANNAME_19}</span> and <span class='fan'>{GB_FANNAME_8}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably include one <span class='fan'>{GB_FANNAME_64}</span>. <span class='fan'>{GB_FANNAME_31}</span> <span class='fan'>{GB_FANNAME_19}</span> inevitably includes two instances of <span class='fan'>{GB_FANNAME_64}</span>. Unused in WMO Rules and EMA Rules."
     },
 
     // --- GB Settings: Row 2 (Concealed and Melded Kong) ---
@@ -112,21 +112,21 @@ const rule_loc_all = {
     // --- GB Settings: Row 8 (One Voided Suit with) ---
     rule_gb_r8_label: { cn: "{GB_FANNAME_75}复合", tw: "{GB_FANNAME_75}複合", hk: "{GB_FANNAME_75}複合", ja: "{GB_FANNAME_75}の複合", en: "<span class='fan'>{GB_FANNAME_75}</span> with" },
     rule_gb_r8_title: {
-        cn: "国标原文、问答规则、世麻规则、MIL规则允许{GB_FANNAME_75}复合{GB_FANNAME_2}至{GB_FANNAME_15}。",
-        tw: "國標原文、問答規則、世麻規則、MIL規則允許{GB_FANNAME_75}複合{GB_FANNAME_2}至{GB_FANNAME_15}。",
-        hk: "國標原文、問答規則、世麻規則、MIL規則准許{GB_FANNAME_75}複合{GB_FANNAME_2}到{GB_FANNAME_15}。",
-        ja: "国標原文・問答集ルール・WMOルール・MILルールでは{GB_FANNAME_75}と{GB_FANNAME_2}から{GB_FANNAME_15}までの各役との複合が許可される。",
-        en: "<span class='fan'>{GB_FANNAME_75}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_2}</span> to <span class='fan'>{GB_FANNAME_15}</span> in the GB original, Q&A Rules, WMO Rules and MIL Rules."
+        cn: "国标原文、问答规则、世麻规则、MIL规则、EMA规则允许{GB_FANNAME_75}复合{GB_FANNAME_2}至{GB_FANNAME_15}。",
+        tw: "國標原文、問答規則、世麻規則、MIL規則、EMA規則允許{GB_FANNAME_75}複合{GB_FANNAME_2}至{GB_FANNAME_15}。",
+        hk: "國標原文、問答規則、世麻規則、MIL規則、EMA規則准許{GB_FANNAME_75}複合{GB_FANNAME_2}到{GB_FANNAME_15}。",
+        ja: "国標原文・問答集ルール・WMOルール・MILルール・EMAルールでは{GB_FANNAME_75}と{GB_FANNAME_2}から{GB_FANNAME_15}までの各役との複合が許可される。",
+        en: "<span class='fan'>{GB_FANNAME_75}</span> may combine with the following fan from <span class='fan'>{GB_FANNAME_2}</span> to <span class='fan'>{GB_FANNAME_15}</span> in the GB original, Q&A Rules, WMO Rules, MIL Rules and EMA Rules."
     },
 
     // --- GB Settings: Row 9 (Half Flush with) ---
     rule_gb_r9_label: { cn: "{GB_FANNAME_49}复合", tw: "{GB_FANNAME_49}複合", hk: "{GB_FANNAME_49}複合", ja: "{GB_FANNAME_49}の複合", en: "<span class='fan'>{GB_FANNAME_49}</span> with" },
     rule_gb_r9_title: {
-        cn: "国标原文、问答规则、MIL规则允许{GB_FANNAME_49}复合{GB_FANNAME_1}、{GB_FANNAME_9}；不允许{GB_FANNAME_49}复合{GB_FANNAME_3}。世麻规则允许{GB_FANNAME_49}复合下述所有番种。",
-        tw: "國標原文、問答規則、MIL規則允許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；不允許{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則允許{GB_FANNAME_49}複合下述所有台種。",
-        hk: "國標原文、問答規則、MIL規則准許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；唔准{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則准許{GB_FANNAME_49}複合下述全部番種。",
-        ja: "国標原文・問答集ルール・MILルールでは{GB_FANNAME_49}と{GB_FANNAME_1}・{GB_FANNAME_9}との複合が許可されており、{GB_FANNAME_49}と{GB_FANNAME_3}との複合が許可されない。WMOルールでは{GB_FANNAME_49}と以下のすべての役との複合が許可される。",
-        en: "<span class='fan'>{GB_FANNAME_49}</span> may combine with <span class='fan'>{GB_FANNAME_1}</span> or <span class='fan'>{GB_FANNAME_9}</span>, and cannot combine with <span class='fan'>{GB_FANNAME_3}</span> in the GB original, Q&A Rules and MIL Rules. <span class='fan'>{GB_FANNAME_49}</span> may combine with all of the following fan in WMO Rules."
+        cn: "国标原文、问答规则、MIL规则允许{GB_FANNAME_49}复合{GB_FANNAME_1}、{GB_FANNAME_9}；不允许{GB_FANNAME_49}复合{GB_FANNAME_3}。世麻规则、EMA规则允许{GB_FANNAME_49}复合下述所有番种。",
+        tw: "國標原文、問答規則、MIL規則允許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；不允許{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則、EMA規則允許{GB_FANNAME_49}複合下述所有台種。",
+        hk: "國標原文、問答規則、MIL規則准許{GB_FANNAME_49}複合{GB_FANNAME_1}、{GB_FANNAME_9}；唔准{GB_FANNAME_49}複合{GB_FANNAME_3}。世麻規則、EMA規則准許{GB_FANNAME_49}複合下述全部番種。",
+        ja: "国標原文・問答集ルール・MILルールでは{GB_FANNAME_49}と{GB_FANNAME_1}・{GB_FANNAME_9}との複合が許可されており、{GB_FANNAME_49}と{GB_FANNAME_3}との複合が許可されない。WMOルール・EMAルールでは{GB_FANNAME_49}と以下のすべての役との複合が許可される。",
+        en: "<span class='fan'>{GB_FANNAME_49}</span> may combine with <span class='fan'>{GB_FANNAME_1}</span> or <span class='fan'>{GB_FANNAME_9}</span>, and cannot combine with <span class='fan'>{GB_FANNAME_3}</span> in the GB original, Q&A Rules and MIL Rules. <span class='fan'>{GB_FANNAME_49}</span> may combine with all of the following fan in WMO Rules and EMA Rules."
     },
 
     // --- GB Settings: Row 10 (All Terminals with) ---
@@ -160,11 +160,11 @@ const rule_loc_all = {
     rule_gb_r12_label: { cn: "多面听{win}", tw: "多面聽{win}", hk: "叫多扉{win}", ja: "多面待ち{win}", en: "Multi-Wait" },
     rule_gb_opt_26_0: { cn: "不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない", en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span>" },
     rule_gb_opt_26_0_title: {
-        cn: "问答规则、世麻规则、MIL规则采用。疑难解析建议采用。",
-        tw: "問答規則、世麻規則、MIL規則採用。疑難解析建議採用。",
-        hk: "問答規則、世麻規則、MIL規則採用。疑難解析建議採用。",
-        ja: "問答集ルール・WMOルール・MILルールでは適用される。疑問解説では適用が推奨される。",
-        en: "Used in Q&A Rules, WMO Rules, and MIL Rules. Recommended in GB Analysis."
+        cn: "问答规则、世麻规则、MIL规则、EMA规则采用。疑难解析建议采用。",
+        tw: "問答規則、世麻規則、MIL規則、EMA規則採用。疑難解析建議採用。",
+        hk: "問答規則、世麻規則、MIL規則、EMA規則採用。疑難解析建議採用。",
+        ja: "問答集ルール・WMOルール・MILルール・EMAルールでは適用される。疑問解説では適用が推奨される。",
+        en: "Used in Q&A Rules, WMO Rules, MIL Rules and EMA Rules. Recommended in GB Analysis."
     },
     rule_gb_opt_26_1: { cn: "可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", tw: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", hk: "可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}", ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる", en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span>" },
 

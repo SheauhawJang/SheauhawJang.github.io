@@ -1233,6 +1233,7 @@ details > .output-options,
   border-radius: 10px;
   padding: 4px 14px;
   gap: 0 18px;
+  font-size: 13.5px;
 }
 
 #score-global .output-grid-div:has(.output-option-group) {
@@ -1252,7 +1253,6 @@ details > .output-options > :nth-last-child(-n + 2) {
 
 details > .output-options > :nth-child(odd),
 #score-global .output-grid-div:has(.output-option-group) > span {
-  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-strong);
   line-height: 1.5;
@@ -1520,6 +1520,11 @@ input[type="checkbox"]:disabled {
   font-size: 0.7em;
   vertical-align: super;
   cursor: pointer;
+}
+.output-option-group button > .reference-sup {
+  align-self: flex-start;
+  line-height: 1;
+  margin-left: 1px;
 }
 a:has(> .reference-sup),
 a.reference-sup,
@@ -1913,7 +1918,7 @@ a > .reference-sup {
 
 .fan {
   font-style: italic;
-  font-size: small;
+  font-size: smaller;
 }
 .switch {
   --h: 24px;

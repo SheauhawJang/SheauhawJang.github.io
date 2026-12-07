@@ -183,11 +183,11 @@ const rule_desc_loc_all = {
         en: "Winning by claim with all melds open and only the pair remaining in the closed hand."
     },
     GB_FANDESC_53: {
-        cn: "恰好有 2 个{kang}。",
-        tw: "恰好有 2 個{kang}。",
-        hk: "啱啱好有 2 個{kang}。",
-        ja: "{kang}がちょうど 2 組ある。",
-        en: "Contains exactly 2 concealed kongs."
+        cn: "有 2 个杠子，且均为{kang}。",
+        tw: "有 2 個槓子，且均為{kang}。",
+        hk: "有 2 個槓子，而且都係{kang}。",
+        ja: "槓子が 2 組あり、いずれも{kang}である。",
+        en: "Contains 2 kongs, both concealed."
     },
     GB_FANDESC_54: {
         cn: "2 个三元牌的刻子。",
@@ -197,11 +197,11 @@ const rule_desc_loc_all = {
         en: "2 pungs of dragons."
     },
     GB_FANDESC_57: {
-        cn: "恰好有 2 个杠子，且均为{kb_expose_kong}。",
-        tw: "恰好有 2 個槓子，且均為{kb_expose_kong}。",
-        hk: "啱啱好有 2 個槓子，而且都係{kb_expose_kong}。",
-        ja: "槓子がちょうど 2 組あり、いずれも明槓である。",
-        en: "Contains exactly 2 kongs, both melded."
+        cn: "有 2 个杠子，且均为{kb_expose_kong}。",
+        tw: "有 2 個槓子，且均為{kb_expose_kong}。",
+        hk: "有 2 個槓子，而且都係{kb_expose_kong}。",
+        ja: "槓子が 2 組あり、いずれも明槓である。",
+        en: "Contains 2 kongs, both melded."
     },
     GB_FANDESC_58: {
         cn: "除所和牌本身外，其余与其牌名相同的牌均已对所有人可见。",
@@ -267,11 +267,11 @@ const rule_desc_loc_all = {
         en: "2 melds, each a concealed pung or concealed kong."
     },
     GB_FANDESC_67: {
-        cn: "恰好有 1 个{kang}。",
-        tw: "恰好有 1 個{kang}。",
-        hk: "啱啱好有 1 個{kang}。",
-        ja: "{kang}がちょうど 1 組ある。",
-        en: "Contains exactly 1 concealed kong."
+        cn: "有 1 个{kang}。",
+        tw: "有 1 個{kang}。",
+        hk: "有 1 個{kang}。",
+        ja: "{kang}が 1 組ある。",
+        en: "Contains 1 concealed kong."
     },
     GB_FANDESC_70: {
         cn: "2 个序数组合相同的顺子。",
@@ -302,11 +302,11 @@ const rule_desc_loc_all = {
         en: "A pung of terminal or honor tiles."
     },
     GB_FANDESC_74: {
-        cn: "恰好有 1 个杠子，且为{kb_expose_kong}。",
-        tw: "恰好有 1 個槓子，且為{kb_expose_kong}。",
-        hk: "啱啱好有 1 個槓子，而且係{kb_expose_kong}。",
-        ja: "槓子がちょうど 1 組あり、それが明槓である。",
-        en: "Contains exactly 1 kong, which is melded."
+        cn: "有 1 个{kb_expose_kong}。",
+        tw: "有 1 個{kb_expose_kong}。",
+        hk: "有 1 個{kb_expose_kong}。",
+        ja: "明槓が 1 組ある。",
+        en: "Contains 1 melded kong."
     },
     GB_FANDESC_75: {
         cn: "{win}中不含其中一种花色的数牌。",
@@ -337,11 +337,11 @@ const rule_desc_loc_all = {
         en: "Adds 1 point per replaced flower tile; does not count toward the minimum limit."
     },
     GB_FANDESC_82: {
-        cn: "恰好有 2 个杠子，其中 1 个为{kb_expose_kong}，1 个为{kang}。",
-        tw: "恰好有 2 個槓子，其中 1 個為{kb_expose_kong}，1 個為{kang}。",
-        hk: "啱啱好有 2 個槓子，其中 1 個係{kb_expose_kong}，1 個係{kang}。",
-        ja: "槓子がちょうど 2 組あり、うち 1 組が明槓、1 組が{kang}である。",
-        en: "Contains exactly 2 kongs: 1 melded and 1 concealed."
+        cn: "有 2 个杠子，其中 1 个为{kb_expose_kong}，1 个为{kang}。",
+        tw: "有 2 個槓子，其中 1 個為{kb_expose_kong}，1 個為{kang}。",
+        hk: "有 2 個槓子，其中 1 個係{kb_expose_kong}，1 個係{kang}。",
+        ja: "槓子が 2 組あり、うち 1 組が明槓、1 組が{kang}である。",
+        en: "Contains 2 kongs: 1 melded and 1 concealed."
     },
     GB_FANDESC_84: {
         cn: "宣布{ready}后{win}。",

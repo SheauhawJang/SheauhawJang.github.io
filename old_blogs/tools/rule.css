@@ -370,7 +370,9 @@ label.rule-unset-warn::after,
 }
 
 .fan-score-filter .select-trigger {
+  display: inline-block;
   height: 33px;
+  line-height: 31px;
   max-width: 260px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -378,14 +380,19 @@ label.rule-unset-warn::after,
 }
 
 .fan-score-filter .select-options {
-  max-height: 280px;
+  min-width: 220px;
+  width: max-content;
+  max-width: min(320px, 90vw);
+  max-height: 360px;
+  padding: 8px;
   overflow-y: auto;
 }
 
 .fan-score-filter label.select-option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 7px 12px;
   white-space: nowrap;
 }
 
@@ -397,15 +404,16 @@ label.rule-unset-warn::after,
 .fan-filter-actions {
   display: flex;
   flex-wrap: nowrap;
-  gap: 4px;
-  padding: 2px 4px 6px;
-  margin-bottom: 4px;
+  gap: 6px;
+  padding: 2px 2px 8px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--border-soft);
 }
 
 .fan-filter-actions button {
-  padding: 3px 8px;
-  font-size: 12px;
+  flex: 1;
+  padding: 5px 10px;
+  font-size: 12.5px;
   white-space: nowrap;
   border-radius: 6px;
   border: 1px solid var(--border);
@@ -734,6 +742,10 @@ label.rule-unset-warn::after,
   font-size: 6.6px;
   font-size: 30cqw;
   line-height: normal;
+}
+
+.fan-table .card-container .card-helper-r {
+  font-size: calc(30cqw * 80 / 118);
 }
 
 .fan-row-actions {

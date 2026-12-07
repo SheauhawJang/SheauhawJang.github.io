@@ -1078,21 +1078,24 @@ function GBKPC(ck, ek, cp, setting, fourteen_type, info) {
         else if (ck === 2) update(67, 2);
         else if (ck === 1 && update(67)) has_single_ck = true;
     };
-    if (ck + ek >= 3) {
-        if (ck + ek >= 4 && update(5)) must_pengpeng = fourteen_type;
-        else update(17);
+    let [rck, rek] = [ck, ek];
+    if (ck + ek >= 4 && update(5)) {
+        must_pengpeng = fourteen_type;
         if (setting[30]) addKongSub();
-    } else {
-        let [rck, rek] = [ck, ek];
+        rck = rek = 0;
+    } else if (ck + ek >= 3 && update(17)) {
+        if (setting[30]) addKongSub();
+        rck = rek = 0;
+    } else if (ck + ek === 2) {
         if (rck === 2 && update(53)) ((rck -= 2), (must_2anke = true));
-        if (rek === 2 && update(57)) rek -= 2;
-        if (rck === 1 && rek === 1) {
-            if (setting[24] === 0) (update(82), (rck = rek = 0));
-            else if (setting[24] === 3) (update(57), (rek = 0));
+        else if (rek === 2 && update(57)) rek -= 2;
+        else if (rck === 1 && rek === 1) {
+            if (setting[24] === 0 && update(82)) rck = rek = 0;
+            else if (setting[24] === 3 && update(57)) rek = 0;
         }
-        if (rck && update(67, rck) && rck === 1) has_single_ck = true;
-        if (rek && update(74, rek) && rek === 1) has_single_ek = true;
     }
+    if (rck && update(67, rck) && rck === 1) has_single_ck = true;
+    if (rek && update(74, rek) && rek === 1) has_single_ek = true;
     if (ck + cp >= 4 && update(12)) ((must_pengpeng = fourteen_type), (must_menqing = fourteen_type));
     else if (ck + cp >= 3 && update(33)) ;
     else if (!must_2anke && ck + cp >= 2) update(66);

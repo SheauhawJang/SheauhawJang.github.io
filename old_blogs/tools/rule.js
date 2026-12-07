@@ -945,8 +945,7 @@
     function handleSlotLoad(mode, name) {
         const entry = loadCustomRules(mode).find((e) => e.name === name);
         if (!entry) return;
-        const loaded = { ...entry.rule, id: `custom:${name}` };
-        if (mode === "jp") migrateJPRule(loaded);
+        const loaded = migrateRuleData(mode, { ...entry.rule, id: `custom:${name}` });
         activeRules[mode] = saveActiveRule(mode, loaded);
         refreshModeUI(mode);
         showActionStatus("rule_status_slot_loaded", name);

@@ -1,6 +1,6 @@
-importScripts("mahjong.js?v=202612080318");
-importScripts("mahjong-score.js?v=202612080318");
-importScripts("mahjong-worker-lang.js?v=202612080318");
+importScripts("mahjong.js?v=202612080325");
+importScripts("mahjong-score.js?v=202612080325");
+importScripts("mahjong-worker-lang.js?v=202612080325");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
@@ -681,8 +681,7 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     else loc.GB_FANNAME_89 = loc.GB_FANNAME_88;
     if (setting[62] === 1) loc.GB_FANNAME_87 = loc.GB_FANNAME_8A;
     else if (setting[62] === 2) loc.GB_FANNAME_87 = loc.GB_FANNAME_88;
-    if (info.includes(84)) updateInfo(84);
-    if (info.includes(93)) updateInfo(93);
+    if (!(info.includes(93) && updateInfo(93)) && info.includes(84)) updateInfo(84);
     if (wt) {
         if (mw === 27 && GBScoreArray[86] > 0 && (info.includes(86) || (setting[62] && GBScoreArray[87] > 0 && info.includes(87)))) {
             updateInfo(86);

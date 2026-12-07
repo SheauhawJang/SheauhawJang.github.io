@@ -393,11 +393,11 @@ const rule_desc_loc_all = {
         en: "A winning hand consisting of pungs of all 4 winds and a pair of Green Dragons."
     },
     GB_FANDESC_93: {
-        cn: "起手配牌后（庄家打出第一张牌时，或闲家首轮摸打前）即宣布{ready}并最终{win}。",
-        tw: "起手配牌後（莊家打出第一張牌時，或閒家首輪摸打前）即宣布{ready}並最終{win}。",
-        hk: "起手配牌之後（莊家打出第一張牌嗰陣，或者閒家首巡摸打前）就宣布{ready}並最終{win}。",
-        ja: "配牌後（親の第一打、または子の第一ツモ前）に{ready}を宣言して{win}する。",
-        en: "Winning after declaring ready right after the initial deal (on the dealer's first discard or before a non-dealer's first draw)."
+        cn: "起手配牌后即宣布{ready}并{win}。",
+        tw: "起手配牌後即宣布{ready}並{win}。",
+        hk: "起手配牌之後就宣布{ready}並{win}。",
+        ja: "配牌後に{ready}を宣言して{win}する。",
+        en: "Winning after declaring ready right after the initial deal."
     },
     GB_FANDESC_94: {
         cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列。",

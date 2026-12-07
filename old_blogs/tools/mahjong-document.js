@@ -310,7 +310,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612080318");
+    worker = new Worker("mahjong-worker.js?v=202612080325");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -443,7 +443,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612080318");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612080325");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -682,7 +682,7 @@ function getCardImage(id, t = "", onclick = "") {
     let [name, overlay] = [cardName(id), null];
     if (cardskin === "qq" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./qqcards/${name}.png`, t);
     if (cardskin === "qqold" && hasGBCard(id)) overlay = getOverlay(`./qqolds/${name}.gif`, t);
-    if (cardskin === "lz" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./lzcards/${name}.png`, t);
+    if (cardskin === "lz" && hasGBCard(id)) overlay = getOverlay(`./lzcards/${name}.png`, t);
     if (cardskin === "gb" && hasGBCard(id)) overlay = getOverlay(`./gbcards/${name}.gif`, t);
     if (cardskin === "hk" && hasGBCard(id)) overlay = getOverlay(`./hkcards/${name}.png`, t);
     if (cardskin === "op" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
@@ -1191,7 +1191,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612080318");
+    gb_worker = new Worker("mahjong-worker.js?v=202612080325");
     gb_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1230,7 +1230,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612080318");
+    jp_worker = new Worker("mahjong-worker.js?v=202612080325");
     jp_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1265,7 +1265,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612080318");
+    sc_worker = new Worker("mahjong-worker.js?v=202612080325");
     sc_worker.onmessage = function (e) {
         const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
         if ("debug" in e.data) {
@@ -1510,7 +1510,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612080318`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612080325`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2183,18 +2183,45 @@ function migrateJPLegacyDoubleYakuman(rule) {
     rule.setting[1] = 1;
     return rule;
 }
+function backfillRuleArrays(mode, rule) {
+    const def = createDefaultRuleData(mode);
+    for (const key of RULE_DATA_KEYS[mode]) {
+        if (key === "cap") continue;
+        const src = def[key];
+        const dst = rule[key];
+        if (!Array.isArray(dst)) {
+            rule[key] = src.slice();
+            continue;
+        }
+        for (let i = 0; i < src.length; ++i) {
+            if (src[i] === undefined) {
+                if (i >= dst.length) dst.push(undefined);
+            } else if (dst[i] === undefined || dst[i] === null) {
+                dst[i] = src[i];
+            }
+        }
+    }
+    return rule;
+}
 function migrateJPRule(rule) {
     if ((rule.version ?? 1) < 2) {
         migrateJPLegacyDoubleYakuman(rule);
-        for (let i = rule.fus.length; i < DEFAULT_JP_FUS.length; ++i) rule.fus[i] = DEFAULT_JP_FUS[i];
         rule.version = 2;
     }
+    backfillRuleArrays("jp", rule);
     if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
     return sanitizeJPConcealedOpenFans(rule);
 }
 function migrateGBRule(rule) {
-    const def = createDefaultRuleData("gb").setting;
-    for (let i = rule.setting.length; i < def.length; ++i) rule.setting.push(def[i]);
+    return backfillRuleArrays("gb", rule);
+}
+function migrateSCRule(rule) {
+    return backfillRuleArrays("sc", rule);
+}
+function migrateRuleData(mode, rule) {
+    if (mode === "jp") return migrateJPRule(rule);
+    if (mode === "gb") return migrateGBRule(rule);
+    if (mode === "sc") return migrateSCRule(rule);
     return rule;
 }
 function loadActiveRule(mode, st = localStorage) {
@@ -2202,7 +2229,7 @@ function loadActiveRule(mode, st = localStorage) {
     if (st.getItem(key) === null) convertLegacyRuleStorage(mode, st);
     const raw = st.getItem(key);
     const rule = raw !== null ? JSON.parse(raw) : createDefaultRuleData(mode);
-    return mode === "jp" ? migrateJPRule(rule) : mode === "gb" ? migrateGBRule(rule) : rule;
+    return migrateRuleData(mode, rule);
 }
 function saveActiveRule(mode, ruleData, st = localStorage) {
     st.setItem(RULE_STORAGE_PREFIX + mode, JSON.stringify(ruleData));

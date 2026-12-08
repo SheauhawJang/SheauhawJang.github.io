@@ -381,11 +381,11 @@ const loc_all = {
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
     main_footer_line1: {
-        cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.1 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
-        tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.1</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
-        hk: "<a href=\"changelog.html?lang=hk\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.1</a> · © 2026 Sheauhaw Jang · 麻雀多功能計算機",
-        ja: "<a href=\"changelog.html?lang=ja\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.1</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール",
-        en: "<a href=\"changelog.html?lang=en\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.1</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator"
+        cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
+        tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
+        hk: "<a href=\"changelog.html?lang=hk\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · 麻雀多功能計算機",
+        ja: "<a href=\"changelog.html?lang=ja\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール",
+        en: "<a href=\"changelog.html?lang=en\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator"
     },
     main_footer_line2: {
         cn: "功能建议/Bug反馈/交流QQ群 1021644248",

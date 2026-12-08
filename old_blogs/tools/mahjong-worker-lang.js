@@ -483,7 +483,7 @@ const loc_all = {
     rule_name_jp_mondo: { cn: "MONDO TV", tw: "MONDO TV", hk: "MONDO TV", ja: "MONDO TV", en: "MONDO TV" },
     rule_name_jp_jmf: { cn: "日麻联立直", tw: "日麻聯立直", hk: "日麻聯立直", ja: "日麻連リーチ", en: "JMF Riichi" },
     rule_name_jp_jmf_22: { cn: "日麻联规则", tw: "日麻聯規則", hk: "日麻聯規則", ja: "日麻連ルール", en: "JMF Rules" },
-    rule_name_jp_jmf_1954: { cn: "日麻联1954", tw: "日麻聯1954", hk: "日麻聯1954", ja: "日麻連1954", en: "JMF 1954" },
+    rule_name_jp_jmf_1954: { cn: "日麻联1954", tw: "日麻聯1954", hk: "日麻聯1954", ja: "日麻連二九", en: "JMF 1954" },
     rule_jp_group_authority: { cn: "权威规则", tw: "權威規則", hk: "權威規則", ja: "権威ルール", en: "Authoritative" },
     rule_jp_group_org: { cn: "日本团体", tw: "日本團體", hk: "日本團體", ja: "麻雀団体", en: "Organizations" },
     rule_jp_group_event: { cn: "日本赛事", tw: "日本賽事", hk: "日本賽事", ja: "麻雀大会", en: "Tournaments" },

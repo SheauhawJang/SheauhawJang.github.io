@@ -396,8 +396,8 @@ const rule_desc_loc_all = {
         cn: "起手配牌后即宣布{ready}并{win}。",
         tw: "起手配牌後即宣布{ready}並{win}。",
         hk: "起手配牌之後就宣布{ready}並{win}。",
-        ja: "配牌後に{ready}を宣言して{win}する。",
-        en: "Winning after declaring ready right after the initial deal."
+        ja: "配牌直後に{ready}を宣言して{win}する。",
+        en: "Winning after declaring ready on the initial deal."
     },
     GB_FANDESC_94: {
         cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列。",

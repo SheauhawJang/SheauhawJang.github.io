@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.4",
+            date: "2026-12-08",
+            items: {
+                cn: [
+                    "新增{skin_lz}，并新增 8 项国标拓展番种（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）的算{GB_FAN_unit}、规则说明与例牌；前缀 <b>!W</b>／<b>!w</b> 同步支持标记{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}预设并完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}与{rule_name_sc_nikki}配置；新增两面听不计{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}复合上述番种、重复组分开关及{GB_FANNAME_93}不复计{GB_FANNAME_84}判定。",
+                    "优化规则配置迁移、示例生成与算{GB_FAN_unit}判定逻辑，并全面校对五语系文案、单位插值及 EMA 标准英文役名翻译。"
+                ],
+                tw: [
+                    "新增{skin_lz}，並新增 8 項國標拓展台種（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）的算{GB_FAN_unit}、規則說明與例牌；前綴 <b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}預設並完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}與{rule_name_sc_nikki}設定；新增兩面聽不計{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}複合上述台種、重複組分開關及{GB_FANNAME_93}不複計{GB_FANNAME_84}判定。",
+                    "優化規則設定遷移、範例生成與算{GB_FAN_unit}判定邏輯，並全面校對五語系文案、單位插值及 EMA 標準英文役名翻譯。"
+                ],
+                hk: [
+                    "新增{skin_lz}，同埋新增 8 項國標拓展番種（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）嘅計{GB_FAN_unit}、規則說明同例牌；前綴 <b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}預設並完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}同{rule_name_sc_nikki}設定；新增兩面叫唔計{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}複合上述番種、重複組分開關同{GB_FANNAME_93}唔重複計{GB_FANNAME_84}判定。",
+                    "優化規則設定遷移、範例生成同計{GB_FAN_unit}判定邏輯，並全面校對五語系文案、單位插值同 EMA 標準英文役名翻譯。"
+                ],
+                ja: [
+                    "「{skin_lz}」を追加し、8 種類の国標拡張役（{GB_FANNAME_92}・{GB_FANNAME_93}・{GB_FANNAME_94}・{GB_FANNAME_95}・{GB_FANNAME_96}・{GB_FANNAME_97}・{GB_FANNAME_98}・{GB_FANNAME_99}）の計算・解説・牌例に対応。入力コマンド <b>!W</b>／<b>!w</b> でも{GB_FANNAME_93}の指定が可能に。",
+                    "国標プリセットに{rule_name_gb_ourgame}を追加し、{rule_name_gb_ourgame_old}・{rule_name_gb_qq}・ニキ系プリセットを更新。両面待ち時の{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}不採用設定や{GB_FANNAME_86}との複合可否、重複構成オプション、{GB_FANNAME_93}による{GB_FANNAME_84}の抑止判定を追加。",
+                    "ルール移行・牌例生成・点数計算処理を整理し、5 言語の UI 文言・{GB_FAN_unit}数／{JP_FAN_unit}数表記・EMA 準拠の英語役名訳を統一・見直し。"
+                ],
+                en: [
+                    "Added the {skin_lz} and 8 custom MCR fan (<span class='fan'>{GB_FANNAME_92}</span>, <span class='fan'>{GB_FANNAME_93}</span>, <span class='fan'>{GB_FANNAME_94}</span>, <span class='fan'>{GB_FANNAME_95}</span>, <span class='fan'>{GB_FANNAME_96}</span>, <span class='fan'>{GB_FANNAME_97}</span>, <span class='fan'>{GB_FANNAME_98}</span>, and <span class='fan'>{GB_FANNAME_99}</span>) with scoring, descriptions, and examples, and bound <b>!W</b>/<b>!w</b> to <span class='fan'>{GB_FANNAME_93}</span>.",
+                    "Added preset {rule_name_gb_ourgame} and updated {rule_name_gb_ourgame_old}, {rule_name_gb_qq}, and Nikki presets; added two-sided wait exclusions and <span class='fan'>{GB_FANNAME_86}</span> compounding options for wait fan, duplicate component toggles, and <span class='fan'>{GB_FANNAME_93}</span> suppression of <span class='fan'>{GB_FANNAME_84}</span>.",
+                    "Refined rule migration, example generation, and scoring logic, and proofread 5-locale UI text, unit interpolation, and EMA-aligned English yaku names (including <span class='fan'>{JP_YAKUNAME_29}</span>)."
+                ]
+            }
+        },
+        {
             ver: "v5.0.3",
             date: "2026-12-07",
             items: {
@@ -70,8 +101,8 @@
                 ],
                 ja: [
                     "国標プリセットに{rule_name_gb_ema}・{rule_name_gb_mahjongsoft}・{rule_name_gb_qq}・{rule_name_gb_ourgame_old}・{rule_name_gb_nikki_twosuit}・{rule_name_gb_nantonaku}、立直プリセットに{rule_name_jp_jmf_1954}を追加し、参考資料を拡充。",
-                    "国標の槓子複合判定（{GB_FANNAME_53}・{GB_FANNAME_57}・{GB_FANNAME_67}・{GB_FANNAME_74}・{GB_FANNAME_82}）と解説文を修正し、プリセットの個別翻数補正がラジオ設定で上書きされる不具合を解消。",
-                    "ルール管理ページの翻数フィルター表示を改善し、無効化された項目を 0 扱いとして集計・絞り込みするよう調整。"
+                    "国標の槓子複合判定（{GB_FANNAME_53}・{GB_FANNAME_57}・{GB_FANNAME_67}・{GB_FANNAME_74}・{GB_FANNAME_82}）と解説文を修正し、プリセットの個別{GB_FAN_unit}数補正がラジオ設定で上書きされる不具合を解消。",
+                    "ルール管理ページの{GB_FAN_unit}数・{JP_FAN_unit}数フィルター表示を改善し、無効化された項目を 0 {GB_FAN_unit}・0 {JP_FAN_unit}扱いとして集計・絞り込みするよう調整。"
                 ],
                 en: [
                     "Added MCR presets ({rule_name_gb_ema}, {rule_name_gb_mahjongsoft}, {rule_name_gb_qq}, {rule_name_gb_ourgame_old}, {rule_name_gb_nikki_twosuit}, {rule_name_gb_nantonaku}) and Riichi preset {rule_name_jp_jmf_1954}, along with reference links.",
@@ -91,23 +122,23 @@
                 ],
                 tw: [
                     "新增獨立更新日誌頁面，立直{rule_quick_start}改用分組顯示並新增{rule_name_jp_101}與{rule_name_jp_jmf_22}。",
-                    "規則管理頁新增立直天井、場底與{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及依番數複選篩選。",
+                    "規則管理頁新增立直天井、場底與{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及依{JP_FAN_unit}數複選篩選。",
                     "升級立直點數結算精度並修正三人麻將均攤自摸顯示格式，依語系優化規則頁預設分頁順序與舊版規則自動相容。"
                 ],
                 hk: [
                     "新增獨立更新日誌頁面，立直{rule_quick_start}改做分組顯示並新增{rule_name_jp_101}同{rule_name_jp_jmf_22}。",
-                    "規則管理頁新增立直天井、場底同{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及按番數複選篩選。",
+                    "規則管理頁新增立直天井、場底同{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及按{JP_FAN_unit}數複選篩選。",
                     "升級立直點數結算精度並修正三人麻雀均攤自摸顯示格式，按語系優化規則頁預設分頁順序同舊版規則自動兼容。"
                 ],
                 ja: [
                     "独立した更新履歴ページを追加し、立直の{rule_quick_start}をグループ表示に整理して{rule_name_jp_101}と{rule_name_jp_jmf_22}を追加。",
-                    "ルール管理ページに立直の天井・場ゾロ・{yakuman}換算{JP_FAN_unit}数設定、{JP_YAKUNAME_36} 20 {JP_FU_unit}・{JP_YAKUNAME_31}加{JP_FU_unit}、翻数による複数選択フィルターを追加。",
+                    "ルール管理ページに立直の天井・場ゾロ・{yakuman}換算{JP_FAN_unit}数設定、{JP_YAKUNAME_36} 20 {JP_FU_unit}・{JP_YAKUNAME_31}加{JP_FU_unit}、{JP_FAN_unit}数による複数選択フィルターを追加。",
                     "立直の点数計算精度を向上させて三麻の均等ツモ表記を修正し、言語別の初期タブ順と旧版ルール設定の自動引き継ぎに対応。"
                 ],
                 en: [
                     "Added a dedicated Changelog page, grouped Riichi {rule_quick_start} presets, and added {rule_name_jp_101} and {rule_name_jp_jmf_22}.",
-                    "Added Riichi ceiling, base-{JP_FAN_unit}, and {yakuman}-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20-{JP_FU_unit} and <span class='fan'>{JP_YAKUNAME_31}</span> bonus-{JP_FU_unit} options, plus multi-select score filtering.",
-                    "Upgraded Riichi payout calculation precision, fixed 3-player equal-tsumo formatting, aligned locale default tab order, and ensured automatic compatibility for older rule settings."
+                    "Added Riichi ceiling, base-{JP_FAN_unit}, and {yakuman}-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20 {JP_FU_unit} and <span class='fan'>{JP_YAKUNAME_31}</span> bonus {JP_FU_unit} options, plus multi-select score filtering.",
+                    "Upgraded Riichi payout calculation precision, fixed 3-player equal self-draw formatting, aligned locale default tab order, and ensured automatic compatibility for older rule settings."
                 ]
             }
         },

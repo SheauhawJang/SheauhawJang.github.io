@@ -226,6 +226,8 @@ function makeBindPat(tiles, tmsk, baseVal, baseFan, opts) {
     };
 }
 
+const CROSS_TUPLES = { 3: BIND_SUIT_PERMS, 4: BIND_MIX4_3SUIT, 5: BIND_MIX3_2SUIT };
+
 // Spec: [scope (1=single-suit, 2=2-suit pair, 3=3-suit, 4=3-suit k=4, 5=2-suit k=3), maxN, k, step, baseVal, baseFan, tmsk, queIdx, pon1, dupReqs?]
 function buildSuitedCatalog(specs) {
     const pats = [];
@@ -243,16 +245,13 @@ function buildSuitedCatalog(specs) {
                             pats.push(makeBindPat([s0 * 9 + n, s0 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs, twoSuitCross: true }));
                             pats.push(makeBindPat([s0 * 9 + n, s1 * 9 + n, s1 * 9 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs, twoSuitCross: true }));
                         }
-                else if (scope === 4 || scope === 5) {
-                    const tuples = scope === 4 ? BIND_MIX4_3SUIT : BIND_MIX3_2SUIT;
-                    const extra = scope === 5 ? { queIdx, pon1, dupReqs, twoSuitCross: true } : { queIdx, pon1, dupReqs };
-                    for (const p of tuples)
-                        pats.push(makeBindPat(p.map((st, j) => st * 9 + n + j * d).sort((a, b) => a - b), tmsk, baseVal, baseFan, extra));
-                } else if (d === 0)
+                else if (scope === 3 && d === 0)
                     pats.push(makeBindPat([n, 9 + n, 18 + n], tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs }));
-                else
-                    for (const p of BIND_SUIT_PERMS)
-                        pats.push(makeBindPat([p[0] * 9 + n, p[1] * 9 + n + d, p[2] * 9 + n + 2 * d].sort((a, b) => a - b), tmsk, baseVal, baseFan, { queIdx, pon1, dupReqs }));
+                else {
+                    const extra = scope === 5 ? { queIdx, pon1, dupReqs, twoSuitCross: true } : { queIdx, pon1, dupReqs };
+                    for (const p of CROSS_TUPLES[scope])
+                        pats.push(makeBindPat(p.map((st, j) => st * 9 + n + j * d).sort((a, b) => a - b), tmsk, baseVal, baseFan, extra));
+                }
     return pats;
 }
 
@@ -442,13 +441,13 @@ function createSuitedBounder(s, tileVerts, compId, usedType, activePats, extProf
                 if (sCap > 0) (suitItems[st].push({ rank: rk, capCount: sCap, val, cumKruskalCap: rSuit[st] }), (sumCap += sCap));
             }
             if (crossCopies > 0) {
-                const cCap = k === 3
-                    ? (cross3Suit
-                        ? Math.min(crossCopies, suitAv[0], suitAv[1], suitAv[2], (rGlobal / rk) | 0)
-                        : Math.min(crossCopies, (totAv / 3) | 0, totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]), (rGlobal / rk) | 0))
-                    : k === 2
-                        ? Math.min(crossCopies, totAv >> 1, totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]), rGlobal)
-                        : Math.min(crossCopies, (totAv / k) | 0, suitAv[0], suitAv[1], suitAv[2], (rGlobal / rk) | 0);
+                const is3Suit = cross3Suit && k !== 2;
+                const cCap = Math.min(
+                    crossCopies,
+                    (totAv / k) | 0,
+                    (rGlobal / rk) | 0,
+                    is3Suit ? Math.min(suitAv[0], suitAv[1], suitAv[2]) : totAv - Math.max(suitAv[0], suitAv[1], suitAv[2]),
+                );
                 if (cCap > 0) (crossItems.push({ rank: rk, capCount: cCap, val, twoSuit: !cross3Suit }), (sumCap += cCap));
             }
             if (sumCap > 0) {

@@ -184,8 +184,8 @@ const rule_loc_all = {
     rule_gb_opt_26_2_title: {
         cn: "两面听指等待顺子两端的两张牌。国标原文为：“手中有 12345 和 3、56789 和 7 不算和{GB_FANNAME_77}；手中有 45567 和 6 不算{GB_FANNAME_78}，以此类推。”{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}采用。",
         tw: "兩面聽指等待順子兩端的兩張牌。國標原文為：「手中有 12345 胡 3、56789 胡 7 不算胡{GB_FANNAME_77}；手中有 45567 胡 6 不算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
-        hk: "兩面叫指等順子兩邊嗰兩隻牌。國標原文係：「手中有 12345 食 3、56789 食 7 唔算食{GB_FANNAME_77}；手中有 45567 食 6 唔算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
-        ja: "両面待ちとは順子の両端の 2 種を待つ形を指す。国標原文では「手中に 12345 があって 3 和了、56789 があって 7 和了の場合は{GB_FANNAME_77}としない；手中に 45567 があって 6 和了の場合は{GB_FANNAME_78}とせず、以下同様とする」と記載されている。{rule_name_gb_ourgame_old}・{rule_name_gb_ourgame}・{rule_name_gb_qq}で採用。",
+        hk: "兩面叫指等順子兩邊嗰兩張牌。國標原文係：「手中有 12345 糊 3、56789 糊 7 唔算糊{GB_FANNAME_77}；手中有 45567 糊 6 唔算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
+        ja: "両面待ちとは順子の両端の 2 種を待つ形を指す。国標原文では「手中に 12345 があって 3 で{win}、56789 があって 7 で{win}の場合は{GB_FANNAME_77}としない。手中に 45567 があって 6 で{win}の場合は{GB_FANNAME_78}とせず、以下同様とする」と記載されている。{rule_name_gb_ourgame_old}・{rule_name_gb_ourgame}・{rule_name_gb_qq}では適用される。",
         en: "A two-sided wait is waiting on either end of two consecutive suited tiles to form a chow. The GB original states: \"Holding 12345 and winning on 3, or 56789 and winning on 7, does not count as <span class='fan'>{GB_FANNAME_77}</span>; holding 45567 and winning on 6 does not count as <span class='fan'>{GB_FANNAME_78}</span>, and so on.\" Used in {rule_name_gb_ourgame_old}, {rule_name_gb_ourgame}, and {rule_name_gb_qq}."
     },
 
@@ -232,7 +232,7 @@ const rule_loc_all = {
         cn: "允许相同的{suit_z}刻子构成{GB_FANNAME_65}或{GB_FANNAME_32}。",
         tw: "允許相同的{suit_z}刻子構成{GB_FANNAME_65}或{GB_FANNAME_32}。",
         hk: "准許相同嘅{suit_z}刻子構成{GB_FANNAME_65}或者{GB_FANNAME_32}。",
-        ja: "同一の{suit_z}刻子で{GB_FANNAME_65}または{GB_FANNAME_32}を構成することを許可する。",
+        ja: "同一の{suit_z}の刻子で{GB_FANNAME_65}または{GB_FANNAME_32}を構成することを許可する。",
         en: "Allow identical pungs of {suit_z} to form <span class='fan'>{GB_FANNAME_65}</span> or <span class='fan'>{GB_FANNAME_32}</span>."
     },
 
@@ -373,7 +373,7 @@ const rule_loc_all = {
     rule_filter_all: { cn: "全部", tw: "全部", hk: "全部", ja: "すべて", en: "All" },
     rule_filter_nonzero: { cn: "大于 0", tw: "大於 0", hk: "大於 0", ja: "有効のみ", en: "> 0" },
     rule_filter_normal_yaku: { cn: "普通役", tw: "普通役", hk: "普通役", ja: "通常役", en: "Normal" },
-    rule_filter_by_score: { cn: "按番数筛选", tw: "依番數篩選", hk: "按番數篩選", ja: "翻数で絞り込み", en: "Filter by score" },
+    rule_filter_by_score: { cn: "按番数筛选", tw: "依番數篩選", hk: "按番數篩選", ja: "{GB_FAN_unit}数・{JP_FAN_unit}数で絞り込み", en: "Filter by score" },
 
     // --- Quick Start Unset Slot Warnings ---
     rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d setting(s) unspecified; previous values are kept and highlighted." },

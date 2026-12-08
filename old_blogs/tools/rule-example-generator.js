@@ -829,12 +829,29 @@
         72: [2, 6, true]             // 老少副
     };
 
+    const GB_MIXED_SPAN_SPECS = {
+        94: [[0, 1, 2, 3], 3, true],  // 混四节
+        95: [[0, 1, 2, 3], 3, false], // 混四步
+        96: [[0, 1, 2], 2, true],     // 混三节
+        97: [[0, 1, 2], 2, false],    // 混三步
+        98: [[0, 3, 6], 2, false]     // 混龙
+    };
+    const GB_FLAG_CALC_CMDS = {
+        58: () => "~Q",
+        62: () => "=0",
+        84: () => "!R",
+        87: () => `~E=0-${WIND_REV[28 + random(3)]}`,
+        93: () => "!W"
+    };
+    const GB_COMPLETE14_IDS = new Set([6, 13, 19, 20, 29, 31, 34, 35, 54, 59, 63, 64, 75, 85, 92, 94, 95]);
+
     function generateGBDisplayExample(id) {
         const jpId = GB_JP_REF_MAP[id] ?? GB_JP_EXAMPLE_MAP[id];
         if (jpId !== undefined) return generateJPDisplayExample(jpId, undefined, false);
         const jpFuId = GB_JP_FU_REF_MAP[id];
         if (jpFuId !== undefined) return generateJPFuDisplayExample(jpFuId);
         if (GB_SHIFT_SPECS[id]) return genShiftMeld(...GB_SHIFT_SPECS[id]);
+        if (GB_MIXED_SPAN_SPECS[id]) return genMixedSuitedSpan(...GB_MIXED_SPAN_SPECS[id]);
         if (GB_GUSE_MAP[id]) return generateWinningGroups(14, GB_GUSE_MAP[id]);
         if (GB_KONG_MODES[id]) {
             const modes = GB_KONG_MODES[id]();
@@ -909,16 +926,6 @@
             }
             case 92: // 四方大发财
                 return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30], [32, 32]];
-            case 94: // 混四节
-                return genMixedSuitedSpan([0, 1, 2, 3], 3, true);
-            case 95: // 混四步
-                return genMixedSuitedSpan([0, 1, 2, 3], 3, false);
-            case 96: // 混三节
-                return genMixedSuitedSpan([0, 1, 2], 2, true);
-            case 97: // 混三步
-                return genMixedSuitedSpan([0, 1, 2], 2, false);
-            case 98: // 混龙
-                return genMixedSuitedSpan([0, 3, 6], 2, false);
             case 99: { // 幺九头
                 const t = TERMINAL_TRIS[random(TERMINAL_TRIS.length)];
                 return [[t, t]];
@@ -947,8 +954,7 @@
             const modes = GB_KONG_MODES[id]();
             return genKongsCalc(displayExample?.kongs ? displayExample : genKongsExample(modes.length, modes));
         }
-        if (id === 58) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}~Q`;
-        if (id === 62) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}=0`;
+        if (GB_FLAG_CALC_CMDS[id]) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}${GB_FLAG_CALC_CMDS[id]()}`;
         if (id === 80) {
             const groups = generateWinningGroups(14);
             const oi = random(4);
@@ -969,9 +975,6 @@
             const others = [27, 28, 29, 30].filter((w) => w !== t);
             return `${complete14CalcHand(ex)}+${WIND_REV[others[random(others.length)]]}-${WIND_REV[others[random(others.length)]]}`;
         }
-        if (id === 84) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}!R`;
-        if (id === 87) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}~E=0-${WIND_REV[28 + random(3)]}`;
-        if (id === 93) return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}!W`;
         if (id === 96 || id === 97 || id === 98) {
             const ex = displayExample?.length ? displayExample : generateGBDisplayExample(id);
             const flat = ex.flat();
@@ -988,7 +991,7 @@
             const t = ex[0][0];
             return joinHand(pickWinningTile(fillGroups([], [t, t], makeGuse([[t, 2]]), { tris: SIMPLE_TILES }).flat()));
         }
-        if (id === 6 || id === 13 || id === 19 || id === 20 || id === 29 || id === 31 || id === 34 || id === 35 || id === 54 || id === 59 || id === 63 || id === 64 || id === 75 || id === 85 || id === 92 || id === 94 || id === 95 || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
+        if (GB_COMPLETE14_IDS.has(id) || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
             return complete14CalcHand(displayExample?.length ? displayExample : generateGBDisplayExample(id));
         }
         return null;
@@ -1143,7 +1146,7 @@
     global.hasRuleCalcExample = function (rule, id) {
         return (
             (rule === "jp" && id !== 0) ||
-            (rule === "gb" && ([6, 13, 19, 20, 21, 29, 31, 34, 35, 54, 58, 59, 60, 61, 62, 63, 64, 66, 73, 75, 80, 81, 84, 85, 87, 92, 93, 94, 95, 96, 97, 98, 99].includes(id) || Boolean(GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
+            (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
             rule === "jp-fu"

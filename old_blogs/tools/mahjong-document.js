@@ -2212,16 +2212,9 @@ function migrateJPRule(rule) {
     if (!rule.cap) rule.cap = deriveJPCapFromSetting(rule.setting);
     return sanitizeJPConcealedOpenFans(rule);
 }
-function migrateGBRule(rule) {
-    return backfillRuleArrays("gb", rule);
-}
-function migrateSCRule(rule) {
-    return backfillRuleArrays("sc", rule);
-}
 function migrateRuleData(mode, rule) {
     if (mode === "jp") return migrateJPRule(rule);
-    if (mode === "gb") return migrateGBRule(rule);
-    if (mode === "sc") return migrateSCRule(rule);
+    if (Object.hasOwn(RULE_DATA_KEYS, mode)) return backfillRuleArrays(mode, rule);
     return rule;
 }
 function loadActiveRule(mode, st = localStorage) {
@@ -2266,14 +2259,7 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fans[91] <= 0, [73, 74]],
         [(r) => r.setting[24] !== 0, [], [82]],
         [(r) => !r.setting[69], [25]],
-        [(r) => r.fans[1] <= 0, [77]],
-        [(r) => r.fans[9] <= 0, [78]],
-        [(r) => r.fans[38] <= 0, [79]],
-        [(r) => r.fans[2] <= 0, [80]],
-        [(r) => r.fans[10] <= 0, [81]],
-        [(r) => r.fans[54] <= 0, [82]],
-        [(r) => r.fans[32] <= 0, [83]],
-        [(r) => r.fans[65] <= 0, [84]],
+        ...[1, 9, 38, 2, 10, 54, 32, 65].map((fid, i) => [(r) => r.fans[fid] <= 0, [77 + i]]),
         [(r) => (r.fans[65] <= 0 || !r.setting[84]) && (r.fans[32] <= 0 || !r.setting[83]), [85]]
     ],
     jp: [

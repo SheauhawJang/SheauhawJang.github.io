@@ -204,7 +204,7 @@ const loc_all = {
     JP_YAKUNAME_26: { cn: "小三元", hk: "小三元", tw: "小三元", ja: "小三元", en: "Little Three Dragons" },
     JP_YAKUNAME_27: { cn: "纯全带幺九", hk: "純全帶幺九", tw: "純全帶么九", ja: "純全帯么九", en: "Terminals in All Sets" },
     JP_YAKUNAME_28: { cn: "混一色", hk: "混一色", tw: "混一色", ja: "混一色", en: "Half Flush" },
-    JP_YAKUNAME_29: { cn: "两杯口", hk: "二盃口", tw: "二盃口", ja: "二盃口", en: "Twice Pure Double Chows" },
+    JP_YAKUNAME_29: { cn: "两杯口", hk: "二盃口", tw: "二盃口", ja: "二盃口", en: "Twice Pure Double Chow" },
     JP_YAKUNAME_30: { cn: "人和", hk: "人和", tw: "人胡", ja: "人和", en: "Blessing of Man" },
     JP_YAKUNAME_31: { cn: "清一色", hk: "清一色", tw: "清一色", ja: "清一色", en: "Full Flush" },
     JP_YAKUNAME_32: { cn: "天和", hk: "天和", tw: "天胡", ja: "天和", en: "Blessing of Heaven" },
@@ -513,7 +513,7 @@ const loc_all = {
         cn: "实际平台对局中存在大量算{GB_FAN_unit}与判定 Bug，本计算器仅按其规则设定计算，不会逐一复现各个 Bug。",
         tw: "實際平台對局中存在大量算{GB_FAN_unit}與判定 Bug，本計算機僅依其規則設定計算，不會逐一重現各個 Bug。",
         hk: "實際平台對局入面有大量計{GB_FAN_unit}同判定 Bug，本計算機只會跟佢嘅規則設定計算，唔會逐一重現每個 Bug。",
-        ja: "実際のプラットフォーム対局には役判定や点数計算のバグが非常に多く存在するため、本ツールでは個別のバグを再現しません。",
+        ja: "実際のプラットフォーム上の対局では役判定や点数計算のバグが多数存在するため、本ツールでは設定されたルール通りに計算し、個別のバグは再現しません。",
         en: "The actual platform client has numerous scoring bugs; this calculator follows its intended rules and does not reproduce every bug."
     },
     rule_name_sc_mil: { cn: "国际麻将联盟", tw: "國際麻將聯盟", hk: "國際麻將聯盟", ja: "国際麻雀連盟", en: "MIL" },

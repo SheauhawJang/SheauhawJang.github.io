@@ -269,6 +269,19 @@
             sig: (s) => `${Number(Boolean(s[55]))}${Number(Boolean(s[56]))}${Number(Boolean(s[57]))}`,
             nameKey: (s) => (s[55] ? "JP_YAKUNAME_70_EX" : "JP_YAKUNAME_70"),
             descKey: (s) => `JP_YAKUDESC_70${s[55] ? "_NS" : ""}${s[56] ? "_NP" : ""}${s[57] ? "_D" : ""}`
+        },
+        72: {
+            sig: (s) => `${Number(Boolean(s[60]))}${Number(Boolean(s[61]))}${Number(Boolean(s[62]))}${Number(Boolean(s[63]))}${Number(Boolean(s[64]))}`,
+            descKey: (s) => (!s[60] && !s[61] && !s[62] ? "JP_YAKUDESC_72_NONE" : "JP_YAKUDESC_72"),
+            defHtml: (s) => {
+                const suits = [[60, "suit_m"], [61, "suit_p"], [62, "suit_s"]].filter(([idx]) => s[idx]).map(([, k]) => `<span data-i18n="${k}"></span>`);
+                if (suits.length === 0 || (suits.length === 1 && s[60] && s[64])) return undefined;
+                const fmt = (k) => resolveI18nText(k).replace("%1", suits[0]).replace("%2", suits[1] || "");
+                if (!s[63] && !s[64]) return fmt(`JP_YAKUDESC_72_ANY_${suits.length}`);
+                const mode = s[64] ? "PURE" : "HALF";
+                const pred = suits.length === 3 ? `JP_YAKUDESC_72_PRED_3_${mode}` : `JP_YAKUDESC_72_PRED_${suits.length}`;
+                return `<span data-i18n="JP_YAKUDESC_72_SUBJ_${mode}"></span>${fmt(pred)}<span data-i18n="JP_YAKUDESC_72_TAIL_${mode}"></span>`;
+            }
         }
     };
 
@@ -374,11 +387,12 @@
         const items = [];
         for (let i = 0; i < DEFAULT_JP_FAN0.length; i++) {
             const spec = JP_DYNAMIC_ROW_SPECS[i];
+            const defHtml = spec?.defHtml?.(setting);
             items.push({
                 rule: "jp",
                 index: i,
                 nameKey: spec?.nameKey ? spec.nameKey(setting) : "JP_YAKUNAME_" + i,
-                descKey: spec?.descKey ? spec.descKey(setting) : "JP_YAKUDESC_" + i,
+                ...(defHtml !== undefined ? { defHtml } : { descKey: spec?.descKey ? spec.descKey(setting) : "JP_YAKUDESC_" + i }),
                 ...(i === 30 ? { titleRef: "rule-jp-renhou-note" } : {}),
                 ...(spec ? { ruleSig: spec.sig(setting) } : {}),
                 fields: [
@@ -612,7 +626,7 @@
         });
     }
 
-    function syncDynamicFanRows(mode, specs, tableId) {
+    function syncDynamicFanRows(mode, specs, tableId, forceLocaleOnly = false) {
         const setting = activeRules[mode].setting;
         let changed = false;
         for (const [idStr, spec] of Object.entries(specs)) {
@@ -620,10 +634,13 @@
             const row = document.querySelector(`.fan-row[data-fan-rule="${mode}"][data-fan-id="${id}"]`);
             if (!row) continue;
             const sig = spec.sig(setting);
-            if (row.dataset.ruleSig === sig) continue;
-            changed = true;
-            row.dataset.ruleSig = sig;
-            if (spec.nameKey) {
+            const sigChanged = row.dataset.ruleSig !== sig;
+            if (!sigChanged && !(forceLocaleOnly && spec.defHtml)) continue;
+            if (sigChanged) {
+                changed = true;
+                row.dataset.ruleSig = sig;
+            }
+            if (sigChanged && spec.nameKey) {
                 const nameKey = spec.nameKey(setting);
                 const titleEl = row.querySelector(".fan-row-name");
                 titleEl.innerHTML = createTitleHtml(nameKey);
@@ -640,11 +657,19 @@
                 delete defEl.dataset.i18n;
                 defEl.innerHTML = `<span data-i18n="${baseDescKey}"></span>${createDefNoteHtml(spec.noteKey(setting))}`;
                 replacei18n(defEl);
-            } else if (spec.descKey) {
-                defEl.dataset.i18n = spec.descKey(setting);
+            } else if (spec.defHtml || spec.descKey) {
+                const defHtml = spec.defHtml?.(setting);
+                if (defHtml !== undefined) {
+                    delete defEl.dataset.i18n;
+                    defEl.innerHTML = defHtml;
+                } else {
+                    defEl.dataset.i18n = spec.descKey(setting);
+                }
                 replacei18n(defEl);
-                const cardContainer = row.querySelector(".card-container");
-                if (fanExampleHands.has(cardContainer)) refreshExampleContainer(cardContainer);
+                if (sigChanged) {
+                    const cardContainer = row.querySelector(".card-container");
+                    if (fanExampleHands.has(cardContainer)) refreshExampleContainer(cardContainer);
+                }
             }
         }
         if (changed) {
@@ -1142,6 +1167,7 @@
             renderCustomSlots(m);
         });
         renderActionStatus();
+        if (renderedFanTables.has("jp")) syncDynamicFanRows("jp", JP_DYNAMIC_ROW_SPECS, "fan-table-jp", true);
         renderedFanTables.forEach((rule) => {
             RULE_TABLES[rule].forEach((containerId) => {
                 const container = document.getElementById(containerId);

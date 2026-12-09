@@ -1,6 +1,6 @@
-importScripts("mahjong.js?v=202612092312");
-importScripts("mahjong-score.js?v=202612092312");
-importScripts("mahjong-worker-lang.js?v=202612092312");
+importScripts("mahjong.js?v=202612100308");
+importScripts("mahjong-score.js?v=202612100308");
+importScripts("mahjong-worker-lang.js?v=202612100308");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
@@ -922,7 +922,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     // 僅自摸(tsumo)且非聽牌試算(report)時才考慮 wint mode，點和時和牌張明確來自點炮張，不考慮迷惑情況
     const lastid = aids[0].at(-1)?.id;
     const firstid = aids[0].at(0)?.id;
-    const wint_mode = report && tsumo ? (wintMode ?? setting[61] ?? 0) : 0;
+    const wint_mode = report && tsumo ? (wintMode ?? 0) : 0;
     let wints = [lastid];
     if (wint_mode === 3) wints = [firstid];
     else if (wint_mode === 1 || wint_mode === 2) {
@@ -1145,6 +1145,8 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
                 case 71:
                     if (JPScoreArray0[71] < 0) audio.push(`JP_71_EX.mp3`);
                     else audio.push(`JP_71.mp3`);
+                    break;
+                case 72:
                     break;
                 default:
                     audio.push(`JP_${JPPrintSeq[i]}.mp3`);

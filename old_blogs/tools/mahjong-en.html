@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
   <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
   <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-  <link rel="stylesheet" href="mahjong.css?v=202612092312" />
+  <link rel="stylesheet" href="mahjong.css?v=202612100308" />
   <script>
     try {
       const savedTheme = localStorage.getItem("mahjong-theme");
@@ -255,7 +255,7 @@
     <div class="output-box" id="score-global" style="display: none;">
       <div class="tabs">
         <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)"><span class="cmp-word-long">Chinese Official Mahjong</span><span class="cmp-word-short">MCR</span> <span data-i18n="GB_FAN_unit"></span> Calc.</button>
-        <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span class="cmp-word-long">Riichi Mahjong</span><span class="cmp-word-short">RCR</span> Scores Calc.</button>
+        <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span data-i18n-title="rule_jp_classical_note" title="In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage."><span class="cmp-word-long">Riichi Mahjong</span><span class="cmp-word-short">RCR</span></span> Scores Calc.</button>
         <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">Sichuan<span class="cmp-word-long"> Mahjong</span> Calc.</button>
       </div>
       <div id="score-global-viewer">
@@ -317,11 +317,11 @@
         </div>
         <div class="output-context" id="output-score-gb"></div>
         <div class="output-context" id="brief-output-score-gb" style="display: none"></div>
-        <div class="output-time" id="time-output-score-gb" data-i18n="time_ready">Ready to start!</div>
+        <div class="output-time" id="time-output-score-gb">Ready to start!</div>
       </div>
       <div class="tab-panel" id="score-jp">
         <div class="title-button-container">
-          <div class="output-title">Japanese Riichi Mahjong (RCR) Scores Calculator</div>
+          <div class="output-title"><div>Japanese <span data-i18n-title="rule_jp_classical_note" title="In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage.">Riichi Mahjong (RCR)</span> Scores Calculator</div></div>
           <button class="toggle-button" id="toggle-output-score-jp" onclick="toggleOutput('output-score-jp')">Fold ▲</button>
         </div>
         <div id="options-output-score-jp">
@@ -352,8 +352,8 @@
                 <label data-title-ref="gb-wint-min"><input type="radio" name="score-jp-setting-25" value="61,2" />Minimum</label>
               </details>
             </div>
-            <span>Riichi Status</span>
-            <div class="output-option-group">
+            <span id="jp-riichi-status-label">Riichi Status</span>
+            <div class="output-option-group" id="jp-riichi-status-group">
               <label id="jp-riichi"><input type="checkbox" name="score-jp-wininfo" value="1"><span class="fan" data-i18n="JP_YAKUNAME_1"></span></label>
               <label id="jp-double-riichi"><input type="checkbox" name="score-jp-wininfo" value="16"><span class="fan" data-i18n="JP_YAKUNAME_16"></span></label>
               <label id="jp-open-riichi" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="71" onchange="SwitchOption(this, 'jp-open-riichi-yakuman')" /><span class="fan" data-i18n="JP_YAKUNAME_71"></span></label>
@@ -384,7 +384,7 @@
         </div>
         <div class="output-context" id="output-score-jp"></div>
         <div class="output-context" id="brief-output-score-jp" style="display: none"></div>
-        <div class="output-time" id="time-output-score-jp" data-i18n="time_ready">Ready to start!</div>
+        <div class="output-time" id="time-output-score-jp">Ready to start!</div>
       </div>
       <div class="tab-panel" id="score-sc">
         <div class="title-button-container">
@@ -419,7 +419,7 @@
         </div>
         <div class="output-context" id="output-score-sc"></div>
         <div class="output-context" id="brief-output-score-sc" style="display: none"></div>
-        <div class="output-time" id="time-output-score-sc" data-i18n="time_ready">Ready to start!</div>
+        <div class="output-time" id="time-output-score-sc">Ready to start!</div>
       </div>
       </div>
     </div>
@@ -437,14 +437,14 @@
     </div>
   </div>
   	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=en" class="link-to-changelog" style="color: inherit;">v5.0.5</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=en" class="link-to-changelog" style="color: inherit;">v5.0.6</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
 		<div class="footer-line" data-i18n="main_footer_line2">Contact: <a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">Sanbaiman Automahime</a></div>
 	</footer>
   <script>var lang = "en";</script>
-  <script src="mahjong.js?v=202612092312"></script>
-  <script src="mahjong-generator.js?v=202612092312"></script>
-  <script src="mahjong-document.js?v=202612092312"></script>
-  <script src="mahjong-worker-lang.js?v=202612092312"></script>
+  <script src="mahjong.js?v=202612100308"></script>
+  <script src="mahjong-generator.js?v=202612100308"></script>
+  <script src="mahjong-document.js?v=202612100308"></script>
+  <script src="mahjong-worker-lang.js?v=202612100308"></script>
   <script>
     window.onload = function () {
       loadStorage();

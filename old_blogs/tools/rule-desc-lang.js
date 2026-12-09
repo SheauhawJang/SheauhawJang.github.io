@@ -449,11 +449,11 @@ const rule_desc_loc_all = {
         en: "Collecting all 8 flower tiles."
     },
     GB_FANDESC_102: {
-        cn: "集齐{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 张{flowers}，不计入起和范围。",
-        tw: "集齊{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 張{flowers}，不計入起胡範圍。",
-        hk: "儲齊{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 張{flowers}，唔計入起糊範圍。",
-        ja: "{card_flower_38}・{card_flower_39}・{card_flower_41}・{card_flower_40}の 4 枚の{flowers}を揃える（縛りの対象外）。",
-        en: "Collecting all 4 gentleman flowers ({card_flower_38}, {card_flower_39}, {card_flower_41}, {card_flower_40}); does not count toward the minimum limit."
+        cn: "集齐{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41} 4 张{flowers}，不计入起和范围。",
+        tw: "集齊{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41} 4 張{flowers}，不計入起胡範圍。",
+        hk: "儲齊{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41} 4 張{flowers}，唔計入起糊範圍。",
+        ja: "{card_flower_38}・{card_flower_39}・{card_flower_40}・{card_flower_41}の 4 枚の{flowers}を揃える（縛りの対象外）。",
+        en: "Collecting all 4 gentleman flowers ({card_flower_38}, {card_flower_39}, {card_flower_40}, {card_flower_41}); does not count toward the minimum limit."
     },
     GB_FANDESC_103: {
         cn: "集齐{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37} 4 张{flowers}，不计入起和范围。",
@@ -1065,6 +1065,61 @@ const rule_desc_loc_all = {
         hk: "公開手牌{JP_YAKUNAME_1}狀態下{win}。",
         ja: "手牌を公開した{JP_YAKUNAME_1}の状態で{win}する。",
         en: "Winning in an open <span class='fan'>{JP_YAKUNAME_1}</span> state."
+    },
+    JP_YAKUDESC_72: {
+        cn: "所有牌均为{suit_m}牌，且序数之和不少于 100。",
+        tw: "所有牌均為{suit_m}牌，且序數之和不少於 100。",
+        hk: "所有牌都係{suit_m}牌，而且序數之和唔少過 100。",
+        ja: "すべての牌が{suit_m}であり、数の合計が 100 以上である。",
+        en: "All tiles are {suit_m}, and their ranks sum to at least 100."
+    },
+    JP_YAKUDESC_72_NONE: {
+        cn: "未允许任何花色，无法成立。",
+        tw: "未允許任何花色，無法成立。",
+        hk: "未允許任何花色，無法成立。",
+        ja: "いずれの色も許可されていないため、成立しない。",
+        en: "Cannot be formed when no suit is allowed."
+    },
+    JP_YAKUDESC_72_ANY_1: {
+        cn: "%1牌的序数之和不少于 100。",
+        tw: "%1牌的序數之和不少於 100。",
+        hk: "%1牌嘅序數之和唔少過 100。",
+        ja: "%1の数の合計が 100 以上である。",
+        en: "The ranks of %1 tiles sum to at least 100."
+    },
+    JP_YAKUDESC_72_ANY_2: {
+        cn: "%1牌或%2牌任一花色的序数之和不少于 100。",
+        tw: "%1牌或%2牌任一花色的序數之和不少於 100。",
+        hk: "%1牌或者%2牌任何一種花色嘅序數之和唔少過 100。",
+        ja: "%1または%2のいずれか一色の数の合計が 100 以上である。",
+        en: "Tiles of %1 or %2 have ranks summing to at least 100 in a single suit."
+    },
+    JP_YAKUDESC_72_ANY_3: {
+        cn: "任意一种花色的序数之和不少于 100。",
+        tw: "任意一種花色的序數之和不少於 100。",
+        hk: "任何一種花色嘅序數之和唔少過 100。",
+        ja: "いずれか一色の数牌の数の合計が 100 以上である。",
+        en: "Tiles of any single suit have ranks summing to at least 100."
+    },
+    JP_YAKUDESC_72_SUBJ_HALF: { cn: "所有数牌", tw: "所有序數牌", hk: "所有序數牌", ja: "すべての数牌が", en: "All suited tiles " },
+    JP_YAKUDESC_72_SUBJ_PURE: { cn: "所有牌", tw: "所有牌", hk: "所有牌", ja: "すべての牌が", en: "All tiles " },
+    JP_YAKUDESC_72_PRED_1: { cn: "均为%1牌", tw: "均為%1牌", hk: "都係%1牌", ja: "%1であり、", en: "are %1" },
+    JP_YAKUDESC_72_PRED_2: { cn: "均为%1牌或均为%2牌", tw: "均為%1牌或均為%2牌", hk: "都係%1牌或者都係%2牌", ja: "%1のみ、または%2のみであり、", en: "are either all %1 or all %2" },
+    JP_YAKUDESC_72_PRED_3_HALF: { cn: "均为同一种花色", tw: "均為同一種花色", hk: "都係同一種花色", ja: "同じ一色であり、", en: "belong to a single suit" },
+    JP_YAKUDESC_72_PRED_3_PURE: { cn: "均为同一种花色的数牌", tw: "均為同一種花色的序數牌", hk: "都係同一種花色嘅序數牌", ja: "同じ一色の数牌であり、", en: "are suited tiles of a single suit" },
+    JP_YAKUDESC_72_TAIL_HALF: {
+        cn: "，且数牌序数之和不少于 100。",
+        tw: "，且序數牌的序數之和不少於 100。",
+        hk: "，而且序數牌嘅序數之和唔少過 100。",
+        ja: "その数牌の数の合計が 100 以上である。",
+        en: ", and their ranks sum to at least 100."
+    },
+    JP_YAKUDESC_72_TAIL_PURE: {
+        cn: "，且序数之和不少于 100。",
+        tw: "，且序數之和不少於 100。",
+        hk: "，而且序數之和唔少過 100。",
+        ja: "数の合計が 100 以上である。",
+        en: ", and their ranks sum to at least 100."
     },
 
     // --- JP Fu Definitions (JP_FUDESC_0..19) ---

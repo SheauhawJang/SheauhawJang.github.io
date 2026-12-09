@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.6",
+            date: "2026-12-10",
+            items: {
+                cn: [
+                    "立直／古典麻将新增地方役种「{JP_YAKUNAME_72}」：完整支持算点（含杠子计 4 张与剪枝上界）、花色与{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定开关、动态规则说明、日文读音及例牌生成；并在立直分页补充古典麻将计分说明，无{JP_YAKUNAME_1}系状态时自动隐藏相关选项栏。",
+                    "将国标拓展番种「{GB_FANNAME_102}」统一正名并校对说明牌序与读音，同时将「{GB_FANNAME_92}」例牌标记为固定牌型。",
+                    "优化计算结果与移动端排版：将明细计数移至数值侧对齐、为立直无役试算补充{wrong_win}印章、将英文国标明细标题统一为 {GB_FAN_unit}；新增触控悬停隔离与手机端栅格适配，并精简状态栏提示。"
+                ],
+                tw: [
+                    "立直／古典麻將新增地方役種「{JP_YAKUNAME_72}」：完整支援計分（含槓子計 4 張與剪枝上界）、花色與{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定開關、動態規則說明、日文讀音及牌例生成；並在立直分頁補充古典麻將計分說明，無{JP_YAKUNAME_1}系狀態時自動隱藏相關選項列。",
+                    "將國標拓展台種「{GB_FANNAME_102}」統一正名並校對說明牌序與讀音，同時將「{GB_FANNAME_92}」牌例標記為固定牌型。",
+                    "優化計算結果與行動端排版：將明細計數移至數值側對齊、為立直無役試算補充{wrong_win}印章、將英文國標明細標題統一為 {GB_FAN_unit}；新增觸控懸停隔離與手機端格線適配，並精簡狀態列提示。"
+                ],
+                hk: [
+                    "立直／古典麻雀新增地方役種「{JP_YAKUNAME_72}」：完整支援計分（含槓子計 4 張同剪枝上界）、花色同{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定開關、動態規則說明、日文讀音同埋牌例生成；並喺立直分頁補充古典麻雀計分說明，冇{JP_YAKUNAME_1}系狀態嗰陣自動收埋相關選項欄。",
+                    "將國標拓展番種「{GB_FANNAME_102}」統一正名同校對說明牌序同讀音，同時將「{GB_FANNAME_92}」牌例標記做固定牌型。",
+                    "優化計算結果同手機端排版：將明細計數移去數值側對齊、為立直無役試算補充{wrong_win}印章、將英文國標明細標題統一做 {GB_FAN_unit}；新增觸控懸停隔離同手機端格線適配，並精簡狀態欄提示。"
+                ],
+                ja: [
+                    "立直・古典麻雀にローカル役「{JP_YAKUNAME_72}」を追加：点数計算（槓子の 4 枚換算・枝刈り上界対応）、対象色や{JP_YAKUNAME_28}／{JP_YAKUNAME_31}必須設定、動的解説、読み・ローマ字、牌例生成に対応。また立直タブ等に古典麻雀対応の注記を追加し、{JP_YAKUNAME_1}系ステータスが無効な場合は入力欄を自動非表示化。",
+                    "国標拡張役「{GB_FANNAME_102}」の表記・解説の牌順・読みを統一し、「{GB_FANNAME_92}」の牌例を固定形として扱うよう修正。",
+                    "計算結果とモバイル表示を調整：明細の複数回表記を数値側へ配置し、立直の役無し試算に{wrong_win}スタンプを追加、英語版の国標明細見出しを {GB_FAN_unit} に統一。さらにタッチ端末向けのホバー制御、モバイル用レイアウト調整、ステータス表示の簡素化を実施。"
+                ],
+                en: [
+                    "Added local Riichi/Traditional yaku <span class='fan'>{JP_YAKUNAME_72}</span> with full scoring (counting 4 tiles for kongs and pruning bounds), suit and <span class='fan'>{JP_YAKUNAME_28}</span>/<span class='fan'>{JP_YAKUNAME_31}</span> toggles, dynamic descriptions, readings, and example generation; added a Traditional Mahjong tooltip on Riichi tabs and auto-hid the <span class='fan'>{JP_YAKUNAME_1}</span> status bar when inactive.",
+                    "Standardized the tile order, Chinese name, and reading for MCR <span class='fan'>{GB_FANNAME_102}</span>, and marked <span class='fan'>{GB_FANNAME_92}</span> as a fixed example hand.",
+                    "Refined result and mobile layouts: aligned multiplier tags next to item values, added {wrong_win} stamps on no-yaku Riichi trials, switched MCR receipt headers to {GB_FAN_unit}, scoped hover highlights to hover-capable devices, improved mobile grids/tile sizing, and simplified status-bar text."
+                ]
+            }
+        },
+        {
             ver: "v5.0.5",
             date: "2026-12-10",
             items: {

@@ -121,8 +121,8 @@ function renderStepBrief(d) {
     return `${rStepInline(d.bestStep)}${formStr}`;
 }
 function rReceiptLine(nameHtml, valHtml, mulHtml = "", cls = "", count = 1, prefixHtml = "") {
-    const countTag = count > 1 ? `<small class="r-mul">×${count}</small>` : "";
-    return `<div class="r-line${cls ? " " + cls : ""}"><span class="name">${prefixHtml}${rFanSpan(nameHtml)}${countTag}</span><span class="dots"></span><span class="val">${valHtml}</span>${mulHtml ? `<span class="mul">${mulHtml}</span>` : ""}</div>`;
+    const countTag = count > 1 ? `<span class="r-mul">${count}×</span>` : "";
+    return `<div class="r-line${cls ? " " + cls : ""}"><span class="name">${prefixHtml}${rFanSpan(nameHtml)}</span><span class="dots"></span><span class="val">${countTag}${valHtml}</span>${mulHtml ? `<span class="mul">${mulHtml}</span>` : ""}</div>`;
 }
 function rReceiptBody({ labelHtml = "", rowsHtml, totalLabel, totalHtml, payHtml = "" }) {
     return `${labelHtml ? `<div class="r-section-lb">${labelHtml}</div>` : ""}<div class="r-lines-box">${rowsHtml}</div><div class="r-total"><span class="lb">${totalLabel}</span><span class="big">${totalHtml}</span></div>${payHtml}`;
@@ -206,7 +206,8 @@ function renderScoreData(d) {
         const ptsHtml = d.noYaku
             ? `<span class="r-pill bad">${loc.wrong_win}</span>`
             : `+${d.score}${d.exParts ? `<small>${rJPExInfo(d.exParts)}</small>` : ""}`;
-        return `<div class="r-tray"><div class="r-jp-sum"><span class="t">${titleHtml}</span>${badge}<span class="arrow">→</span><span class="p">${ptsHtml}</span></div>${renderJPReceipts(d)}</div>`;
+        const stampHtml = d.noYaku ? rWrongStamp() : "";
+        return `<div class="r-tray"><div class="r-jp-sum"><span class="t">${titleHtml}</span>${badge}<span class="arrow">→</span><span class="p">${ptsHtml}</span></div>${renderJPReceipts(d)}${stampHtml}</div>`;
     }
     if (d.kind === "listen-score") {
         if (d.mode === "jp") {
@@ -218,7 +219,8 @@ function renderScoreData(d) {
                 const right = bad
                     ? `<span class="r-pill bad">${loc.wrong_win}</span>`
                     : `<span class="sum-pts">+${s.score}${s.exParts ? ` <small>${rJPExInfo(s.exParts)}</small>` : ""}</span>`;
-                const detail = s.wrongWin ? "" : `<div class="detail">${renderJPReceipts(s)}</div>`;
+                const stampHtml = s.noYaku ? rWrongStamp() : "";
+                const detail = s.wrongWin ? "" : `<div class="detail">${renderJPReceipts(s)}${stampHtml}</div>`;
                 return `<details data-fold-key="${it.tile}"><summary>${rTiles([it.tile])}${fanFu ? `<span>${fanFu}${badge}</span>` : ""}${right}</summary>${detail}</details>`;
             }).join("");
             return `<div class="r-card"><div class="r-card-head">${loc.ready}<span class="r-tag r-pill">${d.items.length}</span></div><div class="r-acc">${rows}</div></div>`;
@@ -330,25 +332,24 @@ function applyResultToElement(id, payload) {
     delete resultDataCache[id];
     el.innerHTML = payload;
 }
-function formatTimeText(key, vars) {
-    let s = loc[key] ?? "";
-    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
-    return s;
-}
+const TIME_STATIC_TEXT = {
+    ready: "Ready to start!",
+    waiting: "Waiting......",
+    calculating: "Calculating......",
+    recalculating: "Re-Calculating......",
+    sending: "Sending request...",
+};
 function setTimeOutputState(id, state) {
     const el = document.getElementById(id);
     if (!el) return;
     if (!state) {
         delete timeStateCache[id];
-        el.removeAttribute("data-i18n");
         el.innerHTML = "";
         return;
     }
     timeStateCache[id] = state;
-    if (state.type === "ready") el.setAttribute("data-i18n", "time_ready");
-    else el.removeAttribute("data-i18n");
     if (state.type === "progress") {
-        const text = formatTimeText("time_progress", state);
+        const text = `Calculating...... / Calculated ${state.rate}% / Used ${state.used} ms / Estimated ${state.est} ms / Remaining ${state.rem} ms`;
         el.innerHTML = `<div class="r-status"><span>${text}</span><div class="r-progress"><i style="width:${Math.min(100, Math.max(2, Number(state.rate) || 0))}%"></i></div></div>`;
         return;
     }
@@ -356,8 +357,7 @@ function setTimeOutputState(id, state) {
         el.textContent = state.msg;
         return;
     }
-    const keyMap = { ready: "time_ready", calculating: "time_calculating", recalculating: "time_recalculating", sending: "time_sending", used: "time_used" };
-    el.textContent = formatTimeText(keyMap[state.type], state.ms !== undefined ? { ms: state.ms } : undefined);
+    el.textContent = state.type === "used" ? `Used ${state.ms} ms` : TIME_STATIC_TEXT[state.type];
 }
 
 let updateTaskOutput = ArrayMap(TASK_NUM, (_, i) =>
@@ -631,7 +631,7 @@ function startWorkerCalculation() {
         clearResultFold(document_element_ids[i]);
         updateTaskOutput[i]("");
         updateTaskBrief[i]("");
-        setTimeOutputState("time-" + document_element_ids[i], { type: "ready" });
+        setTimeOutputState("time-" + document_element_ids[i], { type: "waiting" });
         getStepMask(i, true);
     }
     const workers_scores = [gb_worker, jp_worker, null, sc_worker];
@@ -643,7 +643,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612092312");
+    worker = new Worker("mahjong-worker.js?v=202612100308");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -772,7 +772,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612092312");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612100308");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1537,7 +1537,7 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612092312");
+    gb_worker = new Worker("mahjong-worker.js?v=202612100308");
     gb_worker.onmessage = function (e) {
         if (handleScoreWorkerMessage("time-output-score-gb", updateGBOutput, updateGBBrief, e)) {
             gb_worker.terminate();
@@ -1564,7 +1564,7 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612092312");
+    jp_worker = new Worker("mahjong-worker.js?v=202612100308");
     jp_worker.onmessage = function (e) {
         if (handleScoreWorkerMessage("time-output-score-jp", updateJPOutput, updateJPBrief, e, (res) => {
             JPResult = res.audio;
@@ -1590,7 +1590,7 @@ function processSCScore() {
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612092312");
+    sc_worker = new Worker("mahjong-worker.js?v=202612100308");
     sc_worker.onmessage = function (e) {
         if (handleScoreWorkerMessage("time-output-score-sc", updateSCOutput, updateSCBrief, e)) {
             sc_worker.terminate();
@@ -1830,7 +1830,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612092312`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612100308`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2145,9 +2145,9 @@ const RULE_DATA_KEYS = {
 // prettier-ignore
 const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, 0, 0, 0];
 // prettier-ignore
-const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 // prettier-ignore
-const DEFAULT_JP_FAN1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+const DEFAULT_JP_FAN1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 // 判定与和牌逻辑上强制门前清的立直麻将役种（副露番数恒为 0）
 const JP_CONCEALED_ONLY_YAKUS = [2, 17, 36, 37, 40, 46, 47, 54, 55, 56, 57, 58, 59];
 const JP_CONCEALED_ONLY_SET = new Set(JP_CONCEALED_ONLY_YAKUS);
@@ -2297,9 +2297,9 @@ const RULE_MODE_META = {
         inputs: [[0, "fan"], [37, "blind"], [-1, "maxfan"]]
     },
     jp: {
-        defaultMaxCb: 61,
-        defaultOnes: [0, 1, 2, 3, 6, 13, 14, 15, 46, 59],
-        cbIndices: [2, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58],
+        defaultMaxCb: 60,
+        defaultOnes: [0, 1, 2, 3, 6, 13, 14, 15, 46, 59, 60, 64],
+        cbIndices: [2, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 63, 64],
         inputs: [[0, "fan"]]
     },
     sc: {
@@ -2346,7 +2346,7 @@ function createDefaultRuleData(mode) {
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_GB_FANS.slice() };
     }
     if (mode === "jp") {
-        const setting = Array(60).fill(0);
+        const setting = Array(65).fill(0);
         RULE_MODE_META.jp.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 2, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice(), cap: cloneJPCap() };
     }
@@ -2381,7 +2381,7 @@ function getRulePreset(mode, id) {
     }
     if (mode === "jp") {
         const [positive, negative, radio, fansPatch, capPatch, fusPatch] = JP_PRESETS[id];
-        const rule = { version: 2, mode, id, setting: Array(60), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+        const rule = { version: 2, mode, id, setting: Array(65), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
         rule.setting[0] = 1;
         for (let i = 26; i <= 38; ++i) {
             const fid = i + 28;
@@ -2594,7 +2594,8 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => !r.fan0[67] && !r.fan1[67], [41, 42, 43]],
         [(r) => !r.fan0[70] && !r.fan1[70], [55, 56, 57]],
         [(r) => r.fan0[71] <= 0, [59]],
-        [(r) => r.fan0[3] <= 0 && r.fan1[3] <= 0, [13]]
+        [(r) => r.fan0[3] <= 0 && r.fan1[3] <= 0, [13]],
+        [(r) => !r.fan0[72] && !r.fan1[72], [60, 61, 62, 63, 64]]
     ],
     sc: [
         [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],
@@ -2730,6 +2731,7 @@ function importRulesPayload(payload, scope, activeMode, st = localStorage) {
     for (const [m, rule] of entries) saveActiveRule(m, rule, st);
     return targetModes;
 }
+const hasJPRiichiStatus = (r) => r.fan0[1] !== 0 || r.fan0[16] !== 0 || r.fan0[66] !== 0 || r.fan0[71] !== 0 || r.fan0[3] !== 0;
 const MAIN_PAGE_CONTROL_RULES = {
     gb: [
         ["gb-dealer", (r) => r.setting[59] > 0],
@@ -2742,6 +2744,8 @@ const MAIN_PAGE_CONTROL_RULES = {
         ["jp-riichi", (r) => r.fan0[1] !== 0],
         ["jp-double-riichi", (r) => r.fan0[16] !== 0 || r.fan0[66] !== 0],
         ["jp-ippatsu", (r) => r.fan0[3] !== 0],
+        ["jp-riichi-status-label", hasJPRiichiStatus],
+        ["jp-riichi-status-group", hasJPRiichiStatus],
         ["jp-first-round", (r) => r.fan0[32] !== 0 || r.fan0[33] !== 0 || r.fan0[30] !== 0 || r.fan1[30] !== 0],
         ["jp-last-tile", (r) => r.fan0[13] !== 0 || r.fan1[13] !== 0 || r.fan0[14] !== 0 || r.fan1[14] !== 0 || r.fan0[62] !== 0 || r.fan1[62] !== 0 || r.fan0[63] !== 0 || r.fan1[63] !== 0 || r.fan0[66] !== 0],
         ["jp-rinshan", (r) => r.fan0[12] !== 0 || r.fan1[12] !== 0 || r.fan0[64] !== 0 || r.fan1[64] !== 0],

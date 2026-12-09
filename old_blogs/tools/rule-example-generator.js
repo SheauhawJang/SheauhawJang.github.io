@@ -509,6 +509,23 @@
                 return { groups: [[30, 30, 30]], fixed: true };
             case 70: // 三风刻
                 return genSanfuukoExample(ruleData?.setting);
+            case 72: { // 百万石
+                const s = ruleData?.setting;
+                const suits = s ? [0, 1, 2].filter((c) => s[60 + c]) : [0];
+                if (!suits.length) return [];
+                const c = suits[random(suits.length)] * 9;
+                if (s?.[63] && !s?.[64] && Math.random() < 0.3) {
+                    const kong = makeKongMeld(c + 8, Math.random());
+                    const h = 27 + random(7);
+                    const rest = [[c + 7, c + 7, c + 7], [c + 6, c + 6, c + 6], [c + 5, c + 6, c + 7], [h, h]];
+                    return { groups: [...rest, kong.display], closedTiles: rest.flat(), opens: [kong.open] };
+                }
+                const g = makeGuse(ArraySeq(0, sizeUT).filter((i) => i < c + 4 || i > c + 8).map((i) => [i, Infinity]));
+                for (;;) {
+                    const groups = generateWinningGroups(14, g);
+                    if (groups.flat().reduce((acc, t) => acc + (t % 9) + 1, 0) >= 100) return groups;
+                }
+            }
             default:
                 return [];
         }
@@ -658,6 +675,13 @@
             }
             case 71: // 开立直
                 return `${joinHand(pickWinningTile(genWinHand(pairsRate)))}!O`;
+            case 72: { // 百万石
+                const s = ruleData?.setting;
+                if (s && !s[60] && !s[61] && !s[62]) return null;
+                const ex = displayExample?.opens || displayGroups?.length ? displayExample : generateJPDisplayExample(72, ruleData);
+                if (ex?.opens) return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
+                return complete14CalcHand(ex);
+            }
             default:
                 return null;
         }
@@ -925,14 +949,14 @@
                 return [[t, t]];
             }
             case 92: // 四方大发财
-                return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30], [32, 32]];
+                return { groups: [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30], [32, 32]], fixed: true };
             case 99: { // 幺九头
                 const t = TERMINAL_TRIS[random(TERMINAL_TRIS.length)];
                 return [[t, t]];
             }
             case 100: // 八仙过海
                 return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
-            case 102: // 梅兰竹菊
+            case 102: // 梅兰菊竹
                 return { groups: [[38, 39, 40, 41]], fixed: true };
             case 103: // 春夏秋冬
                 return { groups: [[34, 35, 36, 37]], fixed: true };

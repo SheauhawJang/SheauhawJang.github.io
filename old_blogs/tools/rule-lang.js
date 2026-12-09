@@ -295,6 +295,12 @@ const rule_loc_all = {
     rule_jp_opt_59_1: { cn: "复合去底", tw: "複合去底", hk: "複合去底", ja: "ベース抜き複合", en: "Combine without Base" },
     rule_jp_opt_59_2: { cn: "复合带底", tw: "複合帶底", hk: "複合帶底", ja: "ベース込み複合", en: "Combine with Base" },
 
+    rule_jp_opt_allow_man: { cn: "允许{suit_m}", tw: "允許{suit_m}", hk: "允許{suit_m}", ja: "{suit_m}を許可", en: "Allow {suit_m}" },
+    rule_jp_opt_allow_pin: { cn: "允许{suit_p}", tw: "允許{suit_p}", hk: "允許{suit_p}", ja: "{suit_p}を許可", en: "Allow {suit_p}" },
+    rule_jp_opt_allow_sou: { cn: "允许{suit_s}", tw: "允許{suit_s}", hk: "允許{suit_s}", ja: "{suit_s}を許可", en: "Allow {suit_s}" },
+    rule_jp_opt_need_honitsu: { cn: "{JP_YAKUNAME_28}必要", tw: "{JP_YAKUNAME_28}必要", hk: "{JP_YAKUNAME_28}必要", ja: "{JP_YAKUNAME_28}必要", en: "<span class='fan'>{JP_YAKUNAME_28}</span> Required" },
+    rule_jp_opt_need_chinitsu: { cn: "{JP_YAKUNAME_31}必要", tw: "{JP_YAKUNAME_31}必要", hk: "{JP_YAKUNAME_31}必要", ja: "{JP_YAKUNAME_31}必要", en: "<span class='fan'>{JP_YAKUNAME_31}</span> Required" },
+
     rule_jp_r25_label: { cn: "跳{JP_FU_unit}", tw: "跳{JP_FU_unit}", hk: "跳{JP_FU_unit}", ja: "{JP_FU_unit}跳ね", en: "{JP_FU_unit} Jumping" },
     rule_jp_r26_label: { cn: "基本点", tw: "基本分", hk: "基本分", ja: "基本点", en: "Base Value" },
     rule_jp_opt_round_ten: { cn: "十位四舍六入", tw: "十位四捨六入", hk: "十位四捨六入", ja: "10 単位で四捨六入", en: "Round to the nearest ten" },

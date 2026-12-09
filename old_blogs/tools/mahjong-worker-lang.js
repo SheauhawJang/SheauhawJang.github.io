@@ -186,7 +186,7 @@ const loc_all = {
     GB_FANNAME_98: { cn: "混龙", hk: "混龍", tw: "混龍", ja: "混竜", en: "Two-Suited Straight" },
     GB_FANNAME_99: { cn: "幺九头", hk: "幺九頭", tw: "么九頭", ja: "么九頭", en: "Terminal Pair" },
     GB_FANNAME_100: { cn: "八仙过海", hk: "八仙過海", tw: "八仙過海", ja: "八仙過海", en: "Eight Flowers" },
-    GB_FANNAME_102: { cn: "梅兰竹菊", hk: "梅蘭竹菊", tw: "梅蘭竹菊", ja: "梅蘭竹菊", en: "Four Gentlemen" },
+    GB_FANNAME_102: { cn: "梅兰菊竹", hk: "梅蘭菊竹", tw: "梅蘭菊竹", ja: "梅蘭菊竹", en: "Four Gentlemen" },
     GB_FANNAME_103: { cn: "春夏秋冬", hk: "春夏秋冬", tw: "春夏秋冬", ja: "春夏秋冬", en: "Four Seasons" },
     GB_FANNAME_104: { cn: "季花", hk: "季花", tw: "季花", ja: "季花", en: "Seat Flower" },
     GB_FANNAME_105: { cn: "混杠", hk: "混槓", tw: "混槓", ja: "混槓", en: "Joker Kong" },
@@ -274,6 +274,7 @@ const loc_all = {
     JP_YAKUNAME_70: { cn: "三风刻", hk: "三風刻", tw: "三風刻", ja: "三風刻", en: "Big Three Winds" },
     JP_YAKUNAME_70_EX: { cn: "客风三刻", hk: "客風三刻", tw: "客風三刻", ja: "客風三刻", en: "Guest Wind Pungs" },
     JP_YAKUNAME_71: { cn: "开立直", hk: "開立直", tw: "開立直", ja: "オープン立直", en: "Open Riichi" },
+    JP_YAKUNAME_72: { cn: "百万石", hk: "百萬石", tw: "百萬石", ja: "百万石", en: "Million Koku" },
     JP_YAKUNAME_96: { cn: "宝牌", hk: "懸賞牌", tw: "加分牌", ja: "ドラ", en: "Dora" },
     JP_YAKUNAME_97: { cn: "里宝牌", hk: "裏懸賞牌", tw: "暗蓋加分牌", ja: "裏ドラ", en: "Ura Dora" },
     JP_YAKUNAME_98: { cn: "红宝牌", hk: "赤懸賞牌", tw: "紅色加分牌", ja: "赤ドラ", en: "Red Dora" },
@@ -406,7 +407,7 @@ const loc_all = {
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
-    app_version: "v5.0.5",
+    app_version: "v5.0.6",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -517,6 +518,13 @@ const loc_all = {
     rule_jp_group_world: { cn: "世界规则", tw: "世界規則", hk: "世界規則", ja: "世界ルール", en: "International" },
     rule_jp_group_online: { cn: "线上对战", tw: "線上對戰", hk: "網上對戰", ja: "ネット麻雀", en: "Online Games" },
     rule_jp_group_jmf: { cn: "日麻联", tw: "日麻聯", hk: "日麻聯", ja: "日麻連", en: "JMF" },
+    rule_jp_classical_note: {
+        cn: "本计算器除现代立直麻将外，也支持同体系的古典麻将计分。",
+        tw: "本計算機除現代立直麻將外，亦支援同體系的古典麻將計分。",
+        hk: "本計算機除咗現代立直麻雀之外，亦支援同體系嘅古典麻雀計分。",
+        ja: "本ツールは現代の立直麻雀に加え、同系統の古典麻雀の点数計算にも対応しています。",
+        en: "In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage."
+    },
     rule_name_jp_101: { cn: "101规则", tw: "101規則", hk: "101規則", ja: "101ルール", en: "101 Rules" },
     rule_name_jp_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
     rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
@@ -558,20 +566,14 @@ const loc_all = {
     res_ways: { cn: "{cnt} 种", tw: "{cnt} 種", hk: "{cnt} 種", ja: "{cnt} 通り", en: "{cnt} ways" },
     res_section_yaku: { cn: "役种", tw: "役種", hk: "役種", ja: "役", en: "Yaku" },
     res_section_fu: { cn: "{JP_FU_unit}数", tw: "{JP_FU_unit}數", hk: "{JP_FU_unit}數", ja: "{JP_FU_unit}", en: "{JP_FU_unit}" },
-    res_section_gb_fan: { cn: "番种", tw: "台種", hk: "番種", ja: "役", en: "Fans" },
+    res_section_gb_fan: { cn: "番种", tw: "台種", hk: "番種", ja: "役", en: "{GB_FAN_unit}" },
     res_section_sc_fan: { cn: "番种", tw: "{SC_FAN_unit}種", hk: "{SC_FAN_unit}種", ja: "役", en: "{SC_FAN_unit}" },
     res_total: { cn: "合计", tw: "合計", hk: "合計", ja: "合計", en: "Total" },
     res_settle: { cn: "收支", tw: "收支", hk: "收支", ja: "精算", en: "Payouts" },
     res_status: { cn: "状态", tw: "狀態", hk: "狀態", ja: "状態", en: "Status" },
     res_listen_count: { cn: "{ready} {cnt} 张", tw: "{ready} {cnt} 張", hk: "{ready} {cnt} 張", ja: "{ready} {cnt} 枚", en: "{ready}: {cnt} tiles" },
     res_fold_all: { cn: "全部折叠 ▲", tw: "全部摺疊 ▲", hk: "全部收埋 ▲", ja: "すべて収納 ▲", en: "Fold All ▲" },
-    res_expand_all: { cn: "全部展开 ▼", tw: "全部展開 ▼", hk: "全部展開 ▼", ja: "すべて展開 ▼", en: "Expand All ▼" },
-    time_ready: { cn: "准备就绪", tw: "準備就緒", hk: "準備就緒", ja: "待機中", en: "Ready to start!" },
-    time_calculating: { cn: "计算中…", tw: "計算中…", hk: "計算中…", ja: "計算中…", en: "Calculating..." },
-    time_recalculating: { cn: "重新计算中…", tw: "重新計算中…", hk: "重新計算中…", ja: "再計算中…", en: "Re-calculating..." },
-    time_sending: { cn: "发送请求中…", tw: "傳送請求中…", hk: "發送請求中…", ja: "送信中…", en: "Sending request..." },
-    time_used: { cn: "用时 {ms} ms", tw: "耗時 {ms} ms", hk: "用時 {ms} ms", ja: "計算時間 {ms} ms", en: "Used {ms} ms" },
-    time_progress: { cn: "计算中 {rate}% · 已用 {used} ms · 预计 {est} ms · 剩余 {rem} ms", tw: "計算中 {rate}% · 已用 {used} ms · 預計 {est} ms · 剩餘 {rem} ms", hk: "計算中 {rate}% · 已用 {used} ms · 預計 {est} ms · 剩餘 {rem} ms", ja: "計算中 {rate}% · 経過 {used} ms · 予測 {est} ms · 残り {rem} ms", en: "Calculating {rate}% · Used {used} ms · Est. {est} ms · Rem. {rem} ms" }
+    res_expand_all: { cn: "全部展开 ▼", tw: "全部展開 ▼", hk: "全部展開 ▼", ja: "すべて展開 ▼", en: "Expand All ▼" }
 };
 
 if (typeof lang !== "undefined") setLoc(lang);

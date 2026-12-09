@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612092312" />
-	<link rel="stylesheet" href="rule.css?v=202612092312" />
+	<link rel="stylesheet" href="mahjong.css?v=202612100308" />
+	<link rel="stylesheet" href="rule.css?v=202612100308" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -81,7 +81,7 @@
 	<main class="output-box" id="rule-main-box">
 		<div class="tabs" id="rule-mode-tabs" role="tablist">
 			<button class="tab active" type="button" role="tab" id="tab-rule-gb" data-ruletabid="0" data-rule="gb" aria-controls="panel-gb" aria-selected="true" data-i18n="rule_tab_gb">国标麻将</button>
-			<button class="tab" type="button" role="tab" id="tab-rule-jp" data-ruletabid="1" data-rule="jp" aria-controls="panel-jp" aria-selected="false" data-i18n="rule_tab_jp">立直麻将</button>
+			<button class="tab" type="button" role="tab" id="tab-rule-jp" data-ruletabid="1" data-rule="jp" aria-controls="panel-jp" aria-selected="false" data-i18n="rule_tab_jp" data-i18n-title="rule_jp_classical_note">立直麻将</button>
 			<button class="tab" type="button" role="tab" id="tab-rule-sc" data-ruletabid="2" data-rule="sc" aria-controls="panel-sc" aria-selected="false" data-i18n="rule_tab_sc">四川麻将</button>
 		</div>
 
@@ -363,6 +363,14 @@
 						<label><input type="radio" name="score-jp-setting-24" value="59,1" checked /><span data-i18n="rule_jp_opt_59_1">复合去底</span></label>
 						<label><input type="radio" name="score-jp-setting-24" value="59,2" /><span data-i18n="rule_jp_opt_59_2">复合带底</span></label>
 					</div>
+					<span class="fan" data-i18n="JP_YAKUNAME_72">百万石</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-jp-setting" value="60" checked /><span data-i18n="rule_jp_opt_allow_man">允许万子</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="61" /><span data-i18n="rule_jp_opt_allow_pin">允许饼子</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="62" /><span data-i18n="rule_jp_opt_allow_sou">允许条子</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="63" /><span data-i18n="rule_jp_opt_need_honitsu">混一色必要</span></label>
+						<label><input type="checkbox" name="score-jp-setting" value="64" checked /><span data-i18n="rule_jp_opt_need_chinitsu">清一色必要</span></label>
+					</div>
 					<span data-i18n="rule_jp_r25_label">跳符</span>
 					<div class="output-option-group">
 						<label><input type="radio" name="score-jp-setting-8" value="14" checked /><span data-i18n="rule_opt_on">开启</span></label>
@@ -490,7 +498,7 @@
 	</div>
 
 	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.0.5 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.0.6 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 
@@ -509,15 +517,15 @@
 		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612092312"></script>
-	<script src="mahjong-generator.js?v=202612092312"></script>
-	<script src="mahjong-document.js?v=202612092312"></script>
-	<script src="mahjong-worker-lang.js?v=202612092312"></script>
-	<script src="rule-lang.js?v=202612092312"></script>
-	<script src="rule-desc-lang.js?v=202612092312"></script>
-	<script src="rule-reading-lang.js?v=202612092312"></script>
-	<script src="rule-example-generator.js?v=202612092312"></script>
-	<script src="rule.js?v=202612092312"></script>
+	<script src="mahjong.js?v=202612100308"></script>
+	<script src="mahjong-generator.js?v=202612100308"></script>
+	<script src="mahjong-document.js?v=202612100308"></script>
+	<script src="mahjong-worker-lang.js?v=202612100308"></script>
+	<script src="rule-lang.js?v=202612100308"></script>
+	<script src="rule-desc-lang.js?v=202612100308"></script>
+	<script src="rule-reading-lang.js?v=202612100308"></script>
+	<script src="rule-example-generator.js?v=202612100308"></script>
+	<script src="rule.js?v=202612100308"></script>
 </body>
 
 </html>

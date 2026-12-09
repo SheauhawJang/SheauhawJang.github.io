@@ -810,6 +810,30 @@ function isSameColor(melds) {
     }
     return true;
 }
+function isMillionKoku(melds, setting) {
+    const allow = [setting[60], setting[61], setting[62]];
+    const needPure = Boolean(setting[64]);
+    const needHalf = Boolean(setting[63]);
+    const sums = [0, 0, 0];
+    let suitMask = 0;
+    for (let i = 0; i < melds.length; ++i) {
+        const m = melds[i];
+        const t = m[0];
+        if (t >= 27) {
+            if (needPure) return false;
+            continue;
+        }
+        const c = ColorArray[t];
+        suitMask |= 1 << c;
+        if (!allow[c]) {
+            if (needPure || needHalf) return false;
+            continue;
+        }
+        sums[c] += m.length === 3 ? NumberArray[t] * 3 + 6 : (NumberArray[t] + 1) * (m.length === 1 ? 3 : m.length);
+    }
+    if ((needPure || needHalf) && (suitMask === 0 || (suitMask & (suitMask - 1)) !== 0)) return false;
+    return Math.max(sums[0], sums[1], sums[2]) >= 100;
+}
 function isContains5(melds, five = 4) {
     for (let i = 0; i < melds.length; ++i) {
         let contains = false;
@@ -1558,13 +1582,15 @@ function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kong
     }
     if (stage < 3) {
         const y46 = head < 27 && seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 ? Math.max(y[46], y[47]) : 0;
+        const allow = [setting[60], setting[61], setting[62]];
+        const y72 = M5 && (allow[0] || allow[1] || allow[2]) && (head === -1 || (head < 27 ? allow[ColorArray[head]] || (!setting[63] && !setting[64]) : !setting[64])) ? y[72] : 0;
         const y44 = M5 && (head === -1 || GreenArray[head]) ? (setting[18] !== 1 && head !== 32 ? Math.max(y[44], y[49]) : y[44]) : 0;
         const y45 = head === -1 || TerminalArray[head] ? y[45] : 0;
         const y39 = head === -1 || HonorArray[head] ? y[39] : 0;
         const y67 = M5 && !(seqCnt > 0 && setting[42]) ? y[67] : 0;
         const s3 = seqCnt > 0
-            ? Math.max(y46, y44, y67)
-            : M5 ? (comp ? Math.max(y45, y39 + y44, y67) + y[18] : Math.max(y45, y39, y44, y67, y[18])) : 0;
+            ? (comp ? Math.max(y46, y44, y67) + y72 : Math.max(y46, y72, y44, y67))
+            : M5 ? (comp ? Math.max(y45, y39 + y44, y67) + y72 + y[18] : Math.max(y45, y72, y39, y44, y67, y[18])) : 0;
         rem = comp ? rem + s3 : Math.max(rem, s3);
     }
     if (M.hasStage4) {
@@ -1827,9 +1853,10 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
     }
     if ((pruned = checkPrune(2)) !== null) return pruned;
 
-    // Stage 3: rare structural yakuman & mutual-exclusion flags (#47/#46, #45, #49/#44, #39, #67, #18)
+    // Stage 3: rare structural yakuman & mutual-exclusion flags (#47/#46, #72, #45, #49/#44, #39, #67, #18)
     const marr = M5 ? flattenMelds(melds) : null;
     has46 = seqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && ninegate(melds) && ((ninegateListen(ColorFirstArray[ColorArray[melds[0][0]]], tiles, wint) && hit(47)) || hit(46));
+    if (M5 && isMillionKoku(melds, setting)) hit(72);
     has45 = M5 && seqCnt === 0 && isMask(marr, TerminalArray) && hit(45);
     if (M5 && isMask(marr, GreenArray)) {
         const pureG = isMask(marr, PureGreenArray);
@@ -2115,9 +2142,9 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
     }
     return { val: pt, ...ans };
 }
-const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 52, 17, 7, 8, 9, 6, 5, 69, 4, 24, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
-const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
-const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
+const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 52, 17, 7, 8, 9, 6, 5, 69, 4, 24, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 72, 54, 55, 56, 57, 58, 59, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
+const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
+const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
 rebuildJPMaxYakuman();
 const GeneralArray = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];

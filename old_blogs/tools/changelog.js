@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.5",
+            date: "2026-12-10",
+            items: {
+                cn: [
+                    "全面改版计算结果显示界面：牌理区新增向听总览卡片、{kyushukyuhai}状态标识、{win}／{ready}拆解卡片与语义化{goodshape}／{badshape}分布；算分／算点区升级为条列式结算单，并重设计{ready}试算手风琴与可全部展开／折叠的并排明细栏。",
+                    "将结果区所有麻将牌统一接入标准牌面组件（支持全部 14 套牌画皮肤与英文角标），新增五语系进度条与状态提示，支持无刷新切换语系时实时重绘既有计算结果，并完善英文单复数单位格式。",
+                    "新增 6 项国标拓展番种（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）并接入{rule_name_gb_ourgame}预设；立直新增{rule_name_jp_hkma}预设及参考资料，并更新{rule_name_sc_qq}规则设定与组合联动判定。"
+                ],
+                tw: [
+                    "全面改版計算結果顯示介面：牌理區新增向聽總覽卡片、{kyushukyuhai}狀態標示、{win}／{ready}拆解卡片與語意化{goodshape}／{badshape}分佈；算分／算點區升級為條列式結算單，並重設計{ready}試算手風琴與可全部展開／摺疊的並排明細欄。",
+                    "將結果區所有麻將牌統一接入標準牌面元件（支援全部 14 套牌畫皮膚與英文角標），新增五語系進度條與狀態提示，支援無重新整理切換語系時即時重繪既有計算結果，並完善英文單複數單位格式。",
+                    "新增 6 項國標拓展台種（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）並接入{rule_name_gb_ourgame}預設；立直新增{rule_name_jp_hkma}預設及參考資料，並更新{rule_name_sc_qq}規則設定與組合連動判定。"
+                ],
+                hk: [
+                    "全面改版計算結果顯示介面：牌理區新增向聽總覽卡片、{kyushukyuhai}狀態標示、{win}／{ready}拆解卡片同語意化{goodshape}／{badshape}分佈；算分／算點區升級為條列式結算單，並重設計{ready}試算手風琴同可全部展開／收埋嘅並排明細欄。",
+                    "將結果區所有麻雀牌統一接入標準牌面元件（支援全部 14 套牌畫皮膚同英文角標），新增五語系進度條同狀態提示，支援無重新整理切換語系時即時重繪既有計算結果，並完善英文單複數單位格式。",
+                    "新增 6 項國標拓展番種（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）並接入{rule_name_gb_ourgame}預設；立直新增{rule_name_jp_hkma}預設同參考資料，並更新{rule_name_sc_qq}規則設定同組合連動判定。"
+                ],
+                ja: [
+                    "計算結果の表示デザインを全面刷新：牌理表示に向聴数サマリーカード、{kyushukyuhai}ステータス、{win}・{ready}分解カードおよび{goodshape}・{badshape}の内訳を追加し、点数計算をレシート風の明細表へ、{ready}試算をアコーディオン／一括開閉可能な並列カードへ再設計。",
+                    "結果欄のすべての牌を標準牌表示（全 14 種類のスキン・英語補助表記対応）へ統一し、5 言語の進捗バー・状態表示、言語切り替え時の即時再描画、および英語の単複単位表記に対応。",
+                    "6 種類の国標拡張役（{GB_FANNAME_100}・{GB_FANNAME_102}・{GB_FANNAME_103}・{GB_FANNAME_104}・{GB_FANNAME_105}・{GB_FANNAME_106}）を追加して{rule_name_gb_ourgame}プリセットへ組み込み、立直プリセットに{rule_name_jp_hkma}（参考資料付き）を追加、さらに{rule_name_sc_qq}の設定と複合役連動を更新。"
+                ],
+                en: [
+                    "Redesigned the calculation result UI: added a theory summary card, {kyushukyuhai} status badge, winning/ready decomposition cards, and semantic good/bad-shape splits; upgraded scoring outputs into itemized receipts and redesigned ready-tile trials with an accordion and collapsible side-by-side columns.",
+                    "Unified all result tiles onto the standard card component (supporting all 14 tile skins and English corner labels), added a 5-locale progress bar and status messages, enabled instant result re-rendering on language switch, and added English singular/plural unit formatting.",
+                    "Added 6 custom MCR fan (<span class='fan'>{GB_FANNAME_100}</span>, <span class='fan'>{GB_FANNAME_102}</span>, <span class='fan'>{GB_FANNAME_103}</span>, <span class='fan'>{GB_FANNAME_104}</span>, <span class='fan'>{GB_FANNAME_105}</span>, and <span class='fan'>{GB_FANNAME_106}</span>) to {rule_name_gb_ourgame}, added the {rule_name_jp_hkma} Riichi preset with reference PDF, and updated {rule_name_sc_qq} rules and combo guards."
+                ]
+            }
+        },
+        {
             ver: "v5.0.4",
             date: "2026-12-08",
             items: {

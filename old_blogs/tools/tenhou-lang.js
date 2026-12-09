@@ -145,11 +145,11 @@ const tenhou_loc_all = {
 
     // --- Footer & Evaluations ---
     sim_footer_line1: {
-        cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · {sim_title}",
-        tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · {sim_title}",
-        hk: "<a href=\"changelog.html?lang=hk\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · {sim_title}",
-        ja: "<a href=\"changelog.html?lang=ja\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · {sim_title}",
-        en: "<a href=\"changelog.html?lang=en\" class=\"link-to-changelog\" style=\"color: inherit;\">v5.0.4</a> · © 2026 Sheauhaw Jang · {sim_title}"
+        cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · {sim_title}",
+        tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · {sim_title}",
+        hk: "<a href=\"changelog.html?lang=hk\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · {sim_title}",
+        ja: "<a href=\"changelog.html?lang=ja\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · {sim_title}",
+        en: "<a href=\"changelog.html?lang=en\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · {sim_title}"
     },
     sim_footer_line2: {
         cn: "功能建议/Bug反馈/交流QQ群 1021644248",

@@ -441,6 +441,48 @@ const rule_desc_loc_all = {
         ja: "雀頭が数 1 または 9 の数牌である。",
         en: "The pair consists of suited tiles of rank 1 or 9."
     },
+    GB_FANDESC_100: {
+        cn: "集齐全部 8 张{flowers}。",
+        tw: "集齊全部 8 張{flowers}。",
+        hk: "儲齊全部 8 張{flowers}。",
+        ja: "{flowers} 8 枚すべてを揃える。",
+        en: "Collecting all 8 flower tiles."
+    },
+    GB_FANDESC_102: {
+        cn: "集齐{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 张{flowers}，不计入起和范围。",
+        tw: "集齊{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 張{flowers}，不計入起胡範圍。",
+        hk: "儲齊{card_flower_38}、{card_flower_39}、{card_flower_41}、{card_flower_40} 4 張{flowers}，唔計入起糊範圍。",
+        ja: "{card_flower_38}・{card_flower_39}・{card_flower_41}・{card_flower_40}の 4 枚の{flowers}を揃える（縛りの対象外）。",
+        en: "Collecting all 4 gentleman flowers ({card_flower_38}, {card_flower_39}, {card_flower_41}, {card_flower_40}); does not count toward the minimum limit."
+    },
+    GB_FANDESC_103: {
+        cn: "集齐{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37} 4 张{flowers}，不计入起和范围。",
+        tw: "集齊{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37} 4 張{flowers}，不計入起胡範圍。",
+        hk: "儲齊{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37} 4 張{flowers}，唔計入起糊範圍。",
+        ja: "{card_flower_34}・{card_flower_35}・{card_flower_36}・{card_flower_37}の 4 枚の{flowers}を揃える（縛りの対象外）。",
+        en: "Collecting all 4 season flowers ({card_flower_34}, {card_flower_35}, {card_flower_36}, {card_flower_37}); does not count toward the minimum limit."
+    },
+    GB_FANDESC_104: {
+        cn: "补到与{gb_seat_wind}对应的{flowers}，每张计一次，不计入起和范围。",
+        tw: "補到與{gb_seat_wind}對應的{flowers}，每張計一次，不計入起胡範圍。",
+        hk: "補到同{gb_seat_wind}對應嘅{flowers}，每張計一次，唔計入起糊範圍。",
+        ja: "{gb_seat_wind}に対応する{flowers}を補花する（1 枚ごとに加算、縛りの対象外）。",
+        en: "Replacing a flower tile matching the {gb_seat_wind}; scored per tile and does not count toward the minimum limit."
+    },
+    GB_FANDESC_105: {
+        cn: "由 4 张{joker}组成的杠子。",
+        tw: "由 4 張{joker}組成的槓子。",
+        hk: "由 4 張{joker}組成嘅槓子。",
+        ja: "{joker} 4 枚で構成される槓子。",
+        en: "A kong formed by 4 {joker} tiles."
+    },
+    GB_FANDESC_106: {
+        cn: "牌中不含任何{joker}，不计入起和范围。",
+        tw: "牌中不含任何{joker}，不計入起胡範圍。",
+        hk: "牌入面唔包含任何{joker}，唔計入起糊範圍。",
+        ja: "手牌・副露に{joker}を一切含まない（縛りの対象外）。",
+        en: "Hand contains no {joker} tiles; does not count toward the minimum limit."
+    },
 
     // --- JP Yaku Definitions (JP_YAKUDESC_0..71) ---
     JP_YAKUDESC_0: {

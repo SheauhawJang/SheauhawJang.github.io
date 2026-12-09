@@ -377,29 +377,6 @@ input[type="search"]::placeholder {
   padding-left: 0px;
 }
 
-.devided-waiting-td {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0px 5px;
-}
-
-.devided-waiting-container {
-  display: flex;
-  white-space: nowrap;
-  gap: 0px 5px;
-}
-
-.devided-waiting-brief {
-  white-space: nowrap;
-  display: inline-block;
-}
-
-.devided-waiting-cards {
-  white-space: normal;
-  display: inline-block;
-}
-
 .primary-button,
 .random-button {
   margin-bottom: 10px;
@@ -961,14 +938,6 @@ html {
   background-color: var(--disabled-bg);
   color: var(--disabled-text);
   cursor: not-allowed;
-}
-
-.win-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  width: 100%;
-  padding: 0;
-  align-items: center;
 }
 
 .language-bar {
@@ -2072,16 +2041,17 @@ a > .reference-sup {
     font-size: 16px;
   }
 
+  .output-context,
+  .output-time {
+    padding-right: 9px;
+  }
+
   .output-context {
     font-size: 16px;
   }
 
   .output-time {
     font-size: 12px;
-  }
-
-  .win-grid {
-    display: block;
   }
 
   .output-context .card-container .card-div {
@@ -2427,5 +2397,795 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   .mobile-nav-label {
     line-height: 1.2;
     white-space: nowrap;
+  }
+}
+
+/* ===== 計算結果區新樣式（全量複用主題變數，無硬編碼色值） ===== */
+.r-hero,
+.r-card,
+.r-tray,
+.r-listen-bar,
+.r-status {
+  white-space: normal;
+}
+
+.r-tiles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-items: flex-end;
+  vertical-align: middle;
+}
+
+.r-tiles .card-div {
+  width: 28px;
+}
+
+.r-tiles .card-div.card-padding {
+  width: 9px;
+}
+
+.r-tiles .card-div .card-helper {
+  font-size: 8.5px;
+}
+
+.r-tiles.sm .card-div {
+  width: 25px;
+}
+
+.r-tiles.sm .card-div.card-padding {
+  width: 8px;
+}
+
+.r-tiles.sm .card-div .card-helper {
+  font-size: 7.5px;
+}
+
+.r-muted {
+  color: var(--text-muted);
+}
+
+.r-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  margin-top: 12px;
+  box-shadow: 0 1px 3px var(--shadow-card);
+}
+
+.r-card-head {
+  padding: 7px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.r-card-head .r-tag {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.r-pill {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-strong);
+  color: var(--text-normal);
+}
+
+.r-pill.gold {
+  background: var(--fu-4-bg);
+  color: var(--fu-4-color);
+}
+
+.r-pill.bad {
+  background: var(--danger);
+  color: var(--danger-strong);
+}
+
+/* ① 牌理向聽總覽 */
+.r-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-soft), var(--bg-card));
+  border: 1px solid var(--border-soft);
+}
+
+.r-hero-main {
+  max-width: 100%;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 0.95;
+  color: var(--primary-strong);
+}
+
+.r-hero-main .r-hero-word {
+  font-size: 26px;
+}
+
+.r-hero-main small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 5px;
+  color: var(--text-muted);
+}
+
+.r-forms {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.r-forms > div {
+  flex: 0 1 auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-normal);
+}
+
+.r-forms .k {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.r-forms .v {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+
+.r-forms .v small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.r-note {
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.r-kyushu-available {
+  color: var(--success-strong);
+}
+
+.r-kyushu-waiting {
+  color: var(--warning-strong);
+}
+
+.r-kyushu-unavailable {
+  color: var(--danger-strong);
+}
+
+/* ② 切牌 / 進張 / 副露 / 拆解 */
+.r-row {
+  display: grid;
+  grid-template-columns: minmax(152px, auto) 1fr;
+  gap: 6px 16px;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-normal);
+}
+
+.r-row.compact-head {
+  grid-template-columns: auto 1fr;
+}
+
+.r-row.compact-head .r-count {
+  margin-left: 0;
+}
+
+.r-row:first-child {
+  border-top: 0;
+}
+
+.r-row:hover {
+  background: var(--bg-card);
+}
+
+.r-row-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.r-row-head .verb {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.r-step-tag {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.r-count {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.r-count b {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0 2px;
+}
+
+.r-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+}
+
+.r-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.r-grp .lb {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.r-grp .lb b {
+  color: var(--text-strong);
+}
+
+.r-grp.good .lb {
+  color: var(--fu-2-color);
+}
+
+.r-grp.bad .lb {
+  color: var(--fu-4-color);
+}
+
+.r-rate {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-rate b {
+  color: var(--primary-strong);
+  font-size: 14.5px;
+}
+
+.output-context .r-fold > summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-normal);
+  border-radius: 0;
+  background: var(--bg-card);
+}
+
+.output-context .r-fold > summary:hover {
+  color: var(--primary-strong);
+  background: var(--bg-card);
+}
+
+.r-line-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 9px 16px;
+}
+
+.r-decomp-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border-normal);
+}
+
+.r-decomp-item:first-child {
+  border-top: 0;
+}
+
+.r-decomp-item .kind {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-width: 72px;
+}
+
+.r-decomp-more {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-normal);
+}
+
+/* ③ 算分：無框條列式「購物小票」排布（單表靠左、立直雙列、國標/四川聽牌並排可折疊） */
+.r-tray {
+  margin-top: 10px;
+  padding: 4px 0 6px;
+}
+
+.r-receipts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.r-ticket {
+  flex: 0 1 320px;
+  min-width: 250px;
+  padding: 0 36px 0 0;
+}
+
+.r-paper {
+  color: var(--text-normal);
+}
+
+.r-receipt-head {
+  text-align: left;
+  padding: 2px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.r-receipt-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-strong);
+}
+
+.r-receipt-sub {
+  display: flex;
+  gap: 6px;
+}
+
+.r-section-lb {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  padding: 8px 0 3px;
+}
+
+.r-lines-box {
+  padding: 4px 0 8px;
+}
+
+.r-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.r-line .name {
+  color: var(--text-strong);
+}
+
+.r-line .r-mul {
+  margin-left: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.r-line .dots {
+  flex: 1;
+  min-width: 10px;
+  border-bottom: 1px dashed var(--border-normal);
+  align-self: center;
+  transform: translateY(1px);
+}
+
+.r-line .val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.r-line .mul {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-line.sub {
+  padding-left: 1em;
+  font-size: 13px;
+}
+
+.r-line.sub .name,
+.r-line.sub .val {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.r-line.bonus .name,
+.r-line.bonus .val {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.r-line.gap {
+  margin-top: 6px;
+}
+
+.r-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 8px 0 2px;
+  border-top: 1px solid var(--border-normal);
+}
+
+.r-total .lb {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.r-total .big {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.r-total .big small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 3px;
+}
+
+.r-pay-wrap {
+  margin-top: 6px;
+}
+
+.r-pay {
+  padding: 2px 0 0;
+}
+
+.r-pay .r-line .name {
+  font-size: 13.5px;
+  color: var(--text-normal);
+}
+
+.r-pay .r-line .val.plus {
+  color: var(--success-strong);
+}
+
+.r-pay .r-line .val.minus {
+  color: var(--danger-strong);
+}
+
+.r-stamp-wrap {
+  padding: 12px 0 6px;
+}
+
+.r-stamp {
+  display: inline-block;
+  padding: 2px 12px;
+  border: 2px solid var(--danger-strong);
+  border-radius: 6px;
+  color: var(--danger-strong);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  transform: rotate(-4deg);
+  opacity: 0.9;
+}
+
+/* 立直摘要行 */
+.r-jp-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+
+.r-jp-sum .t {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.r-jp-sum .t small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 8px 0 2px;
+}
+
+.r-jp-sum .arrow {
+  color: var(--text-muted);
+}
+
+.r-jp-sum .p {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.r-jp-sum .p small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+/* ④ 聽牌試算：立直手風琴 + 國標/四川並排折疊欄 */
+.r-acc details {
+  border-top: 1px solid var(--border-normal);
+}
+
+.r-acc details:first-child {
+  border-top: 0;
+}
+
+.output-context .r-acc summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 0;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.output-context .r-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.output-context .r-acc summary::after {
+  content: "▾";
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.output-context .r-acc details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.output-context .r-acc details[open] > summary {
+  background: var(--primary-soft);
+}
+
+.r-acc .sum-pts {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-strong);
+}
+
+.r-acc .sum-pts small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.r-acc .detail {
+  padding: 14px 16px 18px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.r-listen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.r-receipts.r-listen-cols {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 20px 28px;
+  align-items: flex-start;
+}
+
+.r-listen-cols .r-ticket {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+}
+
+.r-listen-cols .r-line .dots {
+  min-width: 16px;
+}
+
+.output-context .r-fold-col > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.output-context .r-fold-col > summary::-webkit-details-marker {
+  display: none;
+}
+
+.output-context .r-fold-col > summary:hover {
+  background: var(--bg-card);
+}
+
+.output-context .r-fold-col > summary::after {
+  content: "▾";
+  margin-left: 2px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.output-context .r-fold-col:not([open]) > summary::after {
+  transform: rotate(-90deg);
+}
+
+.r-fold-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.r-fold-score .r-pill {
+  font-size: 11px;
+  padding: 0 7px;
+  line-height: 1.45;
+}
+
+.r-fold-head .sum {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.r-fold-head .sum small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.r-fold-col > .r-fold-body {
+  padding-top: 6px;
+}
+
+/* ⑤ 進度條 */
+.r-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.r-progress {
+  flex: 1;
+  min-width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-strong);
+  overflow: hidden;
+}
+
+.r-progress i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 512px) {
+  .r-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+  }
+
+  .r-hero-main {
+    font-size: 32px;
+  }
+
+  .r-forms {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .r-forms > div {
+    min-width: 0;
+    padding: 7px 8px;
+  }
+
+  .r-forms .v {
+    font-size: 15px;
+  }
+
+  .r-row,
+  .r-row.compact-head {
+    grid-template-columns: 1fr;
+  }
+
+  .r-rate {
+    margin-left: 0;
+  }
+
+  .r-ticket {
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  .r-tiles .card-div {
+    width: 24px;
+  }
+
+  .r-tiles .card-div .card-helper {
+    font-size: 7.5px;
+  }
+
+  .r-tiles.sm .card-div {
+    width: 21px;
+  }
+
+  .r-tiles.sm .card-div .card-helper {
+    font-size: 6.5px;
   }
 }

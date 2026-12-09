@@ -17,39 +17,371 @@ function sf(f) {
     } catch {}
 }
 const ui_debounce_delay = 500;
-let updateTaskOutput = ArrayMap(TASK_NUM, (_, i) =>
-    debounce((text, needFixLang) => {
-        const el = document.getElementById(document_element_ids[i]);
-        sf(() => {
-            el.innerHTML = text;
-            if (needFixLang) replacei18n(el);
+let resultDataCache = Object.create(null);
+let timeStateCache = Object.create(null);
+
+function rTile(id) {
+    return outputCardImage([id], 0);
+}
+function rTiles(ids, cls = "") {
+    return `<span class="r-tiles${cls ? " " + cls : ""}">${ids.map(rTile).join("")}</span>`;
+}
+function rGroupTiles(groups, cls = "") {
+    return `<span class="r-tiles${cls ? " " + cls : ""}">${groups.map((g) => g.map(rTile).join("")).join(outputCardImageEmpty())}</span>`;
+}
+function rFanSpan(html) {
+    return `<span class="${loc.fan_css ? "fan" : "fan-normal"}">${html}</span>`;
+}
+function rStepInline(step) {
+    if (step === -1) return loc.win;
+    if (step === 0) return loc.ready;
+    return `${step} ${formatUnit("steps", step)}`;
+}
+function rStepCell(step) {
+    if (step === -1) return loc.win;
+    if (step === 0) return loc.ready;
+    return `${step}<small>${formatUnit("steps", step)}</small>`;
+}
+function rCountHtml(n) {
+    return `<b>${n}</b> <small>${formatUnit("counts", n)}</small>`;
+}
+function renderGoodBadSplit(r) {
+    const rate = r.cnt > 0 ? ((r.gcnt / r.cnt) * 100).toFixed(2) : "0.00";
+    return `<div class="r-split"><span class="r-grp good"><span class="lb">${loc.goodshape} ${rCountHtml(r.gcnt)}</span>${rTiles(r.gans, "sm")}</span><span class="r-grp bad"><span class="lb">${loc.badshape} ${rCountHtml(r.bcnt)}</span>${rTiles(r.ans, "sm")}</span><span class="r-rate">${loc.goodshaperate} <b>${rate}%</b></span></div>`;
+}
+function renderStepRow(r, showStep = false) {
+    const stepTag = showStep ? `<span class="r-step-tag">${rStepInline(r.step)}</span>` : "";
+    const right = r.gcnt !== undefined ? renderGoodBadSplit(r) : rTiles(r.ans, "sm");
+    return `<div class="r-row"><div class="r-row-head"><span class="verb">${loc[r.verbKey]}</span>${rTiles([r.tile])}${stepTag}<span class="r-count">${loc.wait} ${rCountHtml(r.cnt)}</span></div><div>${right}</div></div>`;
+}
+function renderStepData(d) {
+    if (!d) return "";
+    let html = "";
+    const hasBest = d.bestStep !== null && d.bestStep !== undefined;
+    if (hasBest || d.forms.length || d.kyushukyuhai) {
+        let heroMain = "";
+        if (hasBest) {
+            const formStr = d.bestForms.length ? `${loc.brace_left}${d.bestForms.map((k) => loc[k]).join(loc.slash)}${loc.brace_right}` : "";
+            heroMain = d.bestStep <= 0
+                ? `<div class="r-hero-main"><span class="r-hero-word">${d.bestStep === -1 ? loc.win : loc.ready}</span>${formStr ? `<small>${formStr}</small>` : ""}</div>`
+                : `<div class="r-hero-main">${d.bestStep}<small>${formatUnit("steps", d.bestStep)}${formStr}</small></div>`;
+        }
+        const formsHtml = d.forms.length
+            ? `<div class="r-forms">${d.forms.map((f) => `<div><div class="k">${loc[f.key]}</div><div class="v">${rStepCell(f.step)}</div></div>`).join("")}</div>`
+            : "";
+        const kyushuHtml = d.kyushukyuhai
+            ? `<div class="r-note">${loc.kyushukyuhai}${loc.colon}<b class="r-kyushu-${d.kyushukyuhai.statusKey}">${loc[d.kyushukyuhai.statusKey]}</b>${loc.brace_left}${d.kyushukyuhai.count} ${loc.shukyuhai}${loc.brace_right}</div>`
+            : "";
+        html += `<div class="r-hero">${heroMain}${formsHtml}${kyushuHtml}</div>`;
+    }
+    if (d.decomp) {
+        const totalWays = d.decomp.items.reduce((acc, it) => acc + (it.overflowCnt ? BigInt(it.overflowCnt) : 1n), BigInt(d.decomp.elseCount || 0));
+        const cntText = formatUnit("res_ways", totalWays).replace("{cnt}", totalWays);
+        const rowsHtml = d.decomp.items.map((it) => {
+            const kindHtml = it.formKey ? `<span class="kind">${loc[it.formKey]}</span>` : "";
+            const body = it.overflowCnt
+                ? `<span>${it.overflowCnt} ${formatUnit("windvd_else_tail", it.overflowCnt)}</span>`
+                : rGroupTiles(it.groups, "sm");
+            return `<div class="r-decomp-item">${kindHtml}${body}</div>`;
+        }).join("");
+        const moreHtml = d.decomp.elseCount
+            ? `<div class="r-decomp-more">${loc.windvd_else_head} ${d.decomp.elseCount} ${formatUnit(d.decomp.elseTailKey, d.decomp.elseCount)}</div>`
+            : "";
+        html += `<div class="r-card"><div class="r-card-head">${loc[d.decomp.titleKey]}<span class="r-tag r-pill">${cntText}</span></div>${rowsHtml}${moreHtml}</div>`;
+    }
+    if (d.waitings) {
+        const w = d.waitings;
+        if (w.mode === "wait") {
+            const wr = w.waitRow;
+            const right = wr.gcnt !== undefined ? renderGoodBadSplit(wr) : rTiles(wr.ans, "sm");
+            html += `<div class="r-card"><div class="r-card-head">${loc.res_wait_tiles}</div><div class="r-row compact-head"><div class="r-row-head"><span class="r-count">${loc.wait} ${rCountHtml(wr.cnt)}</span></div><div>${right}</div></div></div>`;
+            if (w.melds.length) {
+                html += `<div class="r-card"><div class="r-card-head">${loc.goodopen}</div><div class="r-line-row">${w.melds.map((m) => `<span class="r-grp"><span class="lb">${loc[m.verbKey]}</span>${rTiles(m.hand, "sm")}</span>`).join("")}</div></div>`;
+            }
+        } else if (w.rows.length || w.backtrack || w.kangs.length) {
+            const rowsHtml = w.rows.map((r) => renderStepRow(r)).join("");
+            const backHtml = w.backtrack
+                ? `<details class="r-fold" data-fold-key="backtrack"><summary>${loc.tuixiang}${loc.brace_left}${rStepInline(w.backtrack.step)}${loc.brace_right}</summary>${w.backtrack.rows.map((r) => renderStepRow(r)).join("")}</details>`
+                : "";
+            const kangHtml = w.kangs.length
+                ? `<details class="r-fold" data-fold-key="kangs"><summary>${loc.kang_list}</summary>${w.kangs.map((r) => renderStepRow(r, true)).join("")}</details>`
+                : "";
+            html += `<div class="r-card"><div class="r-card-head">${loc.res_discard_choices}</div>${rowsHtml}${backHtml}${kangHtml}</div>`;
+        }
+    }
+    if (d.swap3 && d.swap3.length) {
+        const swapRows = d.swap3.map((g) => `<div class="r-row compact-head"><div class="r-row-head"><span class="r-count">${rStepInline(g.step)}</span></div><div class="r-split">${g.combos.map((c) => `<span class="r-grp"><span class="lb">${loc.change_verb}</span>${rTiles(c, "sm")}</span>`).join("")}</div></div>`).join("");
+        html += `<div class="r-card"><div class="r-card-head">${loc.change_tiles}</div>${swapRows}</div>`;
+    }
+    return html;
+}
+function renderStepBrief(d) {
+    if (!d || d.bestStep === null || d.bestStep === undefined) return "";
+    const formStr = d.bestForms.length ? `${loc.brace_left}${d.bestForms.map((k) => loc[k]).join(loc.slash)}${loc.brace_right}` : "";
+    return `${rStepInline(d.bestStep)}${formStr}`;
+}
+function rReceiptLine(nameHtml, valHtml, mulHtml = "", cls = "", count = 1, prefixHtml = "") {
+    const countTag = count > 1 ? `<small class="r-mul">×${count}</small>` : "";
+    return `<div class="r-line${cls ? " " + cls : ""}"><span class="name">${prefixHtml}${rFanSpan(nameHtml)}${countTag}</span><span class="dots"></span><span class="val">${valHtml}</span>${mulHtml ? `<span class="mul">${mulHtml}</span>` : ""}</div>`;
+}
+function rReceiptBody({ labelHtml = "", rowsHtml, totalLabel, totalHtml, payHtml = "" }) {
+    return `${labelHtml ? `<div class="r-section-lb">${labelHtml}</div>` : ""}<div class="r-lines-box">${rowsHtml}</div><div class="r-total"><span class="lb">${totalLabel}</span><span class="big">${totalHtml}</span></div>${payHtml}`;
+}
+function rReceiptCol({ titleHtml, badgeHtml = "", ...body }) {
+    return `<div class="r-ticket"><div class="r-paper"><div class="r-receipt-head"><div class="r-receipt-title">${titleHtml}</div>${badgeHtml ? `<div class="r-receipt-sub">${badgeHtml}</div>` : ""}</div>${rReceiptBody(body)}</div></div>`;
+}
+function rWrongStamp() {
+    return `<div class="r-stamp-wrap"><span class="r-stamp">${loc.wrong_win}</span></div>`;
+}
+function rWrongTray() {
+    return `<div class="r-tray"><div class="r-receipts">${rReceiptCol({ titleHtml: loc.res_status, rowsHtml: rWrongStamp(), totalLabel: loc.res_status, totalHtml: `<small>${loc.wrong_win}</small>` })}</div></div>`;
+}
+function rPayBlock(items) {
+    const lines = items.map((it) => {
+        const val = it.parts.map((p) => `${p.amt}${p.subKey ? loc[p.subKey] : ""}`).join(loc.slash);
+        return `<div class="r-line"><span class="name">${loc[it.labelKey]}</span><span class="dots"></span><span class="val ${it.cls}">${val}</span></div>`;
+    }).join("");
+    return `<div class="r-pay-wrap"><div class="r-section-lb">${loc.res_settle}</div><div class="r-pay">${lines}</div></div>`;
+}
+function rJPYakumanTitle(y) {
+    if (y === 1) return loc.yakuman;
+    if (y > 12) return `${y} ${loc.times_n}${loc.yakuman}`;
+    return `${loc[`times_${y}`]}${loc.yakuman}`;
+}
+function rJPExInfo(exParts) {
+    if (!exParts) return "";
+    const body = exParts.all ? `${exParts.all}∀` : `${exParts.ko}${loc.slash}${exParts.oya}`;
+    return `${loc.brace_left}${body}${loc.brace_right}`;
+}
+function rJPRowVal(r) {
+    return r.yakumanMult > 0 ? rJPYakumanTitle(r.yakumanMult) : `${r.fanVal} ${loc.JP_FAN_unit}`;
+}
+function renderGBBody(d) {
+    if (d.wrongWin && d.noHand) return { wrongOnly: true };
+    const rowsHtml = d.rows.map((r) => rReceiptLine(loc[r.nameKey], `${r.negative ? "-" : ""}${r.pts} ${formatUnit("GB_FAN_unit", r.pts)}`, "", "", r.count)).join("");
+    const payHtml = d.settle
+        ? rPayBlock(d.settle)
+        : d.wrongWin
+            ? `<div class="r-pay-wrap">${rWrongStamp()}</div>`
+            : "";
+    return { wrongOnly: false, rowsHtml, payHtml };
+}
+function renderSCBody(d) {
+    const rowsHtml = d.rows.map((r) => {
+        const val = `${r.fan} ${formatUnit("SC_FAN_unit", r.fan)}`;
+        const mul = `(×${r.mult})`;
+        if (r.isMain) return rReceiptLine(`<b>${r.adjKeys.map((k) => loc[k]).join(loc.SC_separator)}</b>`, val, mul);
+        if (r.isSub) return rReceiptLine(loc[`SC_FAN_NAME_${r.fanId}`], val, mul, "sub", 1, "* ");
+        return rReceiptLine(loc[`SC_FAN_NAME_${r.fanId}`], val, mul);
+    }).join("");
+    const amt = d.perPlayer !== null ? `+${d.pts}${loc.brace_left}${d.perPlayer}∀${loc.brace_right}` : `+${d.pts}`;
+    return { rowsHtml, payHtml: rPayBlock([{ labelKey: "winner", parts: [{ amt }], cls: "plus" }]) };
+}
+function renderJPReceipts(d) {
+    const yakuHtml = d.yakuRows.map((r, i) => {
+        const cls = r.isBonus ? `bonus${i && !d.yakuRows[i - 1].isBonus ? " gap" : ""}` : "";
+        return rReceiptLine(loc[r.nameKey], rJPRowVal(r), "", cls, r.count);
+    }).join("");
+    const fuHtml = d.fuRows.map((r) => rReceiptLine(r.nameKeys.map((k) => loc[k]).join(""), `${r.val} ${formatUnit("JP_FU_unit", r.val)}`)).join("");
+    const yakuTotal = d.yakuman > 0 ? `<small>${rJPYakumanTitle(d.yakuman)}</small>` : `${d.valfan}<small>${loc.JP_FAN_unit}</small>`;
+    return `<div class="r-receipts">${rReceiptCol({ titleHtml: loc.res_section_yaku, rowsHtml: yakuHtml, totalLabel: loc.res_total, totalHtml: yakuTotal })}${rReceiptCol({ titleHtml: loc.res_section_fu, rowsHtml: fuHtml, totalLabel: loc.res_total, totalHtml: `${d.valfus}<small>${formatUnit("JP_FU_unit", d.valfus)}</small>` })}</div>`;
+}
+function renderScoreData(d) {
+    if (!d) return "";
+    if (d.kind === "gb-score") {
+        const body = renderGBBody(d);
+        if (body.wrongOnly) return rWrongTray();
+        const badge = d.isPreview ? `<span class="r-pill">${loc.at_least}</span>` : d.capped ? `<span class="r-pill gold">${loc.GB_max_fan}</span>` : d.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
+        return `<div class="r-tray"><div class="r-receipts">${rReceiptCol({ titleHtml: loc.res_section_gb_fan, badgeHtml: badge, rowsHtml: body.rowsHtml, totalLabel: loc.res_total, totalHtml: `${d.total}<small>${formatUnit("GB_FAN_unit", d.total)}</small>`, payHtml: body.payHtml })}</div></div>`;
+    }
+    if (d.kind === "sc-score") {
+        const body = renderSCBody(d);
+        const badge = d.capped ? `<span class="r-pill gold">${loc.SC_max_fan}</span>` : "";
+        return `<div class="r-tray"><div class="r-receipts">${rReceiptCol({ titleHtml: loc.res_section_sc_fan, badgeHtml: badge, rowsHtml: body.rowsHtml, totalLabel: loc.res_total, totalHtml: `${d.totalFan}<small>${formatUnit("SC_FAN_unit", d.totalFan)}</small>`, payHtml: body.payHtml })}</div></div>`;
+    }
+    if (d.kind === "jp-score") {
+        if (d.wrongWin) return rWrongTray();
+        const titleHtml = d.yakuman > 0 ? rJPYakumanTitle(d.yakuman) : `${d.valfan}<small>${loc.JP_FAN_unit}</small>${d.valfus}<small>${formatUnit("JP_FU_unit", d.valfus)}</small>`;
+        const badge = d.titleKey ? `<span class="r-pill gold">${loc[d.titleKey]}</span>` : "";
+        const ptsHtml = d.noYaku
+            ? `<span class="r-pill bad">${loc.wrong_win}</span>`
+            : `+${d.score}${d.exParts ? `<small>${rJPExInfo(d.exParts)}</small>` : ""}`;
+        return `<div class="r-tray"><div class="r-jp-sum"><span class="t">${titleHtml}</span>${badge}<span class="arrow">→</span><span class="p">${ptsHtml}</span></div>${renderJPReceipts(d)}</div>`;
+    }
+    if (d.kind === "listen-score") {
+        if (d.mode === "jp") {
+            const rows = d.items.map((it) => {
+                const s = it.scoreData;
+                const bad = s.wrongWin || s.noYaku;
+                const fanFu = s.wrongWin ? "" : s.yakuman > 0 ? rJPYakumanTitle(s.yakuman) : `${s.valfan} ${loc.JP_FAN_unit} ${s.valfus} ${formatUnit("JP_FU_unit", s.valfus)}`;
+                const badge = !s.wrongWin && s.titleKey ? ` <span class="r-pill gold">${loc[s.titleKey]}</span>` : "";
+                const right = bad
+                    ? `<span class="r-pill bad">${loc.wrong_win}</span>`
+                    : `<span class="sum-pts">+${s.score}${s.exParts ? ` <small>${rJPExInfo(s.exParts)}</small>` : ""}</span>`;
+                const detail = s.wrongWin ? "" : `<div class="detail">${renderJPReceipts(s)}</div>`;
+                return `<details data-fold-key="${it.tile}"><summary>${rTiles([it.tile])}${fanFu ? `<span>${fanFu}${badge}</span>` : ""}${right}</summary>${detail}</details>`;
+            }).join("");
+            return `<div class="r-card"><div class="r-card-head">${loc.ready}<span class="r-tag r-pill">${d.items.length}</span></div><div class="r-acc">${rows}</div></div>`;
+        }
+        const cols = d.items.map((it) => {
+            const s = it.scoreData;
+            const isGB = d.mode === "gb";
+            const body = isGB ? renderGBBody(s) : renderSCBody(s);
+            const badgeHtml = s.capped
+                ? `<span class="r-pill gold">${isGB ? loc.GB_max_fan : loc.SC_max_fan}</span>`
+                : isGB && s.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
+            const headSum = isGB
+                ? (s.wrongWin && s.noHand ? "" : `<span class="sum">${s.total}<small>${formatUnit("GB_FAN_unit", s.total)}</small></span>`)
+                : `<span class="sum">+${s.pts}</span>`;
+            const total = isGB ? s.total : s.totalFan;
+            const unitKey = isGB ? "GB_FAN_unit" : "SC_FAN_unit";
+            const inner = body.wrongOnly
+                ? rWrongStamp()
+                : rReceiptBody({
+                      labelHtml: isGB ? loc.res_section_gb_fan : loc.res_section_sc_fan,
+                      rowsHtml: body.rowsHtml,
+                      totalLabel: loc.res_total,
+                      totalHtml: `${total}<small>${formatUnit(unitKey, total)}</small>`,
+                      payHtml: body.payHtml,
+                  });
+            return `<details class="r-ticket r-fold-col" data-fold-key="${it.tile}" ontoggle="syncListenFoldBtn(this)"><summary class="r-fold-head">${rTiles([it.tile])}<span class="r-fold-score">${headSum}${badgeHtml}</span></summary><div class="r-fold-body">${inner}</div></details>`;
+        }).join("");
+        const barCount = formatUnit("res_listen_count", d.items.length).replace("{cnt}", d.items.length);
+        const foldBtn = d.items.length ? `<button type="button" class="toggle-button" onclick="toggleAllListenCols(this)">${loc.res_expand_all}</button>` : "";
+        return `<div class="r-listen-bar"><span class="r-muted">${barCount}</span>${foldBtn}</div><div class="r-tray"><div class="r-receipts r-listen-cols">${cols}</div></div>`;
+    }
+    return "";
+}
+function renderScoreBrief(d) {
+    if (!d) return "";
+    if (d.kind === "gb-score") {
+        if (d.wrongWin && d.noHand) return loc.wrong_win;
+        const head = `${d.total} ${formatUnit("GB_FAN_unit", d.total)}`;
+        const fanreview = d.capped ? `${loc.GB_max_fan}${loc.brace_left}${head}${loc.brace_right}` : head;
+        const tail = d.settle
+            ? d.settle.map((it) => `${loc[it.labelKey]} ${it.parts.map((p) => `${p.amt}${p.subKey ? loc[p.subKey] : ""}`).join(loc.slash)}`).join(loc.comma)
+            : loc.wrong_win;
+        return `${fanreview}${loc.brace_left}${tail}${loc.brace_right}`;
+    }
+    if (d.kind === "sc-score") {
+        const head = `${d.totalFan} ${formatUnit("SC_FAN_unit", d.totalFan)}${d.capped ? `${loc.brace_left}${loc.SC_max_fan}${loc.brace_right}` : ""}`;
+        const end = d.perPlayer !== null ? `+${d.pts}${loc.brace_left}${d.perPlayer}∀${loc.brace_right}` : `+${d.pts}`;
+        return `${head}${loc.comma}${end}`;
+    }
+    if (d.kind === "jp-score") {
+        if (d.wrongWin) return loc.wrong_win;
+        const head = d.yakuman > 0 ? rJPYakumanTitle(d.yakuman) : `${d.valfan} ${loc.JP_FAN_unit} ${d.valfus} ${formatUnit("JP_FU_unit", d.valfus)}${d.titleKey ? `${loc.brace_left}${loc[d.titleKey]}${loc.brace_right}` : ""}`;
+        const pt = d.noYaku ? loc.wrong_win : `+${d.score}${d.exParts ? ` ${rJPExInfo(d.exParts)}` : ""}`;
+        return `${head}${loc.comma}${pt}`;
+    }
+    return "";
+}
+function syncListenFoldBtn(node) {
+    const panel = node.closest(".output-context");
+    if (!panel) return;
+    const btn = panel.querySelector(".r-listen-bar button");
+    if (!btn) return;
+    const ds = panel.querySelectorAll("details.r-fold-col");
+    const hasOpen = Array.from(ds).some((d) => d.open);
+    btn.textContent = hasOpen ? loc.res_fold_all : loc.res_expand_all;
+}
+function toggleAllListenCols(btn) {
+    const panel = btn.closest(".output-context");
+    const ds = panel.querySelectorAll("details.r-fold-col");
+    const hasOpen = Array.from(ds).some((d) => d.open);
+    const nextOpen = !hasOpen;
+    panel.dataset.foldDefault = nextOpen ? "open" : "closed";
+    ds.forEach((d) => (d.open = nextOpen));
+    btn.textContent = nextOpen ? loc.res_fold_all : loc.res_expand_all;
+}
+function renderResultById(id, data) {
+    if (id.startsWith("brief-output-score-")) return renderScoreBrief(data);
+    if (id.startsWith("brief-")) return renderStepBrief(data);
+    if (id.startsWith("output-score-")) return renderScoreData(data);
+    return renderStepData(data);
+}
+function clearResultFold(id) {
+    const el = document.getElementById(id);
+    if (el) delete el.dataset.foldDefault;
+}
+function applyResultToElement(id, payload) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (payload && typeof payload === "object") {
+        const foldStates = new Map();
+        el.querySelectorAll("details[data-fold-key]").forEach((d) => foldStates.set(d.dataset.foldKey, d.open));
+        const defaultOpen = el.dataset.foldDefault === "open";
+        resultDataCache[id] = payload;
+        el.innerHTML = renderResultById(id, payload);
+        el.querySelectorAll("details[data-fold-key]").forEach((d) => {
+            const key = d.dataset.foldKey;
+            if (foldStates.has(key)) d.open = foldStates.get(key);
+            else if (defaultOpen && d.classList.contains("r-fold-col")) d.open = true;
         });
-        if (useHelper()) addWorkerCardHelper();
-        updateCardSkin();
+        syncListenFoldBtn(el);
+        return;
+    }
+    delete el.dataset.foldDefault;
+    if (payload === null || payload === "") {
+        delete resultDataCache[id];
+        el.innerHTML = "";
+        return;
+    }
+    delete resultDataCache[id];
+    el.innerHTML = payload;
+}
+function formatTimeText(key, vars) {
+    let s = loc[key] ?? "";
+    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
+    return s;
+}
+function setTimeOutputState(id, state) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!state) {
+        delete timeStateCache[id];
+        el.removeAttribute("data-i18n");
+        el.innerHTML = "";
+        return;
+    }
+    timeStateCache[id] = state;
+    if (state.type === "ready") el.setAttribute("data-i18n", "time_ready");
+    else el.removeAttribute("data-i18n");
+    if (state.type === "progress") {
+        const text = formatTimeText("time_progress", state);
+        el.innerHTML = `<div class="r-status"><span>${text}</span><div class="r-progress"><i style="width:${Math.min(100, Math.max(2, Number(state.rate) || 0))}%"></i></div></div>`;
+        return;
+    }
+    if (state.type === "error") {
+        el.textContent = state.msg;
+        return;
+    }
+    const keyMap = { ready: "time_ready", calculating: "time_calculating", recalculating: "time_recalculating", sending: "time_sending", used: "time_used" };
+    el.textContent = formatTimeText(keyMap[state.type], state.ms !== undefined ? { ms: state.ms } : undefined);
+}
+
+let updateTaskOutput = ArrayMap(TASK_NUM, (_, i) =>
+    debounce((payload) => {
+        applyResultToElement(document_element_ids[i], payload);
     }, ui_debounce_delay),
 );
 let updateTaskBrief = ArrayMap(TASK_NUM, (_, i) =>
-    debounce((text, needFixLang) => {
-        const el = document.getElementById("brief-" + document_element_ids[i]);
-        sf(() => {
-            el.innerHTML = text;
-            if (needFixLang) replacei18n(el);
-        });
+    debounce((payload) => {
+        applyResultToElement("brief-" + document_element_ids[i], payload);
     }, ui_debounce_delay),
 );
 function putWorkerResult(e, task) {
-    const needFixLang = Boolean(e.data?.lang && e.data.lang !== lang);
-    // partial result
-    if ("brief" in e.data) updateTaskBrief[task].immediate(e.data.brief, needFixLang);
-    if ("output" in e.data) {
-        updateTaskOutput[task](e.data.output, needFixLang);
-        return true; // all known results has been put
+    const timeId = "time-" + document_element_ids[task];
+    if ("data" in e.data) {
+        updateTaskBrief[task].immediate(e.data.data);
+        updateTaskOutput[task](e.data.data);
+        return true;
     }
-    // full result
     const { result, time } = e.data;
-    updateTaskOutput[task].immediate(result.output, needFixLang);
-    sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Used ${time} ms`));
-    return false; // remain results need to be put
+    updateTaskBrief[task].immediate(result.data);
+    updateTaskOutput[task].immediate(result.data);
+    setTimeOutputState(timeId, { type: "used", ms: time });
+    return false;
 }
 function opencheck(openids, seq = true) {
     for (let i = 0; i < openids.length; ++i) {
@@ -296,9 +628,10 @@ function startWorkerCalculation() {
         worker = null;
     }
     for (let i = 0; i < TASK_NUM; ++i) {
+        clearResultFold(document_element_ids[i]);
         updateTaskOutput[i]("");
         updateTaskBrief[i]("");
-        sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Waiting......`));
+        setTimeOutputState("time-" + document_element_ids[i], { type: "ready" });
         getStepMask(i, true);
     }
     const workers_scores = [gb_worker, jp_worker, null, sc_worker];
@@ -310,7 +643,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612080325");
+    worker = new Worker("mahjong-worker.js?v=202612092312");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -332,7 +665,7 @@ function startWorkerCalculation() {
                 if (Math.min(...newstepjp) <= -1 + full_tcnt - tcnt && opencheck(aids[1])) {
                     updateJPOutput.immediate("");
                     updateJPBrief.immediate("");
-                    document.getElementById("time-output-score-jp").textContent = "Ready to start!";
+                    setTimeOutputState("time-output-score-jp", { type: "ready" });
                     sf(() => (document.getElementById("voice-button-jp").disabled = true));
                     if (currentAudioController) (currentAudioController.abort(), (currentAudioController = null));
                     updateScoreVisiable(1, "block");
@@ -344,7 +677,7 @@ function startWorkerCalculation() {
                 if (Math.min(...worker_substeps[task]) <= -1 + full_tcnt - tcnt && opencheck(aids[1])) {
                     updateGBOutput.immediate("");
                     updateGBBrief.immediate("");
-                    document.getElementById("time-output-score-gb").textContent = "Ready to start!";
+                    setTimeOutputState("time-output-score-gb", { type: "ready" });
                     updateScoreVisiable(0, "block");
                     gb_worker = null;
                     gb_worker_info = worker_substeps[task];
@@ -362,7 +695,7 @@ function startWorkerCalculation() {
                     if (show_qingque) {
                         document.getElementById("output-score-qingque").textContent = "";
                         document.getElementById("brief-output-score-qingque").textContent = "";
-                        document.getElementById("time-output-score-qingque").textContent = "Ready to start!";
+                        setTimeOutputState("time-output-score-qingque", { type: "ready" });
                         updateScoreVisiable(2, "block");
                     }
                 }
@@ -371,7 +704,7 @@ function startWorkerCalculation() {
                 if (Math.min(...worker_substeps[5].flat()) <= -1 + full_tcnt - tcnt && opencheck(aids[1], false) && document.getElementById("score-sc")) {
                     updateSCOutput.immediate("");
                     updateSCBrief.immediate("");
-                    document.getElementById("time-output-score-sc").textContent = "Ready to start!";
+                    setTimeOutputState("time-output-score-sc", { type: "ready" });
                     updateScoreVisiable(3, "block");
                     sc_worker = null;
                     sc_worker_info = worker_substeps[task];
@@ -382,25 +715,21 @@ function startWorkerCalculation() {
         while (task < TASK_NUM && !document.getElementById(document_element_ids[task]));
         let mask = getStepMask(task, true);
         lastmask[task] = mask;
+        if (task >= 1 && task <= 5) setTimeOutputState("time-" + document_element_ids[task], { type: "calculating" });
         switch (task) {
             case 1:
-                sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
                 worker.postMessage({ mask, task, dvds: [worker_dvds[0], undefined, undefined] });
                 break;
             case 2:
-                sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
                 worker.postMessage({ mask, task, save: save_normal, steps: [worker_substeps[0], Infinity, worker_substeps[1][2], Infinity, Infinity], dvds: [worker_dvds[0], worker_dvds[1][1], worker_dvds[1][2], undefined, undefined] });
                 break;
             case 3:
-                sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
                 worker.postMessage({ mask, task, steps: [worker_substeps[0], Infinity, Infinity, Infinity], save: save_normal, dvds: [worker_dvds[0], undefined, undefined] });
                 break;
             case 4:
-                sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
                 worker.postMessage({ mask, task, steps: [Infinity, Infinity, worker_substeps[1][2]], dvds: [worker_dvds[0], worker_dvds[1][1], worker_dvds[1][2]] });
                 break;
             case 5:
-                sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
                 worker.postMessage({ mask, task, steps: [Infinity, Infinity, Infinity], dvds: [worker_dvds[0], worker_dvds[2][1]] });
                 break;
             default:
@@ -409,7 +738,7 @@ function startWorkerCalculation() {
                 break;
         }
     };
-    sf(() => (document.getElementById("time-" + document_element_ids[task]).textContent = `Calculating......`));
+    setTimeOutputState("time-" + document_element_ids[task], { type: "calculating" });
     worker.postMessage({ task, aids, tiles, subtiles, lang });
 }
 function processInput() {
@@ -442,8 +771,8 @@ function restartInput(i) {
     }
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
-    sf(() => (document.getElementById("time-" + document_element_ids[i]).textContent = `Re-Calculating......`));
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612080325");
+    setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612092312");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1167,23 +1496,40 @@ function hoverSortInput(btn, isHover) {
 // Score workers
 let gb_worker = null;
 let gb_worker_info;
-const updateScoreDiv = (id, text, needFixLang) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = text;
-    if (needFixLang) replacei18n(el);
-};
-const updateGBOutput = debounce((text, needFix) => updateScoreDiv("output-score-gb", text, needFix), ui_debounce_delay, ui_debounce_delay);
-const updateGBBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-gb", text, needFix), ui_debounce_delay, ui_debounce_delay);
+const updateGBOutput = debounce((payload) => applyResultToElement("output-score-gb", payload), ui_debounce_delay, ui_debounce_delay);
+const updateGBBrief = debounce((payload) => applyResultToElement("brief-output-score-gb", payload), ui_debounce_delay, ui_debounce_delay);
+let jp_worker = null;
+let jp_worker_info;
+const updateJPOutput = debounce((payload) => applyResultToElement("output-score-jp", payload), ui_debounce_delay, ui_debounce_delay);
+const updateJPBrief = debounce((payload) => applyResultToElement("brief-output-score-jp", payload), ui_debounce_delay, ui_debounce_delay);
+let JPResult = [];
+let sc_worker = null;
+let sc_worker_info;
+const updateSCOutput = debounce((payload) => applyResultToElement("output-score-sc", payload), ui_debounce_delay, ui_debounce_delay);
+const updateSCBrief = debounce((payload) => applyResultToElement("brief-output-score-sc", payload), ui_debounce_delay, ui_debounce_delay);
+function handleScoreWorkerMessage(timeId, updateOut, updateBrief, e, onDone) {
+    if ("debug" in e.data) {
+        const dbg = e.data.debug;
+        setTimeOutputState(timeId, dbg.calculating ? { type: "calculating" } : { type: "progress", ...dbg });
+        if (e.data.data) updateOut(e.data.data);
+        return false;
+    }
+    updateOut.immediate(e.data.result.data);
+    updateBrief.immediate(e.data.result.data);
+    if (onDone) onDone(e.data.result);
+    setTimeOutputState(timeId, { type: "used", ms: e.data.time });
+    return true;
+}
 function processGBScore() {
     updateScoreTabUser(0);
     if (gb_worker) {
         gb_worker.terminate();
         gb_worker = null;
     }
+    clearResultFold("output-score-gb");
     updateGBOutput("");
     updateGBBrief("");
-    document.getElementById("time-output-score-gb").textContent = "Calculating......";
+    setTimeOutputState("time-output-score-gb", { type: "calculating" });
     const gw = Number(document.querySelector('input[name="score-gb-global-wind"]:checked').value);
     const mw = Number(document.querySelector('input[name="score-gb-local-wind"]:checked').value);
     let wt = Number(document.querySelector('input[name="score-gb-wintype"]:checked')?.value ?? 0);
@@ -1191,27 +1537,15 @@ function processGBScore() {
     if (document.querySelector('input[name="score-gb-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("gb");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
-    gb_worker = new Worker("mahjong-worker.js?v=202612080325");
+    gb_worker = new Worker("mahjong-worker.js?v=202612092312");
     gb_worker.onmessage = function (e) {
-        const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
-        if ("debug" in e.data) {
-            document.getElementById("time-output-score-gb").textContent = e.data.debug;
-            updateGBOutput(e.data.output, needFix);
-            return;
+        if (handleScoreWorkerMessage("time-output-score-gb", updateGBOutput, updateGBBrief, e)) {
+            gb_worker.terminate();
+            gb_worker = null;
         }
-        gb_worker.terminate();
-        gb_worker = null;
-        updateGBOutput.immediate(e.data.result.output, needFix);
-        updateGBBrief.immediate(e.data.result.brief, needFix);
-        document.getElementById("time-output-score-gb").textContent = `Used ${e.data.time} ms`;
     };
-    gb_worker.postMessage({ task: "gb-score", aids, tiles, substeps: gb_worker_info, gw, mw, wt, info, lang, setting: rule.setting, fans: rule.fans, wintMode });
+    gb_worker.postMessage({ task: "gb-score", aids, tiles, subtiles, substeps: gb_worker_info, gw, mw, wt, info, lang, setting: rule.setting, fans: rule.fans, wintMode });
 }
-let jp_worker = null;
-let jp_worker_info;
-const updateJPOutput = debounce((text, needFix) => updateScoreDiv("output-score-jp", text, needFix), ui_debounce_delay, ui_debounce_delay);
-const updateJPBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-jp", text, needFix), ui_debounce_delay, ui_debounce_delay);
-let JPResult = [];
 function processJPScore() {
     updateScoreTabUser(1);
     if (jp_worker) {
@@ -1220,7 +1554,7 @@ function processJPScore() {
     }
     updateJPOutput("");
     updateJPBrief("");
-    document.getElementById("time-output-score-jp").textContent = "Calculating......";
+    setTimeOutputState("time-output-score-jp", { type: "calculating" });
     sf(() => (document.getElementById("voice-button-jp").disabled = true));
     if (currentAudioController) (currentAudioController.abort(), (currentAudioController = null));
     const gw = Number(document.querySelector('input[name="score-jp-global-wind"]:checked').value);
@@ -1230,56 +1564,40 @@ function processJPScore() {
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
-    jp_worker = new Worker("mahjong-worker.js?v=202612080325");
+    jp_worker = new Worker("mahjong-worker.js?v=202612092312");
     jp_worker.onmessage = function (e) {
-        const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
-        if ("debug" in e.data) {
-            document.getElementById("time-output-score-jp").textContent = e.data.debug;
-            updateJPOutput(e.data.output, needFix);
-            return;
+        if (handleScoreWorkerMessage("time-output-score-jp", updateJPOutput, updateJPBrief, e, (res) => {
+            JPResult = res.audio;
+            if (JPResult) sf(() => (document.getElementById("voice-button-jp").disabled = false));
+        })) {
+            jp_worker.terminate();
+            jp_worker = null;
         }
-        jp_worker.terminate();
-        jp_worker = null;
-        updateJPOutput.immediate(e.data.result.output, needFix);
-        updateJPBrief.immediate(e.data.result.brief, needFix);
-        JPResult = e.data.result.audio;
-        if (JPResult) sf(() => (document.getElementById("voice-button-jp").disabled = false));
-        document.getElementById("time-output-score-jp").textContent = `Used ${e.data.time} ms`;
     };
-    jp_worker.postMessage({ task: "jp-score", aids, tiles, substeps: jp_worker_info, gw, mw, wt, info, setting: rule.setting, fan0: rule.fan0, fan1: rule.fan1, fus: rule.fus, cap: rule.cap, wintMode, lang });
+    jp_worker.postMessage({ task: "jp-score", aids, tiles, subtiles, substeps: jp_worker_info, gw, mw, wt, info, setting: rule.setting, fan0: rule.fan0, fan1: rule.fan1, fus: rule.fus, cap: rule.cap, wintMode, lang });
 }
-let sc_worker = null;
-let sc_worker_info;
-const updateSCOutput = debounce((text, needFix) => updateScoreDiv("output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
-const updateSCBrief = debounce((text, needFix) => updateScoreDiv("brief-output-score-sc", text, needFix), ui_debounce_delay, ui_debounce_delay);
 function processSCScore() {
     updateScoreTabUser(3);
     if (sc_worker) {
         sc_worker.terminate();
         sc_worker = null;
     }
+    clearResultFold("output-score-sc");
     updateSCOutput("");
     updateSCBrief("");
-    document.getElementById("time-output-score-sc").textContent = "Calculating......";
+    setTimeOutputState("time-output-score-sc", { type: "calculating" });
     const wt = Number(document.querySelector('input[name="score-sc-wintype"]:checked').value);
     let info = document.querySelectorAll('input[name="score-sc-wininfo"]:checked');
     info = Array.from(info).map((x) => Number(x.value));
     const rule = loadActiveRule("sc");
-    sc_worker = new Worker("mahjong-worker.js?v=202612080325");
+    sc_worker = new Worker("mahjong-worker.js?v=202612092312");
     sc_worker.onmessage = function (e) {
-        const needFix = Boolean(e.data?.lang && e.data.lang !== lang);
-        if ("debug" in e.data) {
-            document.getElementById("time-output-score-sc").textContent = e.data.debug;
-            updateSCOutput(e.data.output, needFix);
-            return;
+        if (handleScoreWorkerMessage("time-output-score-sc", updateSCOutput, updateSCBrief, e)) {
+            sc_worker.terminate();
+            sc_worker = null;
         }
-        sc_worker.terminate();
-        sc_worker = null;
-        updateSCOutput.immediate(e.data.result.output, needFix);
-        updateSCBrief.immediate(e.data.result.brief, needFix);
-        document.getElementById("time-output-score-sc").textContent = `Used ${e.data.time} ms`;
     };
-    sc_worker.postMessage({ task: "sc-score", aids, tiles, substeps: sc_worker_info, wt, info, lang, setting: rule.setting, fans: rule.fans });
+    sc_worker.postMessage({ task: "sc-score", aids, tiles, subtiles, substeps: sc_worker_info, wt, info, lang, setting: rule.setting, fans: rule.fans });
 }
 function getFixedImage(div) {
     return div.querySelector(".card-fixed-image");
@@ -1294,13 +1612,28 @@ function getImageId(img, withtype = false) {
     if (!withtype) return id(filename).id;
     return { idx: id(filename.slice(-2)), type: filename.at(-3) ?? "" }
 }
-function createCardHelperSpan(idx) {
+function createCardHelperSpan(idx, type = "") {
     const displayNumber = HelperArray[idx];
     const numberSpan = document.createElement("span");
-    numberSpan.className = "card-helper";
+    numberSpan.className = type === "r" ? "card-helper-r" : "card-helper";
     if (useRightHelper(idx)) numberSpan.className += " card-helper-right";
-    numberSpan.textContent = displayNumber;
+    numberSpan.textContent = displayNumber ?? "";
     return numberSpan;
+}
+function syncCardHelpers(root = document) {
+    if (!useHelper()) {
+        root.querySelectorAll(".card-helper, .card-helper-r").forEach((el) => el.remove());
+        return;
+    }
+    root.querySelectorAll(".card-div").forEach((div) => {
+        if (div.querySelector(".card-helper, .card-helper-r")) return;
+        const img = getNamedImage(div);
+        if (!img) return;
+        const { idx } = getImageId(img, true);
+        if (idx.id === undefined) return;
+        const type = div.classList.contains("rotated-tile") ? "r" : "";
+        div.prepend(createCardHelperSpan(idx.id, type));
+    });
 }
 function adjustButtonsFontSize() {
     const baseBtn = document.getElementById("subkey_chi");
@@ -1331,19 +1664,6 @@ function adjustButtonsFontSize() {
             numberSpan.style.fontSize = `${getCardHelperFontSize(div.offsetWidth, "px")}px`;
         });
     }
-}
-function addWorkerCardHelper() {
-    const imgs = document.querySelectorAll(".no-helper");
-    imgs.forEach((img) => {
-        const idx = getImageId(img);
-        if (idx === undefined) return;
-        const div = img.parentNode;
-        img.classList.remove("no-helper");
-        if (img.offsetWidth === 0) return;
-        let numberSpan = createCardHelperSpan(idx);
-        numberSpan.style.fontSize = `${getCardHelperFontSize(img.offsetWidth, "px")}px`;
-        div.appendChild(numberSpan);
-    });
 }
 const CALC_ROUTES = {
     cn: ["mahjong.html", "/"],
@@ -1437,7 +1757,7 @@ function applyAppLanguage(rawLang, { updateUrl = true, syncSkin = true, onApplie
     });
     syncCrossPageLinks(norm);
     if (syncSkin) {
-        updateCardSkin(cardskin);
+        syncCardSkinSelect(cardskin);
     }
     if (typeof onApplied === "function") {
         onApplied(norm);
@@ -1510,7 +1830,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612080325`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612092312`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -1524,10 +1844,12 @@ const resolveI18nStr = (str) => {
     return str.replace(/(\$)?\{([A-Za-z0-9_]+)\}/g, (match, prefix, refKey) => loc[refKey] ?? match);
 };
 const stripHtml = (s) => (s || "").replace(/<[^>]*>/g, "");
-const resolveI18nText = (key) => stripHtml(resolveI18nStr(loc[key]));
+const resolveI18nText = (key, count) => stripHtml(resolveI18nStr(count === undefined ? loc[key] : formatUnit(key, count)));
 function translateNode(el) {
     const key = el.getAttribute("data-i18n");
-    let text = loc[key];
+    const countFor = el.getAttribute("data-i18n-count-for");
+    const countAttr = countFor ? document.getElementById(countFor)?.value : el.getAttribute("data-i18n-count");
+    let text = countAttr !== null && countAttr !== undefined && countAttr !== "" ? formatUnit(key, countAttr) : loc[key];
     if (typeof text !== "string") return;
     text = resolveI18nStr(text);
     switch (el.getAttribute("data-i18n-case")) {
@@ -1583,11 +1905,11 @@ function initKeyboard() {
     const boardInput = document.getElementById("boardInput");
     if (!boardInput) return;
     let id = 0, rows = "";
-    const btn = (f, v) => `<div class="card-div input-card-button"><img src="./cards/${f}.png" class="card-fixed-image" onclick="addInput(${v})" /></div>`;
-    for (const [s, len, red] of [["m", 9, 1], ["p", 9, 1], ["s", 9, 1], ["z", 7, 1], ["h", 8, 0], ["j", 9, 0]]) {
+    const btn = (tile, v) => `<div class="card-div input-card-button">${getCardImage(tile, "", `addInput(${v})`)}</div>`;
+    for (const [len, red] of [[9, 1], [9, 1], [9, 1], [7, 1], [8, 0], [9, 0]]) {
         let cols = "", base = id;
-        for (let i = 1; i <= len; i++) cols += btn(`${i}${s}`, id++);
-        if (red) cols += btn(`0${s}`, `{ id: ${base + 4}, sp: 1 }`);
+        for (let i = 1; i <= len; i++, id++) cols += btn({ id }, id);
+        if (red) cols += btn({ id: base + 4, sp: 1 }, `{ id: ${base + 4}, sp: 1 }`);
         rows += `\t\t<div class="input-row"><div></div>${cols}<div></div></div>\n`;
     }
     boardInput.innerHTML = `<div class="card-container" id="input-pic"></div>
@@ -1821,7 +2143,7 @@ const RULE_DATA_KEYS = {
     sc: ["setting", "fans"]
 };
 // prettier-ignore
-const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, 0, 0, 0];
 // prettier-ignore
 const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0];
 // prettier-ignore
@@ -1884,7 +2206,7 @@ const GB_PRESETS = [
     [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, "24,1", 0, 0, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahjongSoft (8)
     [[1, 3, 5, 9, 10, 11, 20, 21, 32, 34, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [19, 41, 42, 43, 2, 4, 6, 7, 8, 12, 40, 13, 14, 15, 16, 44, 17, 18, 22, 28, 29, "31,1", "31,2", 33, 35, 38, 39, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, "24,2", undefined, "26,2", undefined, 0, 0, 0, 0, 0, 0, 0, undefined, undefined, 0], [undefined, 0, undefined]], // Tencent Classic (9)
     [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
-    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1 }], // Ourgame Classic / MajiangZS PC (11)
+    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1, 100: 88, 102: 1, 103: 1, 104: 1, 105: 88, 106: 2 }], // Ourgame Classic / MajiangZS PC (11)
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
@@ -1917,6 +2239,7 @@ const JP_PRESETS = [
     [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, "45,2", 0, "48,1", undefined, 0, 0], { 0: 0, 3: 0, 13: 0, 14: 0, 16: 0, 28: 2, 29: 2, 31: 5, 32: 0, 33: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 2, yakumanHan: 0, tiers: [[5, 1920, 2000], [6, 0, 3000], [8, 0, 4000], [0, 0, 0], [0, 0, 0]], yakumanBase: 8000 }], // 101 (23)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1954 Standard Rules (25)
+    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // HKMA (26)
 ];
 // prettier-ignore
 const SC_PRESETS = [
@@ -1924,7 +2247,7 @@ const SC_PRESETS = [
     [[1, 12], [2, 3, 5, 16], [undefined, 2, 2, 5, 5, 0, 0, 0], 5], // Mahjong Soul (1)
     [[1], [2, 3, 5, 12], [undefined, 2, 2, 5, 5, 0, 0, 0]], // Mahjong Princess (2)
     [[12, 16], [1, 2, 3, 5], [undefined, 1, 0, 0, 0, 0, 0, 13], 3, 4], // JJ (3)
-    [[12, 1, 2], [3, 5, 10, 16], [undefined, 1, 2, 5, 5, 0, 1, 13], 8], // QQ (4)
+    [[1], [2, 3, 5, 12], [undefined, 2, 2, 5, 5, 0, 0, 13], undefined, undefined, { 6: 0, 11: 0 }], // Tencent Classic / ScmjRPG (4)
     [[1, 2, 3, 10, 14], [5, 12], [undefined, 1, 3, 3, 2, 1, 1, 13]], // Weile (5)
     [[1, 2, 3, 5, 12], [10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
 ];
@@ -2093,13 +2416,14 @@ function getRulePreset(mode, id) {
         return sanitizeJPConcealedOpenFans(rule);
     }
     if (mode === "sc") {
-        const [positive, negative, radio, maxfan, linear] = SC_PRESETS[id];
+        const [positive, negative, radio, maxfan, linear, fansPatch] = SC_PRESETS[id];
         const rule = { version: 1, mode, id, setting: Array(17), fans: DEFAULT_SC_FANS.slice() };
         if (maxfan !== undefined) rule.setting[0] = maxfan;
         if (linear !== undefined) rule.setting[15] = linear;
         for (const n of negative) rule.setting[n] = 0;
         for (const n of positive) rule.setting[n] = 1;
         applyRuleRadios(rule, (i) => radio[i], true, (raw, slot) => (slot === 13 ? (raw ? 1 : 0) : Number(raw)));
+        if (fansPatch) for (const [k, v] of Object.entries(fansPatch)) rule.fans[Number(k)] = v;
         return rule;
     }
     throw new Error(`Unsupported rule mode: ${mode}`);
@@ -2275,6 +2599,7 @@ const INACTIVE_RULE_GUARDS = {
     sc: [
         [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],
         [(r) => r.fans[3] <= 0, [5]],
+        [(r) => r.fans[6] <= 0, [3]],
         [(r) => r.fans[14] <= 0, [14]],
         [(r) => r.fans[15] <= 0, [10]],
         [(r) => !r.setting[12], [0, 15, 16]],
@@ -2499,12 +2824,6 @@ function switchJP34(newState) {
     e4.style.display = newState ? "block" : "none";
     e3.style.display = newState ? "none" : "block";
 }
-function ptsToggle(el) {
-    const collapsed = el.querySelector(".pts-brief");
-    const expanded = el.querySelector(".pts-output");
-    collapsed.style.display = el.open ? "none" : "";
-    expanded.style.display = el.open ? "" : "none";
-}
 let optionMap = new Map();
 function SwitchOption(es, id, rge = [true, false], reverse = false, group = 0) {
     if (!rge.includes(es.checked)) return;
@@ -2577,7 +2896,7 @@ async function getResultFromQingque(myInput) {
             console.log("Request discarded. Result ignored.");
             return null;
         }
-        document.getElementById("time-output-score-qingque").textContent = `Error: ${error}`;
+        setTimeOutputState("time-output-score-qingque", { type: "error", msg: `Error: ${error}` });
     } finally {
         if (qingqueController?.signal === signal) {
             qingqueController = null;
@@ -2599,12 +2918,12 @@ async function convertQingque() {
         })
         .join("");
     s += [document.querySelector('input[name="score-qingque-local-wind"]:checked').value, document.querySelector('input[name="score-qingque-wintype"]:checked').value, ...Array.from(document.querySelectorAll('input[name="score-qingque-wininfo"]:checked')).map((x) => x.value)].join("");
-    document.getElementById("time-output-score-qingque").textContent = "Sending Request...";
+    setTimeOutputState("time-output-score-qingque", { type: "sending" });
     const now = new Date();
     const ans = await getResultFromQingque(s);
     if (ans) {
         document.getElementById("output-score-qingque").textContent = ans;
-        document.getElementById("time-output-score-qingque").textContent = `Used ${new Date() - now} ms`;
+        setTimeOutputState("time-output-score-qingque", { type: "used", ms: new Date() - now });
     }
 }
 let currentAudioController = null;
@@ -2716,6 +3035,8 @@ function snapshotCalculatorState() {
     document.querySelectorAll('[id^="output-"], [id^="brief-output-"], [id^="time-"]').forEach((el) => (outputCache[el.id] = el.innerHTML));
     return {
         outputCache,
+        dataCache: { ...resultDataCache },
+        timeCache: { ...timeStateCache },
         inputText: document.getElementById("inputText").value,
         isBoardVis: document.getElementById("boardInput").style.display !== "none",
     };
@@ -2749,6 +3070,10 @@ function restoreCalculatorState(snapshot, targetLang) {
     loadStorage();
     bindListener();
     prepareInputUI(snapshot.inputText);
+    resultDataCache = { ...(snapshot.dataCache || {}) };
+    timeStateCache = { ...(snapshot.timeCache || {}) };
+    for (const [id, data] of Object.entries(resultDataCache)) applyResultToElement(id, data);
+    for (const [id, state] of Object.entries(timeStateCache)) setTimeOutputState(id, state);
     for (let i = 0; i < document_scores_ids.length; ++i) {
         updateScoreVisiable(i, score_enabled[i] ? "block" : "none", true);
     }
@@ -2760,7 +3085,7 @@ function restoreCalculatorState(snapshot, targetLang) {
     document.getElementById("inputButton").textContent = (inBox.style.display !== "none") ? loc.toggle_in_close : loc.toggle_in_open;
     const ntBox = document.getElementById("inputNote");
     document.getElementById("inputNoteButton").textContent = (ntBox.style.display !== "none") ? loc.toggle_nt_hide : loc.toggle_nt_show;
-    if (!useHelper()) document.querySelectorAll(".card-helper").forEach((e) => e.remove());
+    if (!useHelper()) syncCardHelpers();
     document.querySelectorAll(".reference-sup:not([data-static-ref])").forEach((e) => e.remove());
     addReferenceMark();
     adjustButtonsFontSize();

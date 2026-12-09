@@ -930,6 +930,18 @@
                 const t = TERMINAL_TRIS[random(TERMINAL_TRIS.length)];
                 return [[t, t]];
             }
+            case 100: // 八仙过海
+                return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
+            case 102: // 梅兰竹菊
+                return { groups: [[38, 39, 40, 41]], fixed: true };
+            case 103: // 春夏秋冬
+                return { groups: [[34, 35, 36, 37]], fixed: true };
+            case 104: { // 季花
+                const w = random(4);
+                return { groups: [[34 + w, 38 + w]], note: ["gb_seat_wind", `card_wind_${27 + w}`] };
+            }
+            case 105: // 混杠
+                return { groups: [[42, 42, 42, 42]], fixed: true };
             default:
                 return [];
         }
@@ -991,6 +1003,18 @@
             const t = ex[0][0];
             return joinHand(pickWinningTile(fillGroups([], [t, t], makeGuse([[t, 2]]), { tris: SIMPLE_TILES }).flat()));
         }
+        if (id === 100 || id === 102 || id === 103) {
+            const fls = id === 100 ? ArraySeq(34, 42) : id === 102 ? ArraySeq(38, 42) : ArraySeq(34, 38);
+            return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}(${joinHand(fls)})`;
+        }
+        if (id === 104) {
+            const f0 = displayExample?.groups?.[0]?.[0];
+            const w = f0 !== undefined ? (f0 - 34) & 3 : random(4);
+            const fls = Math.random() < 0.5 ? [34 + w, 38 + w] : [Math.random() < 0.5 ? 34 + w : 38 + w];
+            return `${joinHand(pickWinningTile(generateWinningGroups(14).flat()))}(${joinHand(fls)})-${WIND_REV[27 + w]}`;
+        }
+        if (id === 105) return `${joinHand(pickWinningTile(generateWinningGroups(11).flat()))}[1j1j1j1j]`;
+        if (id === 106) return joinHand(pickWinningTile(generateWinningGroups(14).flat()));
         if (GB_COMPLETE14_IDS.has(id) || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
             return complete14CalcHand(displayExample?.length ? displayExample : generateGBDisplayExample(id));
         }
@@ -1146,7 +1170,7 @@
     global.hasRuleCalcExample = function (rule, id) {
         return (
             (rule === "jp" && id !== 0) ||
-            (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
+            (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
             rule === "jp-fu"

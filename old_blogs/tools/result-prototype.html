@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>计算结果区 UI 原型（购物小票版）</title>
+<link rel="stylesheet" href="mahjong.css?v=202612092312" />
+<style>
+/* ===== 原型专属样式（全部走 mahjong.css 变量；规则切换直接复用 .tabs / .tab） ===== */
+body { padding: 16px; max-width: 960px; margin: 0 auto; }
+.proto-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; color:var(--text-muted); font-size:13px; }
+.proto-bar button { border:1px solid var(--border-normal); background:var(--button-white); color:var(--text-normal); border-radius:999px; padding:4px 12px; cursor:pointer; }
+.proto-bar button.active { background:var(--chip-active); color:var(--on-primary); border-color:var(--chip-active); }
+.proto-panel { display:none; } .proto-panel.active { display:block; }
+
+.r-tiles { display:inline-flex; flex-wrap:wrap; gap:2px; align-items:flex-end; vertical-align:middle; }
+.r-tiles .card-div { width:28px; }
+.r-tiles .card-div img { width:100%; display:block; }
+.r-tiles .card-div.card-padding { width:9px; }
+.r-tiles.sm .card-div { width:25px; }
+.r-tiles.sm .card-div.card-padding { width:8px; }
+.r-muted { color:var(--text-muted); }
+
+.r-card { border:1px solid var(--border-soft); border-radius:10px; background:var(--bg-surface); overflow:hidden; margin-top:12px; box-shadow:0 1px 3px var(--shadow-card); }
+.r-card.compact { width:fit-content; max-width:100%; min-width:min(360px, 100%); }
+.r-card-head { padding:7px 14px; background:var(--bg-card); border-bottom:1px solid var(--border-soft); font-size:13px; font-weight:600; color:var(--text-muted); display:flex; align-items:center; gap:8px; }
+.r-card-head .r-tag { margin-left:auto; font-weight:500; }
+.r-pill { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; background:var(--bg-strong); color:var(--text-normal); }
+.r-pill.gold { background:var(--fu-4-bg); color:var(--fu-4-color); }
+.r-pill.bad { background:var(--danger); color:var(--danger-strong); }
+
+/* ===== 牌理（沿用上一版确认的视觉） ===== */
+.r-hero { display:grid; grid-template-columns:auto 1fr; gap:10px 24px; align-items:center; padding:14px 18px;
+  border-radius:10px; background:linear-gradient(135deg,var(--primary-soft),var(--bg-card)); border:1px solid var(--border-soft); }
+.r-hero-main { font-size:38px; font-weight:800; line-height:.95; color:var(--primary-strong); }
+.r-hero-main small { display:block; font-size:13px; font-weight:600; margin-top:5px; color:var(--text-muted); }
+.r-forms { display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:8px; }
+.r-forms > div { min-width:102px; padding:8px 13px; border-radius:8px; background:var(--bg-surface); border:1px solid var(--border-normal); }
+.r-forms .k { font-size:12.5px; color:var(--text-muted); }
+.r-forms .v { font-size:17px; font-weight:700; color:var(--text-strong); line-height:1.3; }
+.r-forms .v small { font-size:12px; font-weight:500; color:var(--text-muted); margin-left:2px; }
+.r-note { grid-column:1 / -1; font-size:13px; color:var(--text-muted); }
+.r-note b { color:var(--warning-strong); font-weight:600; }
+.r-row { display:grid; grid-template-columns:152px 1fr; gap:6px 16px; align-items:center; padding:8px 14px; border-top:1px solid var(--border-normal); }
+.r-row:first-child { border-top:0; }
+.r-row:hover { background:var(--bg-card); }
+.r-row-head { display:flex; align-items:center; gap:8px; }
+.r-row-head .verb { font-size:13px; color:var(--text-muted); }
+.r-count { margin-left:auto; font-size:14px; color:var(--text-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.r-count b { font-size:17px; font-weight:700; color:var(--text-strong); margin:0 2px; }
+.r-split { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; }
+.r-grp { display:inline-flex; align-items:center; gap:7px; }
+.r-grp .lb { font-size:13px; color:var(--text-muted); white-space:nowrap; }
+.r-grp .lb b { color:var(--text-strong); }
+.r-grp.good .lb { color:var(--fu-2-color); }
+.r-grp.bad .lb { color:var(--fu-4-color); }
+.r-rate { font-size:13px; color:var(--text-muted); margin-left:auto; font-variant-numeric:tabular-nums; }
+.r-rate b { color:var(--primary-strong); font-size:14.5px; }
+.r-fold > summary { cursor:pointer; padding:9px 14px; font-size:13.5px; font-weight:600; color:var(--text-muted); border-top:1px solid var(--border-normal); background:var(--bg-card); }
+.r-fold > summary:hover { color:var(--primary-strong); }
+.r-line-row { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; padding:9px 16px; }
+.r-decomp-item { display:flex; gap:14px; align-items:center; flex-wrap:wrap; padding:9px 14px; border-top:1px solid var(--border-normal); }
+.r-decomp-item:first-child { border-top:0; }
+.r-decomp-item .kind { font-size:13px; color:var(--text-muted); min-width:72px; }
+
+/* ===== 购物小票：浅色“托盘”衬底 + 热敏纸质感小票（上下锯齿、虚线点引导、双线合计） ===== */
+.r-tray { margin-top:14px; padding:4px 0 6px; }
+.r-receipts { display:flex; flex-wrap:wrap; gap:22px 0; align-items:flex-start; justify-content:flex-start; }
+.r-ticket { flex:0 1 320px; min-width:250px; padding:0 36px 0 0; }
+
+.r-receipts.r-listen-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:26px 28px; }
+.r-listen-cols .r-ticket { padding:0; min-width:0; }
+.r-listen-bar { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:13px; }
+.r-fold-col > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:6px 8px; margin:0 -8px; border-radius:8px; }
+.r-fold-col > summary::-webkit-details-marker { display:none; }
+.r-fold-col > summary:hover { background:var(--bg-card); }
+.r-fold-col > summary::after { content:"▾"; margin-left:6px; color:var(--text-muted); transition:transform .2s; }
+.r-fold-col:not([open]) > summary::after { transform:rotate(-90deg); }
+.r-fold-head .sum { margin-left:auto; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text-strong); order:3; }
+.r-fold-head .sum small { font-size:12px; font-weight:600; color:var(--text-muted); margin-left:2px; }
+.r-fold-head::after { order:4; }
+.r-fold-col > .r-fold-body { padding-top:6px; }
+.r-listen-cols { align-items:start; }
+.r-listen-cols .r-receipt-title { display:flex; align-items:center; letter-spacing:0; }
+.r-paper { color:var(--text-normal); }.r-receipt-head { text-align:left; padding:2px 0 10px; display:flex; align-items:center; gap:10px; }
+.r-receipt-title { font-size:14px; font-weight:700; letter-spacing:.08em; color:var(--text-strong); }
+.r-receipt-sub { display:flex; gap:6px; }
+.r-tear { display:none; }
+.r-section-lb { font-size:12px; letter-spacing:.1em; color:var(--text-muted); padding:9px 0 3px; }
+.r-lines-box { padding:4px 0 8px; }
+.r-line { display:flex; align-items:baseline; gap:6px; padding:4px 0; font-size:14px; }
+.r-line .name { color:var(--text-strong); white-space:nowrap; }
+.r-line .dots { flex:1; min-width:10px; }
+.r-line .val { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+.r-line .mul { color:var(--text-muted); font-size:12.5px; min-width:30px; text-align:right; font-variant-numeric:tabular-nums; }
+.r-line.sub { padding-left:1em; font-size:13px; }
+.r-line.sub .name, .r-line.sub .val { color:var(--text-muted); font-weight:500; }
+.r-line.bonus .name, .r-line.bonus .val { color:var(--text-muted); font-weight:500; }
+.r-line.gap { margin-top:6px; }
+.r-total { display:flex; align-items:baseline; justify-content:space-between; margin-top:4px; padding:8px 0 2px; border-top:1px solid var(--border-normal); }
+.r-total .lb { font-size:12.5px; font-weight:600; color:var(--text-muted); }
+.r-total .big { font-size:20px; font-weight:700; line-height:1.2; color:var(--text-strong); font-variant-numeric:tabular-nums; }
+.r-total .big small { font-size:12px; font-weight:600; color:var(--text-muted); margin-left:3px; }
+.r-pay { padding:2px 0 0; }
+.r-pay .r-line .name { font-size:13.5px; color:var(--text-normal); }
+.r-pay .r-line .val.plus { color:var(--success-strong); }
+.r-pay .r-line .val.minus { color:var(--danger-strong); }
+.r-stamp { margin-left:0; display:inline-block; padding:4px 16px; border:3px solid var(--danger-strong); border-radius:8px; color:var(--danger-strong); font-weight:700; font-size:16px; letter-spacing:.1em; border-width:2px; border-radius:6px; padding:2px 12px; transform:rotate(-4deg); opacity:.9; }
+
+/* 立直：托盘顶部一行摘要（番符 + 头衔 → 点数），其下并列两张小票 */
+.r-jp-sum { display:flex; align-items:baseline; justify-content:flex-start; gap:12px; flex-wrap:wrap; margin:0 0 18px; }
+.r-jp-sum .t { font-size:17px; font-weight:700; color:var(--text-strong); }
+.r-jp-sum .t small { font-size:12px; font-weight:600; color:var(--text-muted); margin:0 8px 0 2px; }
+.r-jp-sum .arrow { color:var(--text-muted); }
+.r-jp-sum .p { font-size:17px; font-weight:700; color:var(--primary-strong); font-variant-numeric:tabular-nums; }
+.r-jp-sum .p small { font-size:12px; font-weight:500; color:var(--text-muted); margin-left:6px; }
+.r-foot { margin-top:18px; font-size:13px; color:var(--text-muted); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+/* 听牌张手风琴 */
+.r-acc details { border-top:1px solid var(--border-normal); }
+.r-acc details:first-child { border-top:0; }
+.r-acc summary { display:flex; align-items:center; gap:12px; padding:8px 14px; cursor:pointer; list-style:none; }
+.r-acc summary::-webkit-details-marker { display:none; }
+.r-acc summary::after { content:"▾"; color:var(--text-muted); transition:transform .2s; }
+.r-acc details[open] > summary::after { transform:rotate(180deg); }
+.r-acc details[open] > summary { background:var(--primary-soft); }
+.r-acc .sum-pts { margin-left:auto; font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--primary-strong); }
+.r-acc .detail { padding:14px 16px 18px; border-top:1px solid var(--border-soft); }
+
+
+.r-status { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:12.5px; color:var(--text-muted); font-style:italic; }
+.r-progress { flex:1; height:4px; border-radius:2px; background:var(--bg-strong); overflow:hidden; }
+.r-progress i { display:block; height:100%; width:42%; background:var(--primary); animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.5; } }
+.r-status.done .r-progress { display:none; }
+
+@media (max-width:512px) {
+  body { padding:8px; }
+  .output-box { padding:9px; }
+  .r-hero { grid-template-columns:1fr; padding:12px 14px; }
+  .r-hero-main { font-size:32px; }
+  .r-forms { grid-template-columns:repeat(3,1fr); gap:6px; }
+  .r-forms > div { min-width:0; padding:7px 8px; }
+  .r-forms .v { font-size:15px; }
+  .r-row { grid-template-columns:1fr; }
+  .r-rate { margin-left:0; }
+  .r-card.compact { width:100%; }
+  .r-ticket { flex-basis:100%; padding:0; }           /* 窄屏：并列小票自动上下堆叠 */
+  
+  .r-tiles .card-div { width:24px; } .r-tiles.sm .card-div { width:21px; }
+}
+</style>
+</head>
+<body>
+<div class="proto-bar">
+  <b>主题：</b>
+  <button data-theme="green" class="active">绿</button><button data-theme="pink">粉</button>
+  <button data-theme="blue">蓝</button><button data-theme="dark">深</button>
+  <span>｜ 规则切换沿用原 .tabs；国标 / 四川 = 单张小票，立直 = 并列两张小票</span>
+</div>
+
+<div class="output-box" id="proto-shanten">
+  <div class="tabs" data-group="step">
+    <button class="tab" data-tab="std">牌理</button><button class="tab" data-tab="gb">国标</button>
+    <button class="tab active" data-tab="jp">立直</button><button class="tab" data-tab="tw">港台</button><button class="tab" data-tab="sc">四川</button>
+  </div>
+  <div class="proto-panel active" data-panel="jp"><div class="title-button-container"><span class="output-title">立直麻将标准型牌理</span></div><div id="r-shanten"></div></div>
+  <div class="proto-panel" data-panel="other"><div class="output-time" style="padding:12px 0">其他规则：使用同一套牌理组件，数据由各规则 Worker 提供（此处省略演示）。</div></div>
+</div>
+
+<div class="output-box" id="proto-score">
+  <div class="tabs" data-group="score">
+    <button class="tab" data-tab="gb">国标</button><button class="tab active" data-tab="jp">立直</button><button class="tab" data-tab="sc">四川</button>
+    <button class="tab" data-tab="gblisten">国标听牌</button><button class="tab" data-tab="listen">立直听牌</button><button class="tab" data-tab="wrong">错和</button>
+  </div>
+  <div class="proto-panel" data-panel="gb"><div class="title-button-container"><span class="output-title">国标麻将番数计算器</span></div><div id="r-gb"></div></div>
+  <div class="proto-panel active" data-panel="jp"><div class="title-button-container"><span class="output-title">立直麻将点数计算器</span></div><div id="r-jp"></div></div>
+  <div class="proto-panel" data-panel="sc"><div class="title-button-container"><span class="output-title">四川麻将倍数计算器</span></div><div id="r-sc"></div></div>
+  <div class="proto-panel" data-panel="gblisten"><div class="title-button-container"><span class="output-title">国标麻将番数计算器 · 听牌试算</span></div><div id="r-gblisten"></div></div>
+  <div class="proto-panel" data-panel="listen"><div class="title-button-container"><span class="output-title">听牌张逐枚试算（立直）</span></div><div id="r-listen"></div></div>
+  <div class="proto-panel" data-panel="wrong"><div class="title-button-container"><span class="output-title">错和状态</span></div><div id="r-wrong"></div></div>
+</div>
+
+<script>
+const T = (s) => s.split(" ");
+const MOCK = {
+  shanten: {
+    summary: { n: 1, label: "一般型", forms: [
+      { k: "一般型", n: 1 }, { k: "七对型", n: 3 }, { k: "国士无双型", n: 9 },
+      { k: "九种九牌", text: "不可", sub: "5 种幺九牌" } ] },
+    discards: [
+      { tile: "9p", cnt: 24, good: { cnt: 16, tiles: T("3m 6m 2p 5p") }, bad: { cnt: 8, tiles: T("1s 7s") }, rate: 66.67 },
+      { tile: "1z", cnt: 20, good: { cnt: 12, tiles: T("3m 6m 5p") }, bad: { cnt: 8, tiles: T("1s 7s") }, rate: 60.0 },
+      { tile: "4s", cnt: 12, tiles: T("3m 6m 2p") },
+      { tile: "7s", cnt: 8, tiles: T("3m 6m") } ],
+    melds: [ { type: "吃", tiles: T("2p 5p") }, { type: "碰", tiles: T("3m") } ],
+    back: { title: "退向听牌理（2 向听）", rows: [ { tile: "1m", cnt: 31, tiles: T("2m 3m 4p 5p 6s") }, { tile: "9m", cnt: 28, tiles: T("2m 3m 4p") } ] },
+    decomp: [
+      { kind: "一般型", parts: [T("1m 2m 3m"), T("4p 5p 6p"), T("7s 8s 9s"), T("2z 2z 2z"), T("5m 5m")] },
+      { kind: "七对型", parts: [T("1m 1m 2m 2m 3m 3m 4p 4p 5p 5p 6s 6s 7z 7z")] } ]
+  },
+  jp: { han: 4, fu: 40, title: "满贯", pts: "+8000", pts2: "（2000／4000）",
+    yaku: [ { n: "立直", v: "1 番" }, { n: "门前清自摸和", v: "1 番" }, { n: "断幺九", v: "1 番" }, { n: "宝牌", v: "1 番", m: "×1", bonus: true }, { n: "里宝牌", v: "0 番", m: "×0", bonus: true } ],
+    fus: [ ["副底", "20 符"], ["门前荣和", "10 符"], ["自摸", "2 符"], ["明刻（中张）", "4 符", "×1"], ["坎张听牌", "2 符"] ] },
+  gb: { total: 88, title: "封顶", lines: [ ["大四喜", "88 番"], ["花牌", "1 番", "×3"] ], pay: [ ["和牌者", "+288", "plus"], ["点炮者", "-96", "minus"], ["旁家", "-8", "minus"] ] },
+  sc: { total: 5, cap: true, lines: [ ["清七对", "4 番", "(×16)", false], ["* 清一色", "2 番", "(×4)", true], ["* 龙七对", "1 番", "(×2)", true] ], pts: "+32" },
+  gblisten: [
+    { t: "3m", title: "封顶", total: 88, lines: [ ["大四喜", "88 番"], ["花牌", "1 番", "×3"] ], pay: [ ["和牌者", "+288", "plus"], ["点炮者", "-96", "minus"], ["旁家", "-8", "minus"] ] },
+    { t: "6m", total: 26, lines: [ ["混一色", "6 番"], ["碰碰和", "6 番"], ["三风刻", "12 番"], ["花牌", "1 番", "×2"] ], pay: [ ["和牌者", "+104", "plus"], ["点炮者", "-34", "minus"], ["旁家", "-8", "minus"] ] },
+    { t: "9p", total: 8, lines: [ ["平和", "2 番"], ["断幺", "2 番"], ["无番和", "8 番"] ], pay: [ ["和牌者", "+32", "plus"], ["点炮者", "-16", "minus"], ["旁家", "-8", "minus"] ] },
+    { t: "2s", wrong: true } ],
+  listen: [ { t: "1m", head: "4 番 40 符", title: "满贯", pts: "+8000" }, { t: "4m", head: "2 番 30 符", title: "", pts: "+2000" }, { t: "7m", wrong: true } ]
+};
+
+const tile = (id) => `<div class="card-div"><img class="card-fixed-image no-helper" src="./cards/${id}.png" alt="${id}"></div>`;
+const tiles = (ids, cls = "") => `<span class="r-tiles ${cls}">${ids.map(tile).join("")}</span>`;
+const groupTiles = (parts, cls = "") => `<span class="r-tiles ${cls}">${parts.map(p => p.map(tile).join("")).join('<div class="card-div card-padding"></div>')}</span>`;
+
+/* ---------- 牌理 ---------- */
+function goodBad(r) {
+  return `<div class="r-split">
+    <span class="r-grp good"><span class="lb">好型 <b>${r.good.cnt}</b> 枚</span>${tiles(r.good.tiles, "sm")}</span>
+    <span class="r-grp bad"><span class="lb">愚型 <b>${r.bad.cnt}</b> 枚</span>${tiles(r.bad.tiles, "sm")}</span>
+    <span class="r-rate">好型率 <b>${r.rate.toFixed(2)}%</b></span></div>`;
+}
+function renderShanten(d) {
+  const s = d.summary;
+  const forms = s.forms.filter(f => !f.text).map(f => `<div><div class="k">${f.k}</div><div class="v">${f.n}<small>向听</small></div></div>`).join("");
+  const nine = s.forms.find(f => f.text);
+  const row = (r) => `<div class="r-row">
+      <div class="r-row-head"><span class="verb">打</span>${tiles([r.tile])}<span class="r-count">待<b>${r.cnt}</b>枚</span></div>
+      <div>${r.good ? goodBad(r) : tiles(r.tiles, "sm")}</div></div>`;
+  return `
+  <div class="r-hero"><div class="r-hero-main">${s.n}<small>向听（${s.label}）</small></div>
+    <div class="r-forms">${forms}</div>
+    <div class="r-note">${nine.k}：<b>${nine.text}</b>（${nine.sub}）</div></div>
+  <div class="r-card"><div class="r-card-head">切牌选择</div>${d.discards.map(row).join("")}
+    <details class="r-fold"><summary>${d.back.title}</summary>${d.back.rows.map(row).join("")}</details></div>
+  <div class="r-card compact"><div class="r-card-head">有效副露</div>
+    <div class="r-line-row">${d.melds.map(m => `<span class="r-grp"><span class="lb">${m.type}</span>${tiles(m.tiles, "sm")}</span>`).join("")}</div></div>
+  <div class="r-card"><div class="r-card-head">和牌拆解<span class="r-tag r-pill">${d.decomp.length} 种</span></div>
+    ${d.decomp.map(x => `<div class="r-decomp-item"><span class="kind">${x.kind}</span>${groupTiles(x.parts, "sm")}</div>`).join("")}</div>
+  <div class="r-status done">Ready · Used 12 ms</div>`;
+}
+
+/* ---------- 购物小票 ---------- */
+const line = (n, v, m = "", cls = "") => `<div class="r-line ${cls}"><span class="name"><span class="fan-normal">${n}</span></span><span class="dots"></span><span class="val">${v}</span><span class="mul">${m}</span></div>`;
+const gold = (t) => `<span class="r-pill gold">${t}</span>`;
+const receipt = ({ title, badge = "", label = "", rows, total, pay = "", cls = "" }) => `<div class="r-ticket ${cls}"><div class="r-paper">
+  <div class="r-receipt-head"><div class="r-receipt-title">${title}</div>${badge ? `<div class="r-receipt-sub">${badge}</div>` : ""}</div>
+  <hr class="r-tear">${label ? `<div class="r-section-lb">${label}</div>` : ""}<div class="r-lines-box">${rows}</div>
+  <div class="r-total"><span class="lb">${total[0]}</span><span class="big">${total[1]}</span></div>${pay}</div></div>`;
+const payBlock = (a) => `<div style="height:8px"></div><div class="r-section-lb">收 支</div><div class="r-pay">${a.map(x => `<div class="r-line"><span class="name">${x[0]}</span><span class="dots"></span><span class="val ${x[2]}">${x[1]}</span></div>`).join("")}</div>`;
+const tray = (inner) => `<div class="r-tray">${inner}</div>`;
+
+function renderGB(d) {
+  return tray(`<div class="r-receipts">${receipt({ title: "国标", badge: gold(d.title), label: "番 种",
+    rows: d.lines.map(l => line(l[0], l[1], l[2] || "")).join(""),
+    total: ["合 计", `${d.total}<small>番</small>`], pay: payBlock(d.pay) })}</div>`);
+}
+function renderSC(d) {
+  return tray(`<div class="r-receipts">${receipt({ title: "四川", badge: d.cap ? gold("封顶") : "", label: "番 种",
+    rows: d.lines.map(l => line(l[0], l[1], l[2], l[3] ? "sub" : "")).join(""),
+    total: ["合 计", `${d.total}<small>番</small>`], pay: payBlock([["和牌者", d.pts, "plus"]]) })}</div>`);
+}
+function jpReceipts(d) {
+  const yaku = d.yaku.map((y, i) => line(y.n, y.v, y.m || "", y.bonus ? "bonus" + (i && !d.yaku[i - 1].bonus ? " gap" : "") : "")).join("");
+  return `<div class="r-receipts">
+    ${receipt({ title: "役种", rows: yaku, total: ["合 计", `${d.han}<small>番</small>`] })}
+    ${receipt({ title: "符数", rows: d.fus.map(f => line(f[0], f[1], f[2] || "")).join(""), total: ["合 计", `${d.fu}<small>符</small>`] })}</div>`;
+}
+function renderJP(d, withFoot = true) {
+  return tray(`<div class="r-jp-sum"><span class="t">${d.han}<small>番</small>${d.fu}<small>符</small></span>${d.title ? gold(d.title) : ""}
+    <span class="arrow">→</span><span class="p">${d.pts}<small>${d.pts2}</small></span></div>
+    ${jpReceipts(d)}
+    ${withFoot ? `<div class="r-foot"><span>立直语音</span><select><option>一姬</option></select><button>役种播报</button></div>` : ""}`);
+}
+function renderGBListen(a) {
+  const col = (x) => `<details class="r-ticket r-fold-col" open>
+    <summary class="r-fold-head">${tiles([x.t])}${x.wrong ? '<span class="r-pill bad">错和</span>' : `${x.title ? gold(x.title) : ""}<span class="sum">${x.total}<small>番</small></span>`}</summary>
+    <div class="r-fold-body">${x.wrong
+      ? `<div style="padding:10px 0"><span class="r-stamp">错和</span></div><div class="r-section-lb">未满足起和条件</div>`
+      : `<div class="r-section-lb">番 种</div><div class="r-lines-box">${x.lines.map(l => line(l[0], l[1], l[2] || "")).join("")}</div>
+         <div class="r-total"><span class="lb">合 计</span><span class="big">${x.total}<small>番</small></span></div>${payBlock(x.pay)}`}</div></details>`;
+  return `<div class="r-listen-bar"><span class="r-muted">听牌 ${a.length} 张</span><button class="toggle-button" onclick="toggleAllCols(this)">全部折叠 ▲</button></div>`
+    + tray(`<div class="r-receipts r-listen-cols">${a.map(col).join("")}</div>`)
+    + `<div class="r-status done">Used 86 ms</div>`;
+}
+function toggleAllCols(btn) {
+  const ds = btn.closest(".proto-panel").querySelectorAll("details.r-fold-col"), open = [...ds].some(d => d.open);
+  ds.forEach(d => d.open = !open);
+  btn.textContent = open ? "全部展开 ▼" : "全部折叠 ▲";
+}
+function renderWrong() {
+  return tray(`<div class="r-receipts">${receipt({ title: "结果", rows: `<div style="text-align:center;padding:16px 0 10px"><span class="r-stamp">错和</span></div>`, total: ["状 态", "<small style='margin:0'>未满足起和条件</small>"] })}</div>`);
+}
+function renderListen(a) {
+  return `<div class="r-card" style="margin-top:0"><div class="r-card-head">听牌张逐枚试算<span class="r-tag r-pill">${a.length} 张</span></div><div class="r-acc">${a.map((x, i) => `<details ${i === 0 ? "open" : ""}>
+    <summary>${tiles([x.t])}${x.wrong ? '<span class="r-pill bad">错和</span>' : `<span>${x.head}${x.title ? ` <span class="r-pill gold">${x.title}</span>` : ""}</span><span class="sum-pts">${x.pts}</span>`}</summary>
+    ${x.wrong ? "" : `<div class="detail">${jpReceipts(MOCK.jp)}</div>`}</details>`).join("")}</div></div>
+    <div class="r-status"><span>计算中 42.15%</span><div class="r-progress"><i></i></div><span>已用 1200 ms · 预计 2847 ms</span></div>`;
+}
+
+document.getElementById("r-shanten").innerHTML = renderShanten(MOCK.shanten);
+document.getElementById("r-gb").innerHTML = renderGB(MOCK.gb);
+document.getElementById("r-jp").innerHTML = renderJP(MOCK.jp);
+document.getElementById("r-sc").innerHTML = renderSC(MOCK.sc);
+document.getElementById("r-gblisten").innerHTML = renderGBListen(MOCK.gblisten);
+document.getElementById("r-listen").innerHTML = renderListen(MOCK.listen);
+document.getElementById("r-wrong").innerHTML = renderWrong();
+
+/* 规则切换（原型用；正式版沿用 switchStepTab / switchScoreTab） */
+document.querySelectorAll(".tabs").forEach(bar => bar.addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  const box = bar.parentElement, isStep = bar.dataset.group === "step";
+  bar.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+  const key = isStep && b.dataset.tab !== "jp" ? "other" : b.dataset.tab;
+  box.querySelectorAll(":scope > .proto-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === key));
+}));
+const qTheme = new URLSearchParams(location.search).get("theme");
+const setTheme = (t) => { document.documentElement.setAttribute("data-theme", t); document.querySelectorAll(".proto-bar [data-theme]").forEach(x => x.classList.toggle("active", x.dataset.theme === t)); };
+if (qTheme) setTheme(qTheme);
+document.querySelectorAll(".proto-bar [data-theme]").forEach(b => b.onclick = () => setTheme(b.dataset.theme));
+const qTab = new URLSearchParams(location.search).get("tab");
+if (qTab) document.querySelector(`#proto-score .tab[data-tab="${qTab}"]`).click();
+</script>
+</body>
+</html>

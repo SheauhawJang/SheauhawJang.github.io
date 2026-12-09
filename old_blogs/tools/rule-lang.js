@@ -199,9 +199,9 @@ const rule_loc_all = {
     rule_gb_min_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "Minimum limit " },
     rule_gb_min_fan_suf: { cn: "{GB_FAN_unit}起和", tw: "{GB_FAN_unit}起胡", hk: "{GB_FAN_unit}起糊", ja: "{GB_FAN_unit}縛り", en: " {GB_FAN_unit}" },
     rule_gb_blind_pre: { cn: "", tw: "", hk: "", ja: "底点 ", en: "Extra " },
-    rule_gb_blind_suf: { cn: "{GB_FAN_unit}底分", tw: "{GB_FAN_unit}底分", hk: "{GB_FAN_unit}底分", ja: "{GB_FAN_unit}", en: " points" },
+    rule_gb_blind_suf: { cn: "{GB_FAN_unit}底分", tw: "{GB_FAN_unit}底分", hk: "{GB_FAN_unit}底分", ja: "{GB_FAN_unit}", en: " {GB_FAN_unit}" },
     rule_gb_max_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "Maximum limit " },
-    rule_gb_max_fan_suf: { cn: "{GB_FAN_unit}{GB_max_fan}", tw: "{GB_FAN_unit}{GB_max_fan}", hk: "{GB_FAN_unit}{GB_max_fan}", ja: "{GB_FAN_unit}{GB_max_fan}", en: " points" },
+    rule_gb_max_fan_suf: { cn: "{GB_FAN_unit}{GB_max_fan}", tw: "{GB_FAN_unit}{GB_max_fan}", hk: "{GB_FAN_unit}{GB_max_fan}", ja: "{GB_FAN_unit}{GB_max_fan}", en: " {GB_FAN_unit}" },
     rule_gb_max_fan_title: { cn: "JMSA规则采用 88 {GB_FAN_unit}{GB_max_fan}。", tw: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", hk: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", ja: "JMSAルールでは 88 {GB_FAN_unit}{GB_max_fan}制が適用される。", en: "JMSA Rules use 88 points as the maximum limit." },
     rule_gb_opt_39: { cn: "{GB_FANNAME_80}分三", tw: "{GB_FANNAME_80}分三", hk: "{GB_FANNAME_80}三家分", ja: "{ui_draw}点数を三分割", en: "{GB_FAN_unit} divided by 3 on self-draw" },
     rule_gb_opt_59: { cn: "庄家幺二制", tw: "莊家么二制", hk: "莊家幺二制", ja: "么二払い", en: "Dealer 1-2 System" },
@@ -354,8 +354,8 @@ const rule_loc_all = {
     rule_fan_table_title: { cn: "番种表", tw: "台種表", hk: "番種表", ja: "役一覧", en: "Fan Table" },
     rule_yaku_table_title: { cn: "役种表", tw: "役種表", hk: "役種表", ja: "役一覧", en: "Yaku Table" },
     rule_fu_table_title: { cn: "{JP_FU_unit}数表", tw: "{JP_FU_unit}數表", hk: "{JP_FU_unit}數表", ja: "{JP_FU_unit}一覧", en: "{JP_FU_unit} Table" },
-    rule_sc_fan_table_title: { cn: "{SC_FAN_unit}种表", tw: "{SC_FAN_unit}種表", hk: "{SC_FAN_unit}種表", ja: "役一覧", en: "Fan Table" },
-    rule_sc_combo_table_title: { cn: "组合{SC_FAN_unit}种表", tw: "組合{SC_FAN_unit}種表", hk: "組合{SC_FAN_unit}種表", ja: "複合役一覧", en: "Combined Fan Table" },
+    rule_sc_fan_table_title: { cn: "{SC_FAN_unit}种表", tw: "{SC_FAN_unit}種表", hk: "{SC_FAN_unit}種表", ja: "役一覧", en: "{SC_FAN_unit} Table" },
+    rule_sc_combo_table_title: { cn: "组合{SC_FAN_unit}种表", tw: "組合{SC_FAN_unit}種表", hk: "組合{SC_FAN_unit}種表", ja: "複合役一覧", en: "Combined {SC_FAN_unit} Table" },
     rule_fan_def_label: { cn: "牌型定义", tw: "牌型定義", hk: "牌型定義", ja: "成立条件", en: "Definition" },
     rule_fan_example_label: { cn: "牌例", tw: "牌例", hk: "牌例", ja: "牌例", en: "Example" },
     rule_fan_menzen: { cn: "门前", tw: "門前", hk: "門前", ja: "門前", en: "Conc." },
@@ -376,7 +376,7 @@ const rule_loc_all = {
     rule_filter_by_score: { cn: "按番数筛选", tw: "依番數篩選", hk: "按番數篩選", ja: "{GB_FAN_unit}数・{JP_FAN_unit}数で絞り込み", en: "Filter by score" },
 
     // --- Quick Start Unset Slot Warnings ---
-    rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d setting(s) unspecified; previous values are kept and highlighted." },
+    rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d settings unspecified; previous values are kept and highlighted." },
     rule_unset_dismiss: { cn: "关闭提示", tw: "關閉提示", hk: "關閉提示", ja: "メッセージを閉じる", en: "Dismiss notice" },
 
     // --- Rule Management Toolbar & Custom Slots ---
@@ -404,4 +404,12 @@ const rule_loc_all = {
 };
 
 Object.assign(loc_all, rule_loc_all);
+Object.assign(EN_SINGULAR, {
+    rule_gb_min_fan_suf: " Point",
+    rule_gb_blind_suf: " Point",
+    rule_gb_max_fan_suf: " Point",
+    rule_sc_max_fan_suf: " Double",
+    rule_sc_linear_suf: " Point per Double after {SC_max_fan}",
+    rule_unset_banner_msg: "This {rule_quick_start} preset leaves %d setting unspecified; previous values are kept and highlighted."
+});
 if (typeof lang !== "undefined") setLoc(lang);

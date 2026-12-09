@@ -1,6 +1,26 @@
 let loc;
+const EN_SINGULAR = {
+    GB_FAN_unit: "Point",
+    SC_FAN_unit: "Double",
+    JP_FU_unit: "Minipoint",
+    unit: "tile",
+    counts: "<span class='cmp-word-long'>tile</span>",
+    steps: "<span class='cmp-word-long'>step to ready</span><span class='cmp-word-short'>step</span>",
+    windvd_else_tail: "winning tiles dividing way.",
+    readydvd_else_tail: "ready tiles dividing way.",
+    res_ways: "{cnt} way",
+    res_listen_count: "{ready}: {cnt} tile"
+};
+function formatUnit(key, n, dict = loc) {
+    const num = typeof n === "bigint" ? (n < 0n ? -n : n) : Math.abs(Number(n));
+    const raw = (dict._lang === "en" && (num === 1 || num === 1n) && EN_SINGULAR[key]) || dict[key];
+    return typeof raw === "string" && raw.indexOf("{") !== -1
+        ? raw.replace(/\{([A-Za-z0-9_]+)\}/g, (m, refKey) => (dict[refKey] !== undefined ? dict[refKey] : m))
+        : raw;
+}
 function setLoc(lang) {
     loc = Object.fromEntries(Object.entries(loc_all).map(([key, value]) => [key, typeof value === 'string' ? value : (value[lang] ?? value['en'])]));
+    loc._lang = lang;
     for (const [key, val] of Object.entries(loc)) if (val && val[0] === '#') loc[key] = loc_all[key][val.slice(1)] ?? loc_all[key]['en'];
     for (const [key, val] of Object.entries(loc)) if (val && val[0] === '$') loc[key] = loc[val.slice(1)] ?? val;
     let changed = true, depth = 0;
@@ -165,6 +185,12 @@ const loc_all = {
     GB_FANNAME_97: { cn: "混三步", hk: "混三步", tw: "混三步", ja: "混三歩", en: "Two-Suited Shifted Chows" },
     GB_FANNAME_98: { cn: "混龙", hk: "混龍", tw: "混龍", ja: "混竜", en: "Two-Suited Straight" },
     GB_FANNAME_99: { cn: "幺九头", hk: "幺九頭", tw: "么九頭", ja: "么九頭", en: "Terminal Pair" },
+    GB_FANNAME_100: { cn: "八仙过海", hk: "八仙過海", tw: "八仙過海", ja: "八仙過海", en: "Eight Flowers" },
+    GB_FANNAME_102: { cn: "梅兰竹菊", hk: "梅蘭竹菊", tw: "梅蘭竹菊", ja: "梅蘭竹菊", en: "Four Gentlemen" },
+    GB_FANNAME_103: { cn: "春夏秋冬", hk: "春夏秋冬", tw: "春夏秋冬", ja: "春夏秋冬", en: "Four Seasons" },
+    GB_FANNAME_104: { cn: "季花", hk: "季花", tw: "季花", ja: "季花", en: "Seat Flower" },
+    GB_FANNAME_105: { cn: "混杠", hk: "混槓", tw: "混槓", ja: "混槓", en: "Joker Kong" },
+    GB_FANNAME_106: { cn: "无混", hk: "無混", tw: "無混", ja: "無混", en: "No Joker" },
     GB_FAN_unit: { cn: "番", hk: "番", tw: "台", ja: "点", en: "Points" },
     at_least: { cn: "至少", hk: "至少", tw: "至少", ja: "少なくとも", en: "At least" },
     winner: { cn: "和牌方", hk: "食糊者", tw: "胡牌者", ja: "和了者", en: "Winner" },
@@ -493,6 +519,7 @@ const loc_all = {
     rule_name_jp_101: { cn: "101规则", tw: "101規則", hk: "101規則", ja: "101ルール", en: "101 Rules" },
     rule_name_jp_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
     rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
+    rule_name_jp_hkma: { cn: "香港麻雀协会", tw: "香港麻雀協會", hk: "香港麻雀協會", ja: "香港麻雀協会", en: "HKMA Rules" },
     rule_name_jp_mjsoul: { cn: "雀魂", tw: "雀魂", hk: "雀魂", ja: "雀魂", en: "MahjongSoul" },
     rule_name_jp_mjsoul_local: { cn: "雀魂古役模式", tw: "雀魂古役模式", hk: "雀魂古役模式", ja: "雀魂ﾛｰｶﾙ役モード", en: "MahjongSoul Local Yaku Mode" },
     rule_name_jp_tenhou: { cn: "天凤", tw: "天鳳", hk: "天鳳", ja: "天鳳", en: "Tenhou" },
@@ -518,11 +545,32 @@ const loc_all = {
     },
     rule_name_sc_mil: { cn: "国际麻将联盟", tw: "國際麻將聯盟", hk: "國際麻將聯盟", ja: "国際麻雀連盟", en: "MIL" },
     rule_name_sc_jj: { cn: "JJ麻将血战川麻", tw: "JJ麻將血戰川麻", hk: "JJ麻將血戰川麻", ja: "ＪＪ麻雀・血戦川麻", en: "JJ Mahjong Bloody SC" },
-    rule_name_sc_qq: { cn: "欢乐麻将血战到底", tw: "歡樂麻將血戰到底", hk: "歡樂麻將血戰到底", ja: "ＱＱ麻雀・血戦到底", en: "Tencent Mahjong Bloody" },
+    rule_name_sc_qq: { cn: "QQ麻将血战到底", tw: "QQ麻將血戰到底", hk: "QQ麻雀血戰到底", ja: "ＱＱ麻雀・血戦到底", en: "QQ Mahjong Bloody" },
     rule_name_sc_weile: { cn: "微乐麻将血战到底", tw: "微樂麻將血戰到底", hk: "微樂麻將血戰到底", ja: "微楽麻雀・血戦到底", en: "Weile Mahjong Bloody" },
     rule_name_sc_mjsoul: { cn: "雀魂赤羽之战", tw: "雀魂赤羽之戰", hk: "雀魂赤羽之戰", ja: "雀魂・赤血の戦", en: "MahjongSoul Bloodshed Skirmish" },
     rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
-    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" }
+    rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
+
+    // --- Result Display & Status Texts ---
+    res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },
+    res_wait_tiles: { cn: "有效进张", tw: "有效進張", hk: "有效進張", ja: "有効牌", en: "Effective Waits" },
+    res_ways: { cn: "{cnt} 种", tw: "{cnt} 種", hk: "{cnt} 種", ja: "{cnt} 通り", en: "{cnt} ways" },
+    res_section_yaku: { cn: "役种", tw: "役種", hk: "役種", ja: "役", en: "Yaku" },
+    res_section_fu: { cn: "{JP_FU_unit}数", tw: "{JP_FU_unit}數", hk: "{JP_FU_unit}數", ja: "{JP_FU_unit}", en: "{JP_FU_unit}" },
+    res_section_gb_fan: { cn: "番种", tw: "台種", hk: "番種", ja: "役", en: "Fans" },
+    res_section_sc_fan: { cn: "番种", tw: "{SC_FAN_unit}種", hk: "{SC_FAN_unit}種", ja: "役", en: "{SC_FAN_unit}" },
+    res_total: { cn: "合计", tw: "合計", hk: "合計", ja: "合計", en: "Total" },
+    res_settle: { cn: "收支", tw: "收支", hk: "收支", ja: "精算", en: "Payouts" },
+    res_status: { cn: "状态", tw: "狀態", hk: "狀態", ja: "状態", en: "Status" },
+    res_listen_count: { cn: "{ready} {cnt} 张", tw: "{ready} {cnt} 張", hk: "{ready} {cnt} 張", ja: "{ready} {cnt} 枚", en: "{ready}: {cnt} tiles" },
+    res_fold_all: { cn: "全部折叠 ▲", tw: "全部摺疊 ▲", hk: "全部收埋 ▲", ja: "すべて収納 ▲", en: "Fold All ▲" },
+    res_expand_all: { cn: "全部展开 ▼", tw: "全部展開 ▼", hk: "全部展開 ▼", ja: "すべて展開 ▼", en: "Expand All ▼" },
+    time_ready: { cn: "准备就绪", tw: "準備就緒", hk: "準備就緒", ja: "待機中", en: "Ready to start!" },
+    time_calculating: { cn: "计算中…", tw: "計算中…", hk: "計算中…", ja: "計算中…", en: "Calculating..." },
+    time_recalculating: { cn: "重新计算中…", tw: "重新計算中…", hk: "重新計算中…", ja: "再計算中…", en: "Re-calculating..." },
+    time_sending: { cn: "发送请求中…", tw: "傳送請求中…", hk: "發送請求中…", ja: "送信中…", en: "Sending request..." },
+    time_used: { cn: "用时 {ms} ms", tw: "耗時 {ms} ms", hk: "用時 {ms} ms", ja: "計算時間 {ms} ms", en: "Used {ms} ms" },
+    time_progress: { cn: "计算中 {rate}% · 已用 {used} ms · 预计 {est} ms · 剩余 {rem} ms", tw: "計算中 {rate}% · 已用 {used} ms · 預計 {est} ms · 剩餘 {rem} ms", hk: "計算中 {rate}% · 已用 {used} ms · 預計 {est} ms · 剩餘 {rem} ms", ja: "計算中 {rate}% · 経過 {used} ms · 予測 {est} ms · 残り {rem} ms", en: "Calculating {rate}% · Used {used} ms · Est. {est} ms · Rem. {rem} ms" }
 };
 
 if (typeof lang !== "undefined") setLoc(lang);

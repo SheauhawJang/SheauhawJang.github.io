@@ -47,6 +47,7 @@
         [23, "rule_name_jp_101"],
         [8, "rule_name_jp_ema"],
         [20, "rule_name_jp_wrc"],
+        [26, "rule_name_jp_hkma"],
         [9, "rule_name_jp_mjsoul"],
         [11, "rule_name_jp_tenhou"],
         [16, "rule_name_jp_ff14"]
@@ -114,10 +115,10 @@
     const unsetTracker = { gb: new Set(), jp: new Set(), sc: new Set() };
     const fanExampleHands = new Map();
     const renderedFanTables = new Set();
+    const tabHelperState = new Map();
     let activeRuleMode = "gb";
     let currentScope = "single";
     let lastStatus = null;
-    let lastHelperEnabled = null;
     let tileObserver = null;
 
     function evalSCCombo(combo, scRule) {
@@ -218,9 +219,16 @@
         });
     }
 
+    function syncFieldReadoutCount(input) {
+        const readout = input.closest(".fan-score-field")?.querySelector(".fan-score-readout[data-i18n]");
+        if (!readout) return;
+        readout.setAttribute("data-i18n-count", input.value);
+        translateNode(readout);
+    }
+
     function createScoreFieldHtml({ rule, index, nameKey, variant, labelKey, value, min, unitKey, readonly, disabled }) {
         const labelHtml = labelKey ? `<span data-i18n="${labelKey}"></span>` : "";
-        const readoutHtml = unitKey ? `<span class="fan-score-readout" data-i18n="${unitKey}"></span>` : "";
+        const readoutHtml = unitKey ? `<span class="fan-score-readout" data-i18n="${unitKey}" data-i18n-count="${value}"></span>` : "";
         if (readonly) {
             return `<span class="fan-score-field">${labelHtml}<span class="fan-score-value">${value}</span>${readoutHtml ? ` ${readoutHtml}` : ""}</span>`;
         }
@@ -448,7 +456,7 @@
         if (!res.active) {
             return `<span class="fan-score-field"><span class="fan-score-readout fan-score-off" data-i18n="rule_opt_off"></span></span>`;
         }
-        return `<span class="fan-score-field"><span class="fan-score-value">${res.sum}</span> <span class="fan-score-readout" data-i18n="SC_FAN_unit"></span></span>`;
+        return `<span class="fan-score-field"><span class="fan-score-value">${res.sum}</span> <span class="fan-score-readout" data-i18n="SC_FAN_unit" data-i18n-count="${res.sum}"></span></span>`;
     }
 
     function renderSCComboTable() {
@@ -515,7 +523,7 @@
             if (mult <= 12 && loc[`times_${mult}`]) return `${loc[`times_${mult}`]}${loc.yakuman}`;
             return `${mult} ${loc.times_n}${loc.yakuman}`;
         }
-        const unit = containerId === "fan-table-gb" ? loc.GB_FAN_unit : loc.JP_FAN_unit;
+        const unit = formatUnit(containerId === "fan-table-gb" ? "GB_FAN_unit" : "JP_FAN_unit", val);
         if (val === 0) return `0 ${unit}${loc.brace_left}${loc.rule_opt_off}${loc.brace_right}`;
         return `${val} ${unit}`;
     }
@@ -657,6 +665,7 @@
                 row.querySelectorAll('.fan-score-field input[type="number"]').forEach((input) => {
                     const ruleKey = input.dataset.fanRule;
                     input.value = FAN_STORE[ruleKey].get(Number(input.dataset.fanId), input.dataset.fanVariant);
+                    syncFieldReadoutCount(input);
                 });
                 syncRowOff(row, rowLocks);
             });
@@ -785,6 +794,7 @@
             });
         });
         syncRulePanelVisibility(mode);
+        panel.querySelectorAll("[data-i18n-count-for]").forEach(translateNode);
         if (mode === "jp") syncJPCapDOM();
     }
 
@@ -805,7 +815,7 @@
         banner.hidden = count === 0;
         if (count > 0) {
             banner.querySelector(".rule-unset-banner-text").textContent =
-                resolveI18nText("rule_unset_banner_msg").replace("%d", String(count));
+                resolveI18nText("rule_unset_banner_msg", count).replace("%d", String(count));
         }
     }
 
@@ -1068,6 +1078,7 @@
         syncRowOff(target.closest(".fan-row"), getInactiveRuleSlots(store.mode, activeRules[store.mode]).fans);
         activeRules[store.mode].id = "custom";
         saveActiveRule(store.mode, activeRules[store.mode]);
+        syncFieldReadoutCount(target);
         renderCustomSlots(store.mode);
         clearUnsetKey(store.mode, `f:${ruleKey}:${id}`);
         if (store.mode === "gb") syncRulePanelVisibility("gb");
@@ -1110,11 +1121,11 @@
             renderSCComboTable();
         } else return;
         renderedFanTables.add(rule);
+        tabHelperState.set(rule, useHelper());
         if (rule === "gb" || rule === "jp") {
             syncFanTableInputs(rule);
             if (rule === "jp") addReferenceMark();
         }
-        lastHelperEnabled = useHelper();
     }
 
     function syncRuleLocaleUi(norm) {
@@ -1145,11 +1156,9 @@
             filterFanTable(input.dataset.searchTarget);
         });
         const nextHelperEnabled = useHelper();
-        if (fanExampleHands.size > 0 && nextHelperEnabled !== lastHelperEnabled) {
-            fanExampleHands.forEach((hand, cardContainer) => {
-                renderHandTiles(cardContainer, hand);
-            });
-            lastHelperEnabled = nextHelperEnabled;
+        if (renderedFanTables.has(activeRuleMode) && tabHelperState.get(activeRuleMode) !== nextHelperEnabled) {
+            syncCardHelpers(document.getElementById(`panel-${activeRuleMode}`));
+            tabHelperState.set(activeRuleMode, nextHelperEnabled);
         }
     }
 
@@ -1167,6 +1176,11 @@
             tab.setAttribute("aria-selected", tab.dataset.rule === rule ? "true" : "false");
         });
         ensureFanTableRendered(rule);
+        const curHelper = useHelper();
+        if (tabHelperState.get(rule) !== curHelper) {
+            syncCardHelpers(document.getElementById(`panel-${rule}`));
+            tabHelperState.set(rule, curHelper);
+        }
         if (updateUrl) updateAppUrlParams({ rule });
     }
 
@@ -1240,6 +1254,8 @@
                 updateJPCapFromInput(e.target, false);
             } else if (e.target.matches(".fan-search-input")) {
                 filterFanTable(e.target.dataset.searchTarget);
+            } else if (e.target.id && e.target.matches(SETTING_INPUT_SELECTOR)) {
+                document.querySelectorAll(`[data-i18n-count-for="${e.target.id}"]`).forEach(translateNode);
             }
         });
         mainBox.addEventListener("click", (e) => {
@@ -1274,6 +1290,7 @@
             }
             if (target.matches(SETTING_INPUT_SELECTOR)) {
                 syncRuleSettingsFromDOM(target.closest(".tab-panel").id.slice(6), target);
+                if (target.id) document.querySelectorAll(`[data-i18n-count-for="${target.id}"]`).forEach(translateNode);
             }
         });
         window.addEventListener("storage", (e) => {

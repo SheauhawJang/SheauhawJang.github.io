@@ -1,15 +1,14 @@
-importScripts("mahjong.js?v=202612080325");
-importScripts("mahjong-score.js?v=202612080325");
-importScripts("mahjong-worker-lang.js?v=202612080325");
+importScripts("mahjong.js?v=202612092312");
+importScripts("mahjong-score.js?v=202612092312");
+importScripts("mahjong-worker-lang.js?v=202612092312");
 //console.log(JPPrintSeq.map((i) => loc_all[`JP_YAKUNAME_${i}`].ja).join("\n"));
 //console.log(Array(69).fill(0).map((_,i)=>cn_loc[`JP_YAKUNAME_${i}`]).join('\n'));
 const MAX_OUTPUT_LENGTH = 12;
 const makeTable = (i) => `<table style="border-collapse: collapse; padding: 0px">${i}</table>`;
-const makeTableLineLR = (l, r) => `<tr><td style="padding-left: 0px;">${l}</td><td>${r}</td></tr>`;
-const makeTableLineLRs = (l, rs) => `<tr><td style="padding-left: 0px;">${l}</td>${rs.map((r) => `<td>${r}</td>`).join("")}</tr>`;
-const makeGridDiv = (i) => `<div class="output-grid-div">${i}</div>`;
 const makeTableFanLineLR = (l, r, n, s = "") => `<tr style="${s}"><td class="waiting-brief">${l}</td><td style="text-align: right; padding-left: 10px">${r}</td>${n !== undefined ? `<td>${n}</td>` : ""}</tr>`;
 let currentWorkerLang = "cn";
+let locRaw;
+const formatWorkerUnit = (key, n) => (locRaw ? `<span data-i18n="${key}" data-i18n-count="${n}">${formatUnit(key, n, locRaw)}</span>` : formatUnit(key, n));
 const makeFanName = (x) => `<span class="${currentWorkerLang === 'en' ? 'fan' : 'fan-normal'}">${x}</span>`;
 const _rawPostMessage = self.postMessage.bind(self);
 self.postMessage = function (data, transfer) {
@@ -24,48 +23,32 @@ let tcnt, full_tcnt, subcnt;
 function cardImage(id) {
     return `<img src="./cards/a${cardName(id)}.gif" style="vertical-align: middle;">`;
 }
-function cardImageDivide(id) {
-    return `<div class="card-div"><img src="./cards/${cardName(id)}.gif" class="card-fixed-image no-helper"></div>`;
-}
 const maskMultiply = (result, mask) => result.map((x, i) => (mask[i] ? x : Infinity));
-const divideSpace = `<div class="card-div card-padding"></div>`;
+function buildWaitEntry({ cnt, gcnt, bcnt }, saveObj, extra = {}) {
+    if (gcnt !== undefined) return { ...extra, cnt, gcnt, bcnt, gans: saveObj.gans.slice(), ans: saveObj.ans.slice() };
+    return { ...extra, cnt, ans: saveObj.ans.slice() };
+}
 function printWaiting(step, getWaiting, getSubchecks, fstep, seqCheck) {
     if (full_tcnt !== tcnt) {
-        let result = "";
         const save = getWaiting(step, undefined, undefined, (s) => s);
         const { ans, gans } = save;
-        if (gans !== undefined) {
-            const bcnt = CountWaitingCards(tiles, subtiles, ans);
-            const gcnt = CountWaitingCards(tiles, subtiles, gans);
-            const cnt = gcnt + bcnt;
-            const ratio = (gcnt / cnt) * 100;
-            result += `<div>${loc.wait} ${cnt} ${loc.counts}</div><div class="devided-waiting-td"><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.goodshape} ${gcnt} ${loc.counts}</div><div class="devided-waiting-cards">${gans.map(cardImage).join("")}</div></div><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.badshape} ${bcnt} ${loc.counts}</div><div class="devided-waiting-cards">${ans.map(cardImage).join("")}</div></div><div class="devided-waiting-brief">${loc.goodshaperate} ${ratio.toFixed(2)}%</div></div>`;
-        } else {
-            const cnt = CountWaitingCards(tiles, subtiles, ans);
-            result += `<div>${loc.wait} ${cnt} ${loc.counts}</div><div>${ans.map(cardImage).join("")}</div>`;
-        }
-        let output = makeGridDiv(result);
-        let opentip = [[], []];
-        function updateopen(i, j, verb) {
+        const bcnt = CountWaitingCards(tiles, subtiles, ans);
+        const gcnt = gans !== undefined ? CountWaitingCards(tiles, subtiles, gans) : undefined;
+        const waitRow = buildWaitEntry({ cnt: (gcnt ?? 0) + bcnt, gcnt, bcnt }, save);
+        let opentip = [];
+        function updateopen(i, j, verbKey) {
             (--tiles[i], --tiles[j], (subtiles[i] += 3), (full_tcnt -= 3), (tcnt -= 2), ++subcnt, aids[1].push([{ id: i }, { id: j }, { id: JokerC }]));
             const openstep = fstep().step;
-            if (openstep < step && openstep >= 0) opentip[0].push({ hand: [i, j], verb });
-            else if (openstep === step) opentip[1].push({ hand: [i, j], verb });
+            if (openstep < step && openstep >= 0) opentip.push({ hand: [i, j], verbKey });
             (++tiles[i], ++tiles[j], (subtiles[i] -= 3), (full_tcnt += 3), (tcnt += 2), --subcnt, aids[1].pop());
         }
-        for (let i = 0; i < sizeUT; ++i) if (tiles[i] >= 2) updateopen(i, i, loc.pong);
+        for (let i = 0; i < sizeUT; ++i) if (tiles[i] >= 2) updateopen(i, i, "pong");
         for (let i = 0; i < sizeUT; ++i) {
-            if ((seqCheck(i) || seqCheck(i - 1)) && tiles[i] >= 1 && tiles[i + 1] >= 1) updateopen(i, i + 1, loc.chi);
-            if (seqCheck(i) && tiles[i] >= 1 && tiles[i + 2] >= 1) updateopen(i, i + 2, loc.chi);
+            if ((seqCheck(i) || seqCheck(i - 1)) && tiles[i] >= 1 && tiles[i + 1] >= 1) updateopen(i, i + 1, "chi");
+            if (seqCheck(i) && tiles[i] >= 1 && tiles[i + 2] >= 1) updateopen(i, i + 2, "chi");
         }
-        let openout = "";
-        const optmap = (x) => `<div class="devided-waiting-brief">${x.verb} ${x.hand.map(cardImage).join("")}</div>`;
-        if (opentip[0].length > 0) openout += `<div>${loc.goodopen}</div><div class="devided-waiting-td">${opentip[0].map(optmap).join("")}</div>`;
-        //if (opentip[1].length > 0) openout += `<div>${loc.badopen}</div><div class="devided-waiting-td">${opentip[1].map(optmap).join("")}</div>`;
-        if (openout !== "") output += makeGridDiv(openout);
-        return { output, ans: { waiting: save } };
+        return { data: { mode: "wait", waitRow, melds: opentip }, ans: { waiting: save } };
     } else {
-        let [result, nxt_result, kang_result] = ["", "", ""];
         const [save, nxt_save, kang_save] = [Array(sizeAT), Array(sizeAT), Array(sizeUT)];
         const [cnts, nxt_cnts, kang_cnts] = [[], [], []];
         const subchecks = getSubchecks();
@@ -114,51 +97,75 @@ function printWaiting(step, getWaiting, getSubchecks, fstep, seqCheck) {
         cnts.sort(cmp);
         nxt_cnts.sort(cmp);
         kang_cnts.sort(cmp);
-        for (const { cnt, bcnt, gcnt, id } of cnts) {
-            const rid = id >= sizeAT ? id - sizeAT : id;
-            const verb = rid !== id ? loc.kang : isFlower(rid) ? loc.bu : loc.da;
-            const rsave = rid !== id ? kang_save[rid] : save[rid];
-            if (gcnt !== undefined) result += `<div>${verb} ${cardImage(rid)} ${loc.wait} ${cnt} ${loc.counts}</div><div class="devided-waiting-td"><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.goodshape} ${gcnt} ${loc.counts}</div><div class="devided-waiting-cards">${rsave.gans.map(cardImage).join("")}</div></div><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.badshape} ${bcnt} ${loc.counts}</div><div class="devided-waiting-cards">${rsave.ans.map(cardImage).join("")}</div></div><div class="devided-waiting-brief">${loc.goodshaperate} ${((gcnt / cnt) * 100).toFixed(2)}%</div></div>`;
-            else result += `<div>${verb} ${cardImage(rid)} ${loc.wait} ${cnt} ${loc.counts}</div><div>${rsave.ans.map(cardImage).join("")}</div>`;
-        }
-        for (const { cnt, bcnt, gcnt, id } of nxt_cnts) {
-            const verb = isFlower(id) ? loc.bu : loc.da;
-            if (gcnt !== undefined) nxt_result += `<div>${verb} ${cardImage(id)} ${loc.wait} ${cnt} ${loc.counts}</div><div class="devided-waiting-td"><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.goodshape} ${gcnt} ${loc.counts}</div><div class="devided-waiting-cards">${nxt_save[id].gans.map(cardImage).join("")}</div></div><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.badshape} ${bcnt} ${loc.counts}</div><div class="devided-waiting-cards">${nxt_save[id].ans.map(cardImage).join("")}</div></div><div class="devided-waiting-brief">${loc.goodshaperate} ${((gcnt / cnt) * 100).toFixed(2)}%</div></div>`;
-            else nxt_result += `<div>${verb} ${cardImage(id)} ${loc.wait} ${cnt} ${loc.counts}</div><div>${nxt_save[id].ans.map(cardImage).join("")}</div>`;
-        }
-        for (const { cnt, bcnt, gcnt, id, step } of kang_cnts) {
-            const verb = loc.kang;
-            if (gcnt !== undefined) kang_result += `<div>${verb} ${cardImage(id)} ${getWaitingType(step)} ${loc.wait} ${cnt} ${loc.counts}</div><div class="devided-waiting-td"><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.goodshape} ${gcnt} ${loc.counts}</div><div class="devided-waiting-cards">${kang_save[id].gans.map(cardImage).join("")}</div></div><div class="devided-waiting-container"><div class="devided-waiting-brief">${loc.badshape} ${bcnt} ${loc.counts}</div><div class="devided-waiting-cards">${kang_save[id].ans.map(cardImage).join("")}</div></div><div class="devided-waiting-brief">${loc.goodshaperate} ${((gcnt / cnt) * 100).toFixed(2)}%</div></div>`;
-            else kang_result += `<div>${verb} ${cardImage(id)}${loc.auto_division}<span style="white-space: nowrap;">${getWaitingType(step)}</span> <span style="white-space: nowrap;">${loc.wait} ${cnt} ${loc.counts}</span></div><div>${kang_save[id].ans.map(cardImage).join("")}</div>`;
-        }
-        let output = makeGridDiv(result);
-        if (nxt_result !== "") output += `<details><summary>${loc.tuixiang}${loc.brace_left}<span style="white-space: nowrap;">${getWaitingType(step + 1)}</span>${loc.brace_right}</summary>${makeGridDiv(nxt_result)}</details>`;
-        if (kang_result !== "") output += `<details><summary>${loc.kang_list}</summary>${makeGridDiv(kang_result)}</details>`;
-        return { output, ans: { waiting: save, subchecks } };
+        const rows = cnts.map((entry) => {
+            const rid = entry.id >= sizeAT ? entry.id - sizeAT : entry.id;
+            const verbKey = rid !== entry.id ? "kang" : isFlower(rid) ? "bu" : "da";
+            return buildWaitEntry(entry, rid !== entry.id ? kang_save[rid] : save[rid], { verbKey, tile: rid });
+        });
+        const backtrack = nxt_cnts.length
+            ? { step: step + 1, rows: nxt_cnts.map((entry) => buildWaitEntry(entry, nxt_save[entry.id], { verbKey: isFlower(entry.id) ? "bu" : "da", tile: entry.id })) }
+            : null;
+        const kangs = kang_cnts.map((entry) => buildWaitEntry(entry, kang_save[entry.id], { verbKey: "kang", tile: entry.id, step: entry.step }));
+        return { data: { mode: "discard", rows, backtrack, kangs }, ans: { waiting: save, subchecks } };
     }
 }
 function getWaitingType(step) {
     if (step === -1) return loc.win;
     else if (step === 0) return loc.ready;
-    else return step + " " + loc.steps;
+    else return step + " " + formatWorkerUnit("steps", step);
 }
-function getWinningLine(cards) {
-    return cards.map((b) => b.map(cardImageDivide).join("")).join(divideSpace);
+function stepSummaryBrief(step, formKeys) {
+    let brief = getWaitingType(step);
+    if (formKeys && formKeys.length) brief += `${loc.brace_left}${formKeys.map((k) => loc[k]).join(loc.slash)}${loc.brace_right}`;
+    return brief;
+}
+function pushNormalDecomp(odvd, tiles, full_tcnt, dvd, maxSlots) {
+    if (BigInt(maxSlots) < dvd.cnt) {
+        odvd.unshift({ formKey: "normal", overflowCnt: String(dvd.cnt) });
+        return 1n;
+    }
+    const ots = WinOutput(tiles, full_tcnt, dvd.dvd, Math.max(maxSlots, 1));
+    const items = ots.map((groups) => ({ formKey: "normal", groups }));
+    odvd.unshift(...items);
+    return dvd.cnt;
+}
+function makeStepData(patch) {
+    return { kind: "step", bestStep: null, bestForms: [], forms: [], kyushukyuhai: null, decomp: null, waitings: null, swap3: null, ...patch };
+}
+function createFormPusher(forms) {
+    return (key, step) => {
+        forms.push({ key, step });
+        postMessage({ data: makeStepData({ forms: forms.slice() }) });
+        return step;
+    };
+}
+function buildJPDecomp(substep, dvds) {
+    const odvd = [];
+    if (substep[1] === -1) odvd.push({ formKey: "pair7", groups: (dvds[1] ??= PairOutput(tiles)) });
+    if (substep[2] === -1) odvd.push({ formKey: "kokushi", groups: (dvds[2] ??= OrphanOutput(tiles)) });
+    if (substep[0] === -1) pushNormalDecomp(odvd, tiles, full_tcnt, (dvds[0] ??= windvd(tiles, full_tcnt)), MAX_OUTPUT_LENGTH - odvd.length);
+    return { titleKey: "windvd", items: odvd, elseCount: null, elseTailKey: "windvd_else_tail" };
 }
 function normalStep() {
     let step = Step(tiles, tcnt, full_tcnt);
-    let output = getWaitingType(step) + "\n";
-    postMessage({ output, brief: getWaitingType(step) });
+    const brief = getWaitingType(step);
+    const base = makeStepData({ bestStep: step });
+    postMessage({ data: base, brief });
     let dvd = undefined;
     let win = step === -1 && full_tcnt > 0;
     let ready = step === 0 && full_tcnt === tcnt + 1;
+    let decomp = null;
     if (win || ready) {
         if (ready) ++tiles[JokerC];
         dvd = windvd(tiles, full_tcnt);
         const ots = WinOutput(tiles, full_tcnt, dvd.dvd, MAX_OUTPUT_LENGTH);
-        output += (ready ? loc.readydvd : loc.windvd) + `${loc.colon}\n`;
-        output += ots.map((a) => `<div class="card-container">${getWinningLine(a)}</div>`).join("");
-        if (BigInt(ots.length) < dvd.cnt) output += `${loc.windvd_else_head} ${dvd.cnt - BigInt(ots.length)} ${ready ? loc.readydvd_else_tail : loc.windvd_else_tail}`;
+        const rem = BigInt(ots.length) < dvd.cnt ? String(dvd.cnt - BigInt(ots.length)) : null;
+        decomp = {
+            titleKey: ready ? "readydvd" : "windvd",
+            items: ots.map((groups) => ({ formKey: null, groups })),
+            elseCount: rem,
+            elseTailKey: ready ? "readydvd_else_tail" : "windvd_else_tail",
+        };
         if (ready) --tiles[JokerC];
     }
     const r = printWaiting(
@@ -168,82 +175,37 @@ function normalStep() {
         () => ({ step: Step(tiles, tcnt, full_tcnt), discheck: 1 }),
         SeqCheck,
     );
-    output += r.output;
-    return { output, step, save: r.ans, dvd };
+    return { data: { ...base, decomp, waitings: r.data }, brief, step, save: r.ans, dvd };
 }
-function updateTableGeneral(table, info) {
-    table += info;
-    postMessage({ output: makeTable(table) });
-    return table;
+function getKyushukyuhaiInfo() {
+    const count = OrphanCount(tiles).count;
+    let statusKey = "unavailable";
+    if (count >= 9) statusKey = "available";
+    else if (count === 8 && full_tcnt !== tcnt) statusKey = "waiting";
+    return { statusKey, count };
 }
+const JP_FORM_KEYS = ["normal", "pair7", "kokushi"];
 function JPStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(3)) {
-    let table = "";
-    const updateTable = (l, r) => (table = updateTableGeneral(table, makeTableLineLR(l, r)));
+    const forms = [];
     let substep = Array(3).fill(Infinity);
+    const pushForm = createFormPusher(forms);
     if (rsubstep[0] === Infinity) rsubstep[0] = Step(tiles, tcnt, full_tcnt, 4);
-    if (mask && mask[0]) {
-        substep[0] = rsubstep[0];
-        updateTable(`${loc.normal}${loc.colon}`, `${getWaitingType(substep[0])}`);
-    }
+    if (mask && mask[0]) substep[0] = pushForm("normal", rsubstep[0]);
     if (full_tcnt === 14 && subcnt === 0) {
         if (rsubstep[1] === Infinity) rsubstep[1] = PairStep(tiles, true);
-        if (mask && mask[1]) {
-            substep[1] = rsubstep[1];
-            updateTable(`${loc.pair7}${loc.colon}`, `${getWaitingType(substep[1])}`);
-        }
+        if (mask && mask[1]) substep[1] = pushForm("pair7", rsubstep[1]);
         if (rsubstep[2] === Infinity) rsubstep[2] = OrphanStep(tiles);
-        if (mask && mask[2]) {
-            substep[2] = rsubstep[2];
-            updateTable(`${loc.kokushi}${loc.colon}`, `${getWaitingType(substep[2])}`);
-        }
+        if (mask && mask[2]) substep[2] = pushForm("kokushi", rsubstep[2]);
     }
     if (!mask) return rsubstep;
     const stepJP = Math.min(...substep);
-    if (stepJP === Infinity) return { output: "", brief: "", substep: rsubstep, dvds };
-    let output = getWaitingType(stepJP);
-    let stepTypeJP = [];
-    if (substep[0] === stepJP) stepTypeJP.push(loc.normal);
-    if (substep[1] === stepJP) stepTypeJP.push(loc.pair7);
-    if (substep[2] === stepJP) stepTypeJP.push(loc.kokushi);
-    output += `${loc.brace_left}${stepTypeJP.join(loc.slash)}${loc.brace_right}\n`;
-    let brief = output;
-    postMessage({ output: output + makeTable(table), brief });
-    if (rsubstep[2] !== Infinity) {
-        const k = OrphanCount(tiles).count;
-        let status = loc.unavailable;
-        if (k >= 9) status = loc.available;
-        else if (k === 8 && full_tcnt !== tcnt) status = loc.waiting;
-        table += makeTableLineLR(`${loc.kyushukyuhai}${loc.colon}`, `${status}${loc.brace_left}${k} ${loc.shukyuhai}${loc.brace_right}`);
-    }
-    output += makeTable(table);
-    postMessage({ output });
-    if (stepJP === -1 && full_tcnt > 0) {
-        let odvd = [];
-        let cnt = 0n;
-        if (substep[1] === -1) {
-            dvds[1] ??= PairOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.pair7}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[1])}</div>`);
-        }
-        if (substep[2] === -1) {
-            dvds[2] ??= OrphanOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.kokushi}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[2])}</div>`);
-        }
-        if (substep[0] === -1) {
-            dvds[0] ??= windvd(tiles, full_tcnt);
-            if (BigInt(MAX_OUTPUT_LENGTH - odvd.length) < dvds[0].cnt) {
-                ++cnt;
-                odvd = [`<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${dvds[0].cnt} ${loc.windvd_else_tail}</div>`, ...odvd];
-            } else {
-                cnt += dvds[0].cnt;
-                const ots = WinOutput(tiles, full_tcnt, dvds[0].dvd, MAX_OUTPUT_LENGTH - odvd.length);
-                odvd = [...ots.map((a) => `<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`), ...odvd];
-            }
-        }
-        output += loc.windvd + `${loc.colon}\n`;
-        output += `<div class="win-grid">${odvd.join("")}</div>`;
-    }
+    if (stepJP === Infinity) return { data: null, brief: "", substep: rsubstep, dvds };
+    const bestForms = JP_FORM_KEYS.filter((_, idx) => substep[idx] === stepJP);
+    const brief = stepSummaryBrief(stepJP, bestForms);
+    const kyushukyuhai = rsubstep[2] !== Infinity ? getKyushukyuhaiInfo() : null;
+    const base = makeStepData({ bestStep: stepJP, bestForms, forms, kyushukyuhai });
+    postMessage({ data: base, brief });
+    const decomp = stepJP === -1 && full_tcnt > 0 ? buildJPDecomp(substep, dvds) : null;
     const r = printWaiting(
         stepJP,
         (s, d, g) => JPWaiting(tiles, s, substep, full_tcnt, d, g),
@@ -254,77 +216,29 @@ function JPStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(3)) {
         },
         SeqCheck,
     );
-    output += r.output;
-    return { output, substep: rsubstep, dvds };
+    return { data: { ...base, decomp, waitings: r.data }, brief, substep: rsubstep, dvds };
 }
 function JP3pStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(3)) {
-    let table = "";
-    const updateTable = (l, r) => (table = updateTableGeneral(table, makeTableLineLR(l, r)));
+    const forms = [];
     let substep = Array(3).fill(Infinity);
+    const pushForm = createFormPusher(forms);
     if (rsubstep[0] === Infinity) rsubstep[0] = Step(tiles, tcnt, full_tcnt, 4, guse3p);
-    if (mask && mask[0]) {
-        substep[0] = rsubstep[0];
-        updateTable(`${loc.normal}${loc.colon}`, `${getWaitingType(substep[0])}`);
-    }
+    if (mask && mask[0]) substep[0] = pushForm("normal", rsubstep[0]);
     if (full_tcnt === 14 && subcnt === 0) {
         if (rsubstep[1] === Infinity) rsubstep[1] = PairStep(tiles, true, guse3p);
-        if (mask && mask[1]) {
-            substep[1] = rsubstep[1];
-            updateTable(`${loc.pair7}${loc.colon}`, `${getWaitingType(substep[1])}`);
-        }
+        if (mask && mask[1]) substep[1] = pushForm("pair7", rsubstep[1]);
         if (rsubstep[2] === Infinity) rsubstep[2] = OrphanStep(tiles);
-        if (mask && mask[2]) {
-            substep[2] = rsubstep[2];
-            updateTable(`${loc.kokushi}${loc.colon}`, `${getWaitingType(substep[2])}`);
-        }
+        if (mask && mask[2]) substep[2] = pushForm("kokushi", rsubstep[2]);
     }
     if (!mask) return rsubstep;
     const step3p = Math.min(...substep);
-    if (step3p === Infinity) return { output: "", brief: "", substep: rsubstep, dvds };
-    let output = getWaitingType(step3p);
-    let stepTypeJP = [];
-    if (substep[0] === step3p) stepTypeJP.push(loc.normal);
-    if (substep[1] === step3p) stepTypeJP.push(loc.pair7);
-    if (substep[2] === step3p) stepTypeJP.push(loc.kokushi);
-    output += `${loc.brace_left}${stepTypeJP.join(loc.slash)}${loc.brace_right}\n`;
-    let brief = output;
-    postMessage({ output: output + makeTable(table), brief });
-    if (rsubstep[2] !== Infinity) {
-        const k = OrphanCount(tiles).count;
-        let status = loc.unavailable;
-        if (k >= 9) status = loc.available;
-        else if (k === 8 && full_tcnt !== tcnt) status = loc.waiting;
-        table += makeTableLineLR(`${loc.kyushukyuhai}${loc.colon}`, `${status}${loc.brace_left}${k} ${loc.shukyuhai}${loc.brace_right}`);
-    }
-    output += makeTable(table);
-    postMessage({ output });
-    if (step3p === -1 && full_tcnt > 0) {
-        let odvd = [];
-        let cnt = 0n;
-        if (substep[1] === -1) {
-            dvds[1] ??= PairOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.pair7}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[1])}</div>`);
-        }
-        if (substep[2] === -1) {
-            dvds[2] ??= OrphanOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.kokushi}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[2])}</div>`);
-        }
-        if (substep[0] === -1) {
-            dvds[0] ??= windvd(tiles, full_tcnt);
-            if (BigInt(MAX_OUTPUT_LENGTH - odvd.length) < dvds[0].cnt) {
-                ++cnt;
-                odvd = [`<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${dvds[0].cnt} ${loc.windvd_else_tail}</div>`, ...odvd];
-            } else {
-                cnt += dvds[0].cnt;
-                const ots = WinOutput(tiles, full_tcnt, dvds[0].dvd, MAX_OUTPUT_LENGTH - odvd.length);
-                odvd = [...ots.map((a) => `<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`), ...odvd];
-            }
-        }
-        output += loc.windvd + `${loc.colon}\n`;
-        output += `<div class="win-grid">${odvd.join("")}</div>`;
-    }
+    if (step3p === Infinity) return { data: null, brief: "", substep: rsubstep, dvds };
+    const bestForms = JP_FORM_KEYS.filter((_, idx) => substep[idx] === step3p);
+    const brief = stepSummaryBrief(step3p, bestForms);
+    const kyushukyuhai = rsubstep[2] !== Infinity ? getKyushukyuhaiInfo() : null;
+    const base = makeStepData({ bestStep: step3p, bestForms, forms, kyushukyuhai });
+    postMessage({ data: base, brief });
+    const decomp = step3p === -1 && full_tcnt > 0 ? buildJPDecomp(substep, dvds) : null;
     const r = printWaiting(
         step3p,
         (s, d, g) => JP3pWaiting(tiles, s, substep, full_tcnt, d, g),
@@ -335,74 +249,44 @@ function JP3pStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(3)) {
         },
         () => false,
     );
-    output += r.output;
-    return { output, substep: rsubstep, dvds };
+    return { data: { ...base, decomp, waitings: r.data }, brief, substep: rsubstep, dvds };
 }
 function GBStep(mask, save, rsubstep = Array(5).fill(Infinity), dvds = Array(5)) {
-    let table = "";
-    const updateTable = (l, r) => (table = updateTableGeneral(table, makeTableLineLR(l, r)));
+    const forms = [];
     let substep = Array(5).fill(Infinity);
+    const pushForm = createFormPusher(forms);
     if (rsubstep[0] === Infinity) rsubstep[0] = Step(tiles, tcnt, full_tcnt);
-    if (mask && mask[0]) {
-        substep[0] = rsubstep[0];
-        updateTable(`${loc.normal}${loc.colon}`, `${getWaitingType(rsubstep[0])}`);
-    }
+    if (mask && mask[0]) substep[0] = pushForm("normal", rsubstep[0]);
     if (full_tcnt === 14 && subcnt === 0) {
         if (rsubstep[1] === Infinity) rsubstep[1] = PairStep(tiles, false);
-        if (mask && mask[1]) {
-            substep[1] = rsubstep[1];
-            updateTable(`${loc.pair7}${loc.colon}`, `${getWaitingType(rsubstep[1])}`);
-        }
+        if (mask && mask[1]) substep[1] = pushForm("pair7", rsubstep[1]);
         if (rsubstep[2] === Infinity) rsubstep[2] = OrphanStep(tiles, false);
-        if (mask && mask[2]) {
-            substep[2] = rsubstep[2];
-            updateTable(`${loc.orphan13}${loc.colon}`, `${getWaitingType(rsubstep[2])}`);
-        }
+        if (mask && mask[2]) substep[2] = pushForm("orphan13", rsubstep[2]);
         if (rsubstep[3] === Infinity) rsubstep[3] = full_tcnt - 1 - Bukao16Count(tiles);
-        if (mask && mask[3]) {
-            substep[3] = rsubstep[3];
-            updateTable(`${loc.quanbukaoxing}${loc.colon}`, `${getWaitingType(rsubstep[3])}`);
-        }
+        if (mask && mask[3]) substep[3] = pushForm("quanbukaoxing", rsubstep[3]);
     }
     if (full_tcnt >= 9) {
         if (rsubstep[4] === Infinity) rsubstep[4] = KnitDragonStep(tiles, full_tcnt);
-        if (mask && mask[4]) {
-            substep[4] = rsubstep[4];
-            updateTable(`${loc.zuhelongxing}${loc.colon}`, `${getWaitingType(rsubstep[4])}`);
-        }
+        if (mask && mask[4]) substep[4] = pushForm("zuhelongxing", rsubstep[4]);
     }
     if (!mask) return rsubstep;
     const stepGB = Math.min(...substep);
-    if (stepGB === Infinity) return { output: "", brief: "", substep: rsubstep, dvds };
-    let output = getWaitingType(stepGB);
-    let stepTypeGB = [];
-    if (substep[0] === stepGB) stepTypeGB.push(loc.normal);
-    if (substep[1] === stepGB) stepTypeGB.push(loc.pair7);
-    if (substep[2] === stepGB) stepTypeGB.push(loc.orphan13);
-    if (substep[3] === stepGB) stepTypeGB.push(loc.quanbukaoxing);
-    if (substep[4] === stepGB) stepTypeGB.push(loc.zuhelongxing);
-    output += `${loc.brace_left}${stepTypeGB.join(loc.slash)}${loc.brace_right}\n`;
-    let brief = output;
-    output += makeTable(table);
-    postMessage({ output, brief });
+    if (stepGB === Infinity) return { data: null, brief: "", substep: rsubstep, dvds };
+    const gbKeys = ["normal", "pair7", "orphan13", "quanbukaoxing", "zuhelongxing"];
+    const bestForms = gbKeys.filter((_, idx) => substep[idx] === stepGB);
+    const brief = stepSummaryBrief(stepGB, bestForms);
+    const base = makeStepData({ bestStep: stepGB, bestForms, forms });
+    postMessage({ data: base, brief });
+    let decomp = null;
     if (stepGB === -1 && full_tcnt > 0) {
-        postMessage({ output });
-        let odvd = [];
+        const odvd = [];
         let cnt = 0n;
-        if (substep[1] === -1) {
-            dvds[1] ??= PairOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.pair7}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[1])}</div>`);
-        }
-        if (substep[2] === -1) {
-            dvds[2] ??= OrphanOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.orphan13}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[2])}</div>`);
-        }
+        if (substep[1] === -1) (++cnt, odvd.push({ formKey: "pair7", groups: (dvds[1] ??= PairOutput(tiles)) }));
+        if (substep[2] === -1) (++cnt, odvd.push({ formKey: "orphan13", groups: (dvds[2] ??= OrphanOutput(tiles)) }));
         if (substep[3] === -1) {
             dvds[3] ??= Bukao16Output(tiles);
             cnt += BigInt(dvds[3].length);
-            odvd.push(...dvds[3].map((a) => `<div class="waiting-brief">${loc.quanbukaoxing}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`));
+            odvd.push(...dvds[3].map((groups) => ({ formKey: "quanbukaoxing", groups })));
         }
         if (substep[4] === -1) {
             let opt_size = MAX_OUTPUT_LENGTH - odvd.length;
@@ -410,22 +294,15 @@ function GBStep(mask, save, rsubstep = Array(5).fill(Infinity), dvds = Array(5))
             const ans = KnitDragonOutput(tiles, full_tcnt, opt_size, dvds[4]);
             dvds[4] ??= ans.save;
             cnt += ans.cnt;
-            odvd.push(...ans.ots.map((a) => `<div class="waiting-brief">${loc.zuhelongxing}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`));
+            odvd.push(...ans.ots.map((groups) => ({ formKey: "zuhelongxing", groups })));
         }
-        if (substep[0] === -1) {
-            dvds[0] ??= windvd(tiles, full_tcnt);
-            if (BigInt(MAX_OUTPUT_LENGTH - odvd.length) < dvds[0].cnt) {
-                ++cnt;
-                odvd = [`<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${dvds[0].cnt} ${loc.windvd_else_tail}</div>`, ...odvd];
-            } else {
-                cnt += dvds[0].cnt;
-                const ots = WinOutput(tiles, full_tcnt, dvds[0].dvd, Math.max(MAX_OUTPUT_LENGTH - odvd.length, 1));
-                odvd = [...ots.map((a) => `<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`), ...odvd];
-            }
-        }
-        output += loc.windvd + `${loc.colon}\n`;
-        output += `<div class="win-grid">${odvd.join("")}</div>`;
-        if (BigInt(odvd.length) < cnt) output += `${loc.windvd_else_head} ${cnt - BigInt(odvd.length)} ${loc.windvd_else_tail}`;
+        if (substep[0] === -1) cnt += pushNormalDecomp(odvd, tiles, full_tcnt, (dvds[0] ??= windvd(tiles, full_tcnt)), MAX_OUTPUT_LENGTH - odvd.length);
+        decomp = {
+            titleKey: "windvd",
+            items: odvd,
+            elseCount: BigInt(odvd.length) < cnt ? String(cnt - BigInt(odvd.length)) : null,
+            elseTailKey: "windvd_else_tail",
+        };
     }
     const r = printWaiting(
         stepGB,
@@ -437,81 +314,52 @@ function GBStep(mask, save, rsubstep = Array(5).fill(Infinity), dvds = Array(5))
         },
         SeqCheck,
     );
-    output += r.output;
-    return { output, substep: rsubstep, dvds };
+    return { data: { ...base, decomp, waitings: r.data }, brief, substep: rsubstep, dvds };
 }
 function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4)) {
-    let table = "";
-    const updateTable = (l, r) => (table = updateTableGeneral(table, makeTableLineLR(l, r)));
+    const forms = [];
     let substep = Array(4).fill(Infinity);
+    const pushForm = createFormPusher(forms);
     if (rsubstep[0] === Infinity) rsubstep[0] = Step(tiles, tcnt, full_tcnt);
-    if (mask && mask[0]) {
-        substep[0] = rsubstep[0];
-        updateTable(`${loc.normal}${loc.colon}`, `${getWaitingType(substep[0])}`);
-    }
+    if (mask && mask[0]) substep[0] = pushForm("normal", rsubstep[0]);
     if (full_tcnt === 17 && subcnt === 0) {
         if (rsubstep[1] === Infinity) rsubstep[1] = NiconicoStep(tiles);
-        if (mask && mask[1]) {
-            substep[1] = rsubstep[1];
-            updateTable(`${loc.niconico}${loc.colon}`, `${getWaitingType(substep[1])}`);
-        }
+        if (mask && mask[1]) substep[1] = pushForm("niconico", rsubstep[1]);
         if (rsubstep[2] === Infinity) rsubstep[2] = OrphanMeldStep(tiles);
-        if (mask && mask[2]) {
-            substep[2] = rsubstep[2];
-            updateTable(`${loc.orphan13}${loc.colon}`, `${getWaitingType(substep[2])}`);
-        }
+        if (mask && mask[2]) substep[2] = pushForm("orphan13", rsubstep[2]);
         if (rsubstep[3] === Infinity) rsubstep[3] = Buda16Step(tiles);
-        if (mask && mask[3]) {
-            substep[3] = rsubstep[3];
-            updateTable(`${loc.shiliubudaxing}${loc.colon}`, `${getWaitingType(substep[3])}`);
-        }
+        if (mask && mask[3]) substep[3] = pushForm("shiliubudaxing", rsubstep[3]);
     }
     if (!mask) return rsubstep;
     const stepTW = Math.min(...substep);
-    if (stepTW === Infinity) return { output: "", brief: "", substep: rsubstep, dvds };
-    let output = getWaitingType(stepTW);
-    let stepTypeTW = [];
-    if (substep[0] === stepTW) stepTypeTW.push(loc.normal);
-    if (substep[1] === stepTW) stepTypeTW.push(loc.niconico);
-    if (substep[2] === stepTW) stepTypeTW.push(loc.orphan13);
-    if (substep[3] === stepTW) stepTypeTW.push(loc.shiliubudaxing);
-    output += `${loc.brace_left}${stepTypeTW.join(loc.slash)}${loc.brace_right}\n`;
-    let brief = output;
-    output += makeTable(table);
-    postMessage({ output, brief });
+    if (stepTW === Infinity) return { data: null, brief: "", substep: rsubstep, dvds };
+    const twKeys = ["normal", "niconico", "orphan13", "shiliubudaxing"];
+    const bestForms = twKeys.filter((_, idx) => substep[idx] === stepTW);
+    const brief = stepSummaryBrief(stepTW, bestForms);
+    const base = makeStepData({ bestStep: stepTW, bestForms, forms });
+    postMessage({ data: base, brief });
+    let decomp = null;
     if (stepTW === -1 && full_tcnt > 0) {
-        postMessage({ output });
-        let odvd = [];
+        const odvd = [];
         let cnt = 0n;
         if (substep[1] === -1) {
             dvds[1] ??= NiconicoOutput(tiles);
             cnt += BigInt(dvds[1].length);
-            odvd = dvds[1].map((a) => `<div class="waiting-brief">${loc.niconico}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`);
+            odvd.push(...dvds[1].map((groups) => ({ formKey: "niconico", groups })));
         }
         if (substep[2] === -1) {
             dvds[2] ??= OrphanMeldOutput(tiles);
             cnt += BigInt(dvds[2].length);
-            odvd.push(...dvds[2].map((a) => `<div class="waiting-brief">${loc.orphan13}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`));
+            odvd.push(...dvds[2].map((groups) => ({ formKey: "orphan13", groups })));
         }
-        if (substep[3] === -1) {
-            dvds[3] ??= Buda16Output(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.shiliubudaxing}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[3])}</div>`);
-        }
-        if (substep[0] === -1) {
-            dvds[0] ??= windvd(tiles, full_tcnt);
-            if (BigInt(MAX_OUTPUT_LENGTH - odvd.length) < dvds[0].cnt) {
-                ++cnt;
-                odvd = [`<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${dvds[0].cnt} ${loc.windvd_else_tail}</div>`, ...odvd];
-            } else {
-                cnt += dvds[0].cnt;
-                const ots = WinOutput(tiles, full_tcnt, dvds[0].dvd, Math.max(MAX_OUTPUT_LENGTH - odvd.length, 1));
-                odvd = [...ots.map((a) => `<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`), ...odvd];
-            }
-        }
-        output += loc.windvd + `${loc.colon}\n`;
-        output += `<div class="win-grid">${odvd.join("")}</div>`;
-        if (BigInt(odvd.length) < cnt) output += `${loc.windvd_else_head} ${cnt - BigInt(odvd.length)} ${loc.windvd_else_tail}`;
+        if (substep[3] === -1) (++cnt, odvd.push({ formKey: "shiliubudaxing", groups: (dvds[3] ??= Buda16Output(tiles)) }));
+        if (substep[0] === -1) cnt += pushNormalDecomp(odvd, tiles, full_tcnt, (dvds[0] ??= windvd(tiles, full_tcnt)), MAX_OUTPUT_LENGTH - odvd.length);
+        decomp = {
+            titleKey: "windvd",
+            items: odvd,
+            elseCount: BigInt(odvd.length) < cnt ? String(cnt - BigInt(odvd.length)) : null,
+            elseTailKey: "windvd_else_tail",
+        };
     }
     const r = printWaiting(
         stepTW,
@@ -523,14 +371,13 @@ function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4))
         },
         SeqCheck,
     );
-    output += r.output;
-    return { output, substep: rsubstep, dvds };
+    return { data: { ...base, decomp, waitings: r.data }, brief, substep: rsubstep, dvds };
 }
 function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
-    let table = "";
-    const updateTable = (l, r) => (table = updateTableGeneral(table, makeTableLineLR(l, r)));
+    const forms = [];
+    const pushForm = createFormPusher(forms);
     let substep = Array(3).fill(Infinity);
-    const locarr = [loc.quewan, loc.quetong, loc.quetiao];
+    const locarr = ["quewan", "quetong", "quetiao"];
     let sublimit = Array(3).fill(true);
     for (let i = 0; i < aids[1].length; ++i) {
         for (let j = 0; j < aids[1][i].length; ++j) {
@@ -542,42 +389,21 @@ function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
     }
     for (let i = 0; i < 3; ++i) {
         if (rsubstep[i] === Infinity) rsubstep[i] = sublimit[i] ? SCStepArray(tiles, full_tcnt, subcnt, i) : [Infinity, Infinity];
-        if (mask && mask[i] && sublimit[i]) {
-            substep[i] = Math.min(...rsubstep[i]);
-            updateTable(`${locarr[i]}${loc.colon}`, `${getWaitingType(substep[i])}`);
-        }
+        if (mask && mask[i] && sublimit[i]) substep[i] = pushForm(locarr[i], Math.min(...rsubstep[i]));
     }
     if (!mask) return rsubstep;
     const stepsc = Math.min(...substep);
-    if (stepsc === Infinity) return { output: "", brief: "", substep: rsubstep, dvds };
-    let output = getWaitingType(stepsc);
-    let stepTypeSC = [];
-    for (let i = 0; i < 3; ++i) if (substep[i] === stepsc) stepTypeSC.push(locarr[i]);
-    output += `${loc.brace_left}${stepTypeSC.join(loc.slash)}${loc.brace_right}\n`;
-    let brief = output;
-    output += makeTable(table);
-    postMessage({ output, brief });
+    if (stepsc === Infinity) return { data: null, brief: "", substep: rsubstep, dvds };
+    const bestForms = locarr.filter((_, i) => substep[i] === stepsc);
+    const brief = stepSummaryBrief(stepsc, bestForms);
+    const base = makeStepData({ bestStep: stepsc, bestForms, forms });
+    postMessage({ data: base, brief });
+    let decomp = null;
     if (stepsc === -1 && full_tcnt > 0) {
-        let odvd = [];
-        let cnt = 0n;
-        if (Math.min(...rsubstep.map((x) => x[1])) === -1) {
-            dvds[1] ??= PairOutput(tiles);
-            ++cnt;
-            odvd.push(`<div class="waiting-brief">${loc.pair7}${loc.colon}</div><div class="card-container">${getWinningLine(dvds[1])}</div>`);
-        }
-        if (Math.min(...rsubstep.map((x) => x[0])) === -1) {
-            dvds[0] ??= windvd(tiles, full_tcnt);
-            if (BigInt(MAX_OUTPUT_LENGTH - odvd.length) < dvds[0].cnt) {
-                ++cnt;
-                odvd = [`<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${dvds[0].cnt} ${loc.windvd_else_tail}</div>`, ...odvd];
-            } else {
-                cnt += dvds[0].cnt;
-                const ots = WinOutput(tiles, full_tcnt, dvds[0].dvd, MAX_OUTPUT_LENGTH - odvd.length);
-                odvd = [...ots.map((a) => `<div class="waiting-brief">${loc.normal}${loc.colon}</div><div class="card-container">${getWinningLine(a)}</div>`), ...odvd];
-            }
-        }
-        output += loc.windvd + `${loc.colon}\n`;
-        output += `<div class="win-grid">${odvd.join("")}</div>`;
+        const odvd = [];
+        if (Math.min(...rsubstep.map((x) => x[1])) === -1) odvd.push({ formKey: "pair7", groups: (dvds[1] ??= PairOutput(tiles)) });
+        if (Math.min(...rsubstep.map((x) => x[0])) === -1) pushNormalDecomp(odvd, tiles, full_tcnt, (dvds[0] ??= windvd(tiles, full_tcnt)), MAX_OUTPUT_LENGTH - odvd.length);
+        decomp = { titleKey: "windvd", items: odvd, elseCount: null, elseTailKey: "windvd_else_tail" };
     }
     const flatten = () => SCStep().map((x) => Math.min(...x));
     const r = printWaiting(
@@ -590,8 +416,9 @@ function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
         },
         () => false,
     );
-    output += r.output;
-    postMessage({ output });
+    const baseDone = { ...base, decomp, waitings: r.data };
+    postMessage({ data: baseDone });
+    let swap3 = null;
     if (full_tcnt === 14 && subcnt === 0) {
         let change = new Map();
         function dfs(color, seleted = [], number = 0) {
@@ -609,20 +436,17 @@ function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
             }
         }
         for (let i = 0; i < 3; ++i) dfs(i);
-        let changeout = "";
-        [...change.entries()].sort((a, b) => a[0] - b[0]).forEach(([key, list]) => (changeout += `<div>${getWaitingType(key)}${loc.colon}</div><div class="devided-waiting-td">${list.map((x) => `<div class="devided-waiting-brief">${loc.change_verb} ${x.map(cardImage).join("")}</div>`).join("")}</div>`));
-        if (changeout !== "") output += loc.change_tiles + makeGridDiv(changeout);
+        if (change.size > 0) swap3 = [...change.entries()].sort((a, b) => a[0] - b[0]).map(([step, combos]) => ({ step, combos }));
     }
-    return { output, substep: rsubstep, dvds };
+    return { data: { ...baseDone, swap3 }, brief, substep: rsubstep, dvds };
 }
 let report = true;
-function postDebugInfoGlobal(st, m, cm, output) {
+function postDebugInfoGlobal(st, m, cm, output, data = null) {
     if (!report) return;
     const t = new Date() - st;
     const predict_t = Math.round((t * m) / cm);
     const rate = (cm / m) * 100;
-    let debug = `Calculating...... / Calculated ${rate.toFixed(2)}% / Used ${t} ms / Estimated ${predict_t} ms / Remaining ${predict_t - t} ms`;
-    postMessage({ debug, output });
+    postMessage({ debug: { rate: rate.toFixed(2), used: t, est: predict_t, rem: predict_t - t }, output, data });
 }
 function applyGBFans(fans) {
     for (let i = 0; i < GBScoreArray.length; ++i) GBScoreArray[i] = fans[i] ?? undefined;
@@ -643,6 +467,8 @@ function applyJPScores(fan0, fan1, fus, setting, cap = null) {
     }
     rebuildJPMaxYakuman();
     if (setting[55]) loc.JP_YAKUNAME_70 = loc.JP_YAKUNAME_70_EX;
+    else if (locRaw) loc.JP_YAKUNAME_70 = `<span data-i18n="JP_YAKUNAME_70">${locRaw.JP_YAKUNAME_70}</span>`;
+    else loc.JP_YAKUNAME_70 = loc_all.JP_YAKUNAME_70[loc._lang] ?? loc_all.JP_YAKUNAME_70.en;
 }
 function applySCFans(fans) {
     for (let i = 0; i < SCScoreArray.length; ++i) SCScoreArray[i] = fans[i] ?? 0;
@@ -656,14 +482,23 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
         ((fans[60] += fans[83]), (fans[61] += fans[83]));
         return fans;
     }
-    function GBFanDiv(fan) {
+    function GBFanRows(fan) {
         const fans = GBFanArray(fan);
-        let fanopt = [];
         const GBPrintSeq = ArraySeq(0, GBScoreArray.length)
             .filter((x) => GBScoreArray[x] !== undefined)
             .sort((a, b) => GBScoreArray[b] - GBScoreArray[a]);
-        for (const i of GBPrintSeq) if (fans[i] && GBScoreArray[i]) fanopt.push(makeTableFanLineLR(makeFanName(loc[`GB_FANNAME_${i}`]), `${fans[i] < 0 ? "-" : ""}${Math.max(GBScoreArray[i], 1)} ${loc.GB_FAN_unit}`, Math.abs(fans[i]) > 1 ? `×${Math.abs(fans[i])}` : ""));
-        return makeTable(fanopt.join(""));
+        const rows = [];
+        for (const i of GBPrintSeq) if (fans[i] && GBScoreArray[i]) {
+            const pts = Math.max(GBScoreArray[i], 1);
+            let nameKey = `GB_FANNAME_${i}`;
+            if (i === 89) nameKey = setting[55] ? "GB_FANNAME_8A" : "GB_FANNAME_88";
+            else if (i === 87) nameKey = setting[62] === 1 ? "GB_FANNAME_8A" : setting[62] === 2 ? "GB_FANNAME_88" : "GB_FANNAME_87";
+            rows.push({ id: i, nameKey, pts, count: Math.abs(fans[i]), negative: fans[i] < 0 });
+        }
+        return rows;
+    }
+    function GBFanDiv(rows) {
+        return makeTable(rows.map((r) => makeTableFanLineLR(makeFanName(loc[r.nameKey]), `${r.negative ? "-" : ""}${r.pts} ${formatWorkerUnit("GB_FAN_unit", r.pts)}`, r.count > 1 ? `×${r.count}` : "")).join(""));
     }
     let [infov, infof] = [0, []];
     const updateInfo = (id) => {
@@ -682,6 +517,7 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     if (setting[62] === 1) loc.GB_FANNAME_87 = loc.GB_FANNAME_8A;
     else if (setting[62] === 2) loc.GB_FANNAME_87 = loc.GB_FANNAME_88;
     if (!(info.includes(93) && updateInfo(93)) && info.includes(84)) updateInfo(84);
+    if (aids[1].some((m) => m.length === 4 && m.every((t) => t.id >= 42 && t.id < 50))) updateInfo(105);
     if (wt) {
         if (mw === 27 && GBScoreArray[86] > 0 && (info.includes(86) || (setting[62] && GBScoreArray[87] > 0 && info.includes(87)))) {
             updateInfo(86);
@@ -753,7 +589,12 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
         }
         let must_single_listen = listen_cnt === 999;
         let gans = { val: 0, fan: [] };
-        const postDebugInfo = () => postDebugInfoGlobal(st, m, cm, `${loc.at_least} ${gans.val + aids[2].length} ${loc.GB_FAN_unit}\n${GBFanDiv([...gans.fan, ...Array(aids[2].length).fill(81)])}`);
+        const postDebugInfo = () => {
+            const previewTotal = gans.val + aids[2].length;
+            const previewRows = GBFanRows([...gans.fan, ...Array(aids[2].length).fill(81)]);
+            const previewOut = `${loc.at_least} ${previewTotal} ${formatWorkerUnit("GB_FAN_unit", previewTotal)}\n${GBFanDiv(previewRows)}`;
+            postDebugInfoGlobal(st, m, cm, previewOut, { kind: "gb-score", isPreview: true, capped: false, wrongWin: false, total: previewTotal, rows: previewRows, settle: null });
+        };
         function inMelds(melds, ta, tb, x) {
             for (let i = 0; i < melds.length; ++i) for (let j = 0; j < melds[i].length; ++j) if (canBeListen(tiles, ta, tb, melds[i][j], x)) return true;
             return false;
@@ -886,21 +727,85 @@ function GBScore(substeps, gw, mw, wt, info, setting, wintMode) {
     }
     (seqsave.clear(), trisave.clear());
     filter_cnt = 0;
-    let basept = (setting[38] >= 0 ? Math.min(setting[38], gans.val) : gans.val) + aids[2].length;
-    ((gans.val += aids[2].length), gans.fan.push(...Array(aids[2].length).fill(81)));
-    let fanreview = `${gans.val} ${loc.GB_FAN_unit}`;
-    if (gans.val > basept) fanreview = `${loc.GB_max_fan}${loc.brace_left}${fanreview}${loc.brace_right}`;
+    let flMask = 0;
+    for (let i = 0; i < aids[2].length; ++i) {
+        const fid = aids[2][i].id;
+        if (fid >= 34 && fid < 42) flMask |= 1 << (fid - 34);
+    }
+    let flNonMin = aids[2].length;
+    let flMin = 0;
+    const flFan = Array(aids[2].length).fill(81);
+    const addBonus = (id, n = 1, countMin = false) => {
+        if (!(GBScoreArray[id] > 0) || n <= 0) return;
+        const v = GBScoreArray[id] * n;
+        if (countMin) flMin += v;
+        else flNonMin += v;
+        flFan.push(...Array(n).fill(id));
+    };
+    if (flMask === 0xff) addBonus(100, 1, true);
+    if ((flMask & 0xf0) === 0xf0) addBonus(102);
+    if ((flMask & 0x0f) === 0x0f) addBonus(103);
+    const sw = mw - 27;
+    if (sw >= 0 && sw < 4) addBonus(104, ((flMask >> sw) & 1) + ((flMask >> (sw + 4)) & 1));
+    if (m > 0 && isNoJoker(tiles) && aids[1].every((meld) => meld.every((t) => t.id < 42 || t.id >= 50))) addBonus(106);
+    let basept = (setting[38] >= 0 ? Math.min(setting[38], gans.val + flMin) : gans.val + flMin) + flNonMin;
+    ((gans.val += flMin + flNonMin), gans.fan.push(...flFan));
+    const capped = gans.val > basept;
+    let fanreview = `${gans.val} ${formatWorkerUnit("GB_FAN_unit", gans.val)}`;
+    if (capped) fanreview = `${loc.GB_max_fan}${loc.brace_left}${fanreview}${loc.brace_right}`;
     if (setting[39] && wt) basept = Math.ceil(basept / 3);
-    let ptchange = wt ? `${loc.winner} +${(basept + setting[37]) * 3}${loc.comma}${loc.other_player} -${basept + setting[37]}` : `${loc.winner} +${basept + setting[37] * 3}${loc.comma}${loc.loser} -${basept + setting[37]}${loc.comma}${loc.observer} -${setting[37]}`;
+    let settleItems = wt
+        ? [
+              { labelKey: "winner", parts: [{ amt: `+${(basept + setting[37]) * 3}` }], cls: "plus" },
+              { labelKey: "other_player", parts: [{ amt: `-${basept + setting[37]}` }], cls: "minus" },
+          ]
+        : [
+              { labelKey: "winner", parts: [{ amt: `+${basept + setting[37] * 3}` }], cls: "plus" },
+              { labelKey: "loser", parts: [{ amt: `-${basept + setting[37]}` }], cls: "minus" },
+              { labelKey: "observer", parts: [{ amt: `-${setting[37]}` }], cls: "minus" },
+          ];
     if (setting[59])
         if (wt)
-            if (mw === 27) ptchange = `${loc.winner} +${(basept * 2 + setting[37]) * 3}${loc.comma}${loc.other_player} -${basept * 2 + setting[37]}`;
-            else ptchange = `${loc.winner} +${basept * 4 + setting[37] * 3}${loc.comma}${loc.other_player} -${basept * 2 + setting[37]}${loc.note_dealer}${loc.slash}-${basept + setting[37]}${loc.note_non_dealer}`;
-        else if (mw === 27 || (!wt && info.includes(-1))) ptchange = `${loc.winner} +${basept * 2 + setting[37] * 3}${loc.comma}${loc.loser} -${basept * 2 + setting[37]}${loc.comma}${loc.observer} -${setting[37]}`;
-    if (gans.val < setting[0] + aids[2].length) ptchange = loc.wrong_win;
-    if (m === 0) fanreview = "", ptchange = loc.wrong_win;
-    outputs = [fanreview, "\n", GBFanDiv(gans.fan), ptchange];
-    return { output: outputs.join(""), brief: `${outputs[0]}${loc.brace_left}${outputs[3]}${loc.brace_right}` };
+            settleItems = mw === 27
+                ? [
+                      { labelKey: "winner", parts: [{ amt: `+${(basept * 2 + setting[37]) * 3}` }], cls: "plus" },
+                      { labelKey: "other_player", parts: [{ amt: `-${basept * 2 + setting[37]}` }], cls: "minus" },
+                  ]
+                : [
+                      { labelKey: "winner", parts: [{ amt: `+${basept * 4 + setting[37] * 3}` }], cls: "plus" },
+                      {
+                          labelKey: "other_player",
+                          parts: [
+                              { amt: `-${basept * 2 + setting[37]}`, subKey: "note_dealer" },
+                              { amt: `-${basept + setting[37]}`, subKey: "note_non_dealer" },
+                          ],
+                          cls: "minus",
+                      },
+                  ];
+        else if (mw === 27 || (!wt && info.includes(-1)))
+            settleItems = [
+                { labelKey: "winner", parts: [{ amt: `+${basept * 2 + setting[37] * 3}` }], cls: "plus" },
+                { labelKey: "loser", parts: [{ amt: `-${basept * 2 + setting[37]}` }], cls: "minus" },
+                { labelKey: "observer", parts: [{ amt: `-${setting[37]}` }], cls: "minus" },
+            ];
+    const wrongWin = m === 0 || gans.val < setting[0] + flNonMin;
+    let ptchange = wrongWin
+        ? loc.wrong_win
+        : settleItems.map((it) => `${loc[it.labelKey]} ${it.parts.map((p) => `${p.amt}${p.subKey ? loc[p.subKey] : ""}`).join(loc.slash)}`).join(loc.comma);
+    if (m === 0) fanreview = "";
+    const rows = GBFanRows(gans.fan);
+    outputs = [fanreview, "\n", GBFanDiv(rows), ptchange];
+    const data = {
+        kind: "gb-score",
+        isPreview: false,
+        capped: m > 0 && capped,
+        wrongWin,
+        noHand: m === 0,
+        total: gans.val,
+        rows,
+        settle: wrongWin ? null : settleItems,
+    };
+    return { output: outputs.join(""), brief: `${outputs[0]}${loc.brace_left}${outputs[3]}${loc.brace_right}`, data };
 }
 function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     const [saved71, saved71_1] = [JPScoreArray0[71], JPScoreArray1[71]];
@@ -911,28 +816,42 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
         if (printname) return `${loc[printname]}`;
         return "";
     }
-    function JPGetFanCount(mq, i) {
+    function JPGetFanEntry(mq, i) {
         const JPScoreArray = mq ? JPScoreArray0 : JPScoreArray1;
-        if (i >= JPScoreArray.length) return `${1} ${loc.JP_FAN_unit}`;
+        if (i >= JPScoreArray.length) return { fanVal: 1, yakumanMult: 0 };
         const s = JPScoreArray[i];
-        if (s === -1) return `${loc.yakuman}`;
-        if (s < -12) return `${-s} ${loc.times_n}${loc.yakuman}`;
-        if (s <= -2) return `${loc[`times_${-s}`]}${loc.yakuman}`;
-        return `${s} ${loc.JP_FAN_unit}`;
+        return s < 0 ? { fanVal: 0, yakumanMult: -s } : { fanVal: s, yakumanMult: 0 };
     }
-    function JPGetFuName(i) {
-        if (i === 21) return loc.JP_YAKUNAME_36;
-        if (i === 22) return loc.JP_YAKUNAME_31;
-        if (i >= 8) return loc[`JP_FUNAME_${i}`];
-        let opts = [i & 1 ? loc.JP_FUNAME_0_1 : loc.JP_FUNAME_0_0, i & 2 ? loc.JP_FUNAME_1_1 : loc.JP_FUNAME_1_0, i & 4 ? loc.JP_FUNAME_2_1 : loc.JP_FUNAME_2_0];
-        return opts.join("");
+    function JPGetFanCount(mq, i) {
+        const { fanVal, yakumanMult } = JPGetFanEntry(mq, i);
+        if (yakumanMult === 1) return `${loc.yakuman}`;
+        if (yakumanMult > 12) return `${yakumanMult} ${loc.times_n}${loc.yakuman}`;
+        if (yakumanMult >= 2) return `${loc[`times_${yakumanMult}`]}${loc.yakuman}`;
+        return `${fanVal} ${loc.JP_FAN_unit}`;
     }
-    function JPFanFuDiv(fan, fus, mq, d, u, aka, nuki = 0, north = 0) {
+    function JPGetFuKeys(i) {
+        if (i === 21) return ["JP_YAKUNAME_36"];
+        if (i === 22) return ["JP_YAKUNAME_31"];
+        if (i >= 8) return [`JP_FUNAME_${i}`];
+        return [i & 1 ? "JP_FUNAME_0_1" : "JP_FUNAME_0_0", i & 2 ? "JP_FUNAME_1_1" : "JP_FUNAME_1_0", i & 4 ? "JP_FUNAME_2_1" : "JP_FUNAME_2_0"];
+    }
+    function JPFanFuData(fan, fus, mq, d, u, aka, nuki = 0, north = 0) {
         let fans = JPFanArray(fan);
         fans.push(d, u, aka, nuki, north);
-        let fanopt = [];
-        for (let i = 0; i < JPPrintSeq.length; ++i) if (fans[JPPrintSeq[i]]) fanopt.push(makeTableFanLineLR(makeFanName(loc[`JP_YAKUNAME_${JPPrintSeq[i]}`]), JPGetFanCount(mq, JPPrintSeq[i]), fans[JPPrintSeq[i]] > 1 ? `×${fans[JPPrintSeq[i]]}` : ""));
-        let fusopt = fus.map((i) => makeTableFanLineLR(makeFanName(JPGetFuName(i)), `${JPFuArray[i]} ${loc.JP_FU_unit}`));
+        const yakuRows = [];
+        for (let i = 0; i < JPPrintSeq.length; ++i) {
+            const id = JPPrintSeq[i];
+            if (!fans[id]) continue;
+            const entry = JPGetFanEntry(mq, id);
+            const nameKey = id === 70 && setting[55] ? "JP_YAKUNAME_70_EX" : `JP_YAKUNAME_${id}`;
+            yakuRows.push({ id, nameKey, ...entry, count: fans[id], isBonus: id >= 96 });
+        }
+        const fuRows = fus.map((i) => ({ fuId: i, nameKeys: JPGetFuKeys(i), val: JPFuArray[i] }));
+        return { fans, yakuRows, fuRows };
+    }
+    function JPFanFuDiv({ fans, yakuRows, fuRows }, mq) {
+        let fanopt = yakuRows.map((r) => makeTableFanLineLR(makeFanName(loc[r.nameKey]), JPGetFanCount(mq, r.id), r.count > 1 ? `×${r.count}` : ""));
+        let fusopt = fuRows.map((r) => makeTableFanLineLR(makeFanName(r.nameKeys.map((k) => loc[k]).join("")), `${r.val} ${formatWorkerUnit("JP_FU_unit", r.val)}`));
         let result = `<div style="display: flex; gap: 0 20px; align-items: flex-start; flex-wrap: wrap; padding: 0px;">${makeTable(fanopt.join(""))}${makeTable(fusopt.join(""))}</div>`;
         result.arr = fans;
         return result;
@@ -1183,14 +1102,30 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
         sdebug[4] = [2000, 3000, 4000, 6000, 8000].map((x) => `${JPScoreCal(x, setting[45], setting[15], 1, mw === 27, [setting[50], setting[51]])[1]}`).join("\t");
         console.log(sdebug.join("\n").replace(/<[^>]*>/g, ""));
     }
-    let [score, exinfo] = JPScoreCal(getJPAnsExactBase(gans), setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined);
+    let [score, exinfo, exParts] = JPScoreCal(getJPAnsExactBase(gans), setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined);
     if (tsumo) exinfo = loc.brace_left + exinfo + loc.brace_right;
-    const ptchange = ansYakuAri(gans) ? `+${score} ${exinfo}` : `${loc.wrong_win}`;
+    const yakuAri = ansYakuAri(gans);
+    const ptchange = yakuAri ? `+${score} ${exinfo}` : `${loc.wrong_win}`;
     const namebrace = name === "" ? name : `${loc.brace_left}${name}${loc.brace_right}`;
-    const fanfuinfo = gans.yakuman ? name : `${gans.valfan} ${loc.JP_FAN_unit} ${gans.valfus} ${loc.JP_FU_unit}${namebrace}`;
-    const fanfudiv = JPFanFuDiv(gans.fan, gans.fus, mq, gans.dora ?? 0, gans.ura ?? 0, aka, nukicnt, north);
+    const fanfuinfo = gans.yakuman ? name : `${gans.valfan} ${loc.JP_FAN_unit} ${gans.valfus} ${formatWorkerUnit("JP_FU_unit", gans.valfus)}${namebrace}`;
+    const jpFanFu = JPFanFuData(gans.fan, gans.fus, mq, gans.dora ?? 0, gans.ura ?? 0, aka, nukicnt, north);
+    const { yakuRows, fuRows } = jpFanFu;
+    const fanfudiv = JPFanFuDiv(jpFanFu, mq);
     const opts = gans !== eans_jp ? [fanfuinfo, fanfudiv, ptchange] : [loc.wrong_win];
     const brief = gans !== eans_jp ? `${fanfuinfo}${loc.comma}${ptchange}` : loc.wrong_win;
+    const data = {
+        kind: "jp-score",
+        wrongWin: gans === eans_jp,
+        noYaku: gans !== eans_jp && !yakuAri,
+        yakuman: gans.yakuman,
+        titleKey: gans.yakuman ? "" : (gans.print || ""),
+        valfan: gans.valfan,
+        valfus: gans.valfus,
+        yakuRows,
+        fuRows,
+        score: String(score),
+        exParts: tsumo ? exParts : null,
+    };
     let audio = [];
     const vf = JPFanArray(gans.fan);
     for (let i = 0; i < JPPrintSeq.length; ++i)
@@ -1224,7 +1159,7 @@ function JPScore(substeps, gw, mw, tsumo, info, setting, wintMode) {
     else if (gans.yakuman > 0) audio.push(`JP_Y${gans.yakuman}.mp3`);
     else if (gans.print) audio.push(`JP_${gans.print}.mp3`);
     ((JPScoreArray0[71] = saved71), (JPScoreArray1[71] = saved71_1));
-    return { output: opts.join(""), brief, audio };
+    return { output: opts.join(""), brief, audio, data };
 }
 function getJPAnsExactBase(gans) {
     if (gans === eans_jp || gans.print) return BigInt(Math.round(gans.val));
@@ -1242,16 +1177,16 @@ function JPScoreCal(base, sbase, spt, tsumo, oya, s3p = undefined) {
     const fpt = spt
         ? (num, den = 1n) => ((num + 100n * den - 1n) / (100n * den)) * 100n
         : (num, den = 1n) => (num + den / 2n) / den;
-    let [score, exinfo] = [0n, ""];
+    let [score, exinfo, exParts] = [0n, "", null];
     function tsumopt(oyaAmt, koAmt, numko, f = (x) => x) {
         const fk = f(koAmt);
-        if (oyaAmt === undefined) return [fk * numko, `${fk}∀`];
+        if (oyaAmt === undefined) return [fk * numko, `${fk}∀`, { all: String(fk) }];
         const fo = f(oyaAmt);
-        if (fo === fk) return [fk * (numko + 1n), `${fk}∀`];
-        return [fo + fk * numko, `${fk}${loc.slash}${fo}`];
+        if (fo === fk) return [fk * (numko + 1n), `${fk}∀`, { all: String(fk) }];
+        return [fo + fk * numko, `${fk}${loc.slash}${fo}`, { ko: String(fk), oya: String(fo) }];
     }
     if (s3p === undefined)
-        if (tsumo) [score, exinfo] = oya ? tsumopt(undefined, [base * 2n], 3n, ([n, d = 1n]) => fpt(n, d)) : tsumopt([base * 2n], [base], 2n, ([n, d = 1n]) => fpt(n, d));
+        if (tsumo) [score, exinfo, exParts] = oya ? tsumopt(undefined, [base * 2n], 3n, ([n, d = 1n]) => fpt(n, d)) : tsumopt([base * 2n], [base], 2n, ([n, d = 1n]) => fpt(n, d));
         else score = oya ? fpt(base * 6n) : fpt(base * 4n);
     else if (tsumo) {
         let pt3 = [];
@@ -1287,9 +1222,9 @@ function JPScoreCal(base, sbase, spt, tsumo, oya, s3p = undefined) {
             pt3[0] = pt3[0] !== undefined ? add1k(pt3[0]) : undefined;
             pt3[1] = add1k(pt3[1]);
         }
-        [score, exinfo] = tsumopt(...pt3);
+        [score, exinfo, exParts] = tsumopt(...pt3);
     } else score = oya ? (s3p[0] === 4 ? fpt(base * 4n) : fpt(base * 6n)) : s3p[0] === 4 ? fpt(base * 3n) : fpt(base * 4n);
-    return [score, exinfo];
+    return [score, exinfo, exParts];
 }
 function SCScore(substeps, tsumo, info, setting) {
     info = tsumo ? info.filter((x) => ![9, 10].includes(x)) : info.filter((x) => x !== 8);
@@ -1321,38 +1256,54 @@ function SCScore(substeps, tsumo, info, setting) {
         }
         if (substeps[i][1] === -1) pairLeastProduct(sp, (sot) => update(() => SichuanKernel(sot.map(rsp), true, aids, info, 0, 0, setting)), guseque[i]);
     }
-    let [adj, mfs] = [[], {}];
+    let [adj, adjKeys, mfs] = [[], [], {}];
     const updateMainFan = (...args) => args.forEach((x) => ((mfs[x] = (mfs[x] ?? 0) + 1), --gans.fan[x]));
-    if (gans.fan[2]) (adj.push(loc.SC_FAN_ADJ_2), updateMainFan(2));
-    else if (gans.fan[1]) (adj.push(loc.SC_FAN_ADJ_1), updateMainFan(1));
-    if (gans.fan[3]) (adj.push(loc.SC_FAN_ADJ_3), updateMainFan(3));
+    const pushAdj = (key) => (adj.push(loc[key]), adjKeys.push(key));
+    if (gans.fan[2]) (pushAdj("SC_FAN_ADJ_2"), updateMainFan(2));
+    else if (gans.fan[1]) (pushAdj("SC_FAN_ADJ_1"), updateMainFan(1));
+    if (gans.fan[3]) (pushAdj("SC_FAN_ADJ_3"), updateMainFan(3));
     else if (gans.fan[4]) {
-        //if (gans.fan[7] === 3) adj.push(loc.SC_FAN_ADJ_8);
-        //if (gans.fan[7] === 2) adj.push(loc.SC_FAN_ADJ_7);
-        if (gans.fan[7]) (adj.push(loc.SC_FAN_ADJ_6), updateMainFan(7));
-        (adj.push(loc.SC_FAN_ADJ_4), updateMainFan(4));
+        if (gans.fan[7]) (pushAdj("SC_FAN_ADJ_6"), updateMainFan(7));
+        (pushAdj("SC_FAN_ADJ_4"), updateMainFan(4));
     } else if (gans.fan[5])
         if (gans.fan[6])
-            if (aids[1].filter((item) => item.length === 4).length >= 4) (adj.push(loc.SC_FAN_ADJ_9), updateMainFan(5, 6, ...(SCScoreArray[7] > 0 ? [7, 7, 7, 7] : [])));
-            else (adj.push(loc.SC_FAN_NAME_6), updateMainFan(5, 6));
-        else (adj.push(loc.SC_FAN_ADJ_5), updateMainFan(5));
+            if (aids[1].filter((item) => item.length === 4).length >= 4) (pushAdj("SC_FAN_ADJ_9"), updateMainFan(5, 6, ...(SCScoreArray[7] > 0 ? [7, 7, 7, 7] : [])));
+            else (pushAdj("SC_FAN_NAME_6"), updateMainFan(5, 6));
+        else (pushAdj("SC_FAN_ADJ_5"), updateMainFan(5));
     let fanopt = [];
-    const fan_times_union = (x) => [`${x} ${loc.SC_FAN_unit}`, `(×${1 << x})`];
+    const dataRows = [];
+    const fan_times_union = (x) => [`${x} ${formatWorkerUnit("SC_FAN_unit", x)}`, `(×${1 << x})`];
     let mfn = "";
-    if (adj.length > 1 || adj.includes(loc.SC_FAN_ADJ_9)) {
+    if (adj.length > 1 || adjKeys.includes("SC_FAN_ADJ_9")) {
         mfn = adj.join(loc.SC_separator);
         const mfe = Object.entries(mfs);
         const vmf = mfe.reduce((p, [x, cnt]) => (p += SCScoreArray[x] * cnt), 0);
         fanopt.push(makeTableFanLineLR(`<b>${makeFanName(mfn)}</b>`, ...fan_times_union(vmf)));
-        mfe.sort(([a], [b]) => a - b).forEach(([i, cnt]) => fanopt.push(makeTableFanLineLR(`<span style="padding-left: 1em;">* ${makeFanName(loc[`SC_FAN_NAME_${i}`])}</span>`, ...fan_times_union(SCScoreArray[i] * cnt), "font-size: small; color: #666;")));
+        dataRows.push({ isMain: true, adjKeys, fan: vmf, mult: 1 << vmf });
+        mfe.sort(([a], [b]) => a - b).forEach(([i, cnt]) => {
+            const val = SCScoreArray[i] * cnt;
+            fanopt.push(makeTableFanLineLR(`<span style="padding-left: 1em;">* ${makeFanName(loc[`SC_FAN_NAME_${i}`])}</span>`, ...fan_times_union(val), "font-size: small; color: #666;"));
+            dataRows.push({ isSub: true, fanId: +i, fan: val, mult: 1 << val });
+        });
     } else Object.entries(mfs).forEach(([x, n]) => (gans.fan[x] += n));
-    for (let i = 0; i < gans.fan.length; ++i) if (gans.fan[i]) fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_${i}`]), ...fan_times_union(SCScoreArray[i] * gans.fan[i])));
-    if (tsumo && setting[11] === 1 && SCScoreArray[16] > 0) (fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_16`]), ...fan_times_union(SCScoreArray[16]))), (gans.val += SCScoreArray[16]));
+    for (let i = 0; i < gans.fan.length; ++i)
+        if (gans.fan[i]) {
+            const val = SCScoreArray[i] * gans.fan[i];
+            fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_${i}`]), ...fan_times_union(val)));
+            dataRows.push({ fanId: i, fan: val, mult: 1 << val });
+        }
+    if (tsumo && setting[11] === 1 && SCScoreArray[16] > 0) {
+        fanopt.push(makeTableFanLineLR(makeFanName(loc[`SC_FAN_NAME_16`]), ...fan_times_union(SCScoreArray[16])));
+        dataRows.push({ fanId: 16, fan: SCScoreArray[16], mult: 1 << SCScoreArray[16] });
+        gans.val += SCScoreArray[16];
+    }
     let opthead = "";
     let v = 1 << gans.val;
+    let capped = false;
     if (gans.val >= 0) {
-        opthead = `${gans.val} ${loc.SC_FAN_unit}`;
+        opthead = `${gans.val} ${formatWorkerUnit("SC_FAN_unit", gans.val)}`;
         if (setting[12] && gans.val > setting[0] && setting[0] >= 0) {
+            capped = true;
             ((opthead += `${loc.brace_left}${loc.SC_max_fan}${loc.brace_right}`), (v = 1 << setting[0]));
             if (setting[16] && setting[15] > 0) v += (gans.val - setting[0]) * setting[15];
         }
@@ -1360,11 +1311,20 @@ function SCScore(substeps, tsumo, info, setting) {
     if (tsumo && setting[11] === 2) ++v;
     let optable = makeTable(fanopt.join(""));
     let optend = tsumo > 1 ? `+${v * tsumo}${loc.brace_left}${v}∀${loc.brace_right}` : `+${v}`;
-    return { output: [opthead, optable, optend].join(""), brief: [mfn, opthead, optend].filter((x) => x !== "").join(loc.comma) };
+    const data = {
+        kind: "sc-score",
+        capped,
+        totalFan: gans.val,
+        rows: dataRows,
+        pts: tsumo > 1 ? v * tsumo : v,
+        perPlayer: tsumo > 1 ? v : null,
+    };
+    return { output: [opthead, optable, optend].join(""), brief: [mfn, opthead, optend].filter((x) => x !== "").join(loc.comma), data };
 }
-function ListenScore(f, sf, fake = true) {
+function runListenScore(f, sf, fake = true, mode = "jp") {
     report = false;
     let output = "";
+    const items = [];
     for (let i = 0; i < sizeUT; ++i) {
         if (!fake && tiles[i] >= 4) continue;
         (aids[0].push({ id: i }), ++tiles[i], ++tcnt);
@@ -1372,19 +1332,24 @@ function ListenScore(f, sf, fake = true) {
         const step = Math.min(...substeps.flat());
         if (step === -1) {
             const ans = f(substeps);
+            items.push({ tile: i, scoreData: ans.data });
             output += `<details ontoggle="ptsToggle(this)"><summary><span class="pts-brief">${cardImage(i)}${loc.colon}${ans.brief}</span><span class="pts-output" style="display: none;">${cardImage(i)}${loc.colon}${ans.output}</span></summary></details>`;
-            postMessage({ output, debug: "Calculating......" });
+            postMessage({ data: { kind: "listen-score", mode, items: items.slice() }, output, debug: { calculating: true } });
         }
         (aids[0].pop(), --tiles[i], --tcnt);
     }
     report = true;
-    return output;
+    return { output, data: { kind: "listen-score", mode, items }, brief: "" };
+}
+function ListenScore(f, sf, fake = true) {
+    return runListenScore(f, sf, fake).output;
 }
 self.onmessage = function (e) {
     const st = new Date();
     if (e.data.lang || !loc) {
         currentWorkerLang = e.data.lang || currentWorkerLang;
         setLoc(currentWorkerLang);
+        locRaw = { ...loc };
         for (const [key, val] of Object.entries(loc)) if (key[0] !== "_") loc[key] = `<span data-i18n="${key}">${val}</span>`;
     }
     let task = e.data.task;
@@ -1429,21 +1394,21 @@ self.onmessage = function (e) {
             let { substeps, gw, mw, wt, info, setting, fans, wintMode } = e.data;
             if (fans) applyGBFans(fans);
             if (full_tcnt === tcnt) result = GBScore(substeps, gw, mw, wt, info, setting, wintMode);
-            else result = { output: ListenScore((substeps) => GBScore(substeps, gw, mw, wt, info, setting, wintMode), GBStep), brief: "" };
+            else result = runListenScore((substeps) => GBScore(substeps, gw, mw, wt, info, setting, wintMode), GBStep, true, "gb");
             break;
         }
         case "jp-score": {
             let { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, cap, wintMode } = e.data;
             applyJPScores(fan0, fan1, fus, setting, cap);
             if (full_tcnt === tcnt) result = JPScore(substeps, gw, mw, wt, info, setting, wintMode);
-            else result = { output: ListenScore((substeps) => JPScore(substeps, gw, mw, wt, info, setting, wintMode), setting[49] ? JP3pStep : JPStep), brief: "" };
+            else result = runListenScore((substeps) => JPScore(substeps, gw, mw, wt, info, setting, wintMode), setting[49] ? JP3pStep : JPStep, true, "jp");
             break;
         }
         case "sc-score": {
             let { substeps, wt, info, setting, fans } = e.data;
             if (fans) applySCFans(fans);
             if (full_tcnt === tcnt) result = SCScore(substeps, wt, info, setting);
-            else result = { output: ListenScore((substeps) => SCScore(substeps, wt, info, setting), SCStep, setting[13]), brief: "" };
+            else result = runListenScore((substeps) => SCScore(substeps, wt, info, setting), SCStep, setting[13], "sc");
             break;
         }
     }

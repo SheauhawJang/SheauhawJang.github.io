@@ -172,7 +172,13 @@ const RULE_READING_DATA = {
         GB_FANNAME_96: "Hùn Sānjié",
         GB_FANNAME_97: "Hùn Sānbù",
         GB_FANNAME_98: "Hùn Lóng",
-        GB_FANNAME_99: "Yāojiǔ Tóu"
+        GB_FANNAME_99: "Yāojiǔ Tóu",
+        GB_FANNAME_100: "Bāxiān Guòhǎi",
+        GB_FANNAME_102: "Méi Lán Zhú Jú",
+        GB_FANNAME_103: "Chūn Xià Qiū Dōng",
+        GB_FANNAME_104: "Jìhuā",
+        GB_FANNAME_105: "Hùngàng",
+        GB_FANNAME_106: "Wúhùn"
     }
 };
 

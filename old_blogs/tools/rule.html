@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612080325" />
-	<link rel="stylesheet" href="rule.css?v=202612080325" />
+	<link rel="stylesheet" href="mahjong.css?v=202612092312" />
+	<link rel="stylesheet" href="rule.css?v=202612092312" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -215,9 +215,9 @@
 					</div>
 					<span data-i18n="rule_gb_r14_label">授受制</span>
 					<div class="output-option-group">
-						<label><span data-i18n="rule_gb_min_fan_pre"></span><input type="number" id="score-gb-setting-fan" value="8" min="0" /><span data-i18n="rule_gb_min_fan_suf">番起和</span></label>
-						<label><span data-i18n="rule_gb_blind_pre"></span><input type="number" id="score-gb-setting-blind" value="8" min="0" /><span data-i18n="rule_gb_blind_suf">番底分</span></label>
-						<span class="rule-check-input-pair" data-i18n-title="rule_gb_max_fan_title"><label><input type="checkbox" name="score-gb-setting" value="38" /><span data-i18n="rule_gb_max_fan_pre"></span></label><label><input type="number" id="score-gb-setting-maxfan" value="88" min="0" /><span data-i18n="rule_gb_max_fan_suf">番封顶</span></label></span>
+						<label><span data-i18n="rule_gb_min_fan_pre"></span><input type="number" id="score-gb-setting-fan" value="8" min="0" /><span data-i18n="rule_gb_min_fan_suf" data-i18n-count-for="score-gb-setting-fan">番起和</span></label>
+						<label><span data-i18n="rule_gb_blind_pre"></span><input type="number" id="score-gb-setting-blind" value="8" min="0" /><span data-i18n="rule_gb_blind_suf" data-i18n-count-for="score-gb-setting-blind">番底分</span></label>
+						<span class="rule-check-input-pair" data-i18n-title="rule_gb_max_fan_title"><label><input type="checkbox" name="score-gb-setting" value="38" /><span data-i18n="rule_gb_max_fan_pre"></span></label><label><input type="number" id="score-gb-setting-maxfan" value="88" min="0" /><span data-i18n="rule_gb_max_fan_suf" data-i18n-count-for="score-gb-setting-maxfan">番封顶</span></label></span>
 						<label><input type="checkbox" name="score-gb-setting" value="39" /><span data-i18n="rule_gb_opt_39">自摸分三</span></label>
 						<label><input type="checkbox" name="score-gb-setting" value="59" /><span data-i18n="rule_gb_opt_59">庄家幺二制</span></label>
 					</div>
@@ -430,8 +430,8 @@
 					</div>
 					<span data-i18n="SC_max_fan"></span>
 					<div class="output-option-group">
-						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="12" checked /><span data-i18n="rule_sc_max_fan_pre"></span></label><label><input type="number" id="score-sc-setting-maxfan" value="3" min="0" /><span data-i18n="rule_sc_max_fan_suf">番封顶</span></label></span>
-						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="16" /><span data-i18n="rule_sc_linear_pre">封顶后每番</span></label><label><input type="number" id="score-sc-setting-fan-linear" value="4" min="0" /><span data-i18n="rule_sc_linear_suf">分</span></label></span>
+						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="12" checked /><span data-i18n="rule_sc_max_fan_pre"></span></label><label><input type="number" id="score-sc-setting-maxfan" value="3" min="0" /><span data-i18n="rule_sc_max_fan_suf" data-i18n-count-for="score-sc-setting-maxfan">番封顶</span></label></span>
+						<span class="rule-check-input-pair"><label><input type="checkbox" name="score-sc-setting" value="16" /><span data-i18n="rule_sc_linear_pre">封顶后每番</span></label><label><input type="number" id="score-sc-setting-fan-linear" value="4" min="0" /><span data-i18n="rule_sc_linear_suf" data-i18n-count-for="score-sc-setting-fan-linear">分</span></label></span>
 					</div>
 					<span class="fan" data-i18n="SC_FAN_NAME_2"></span>
 					<div class="output-option-group">
@@ -509,15 +509,15 @@
 		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612080325"></script>
-	<script src="mahjong-generator.js?v=202612080325"></script>
-	<script src="mahjong-document.js?v=202612080325"></script>
-	<script src="mahjong-worker-lang.js?v=202612080325"></script>
-	<script src="rule-lang.js?v=202612080325"></script>
-	<script src="rule-desc-lang.js?v=202612080325"></script>
-	<script src="rule-reading-lang.js?v=202612080325"></script>
-	<script src="rule-example-generator.js?v=202612080325"></script>
-	<script src="rule.js?v=202612080325"></script>
+	<script src="mahjong.js?v=202612092312"></script>
+	<script src="mahjong-generator.js?v=202612092312"></script>
+	<script src="mahjong-document.js?v=202612092312"></script>
+	<script src="mahjong-worker-lang.js?v=202612092312"></script>
+	<script src="rule-lang.js?v=202612092312"></script>
+	<script src="rule-desc-lang.js?v=202612092312"></script>
+	<script src="rule-reading-lang.js?v=202612092312"></script>
+	<script src="rule-example-generator.js?v=202612092312"></script>
+	<script src="rule.js?v=202612092312"></script>
 </body>
 
 </html>

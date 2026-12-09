@@ -13,7 +13,7 @@
 	<link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
 	<link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
 	<link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-	<link rel="stylesheet" href="mahjong.css?v=202612080325" />
+	<link rel="stylesheet" href="mahjong.css?v=202612092312" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -318,7 +318,7 @@
 				</div>
 				<div class="output-context" id="output-score-gb"></div>
 				<div class="output-context" id="brief-output-score-gb" style="display: none"></div>
-				<div class="output-time" id="time-output-score-gb">Ready to start!</div>
+				<div class="output-time" id="time-output-score-gb" data-i18n="time_ready">准备就绪</div>
 			</div>
 			<div class="tab-panel" id="score-jp">
 				<div class="title-button-container">
@@ -396,7 +396,7 @@
 					</select>
 					<button id="voice-button-jp" onclick="playResultAudio(JPResult, document.getElementById('score-jp-voice-char').value)" disabled>役种播报</button>
 				</div>
-				<div class="output-time" id="time-output-score-jp">Ready to start!</div>
+				<div class="output-time" id="time-output-score-jp" data-i18n="time_ready">准备就绪</div>
 			</div>
 			<div class="tab-panel" id="score-qingque">
 				<div class="title-button-container">
@@ -428,7 +428,7 @@
 				</div>
 				<div class="output-context" id="output-score-qingque"></div>
 				<div class="output-context" id="brief-output-score-qingque" style="display: none"></div>
-				<div class="output-time" id="time-output-score-qingque">Ready to start!</div>
+				<div class="output-time" id="time-output-score-qingque" data-i18n="time_ready">准备就绪</div>
 				<div class="output-time">Origin: <a href="https://mmcr.online/calc" style="color: inherit;" target="_blank">https://mmcr.online/calc</a></div>
 			</div>
 			<div class="tab-panel" id="score-sc">
@@ -464,7 +464,7 @@
 				</div>
 				<div class="output-context" id="output-score-sc"></div>
 				<div class="output-context" id="brief-output-score-sc" style="display: none"></div>
-				<div class="output-time" id="time-output-score-sc">Ready to start!</div>
+				<div class="output-time" id="time-output-score-sc" data-i18n="time_ready">准备就绪</div>
 			</div>
 		</div>
 		</div>
@@ -486,10 +486,10 @@
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 	<script>var lang = "cn";</script>
-	<script src="mahjong.js?v=202612080325"></script>
-	<script src="mahjong-generator.js?v=202612080325"></script>
-	<script src="mahjong-document.js?v=202612080325"></script>
-	<script src="mahjong-worker-lang.js?v=202612080325"></script>
+	<script src="mahjong.js?v=202612092312"></script>
+	<script src="mahjong-generator.js?v=202612092312"></script>
+	<script src="mahjong-document.js?v=202612092312"></script>
+	<script src="mahjong-worker-lang.js?v=202612092312"></script>
 	<script>
 		window.onload = function () {
 			loadStorage();

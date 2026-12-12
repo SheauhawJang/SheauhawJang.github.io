@@ -24,7 +24,7 @@
 
     const CHANGELOG_ENTRIES = [
         {
-            ver: "v5.0.7",
+            ver: "v5.1.0",
             date: "2026-12-13",
             items: {
                 cn: [

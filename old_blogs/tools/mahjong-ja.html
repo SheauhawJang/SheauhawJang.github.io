@@ -13,7 +13,7 @@
  <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
  <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
  <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
- <link rel="stylesheet" href="mahjong.css?v=202612100308" />
+ <link rel="stylesheet" href="mahjong.css?v=202612130445" />
  <script>
   try {
    const savedTheme = localStorage.getItem("mahjong-theme");
@@ -142,10 +142,11 @@
        <li>半角プレフィックス記号＋半角1文字を使用することで、計算時の環境や状態を強制指定できます。空白は不要で、手牌と混在可能です。チェックボックスに対応する項目（<b>!</b> や <b>~</b> で始まるコマンド）は、大文字でオン、小文字で強制オフ（チェック解除）となり、未入力の場合は現在の設定を維持します。</li>
        <li><span data-i18n="jp_prevailing_wind">場風</span>・<span data-i18n="gb_prevalent_wind">圏風</span>は半角プラス<b>+</b>で表します：<b>+E／+S／+W／+N</b>で順に<b>東・南・西・北</b>、<b>+0</b>で場風なしを表します。</li>
        <li><span data-i18n="jp_seat_wind">自風</span>・<span data-i18n="gb_seat_wind">門風</span>は半角マイナス<b>-</b>で表します：<b>-E／-S／-W／-N</b>で順に<b>東・南・西・北</b>を表します。</li>
-       <li><span data-i18n="JP_YAKUNAME_1">立直</span>・<span data-i18n="ready">聴牌</span>は半角感嘆符<b>!</b>で表します（大文字でオン・小文字で強制オフ）：<b>!R/!r</b>で<span data-i18n="JP_YAKUNAME_1">立直</span>・<span data-i18n="GB_FANNAME_84">報聴</span>（<b>!r</b>は立直なし）、<b>!W/!w</b>で<span data-i18n="JP_YAKUNAME_16">ダブル立直</span>・<span data-i18n="GB_FANNAME_93">天聴</span>、<b>!O/!o</b>で<span data-i18n="JP_YAKUNAME_71">オープン立直</span>、<b>!I/!i</b>で<span data-i18n="JP_YAKUNAME_3">一発</span>を表します。</li>
-       <li><span data-i18n="ui_win_way">和了種類</span>および<span data-i18n="ui_dealer_claim">東からアガリ</span>は半角イコール<b>=</b>で表します：<b>=0／=R</b>で<span data-i18n="ui_claim">出アガリ</span>・<span data-i18n="ui_ron">ロン</span>、<b>=1／=2／=3</b>で1家・2家・3家<span data-i18n="ui_draw">ツモ</span>、<b>=E／=e</b>で<span data-i18n="ui_dealer_claim">東からアガリ</span>（大文字でオン・小文字で強制オフ、和了種類と併記可能：例：<b>=E=0</b>）を表します。</li>
-       <li><span data-i18n="ui_win_tile_judge">アガリ牌判定</span>は半角カレット<b>^</b>で表します：<b>^R</b>で<span data-i18n="ui_rightmost">右端</span>、<b>^L</b>で<span data-i18n="ui_leftmost">左端</span>、<b>^X</b>で<span data-i18n="ui_maximum">最大値</span>、<b>^N</b>で<span data-i18n="ui_minimum">最小値</span>を表します。</li>
+       <li><span data-i18n="JP_YAKUNAME_1">立直</span>・<span data-i18n="ready">聴牌</span>は半角感嘆符<b>!</b>で表します（大文字でオン・小文字で強制オフ）：<b>!R/!r</b>で<span data-i18n="JP_YAKUNAME_1">立直</span>・<span data-i18n="GB_FANNAME_84">報聴</span>（<b>!r</b>は立直なし）、<b>!W/!w</b>で<span data-i18n="JP_YAKUNAME_16">ダブル立直</span>・台湾麻雀の<span data-i18n="TW_FAN_NAME_21">地聴</span>、<b>!O/!o</b>で<span data-i18n="JP_YAKUNAME_71">オープン立直</span>、<b>!I/!i</b>で<span data-i18n="JP_YAKUNAME_3">一発</span>、<b>!H/!h</b>で<span data-i18n="GB_FANNAME_93">天聴</span>を表します。</li>
+       <li><span data-i18n="ui_win_way">和了種類</span>および<span data-i18n="ui_dealer_claim">東からアガリ</span>は半角イコール<b>=</b>で表します：<b>=0／=R</b>で<span data-i18n="ui_claim">出アガリ</span>・<span data-i18n="ui_ron">ロン</span>、<b>=1／=2／=3</b>で1家・2家・3家<span data-i18n="ui_draw">ツモ</span>、<b>=E／=e</b>で<span data-i18n="ui_dealer_claim">東からアガリ</span>・台湾麻雀の<span data-i18n="TW_FAN_NAME_1">親</span>（大文字でオン・小文字で強制オフ、和了種類と併記可能：例：<b>=E=0</b>）を表します。</li>
+       <li><span data-i18n="ui_win_tile_judge">和了牌判定</span>は半角カレット<b>^</b>で表します：<b>^R</b>で<span data-i18n="ui_rightmost">右端</span>、<b>^L</b>で<span data-i18n="ui_leftmost">左端</span>、<b>^X</b>で<span data-i18n="ui_maximum">最大値</span>、<b>^N</b>で<span data-i18n="ui_minimum">最小値</span>を表します。</li>
        <li><span data-i18n="ui_win_status">和了状態</span>は半角チルダ<b>~</b>で表します（大文字でオン・小文字で強制オフ）：<b>~F/~f</b>で<span data-i18n="ui_first_turn">第一巡目</span>、<b>~A/~a</b>で四川麻雀の<span data-i18n="SC_FAN_NAME_12">天和</span>、<b>~B/~b</b>で四川麻雀の<span data-i18n="SC_FAN_NAME_13">地和</span>、<b>~L/~l</b>で<span data-i18n="ui_last_tile">最後の牌</span>（<span data-i18n="JP_YAKUNAME_13">海底摸月</span>・<span data-i18n="JP_YAKUNAME_14">河底撈魚</span>）、<b>~K/~k</b>で<span data-i18n="GB_FANNAME_46">槓上開花</span>・<span data-i18n="JP_YAKUNAME_12">嶺上開花</span>（青雀の開槓関連も本項目に対応）、<b>~R/~r</b>で<span data-i18n="JP_YAKUNAME_15">槍槓</span>、<b>~S/~s</b>で<span data-i18n="SC_FAN_NAME_9">嶺上放銃</span>・<span data-i18n="JP_YAKUNAME_61">槓振り</span>、<b>~Q/~q</b>で<span data-i18n="GB_FANNAME_58">和絶張</span>、<b>~E/~e</b>で<span data-i18n="ui_earth_win">地牌和</span>、<b>~C/~c</b>で<span data-i18n="JP_YAKUNAME_60">燕返し</span>を表します。</li>
+       <li><span data-i18n="ui_honba">本場</span>・台湾麻雀の<span data-i18n="TW_FAN_NAME_2">連荘</span>は半角 <b>@</b>＋数字で表します（後続の連続する数字を貪欲に読み取ります）：例 <b>@3</b> で 3 <span data-i18n="ui_honba">本場</span>／3 <span data-i18n="TW_FAN_NAME_2">連荘</span>、<b>@0</b> で 0 になります。直後に手牌を続ける場合は空白で区切ってください（例：<b>@3 123m</b>）。</li>
       </ul>
     </div>
    </div>
@@ -229,8 +230,8 @@
       <span><label><input type="checkbox" name="step-tw-types" value="3" onchange="restartInput(3)" checked /><span data-i18n="shiliubudaxing"></span></label><span class="text-link-btn" onclick="randomWinningBuda()">(例)</span></span>
      </div>
      <div class="output-context" id="output-tw"></div>
-     <div class="output-time" id="time-output-tw"></div>
      <div class="output-context" id="brief-output-tw" style="display: none"></div>
+     <div class="output-time" id="time-output-tw"></div>
     </div>
     <div class="tab-panel" id="steps-sc">
      <div class="title-button-container">
@@ -255,6 +256,7 @@
     <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span data-i18n-title="rule_jp_classical_note" title="本ツールは現代の立直麻雀に加え、同系統の古典麻雀の点数計算にも対応しています。">立直麻雀</span>点数計算</button>
     <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)">中国国標麻雀<span data-i18n="GB_FAN_unit"></span>数計算</button>
     <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">四川麻雀<small>(赤血の戦)</small>計算</button>
+    <button class="tab" data-scoretabid="4" onclick="switchScoreTab(4)">台湾麻雀<span data-i18n="TW_FAN_unit"></span>数計算</button>
    </div>
    <div id="score-global-viewer">
     <div class="tab-panel" id="score-jp">
@@ -282,8 +284,9 @@
       <div class="output-option-group">
        <label><input type="radio" name="score-jp-wintype" value="0" onchange="SwitchOption(this, 'jp-wint-details', [true], true)" checked />ロン</label>
        <label><input type="radio" name="score-jp-wintype" value="1" onchange="SwitchOption(this, 'jp-wint-details', [true])" />ツモ</label>
+       <label><input type="number" id="score-jp-honba" value="0" min="0" /> <span data-i18n="ui_honba" data-i18n-count-for="score-jp-honba">本場</span></label>
        <details id="jp-wint-details" style="display: none;">
-         <summary>アガリ牌判定</summary>
+         <summary>和了牌判定</summary>
          <label><input type="radio" name="score-jp-setting-25" value="0" checked />右端</label>
          <label><input type="radio" name="score-jp-setting-25" value="61,3" />左端</label>
          <label data-title-ref="gb-wint-max"><input type="radio" name="score-jp-setting-25" value="61,1" />最大値</label>
@@ -308,7 +311,7 @@
        <label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="JP_YAKUNAME_71"></span><span data-i18n="yakuman"></span>払い</span></label>
       </div>
       <button id="score-jp-button" onclick="processJPScore()" class="score-button">計算</button>
-      <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">ルール設定</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />三人麻雀</label></div>
+      <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=jp" class="link-to-rule" data-rule="jp">ルール設定</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />三人麻雀</label></div>
      </div>
      <div class="output-options jp-quick-start" data-quick-start="jp">
       <div class="output-time" data-i18n="rule_quick_start_disclaimer">簡単設定を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。</div>
@@ -352,11 +355,11 @@
        <label><input type="radio" name="score-gb-wintype" value="80" onchange="SwitchOption(this, 'gb-wint-details', [true]); SwitchOption(this, 'gb-dealer-sub', [true], true)" />ツモ</label>
        <label id="gb-dealer" style="display: none;"><span id="gb-dealer-sub"><input type="checkbox" name="score-gb-dealer" value="-1" />東からアガリ</span></label>
        <details id="gb-wint-details" style="display: none;">
-         <summary>アガリ牌判定</summary>
+         <summary>和了牌判定</summary>
          <label><input type="radio" name="score-gb-setting-16" value="0" checked />右端</label>
          <label><input type="radio" name="score-gb-setting-16" value="75,3" />左端</label>
          <label id="gb-wint-max" title="跳牌後のツモ時などに選択できる。"><input type="radio" name="score-gb-setting-16" value="75,1" />最大値</label>
-         <label id="gb-wint-min" title="反則でアガリ牌を混入させたツモ時などに選択できる。"><input type="radio" name="score-gb-setting-16" value="75,2" />最小値</label>
+         <label id="gb-wint-min" title="反則で和了牌を混入させたツモ時などに選択できる。"><input type="radio" name="score-gb-setting-16" value="75,2" />最小値</label>
        </details>
       </div>
       <span>和了状態</span>
@@ -371,7 +374,7 @@
        <label id="gb-tianting" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="93"><span data-i18n="GB_FANNAME_93"></span></label>
       </div>
       <button id="score-gb-button" onclick="processGBScore()" class="score-button">計算</button>
-      <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">ルール設定</a></div>
+      <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=gb" class="link-to-rule" data-rule="gb">ルール設定</a></div>
      </div>
      <div class="output-options" data-quick-start="gb">
       <div></div>
@@ -408,7 +411,7 @@
         <label><input type="checkbox" name="score-sc-wininfo" value="11" /><span data-i18n="SC_FAN_NAME_11"></span></label>
        </div>
        <button id="score-sc-button" onclick="processSCScore()" class="score-button">計算</button>
-       <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">ルール設定</a></div>
+       <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=sc" class="link-to-rule" data-rule="sc">ルール設定</a></div>
       </div>
       <div class="output-options" data-quick-start="sc">
        <div></div>
@@ -418,6 +421,62 @@
      <div class="output-context" id="output-score-sc"></div>
      <div class="output-context" id="brief-output-score-sc" style="display: none"></div>
      <div class="output-time" id="time-output-score-sc">Ready to start!</div>
+    </div>
+    <div class="tab-panel" id="score-tw">
+     <div class="title-button-container">
+      <div class="output-title">台湾麻雀<span data-i18n="TW_FAN_unit"></span>数計算</div>
+      <button class="toggle-button" id="toggle-output-score-tw" onclick="toggleOutput('output-score-tw')">収納 ▲</button>
+     </div>
+     <div id="options-output-score-tw">
+      <div class="output-grid-div">
+       <span>圏風</span>
+       <div class="output-option-group">
+        <label><input type="radio" name="score-tw-global-wind" value="27" checked />東</label>
+        <label><input type="radio" name="score-tw-global-wind" value="28" />南</label>
+        <label><input type="radio" name="score-tw-global-wind" value="29" />西</label>
+        <label><input type="radio" name="score-tw-global-wind" value="30" />北</label>
+       </div>
+       <span>門風</span>
+       <div class="output-option-group">
+        <label><input type="radio" name="score-tw-local-wind" value="27" checked />東</label>
+        <label><input type="radio" name="score-tw-local-wind" value="28" />南</label>
+        <label><input type="radio" name="score-tw-local-wind" value="29" />西</label>
+        <label><input type="radio" name="score-tw-local-wind" value="30" />北</label>
+       </div>
+       <span>和了種類</span>
+       <div class="output-option-group">
+        <label><input type="radio" name="score-tw-wintype" value="0" onchange="SwitchOption(this, 'tw-wint-details', [true], true)" checked />出アガリ</label>
+        <label><input type="radio" name="score-tw-wintype" value="1" onchange="SwitchOption(this, 'tw-wint-details', [true])" />ツモ</label>
+        <label id="tw-dealer"><input type="checkbox" name="score-tw-dealer" value="1" onchange="SwitchOption(this, 'tw-renchan-wrap')" /><span data-i18n="TW_FAN_NAME_1">親</span></label>
+        <label id="tw-renchan-wrap" style="display: none;"><span id="tw-renchan-sub"><span data-i18n="TW_FAN_NAME_2">連荘</span> <input type="number" id="score-tw-renchan" value="0" min="0" /></span></label>
+        <details id="tw-wint-details" style="display: none;">
+          <summary>和了牌判定</summary>
+          <label><input type="radio" name="score-tw-wintmode" value="0" checked />右端</label>
+          <label><input type="radio" name="score-tw-wintmode" value="3" />左端</label>
+          <label data-title-ref="gb-wint-max"><input type="radio" name="score-tw-wintmode" value="1" />最大値</label>
+          <label data-title-ref="gb-wint-min"><input type="radio" name="score-tw-wintmode" value="2" />最小値</label>
+        </details>
+       </div>
+       <span>和了状態</span>
+       <div class="output-option-group">
+        <label id="tw-first-round"><input type="checkbox" name="score-tw-wininfo" value="33" />第一巡目</label>
+        <label id="tw-last-tile"><input type="checkbox" name="score-tw-wininfo" value="16" />最後の牌</label>
+        <label id="tw-rinshan"><input type="checkbox" name="score-tw-wininfo" value="14" /><span data-i18n="GB_FANNAME_46"></span></label>
+        <label id="tw-chankan"><input type="checkbox" name="score-tw-wininfo" value="10" /><span data-i18n="JP_YAKUNAME_15"></span></label>
+        <label id="tw-tianting"><input type="checkbox" name="score-tw-wininfo" value="26" /><span data-i18n="GB_FANNAME_93"></span></label>
+        <label id="tw-diting"><input type="checkbox" name="score-tw-wininfo" value="21" /><span data-i18n="TW_FAN_NAME_21"></span></label>
+       </div>
+       <button id="score-tw-button" onclick="processTWScore()" class="score-button">計算</button>
+       <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=tw" class="link-to-rule" data-rule="tw">ルール設定</a></div>
+      </div>
+      <div class="output-options" data-quick-start="tw">
+       <div></div>
+       <div class="output-time" data-i18n="rule_quick_start_disclaimer">簡単設定を使用する場合は、設定項目および計算結果はあくまで参考です。公式の精算結果を優先してください。結果が異なる場合は、制作者までご連絡ください。</div>
+      </div>
+     </div>
+     <div class="output-context" id="output-score-tw"></div>
+     <div class="output-context" id="brief-output-score-tw" style="display: none"></div>
+     <div class="output-time" id="time-output-score-tw">Ready to start!</div>
     </div>
     </div>
    </div>
@@ -439,10 +498,10 @@
 		<div class="footer-line" data-i18n="main_footer_line2">連絡先：<a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">三倍満自動姫</a></div>
 	</footer>
  <script>var lang = "ja";</script>
- <script src="mahjong.js?v=202612100308"></script>
- <script src="mahjong-generator.js?v=202612100308"></script>
- <script src="mahjong-document.js?v=202612100308"></script>
- <script src="mahjong-worker-lang.js?v=202612100308"></script>
+ <script src="mahjong.js?v=202612130445"></script>
+ <script src="mahjong-generator.js?v=202612130445"></script>
+ <script src="mahjong-document.js?v=202612130445"></script>
+ <script src="mahjong-worker-lang.js?v=202612130445"></script>
  <script>
   window.onload = function () {
    loadStorage();

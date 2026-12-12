@@ -359,24 +359,6 @@ input[type="search"]::placeholder {
   font-style: italic;
 }
 
-.output-context .card-container {
-  text-align: left;
-}
-
-.output-context .card-container .card-div {
-  width: 30px;
-}
-
-.output-context .card-container .card-padding {
-  width: 10px;
-}
-
-.waiting-brief {
-  vertical-align: top;
-  white-space: nowrap;
-  padding-left: 0px;
-}
-
 .primary-button,
 .random-button {
   margin-bottom: 10px;
@@ -1206,7 +1188,56 @@ details > .output-options,
 }
 
 #score-global .output-grid-div:has(.output-option-group) {
+  position: relative;
   margin-bottom: 10px;
+  padding-right: 40px;
+}
+
+#score-global .output-options[data-quick-start] {
+  position: relative;
+  padding-right: 40px;
+}
+
+.card-collapse-btn {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 6px;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.card-collapse-btn:hover {
+  color: var(--primary-strong);
+  background-color: var(--primary-soft);
+}
+
+#score-global .output-grid-div.is-collapsed > :not(.card-collapse-btn):not(.score-button):not(.score-button + .output-option-group) {
+  display: none !important;
+}
+
+#score-global .output-grid-div.is-collapsed .card-collapse-btn,
+#score-global .output-options[data-quick-start].is-collapsed .card-collapse-btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#score-global .output-options[data-quick-start].is-collapsed > :not(.card-collapse-btn):not([data-i18n="rule_quick_start"]) {
+  display: none !important;
+}
+
+#score-global .output-options[data-quick-start].is-collapsed > span[data-i18n="rule_quick_start"] {
+  padding-top: 0;
+  line-height: 1.5;
 }
 
 details > .output-options > *,
@@ -1342,18 +1373,14 @@ details > .output-options .output-option-group,
   font-weight: 600;
 }
 
-.output-option-group details,
-#gb-wint-details,
-#jp-wint-details {
+.output-option-group details {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0px 10px;
 }
 
-.output-option-group details summary,
-#gb-wint-details summary,
-#jp-wint-details summary {
+.output-option-group details summary {
   cursor: pointer;
   white-space: nowrap;
   font-size: 13.5px;
@@ -1362,15 +1389,11 @@ details > .output-options .output-option-group,
   transition: color 0.15s;
 }
 
-.output-option-group details summary:hover,
-#gb-wint-details summary:hover,
-#jp-wint-details summary:hover {
+.output-option-group details summary:hover {
   color: var(--primary-strong);
 }
 
-.output-option-group details label,
-#gb-wint-details label,
-#jp-wint-details label {
+.output-option-group details label {
   white-space: nowrap;
 }
 
@@ -2058,14 +2081,6 @@ a > .reference-sup {
     font-size: 12px;
   }
 
-  .output-context .card-container .card-div {
-    width: 5.5%;
-  }
-
-  .output-context .card-container .card-padding {
-    width: 1%;
-  }
-
   .input-keyboard {
     flex-direction: column;
     align-items: center;
@@ -2124,6 +2139,12 @@ a > .reference-sup {
   #score-global .output-options:not(details > .output-options),
   #score-global .output-grid-div:has(.output-option-group) {
     margin-right: 9px;
+    padding-right: 36px;
+  }
+
+  #score-global .output-grid-div.is-collapsed .card-collapse-btn {
+    top: 10px;
+    transform: none;
   }
 
   details > .output-options,
@@ -2418,6 +2439,17 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   vertical-align: middle;
 }
 
+.r-tiles.r-tiles-grouped {
+  gap: 4px 13px;
+}
+
+.r-tile-grp {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  align-items: flex-end;
+}
+
 .r-tiles .card-div {
   width: 28px;
 }
@@ -2432,6 +2464,10 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
 
 .r-tiles.sm .card-div {
   width: 25px;
+}
+
+.r-tiles.sm.r-tiles-grouped {
+  gap: 4px 12px;
 }
 
 .r-tiles.sm .card-div.card-padding {
@@ -3300,6 +3336,15 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   }
 
   .r-tiles {
+    gap: 1px;
+  }
+
+  .r-tiles.r-tiles-grouped,
+  .r-tiles.sm.r-tiles-grouped {
+    gap: 3px 7px;
+  }
+
+  .r-tile-grp {
     gap: 1px;
   }
 

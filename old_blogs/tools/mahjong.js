@@ -155,8 +155,8 @@ function splitKernel(s, withRot = false) {
     }
     return valid_ids;
 }
-const RIICHI_CODES = "RWOI";       // R: 0, W: 1, O: 2, I: 3
-const FLAG_CODES   = "FABLKRSQEC"; // F: 0, A: 1, B: 2, L: 3, K: 4, R: 5, S: 6, Q: 7, E: 8, C: 9
+const RIICHI_CODES = "RWOIH";       // R: 0, W: 1, O: 2, I: 3, H: 4
+const FLAG_CODES   = "FABLKRSQEC";  // F: 0, A: 1, B: 2, L: 3, K: 4, R: 5, S: 6, Q: 7, E: 8, C: 9
 
 const WIND_MAP   = { E: 27, S: 28, W: 29, N: 30, "0": 0, O: 0 };
 const WIND_REV   = { 27: "E", 28: "S", 29: "W", 30: "N", 0: "0" };
@@ -189,11 +189,16 @@ function parseMahjongCmd(s) {
         wintype: undefined,
         winpos: undefined,
         dealer: undefined,
+        honba: undefined,
         riichi: Array(RIICHI_CODES.length).fill(undefined),
         flags: Array(FLAG_CODES.length).fill(undefined)
     };
+    let cleaned = s.replace(/@(\d+)/g, (_, digits) => {
+        cmd.honba = parseInt(digits, 10);
+        return " ";
+    });
     const regex = /[+\-!=^~][A-Za-z0-9]/g;
-    const cleaned = s.replace(regex, (match) => {
+    cleaned = cleaned.replace(regex, (match) => {
         const parser = CMD_PARSERS[match[0]];
         if (parser) {
             const rawCode = match[1];
@@ -745,7 +750,7 @@ function WinOrphanMeld(tiles) {
             tiles[i] += 3;
             if (ok) return true;
         }
-        if (SeqCheck[i] && tiles[i] && tiles[i + 1] && tiles[i + 2]) {
+        if (SeqCheck(i) && tiles[i] && tiles[i + 1] && tiles[i + 2]) {
             --tiles[i];
             --tiles[i + 1];
             --tiles[i + 2];
@@ -1468,6 +1473,14 @@ function canBeReal(i, tids) {
 }
 function isFlower(id) {
     return (id >= 34 && id < 42) || id == 50;
+}
+function getFlowerMask(flowers) {
+    let flMask = 0;
+    for (let i = 0; i < flowers.length; ++i) {
+        const fid = flowers[i].id;
+        if (fid >= 34 && fid < 42) flMask |= 1 << (fid - 34);
+    }
+    return flMask;
 }
 
 

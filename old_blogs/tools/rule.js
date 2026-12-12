@@ -1,13 +1,13 @@
 (function () {
     "use strict";
 
-    const RULE_MODES = ["gb", "jp", "sc"];
+    const RULE_MODES = ["gb", "jp", "sc", "tw"];
     const LOCALE_TAB_ORDERS = {
-        cn: ["gb", "jp", "sc"],
-        en: ["gb", "jp", "sc"],
-        tw: ["jp", "gb", "sc"],
-        hk: ["jp", "gb", "sc"],
-        ja: ["jp", "gb", "sc"]
+        cn: ["gb", "jp", "sc", "tw"],
+        en: ["gb", "jp", "sc", "tw"],
+        tw: ["tw", "jp", "gb", "sc"],
+        hk: ["jp", "gb", "sc", "tw"],
+        ja: ["jp", "gb", "sc", "tw"]
     };
 
     function getLocaleTabOrder(lang) {
@@ -16,7 +16,8 @@
     const RULE_TABLES = {
         gb: ["fan-table-gb"],
         jp: ["fan-table-jp", "fan-table-jp-fu"],
-        sc: ["fan-table-sc", "fan-table-sc-combo"]
+        sc: ["fan-table-sc", "fan-table-sc-combo"],
+        tw: ["fan-table-tw"]
     };
     const SETTING_INPUT_SELECTOR = 'input[name^="score-"], input[id^="score-"]';
     const GB_HIDDEN_SETTINGS = [
@@ -104,15 +105,17 @@
     const activeRules = {
         gb: loadActiveRule("gb"),
         jp: loadActiveRule("jp"),
-        sc: loadActiveRule("sc")
+        sc: loadActiveRule("sc"),
+        tw: loadActiveRule("tw")
     };
     const FAN_STORE = {
         gb: { mode: "gb", get: (id) => activeRules.gb.fans[id], set: (id, v) => (activeRules.gb.fans[id] = v) },
         jp: { mode: "jp", get: (id, variant) => activeRules.jp[variant === "open" ? "fan1" : "fan0"][id], set: (id, v, variant) => (activeRules.jp[variant === "open" ? "fan1" : "fan0"][id] = variant === "open" && JP_CONCEALED_ONLY_SET.has(id) ? 0 : v) },
         "jp-fu": { mode: "jp", get: (id) => activeRules.jp.fus[id], set: (id, v) => (activeRules.jp.fus[id] = v) },
-        sc: { mode: "sc", get: (id) => activeRules.sc.fans[id], set: (id, v) => (activeRules.sc.fans[id] = v) }
+        sc: { mode: "sc", get: (id) => activeRules.sc.fans[id], set: (id, v) => (activeRules.sc.fans[id] = v) },
+        tw: { mode: "tw", get: (id) => activeRules.tw.fans[id], set: (id, v) => (activeRules.tw.fans[id] = v) }
     };
-    const unsetTracker = { gb: new Set(), jp: new Set(), sc: new Set() };
+    const unsetTracker = { gb: new Set(), jp: new Set(), sc: new Set(), tw: new Set() };
     const fanExampleHands = new Map();
     const renderedFanTables = new Set();
     const tabHelperState = new Map();
@@ -140,7 +143,8 @@
         jp: { step: 2, score: 1 },
         "jp-fu": { step: 2, score: 1 },
         sc: { step: 4, score: 3 },
-        "sc-combo": { step: 4, score: 3 }
+        "sc-combo": { step: 4, score: 3 },
+        tw: { step: 3, score: 4 }
     };
 
     function renderTileItem(group, i) {
@@ -451,6 +455,54 @@
         renderSingleFieldTable("fan-table-sc", { rule: "sc", unitKey: "SC_FAN_unit", items });
     }
 
+    const TW_REF_DESC_KEYS = {
+        4: "GB_FANDESC_62",
+        5: "JP_YAKUDESC_2",
+        6: "GB_FANDESC_80",
+        7: "GB_FANDESC_61",
+        8: "GB_FANDESC_60",
+        10: "GB_FANDESC_47",
+        11: "GB_FANDESC_59",
+        14: "JP_YAKUDESC_12",
+        15: "GB_FANDESC_45",
+        16: "JP_YAKUDESC_13",
+        18: "GB_FANDESC_52",
+        20: "JP_YAKUDESC_22",
+        22: "JP_YAKUDESC_18",
+        23: "JP_YAKUDESC_26",
+        24: "JP_YAKUDESC_28",
+        25: "JP_YAKUDESC_34",
+        26: "GB_FANDESC_93",
+        28: "JP_YAKUDESC_38",
+        29: "JP_YAKUDESC_42",
+        30: "JP_YAKUDESC_31",
+        31: "JP_YAKUDESC_39",
+        33: "JP_YAKUDESC_32",
+        34: "GB_FANDESC_88",
+        35: "JP_YAKUDESC_33",
+        36: "JP_YAKUDESC_41"
+    };
+
+    const TW_DYNAMIC_ROW_SPECS = {
+        17: { sig: (s) => String(s[7] ? 1 : 0), refreshExample: true }
+    };
+
+    function renderTWFanTable() {
+        const setting = activeRules.tw.setting;
+        const items = [];
+        for (let i = 1; i < DEFAULT_TW_FANS.length; i++) {
+            const spec = TW_DYNAMIC_ROW_SPECS[i];
+            items.push({
+                index: i,
+                nameKey: TW_FAN_NAME_KEYS[i],
+                descKey: TW_REF_DESC_KEYS[i] ?? ("TW_FANDESC_" + i),
+                ...(spec ? { ruleSig: spec.sig(setting) } : {}),
+                value: activeRules.tw.fans[i]
+            });
+        }
+        renderSingleFieldTable("fan-table-tw", { rule: "tw", unitKey: "TW_FAN_unit", items });
+    }
+
     function createSCComboDefHtml(combo, scRule) {
         const omitRoot = combo.adj.includes("SC_FAN_ADJ_9") && !(scRule.fans[7] > 0);
         const grouped = [];
@@ -530,6 +582,11 @@
         });
     }
 
+    const SCORE_FILTER_UNIT_KEYS = {
+        "fan-table-gb": "GB_FAN_unit",
+        "fan-table-tw": "TW_FAN_unit"
+    };
+
     function formatScoreFilterLabel(containerId, val) {
         if (val < 0) {
             const mult = -val;
@@ -537,7 +594,7 @@
             if (mult <= 12 && loc[`times_${mult}`]) return `${loc[`times_${mult}`]}${loc.yakuman}`;
             return `${mult} ${loc.times_n}${loc.yakuman}`;
         }
-        const unit = formatUnit(containerId === "fan-table-gb" ? "GB_FAN_unit" : "JP_FAN_unit", val);
+        const unit = formatUnit(SCORE_FILTER_UNIT_KEYS[containerId] || "JP_FAN_unit", val);
         if (val === 0) return `0 ${unit}${loc.brace_left}${loc.rule_opt_off}${loc.brace_right}`;
         return `${val} ${unit}`;
     }
@@ -568,6 +625,8 @@
     function syncScoreFilterOptions(containerId) {
         const filterEl = document.querySelector(`.fan-score-filter[data-filter-target="${containerId}"]`);
         if (!filterEl) return;
+        const unitLabel = loc[SCORE_FILTER_UNIT_KEYS[containerId] || "JP_FAN_unit"];
+        filterEl.querySelector(".select-trigger").setAttribute("aria-label", loc.rule_filter_by_score.replace("%s", unitLabel));
         const prevSelected = new Set(Array.from(filterEl.querySelectorAll('input[type="checkbox"]:checked'), (cb) => cb.value));
         const vals = new Set();
         document.querySelectorAll(`#${containerId} .fan-row .fan-score-field input[type="number"]`).forEach((input) => {
@@ -666,10 +725,10 @@
                     defEl.dataset.i18n = spec.descKey(setting);
                 }
                 replacei18n(defEl);
-                if (sigChanged) {
-                    const cardContainer = row.querySelector(".card-container");
-                    if (fanExampleHands.has(cardContainer)) refreshExampleContainer(cardContainer);
-                }
+            }
+            if (sigChanged && (spec.refreshExample || (!spec.noteKey && (spec.defHtml || spec.descKey)))) {
+                const cardContainer = row.querySelector(".card-container");
+                if (fanExampleHands.has(cardContainer)) refreshExampleContainer(cardContainer);
             }
         }
         if (changed) {
@@ -682,6 +741,7 @@
         if (!renderedFanTables.has(mode)) return;
         if (mode === "gb") syncDynamicFanRows("gb", GB_DYNAMIC_ROW_SPECS, "fan-table-gb");
         if (mode === "jp") syncDynamicFanRows("jp", JP_DYNAMIC_ROW_SPECS, "fan-table-jp");
+        if (mode === "tw") syncDynamicFanRows("tw", TW_DYNAMIC_ROW_SPECS, "fan-table-tw");
         const lockedFans = getInactiveRuleSlots(mode, activeRules[mode]).fans;
         RULE_TABLES[mode].forEach((containerId) => {
             if (containerId === "fan-table-sc-combo") return;
@@ -742,7 +802,7 @@
                     `<th data-i18n="rule_jp_cap_col_tier"></th>` +
                     `<th data-i18n="rule_jp_cap_col_han"></th>` +
                     `<th></th>` +
-                    `<th data-i18n="rule_jp_r26_label"></th>` +
+                    `<th data-i18n="base_value"></th>` +
                     `<th data-i18n="rule_jp_cap_col_out"></th>` +
                     `<th data-i18n="rule_jp_cap_col_ko"></th>` +
                     `<th data-i18n="rule_jp_cap_col_oya"></th>` +
@@ -1066,7 +1126,7 @@
         setting.fill(0);
         panel.querySelectorAll('input[name^="score-"]:checked').forEach((el) => {
             const [a, b] = parseRuleSettingPair(el.value);
-            if (a) setting[a] = b || 1;
+            if (el.type === "checkbox" || a) setting[a] = b || 1;
         });
         RULE_MODE_META[mode].inputs.forEach(([idx, suf]) => {
             const el = document.getElementById(`score-${mode}-setting-${suf}`);
@@ -1086,7 +1146,7 @@
         renderCustomSlots(mode);
         if (slot !== undefined) clearUnsetKey(mode, `s:${slot}`);
         pruneInactiveUnsetWarnings(mode);
-        if (mode === "gb" || mode === "jp") syncFanTableInputs(mode);
+        syncFanTableInputs(mode);
         if (mode === "sc") syncSCComboTable();
     }
 
@@ -1144,10 +1204,11 @@
         } else if (rule === "sc") {
             renderSCFanTable();
             renderSCComboTable();
-        } else return;
+        } else if (rule === "tw") renderTWFanTable();
+        else return;
         renderedFanTables.add(rule);
         tabHelperState.set(rule, useHelper());
-        if (rule === "gb" || rule === "jp") {
+        if (rule !== "sc") {
             syncFanTableInputs(rule);
             if (rule === "jp") addReferenceMark();
         }

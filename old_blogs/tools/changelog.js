@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.0.7",
+            date: "2026-12-13",
+            items: {
+                cn: [
+                    "新增台湾麻将 16 张算{TW_FAN_unit}系统：主计算器新增「台湾麻将{TW_FAN_unit}数计算器」分页，规则管理页同步新增台湾麻将分页、36 项台种表（含动态牌例生成）与 15 项规则开关；完整支持{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}与{GB_FANNAME_63}两面{ready}判定等，并补充{rule_name_tw_atawmj}{rule_quick_start}及参考规则归档。",
+                    "扩展指令系统与交互控制：新增 <b>@数字</b> 指令设定立直{ui_honba}与台湾麻将{TW_FAN_NAME_2}（立直完整支持{player_4}／{player_3}{ui_honba}加点），新增 <b>!H</b>／<b>!h</b> 专指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步映射台湾麻将{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 联动台湾麻将{TW_FAN_NAME_1}；主计算器同步新增{ui_honba}／{TW_FAN_NAME_2}输入框与选项卡片折叠按钮。",
+                    "将算分逻辑彻底抽离至纯计算核心并实现 Web Worker 零语系字典隔离；修复{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}复合番计算、十三幺拆解顺子校验及规则页索引 0 复选框保存问题，并补充立直{player_3}麻将支付方式提示、拆解分组间距与规则页筛选单位动态化。"
+                ],
+                tw: [
+                    "新增台灣麻將 16 張算{TW_FAN_unit}系統：主計算機新增「台灣麻將{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻將分頁、36 項台種表（含動態牌例生成）與 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}與{GB_FANNAME_63}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}及參考規則歸檔。",
+                    "擴充指令系統與互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}與台灣麻將{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻將{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻將{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框與選項卡片摺疊按鈕。",
+                    "將算分邏輯徹底抽離至純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合台計算、十三么拆解順子校驗與規則頁索引 0 核取方塊儲存問題，並補充立直{player_3}麻將支付方式提示、拆解分組間距與規則頁篩選單位動態化。"
+                ],
+                hk: [
+                    "新增台灣麻雀 16 張計{TW_FAN_unit}系統：主計算機新增「台灣麻雀{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻雀分頁、36 項台種表（含動態牌例生成）同 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}同{GB_FANNAME_63}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}同參考規則歸檔。",
+                    "擴充指令系統同互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}同台灣麻雀{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻雀{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻雀{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框同選項卡片收埋掣。",
+                    "將計分邏輯徹底抽離去純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合番計算、十三么拆解順子校驗同規則頁索引 0 複選框儲存問題，並補充立直{player_3}麻雀支付方式提示、拆解分組間距同規則頁篩選單位動態化。"
+                ],
+                ja: [
+                    "台湾麻雀 16 枚計算システムを追加：メイン計算機に「台湾麻雀{TW_FAN_unit}数計算」タブ、ルール管理ページに台湾麻雀タブ・全 36 種の役一覧（動的牌例生成対応）・15 項目のルール設定を追加。{TW_FAN_NAME_1}・{TW_FAN_NAME_2}・{TW_FAN_NAME_3}、{TW_FAN_NAME_9}・{TW_FAN_NAME_19}・{GB_FANNAME_100}の即時{win}、{TW_FAN_NAME_12}や{GB_FANNAME_63}の両面{ready}判定に対応し、{rule_name_tw_atawmj}の{rule_quick_start}と参考資料アーカイブを追加。",
+                    "入力コマンドと UI 操作を拡張：<b>@数字</b> で立直の{ui_honba}および台湾麻雀の{TW_FAN_NAME_2}を指定可能に（{player_4}・{player_3}の{ui_honba}加算に対応）。また <b>!H</b>／<b>!h</b> を{GB_FANNAME_93}専用に割り当て（<b>!W</b>／<b>!w</b> は台湾麻雀の{TW_FAN_NAME_21}にも連動）、<b>=E</b>／<b>=e</b> を台湾麻雀の{TW_FAN_NAME_1}に連携し、{ui_honba}・{TW_FAN_NAME_2}入力欄と設定カードの折りたたみボタンを追加。",
+                    "点数計算ロジックを純粋な計算コアへ分離し、Web Worker から言語辞書を完全排除。{GB_FANNAME_94}・{GB_FANNAME_95}・{GB_FANNAME_98}の複合計算、国士無双形の順子判定チェック、およびルール設定画面のインデックス 0 チェックボックス保存不具合を修正し、{player_3}麻雀の支払いルール解説ツールチップ・分解表示のグループ間隔・スコア絞り込み単位の動的化を実施。"
+                ],
+                en: [
+                    "Added Taiwanese 16-tile Mahjong scoring: added the Taiwanese Mahjong {TW_FAN_unit} Calculator tab, Rules tab with 36 entries (including dynamic examples) and 15 rule toggles, supporting <span class='fan'>{TW_FAN_NAME_1}</span>/<span class='fan'>{TW_FAN_NAME_2}</span>/<span class='fan'>{TW_FAN_NAME_3}</span>, <span class='fan'>{TW_FAN_NAME_9}</span>/<span class='fan'>{TW_FAN_NAME_19}</span>/<span class='fan'>{GB_FANNAME_100}</span> instant wins, <span class='fan'>{TW_FAN_NAME_12}</span> and <span class='fan'>{GB_FANNAME_63}</span> wait checks, plus the {rule_name_tw_atawmj} {rule_quick_start} preset and rule archives.",
+                    "Extended commands and controls: added <b>@N</b> for Riichi {ui_honba:lower} (both {player_4:lower} and {player_3:lower} payouts) and Taiwanese <span class='fan'>{TW_FAN_NAME_2}</span>, bound <b>!H</b>/<b>!h</b> to <span class='fan'>{GB_FANNAME_93}</span> (with <b>!W</b>/<b>!w</b> mapped to Taiwanese <span class='fan'>{TW_FAN_NAME_21}</span>), linked <b>=E</b>/<b>=e</b> to Taiwanese <span class='fan'>{TW_FAN_NAME_1}</span>, and added {ui_honba:lower}/<span class='fan'>{TW_FAN_NAME_2}</span> inputs plus collapsible option cards.",
+                    "Decoupled scoring into the core module for strict language-free Web Worker isolation; fixed MCR <span class='fan'>{GB_FANNAME_94}</span>/<span class='fan'>{GB_FANNAME_95}</span>/<span class='fan'>{GB_FANNAME_98}</span> compounding, orphan meld sequence checks, and index-0 rule checkbox persistence; added {player_3:lower} Riichi payout tooltips, grouped decomposition spacing, and dynamic score-filter units."
+                ]
+            }
+        },
+        {
             ver: "v5.0.6",
             date: "2026-12-10",
             items: {
@@ -180,17 +211,17 @@
                 cn: [
                     "新增独立更新日志页面，立直{rule_quick_start}改用分组展示并新增{rule_name_jp_101}与{rule_name_jp_jmf_22}。",
                     "规则管理页新增立直天井、场底与{yakuman}等价{JP_FAN_unit}数设置，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}选项及按{JP_FAN_unit}数复选筛选。",
-                    "升级立直点数结算精度并修正三人麻将均摊自摸显示格式，按语系优化规则页默认标签顺序与旧版规则自动兼容。"
+                    "升级立直点数结算精度并修正{player_3}麻将均摊自摸显示格式，按语系优化规则页默认标签顺序与旧版规则自动兼容。"
                 ],
                 tw: [
                     "新增獨立更新日誌頁面，立直{rule_quick_start}改用分組顯示並新增{rule_name_jp_101}與{rule_name_jp_jmf_22}。",
                     "規則管理頁新增立直天井、場底與{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及依{JP_FAN_unit}數複選篩選。",
-                    "升級立直點數結算精度並修正三人麻將均攤自摸顯示格式，依語系優化規則頁預設分頁順序與舊版規則自動相容。"
+                    "升級立直點數結算精度並修正{player_3}麻將均攤自摸顯示格式，依語系優化規則頁預設分頁順序與舊版規則自動相容。"
                 ],
                 hk: [
                     "新增獨立更新日誌頁面，立直{rule_quick_start}改做分組顯示並新增{rule_name_jp_101}同{rule_name_jp_jmf_22}。",
                     "規則管理頁新增立直天井、場底同{yakuman}等價{JP_FAN_unit}數設定，新增{JP_YAKUNAME_36} 20 {JP_FU_unit}、{JP_YAKUNAME_31}加{JP_FU_unit}選項及按{JP_FAN_unit}數複選篩選。",
-                    "升級立直點數結算精度並修正三人麻雀均攤自摸顯示格式，按語系優化規則頁預設分頁順序同舊版規則自動兼容。"
+                    "升級立直點數結算精度並修正{player_3}麻雀均攤自摸顯示格式，按語系優化規則頁預設分頁順序同舊版規則自動兼容。"
                 ],
                 ja: [
                     "独立した更新履歴ページを追加し、立直の{rule_quick_start}をグループ表示に整理して{rule_name_jp_101}と{rule_name_jp_jmf_22}を追加。",
@@ -200,7 +231,7 @@
                 en: [
                     "Added a dedicated Changelog page, grouped Riichi {rule_quick_start} presets, and added {rule_name_jp_101} and {rule_name_jp_jmf_22}.",
                     "Added Riichi ceiling, base-{JP_FAN_unit}, and {yakuman}-equivalent settings, <span class='fan'>{JP_YAKUNAME_36}</span> 20 {JP_FU_unit} and <span class='fan'>{JP_YAKUNAME_31}</span> bonus {JP_FU_unit} options, plus multi-select score filtering.",
-                    "Upgraded Riichi payout calculation precision, fixed 3-player equal self-draw formatting, aligned locale default tab order, and ensured automatic compatibility for older rule settings."
+                    "Upgraded Riichi payout calculation precision, fixed {player_3:lower} equal self-draw formatting, aligned locale default tab order, and ensured automatic compatibility for older rule settings."
                 ]
             }
         },
@@ -240,15 +271,15 @@
             date: "2026-11-15",
             items: {
                 cn: [
-                    "新增「{GB_FANNAME_86}模拟器」页面，支持四人立直、三人立直、万象修罗、{mode_gb_name}、{mode_sc_name}与{mode_tw_name}的高速随机配牌模拟。",
+                    "新增「{GB_FANNAME_86}模拟器」页面，支持{player_4}立直、{player_3}立直、万象修罗、{mode_gb_name}、{mode_sc_name}与{mode_tw_name}的高速随机配牌模拟。",
                     "新增桌面端左侧导航栏与移动端底部导航栏，在牌理计算、{GB_FANNAME_86}模拟与主站之间快速切换。"
                 ],
                 tw: [
-                    "新增「{GB_FANNAME_86}模擬器」頁面，支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}與{mode_tw_name}的高速隨機配牌模擬。",
+                    "新增「{GB_FANNAME_86}模擬器」頁面，支援{player_4}立直、{player_3}立直、萬象修羅、{mode_gb_name}、{mode_sc_name}與{mode_tw_name}的高速隨機配牌模擬。",
                     "新增桌面端左側導航欄與行動端底部導航欄，在牌理計算、{GB_FANNAME_86}模擬與主站之間快速切換。"
                 ],
                 hk: [
-                    "新增「{GB_FANNAME_86}模擬器」頁面，支援四人立直、三人立直、萬象修羅、{mode_gb_name}、{mode_sc_name}同{mode_tw_name}嘅高速隨機配牌模擬。",
+                    "新增「{GB_FANNAME_86}模擬器」頁面，支援{player_4}立直、{player_3}立直、萬象修羅、{mode_gb_name}、{mode_sc_name}同{mode_tw_name}嘅高速隨機配牌模擬。",
                     "新增桌面端左側導航欄同流動端底部導航欄，喺牌理計算、{GB_FANNAME_86}模擬同主站之間快速切換。"
                 ],
                 ja: [
@@ -376,23 +407,23 @@
             items: {
                 cn: [
                     "新增{skin_nn}皮肤，并将立直役种语音播报扩展至 6 位角色。",
-                    "国标算番新增庄家幺二制、无风场、{GB_FANNAME_8A}与{GB_FANNAME_91}等地方规则选项，并修正部分对子与川麻自摸默认判定。"
+                    "国标算番新增{dealer}幺二制、无风场、{GB_FANNAME_8A}与{GB_FANNAME_91}等地方规则选项，并修正部分对子与川麻自摸默认判定。"
                 ],
                 tw: [
                     "新增{skin_nn}皮膚，並將立直役種語音播報擴展至 6 位角色。",
-                    "國標算分新增莊家幺二制、無風場、{GB_FANNAME_8A}與{GB_FANNAME_91}等地方規則選項，並修正部分對子與川麻自摸預設判定。"
+                    "國標算分新增{dealer}么二制、無風場、{GB_FANNAME_8A}與{GB_FANNAME_91}等地方規則選項，並修正部分對子與川麻自摸預設判定。"
                 ],
                 hk: [
                     "新增{skin_nn}皮膚，並將立直役種語音播報擴展至 6 位角色。",
-                    "國標算番新增莊家幺二制、無風場、{GB_FANNAME_8A}同{GB_FANNAME_91}等地方規則選項，並修正部分對子同川麻自摸預設判定。"
+                    "國標算番新增{dealer}幺二制、無風場、{GB_FANNAME_8A}同{GB_FANNAME_91}等地方規則選項，並修正部分對子同川麻自摸預設判定。"
                 ],
                 ja: [
                     "{skin_nn}スキンを追加し、役読み上げボイスを6キャラクターに拡充。",
-                    "国標計算に親幺二制・場風なし・{GB_FANNAME_8A}・{GB_FANNAME_91}等の地方ルールを追加し、一部判定を修正。"
+                    "国標計算に{dealer}幺二制・場風なし・{GB_FANNAME_8A}・{GB_FANNAME_91}等の地方ルールを追加し、一部判定を修正。"
                 ],
                 en: [
                     "Added {skin_nn} skin and expanded Riichi yaku voice lines to 6 characters.",
-                    "Added MCR options including Dealer 1-2, no prevalent wind, <span class='fan'>{GB_FANNAME_8A}</span>, and <span class='fan'>{GB_FANNAME_91}</span>."
+                    "Added MCR options including {dealer} 1-2, no prevalent wind, <span class='fan'>{GB_FANNAME_8A}</span>, and <span class='fan'>{GB_FANNAME_91}</span>."
                 ]
             }
         },
@@ -490,23 +521,23 @@
             date: "2026-01-19",
             items: {
                 cn: [
-                    "新增三人立直麻将算点（支持北宝牌、拔北与多种自摸损结算规则）及算分分页切换。",
+                    "新增{player_3}立直麻将算点（支持北宝牌、拔北与多种自摸损结算规则）及算分分页切换。",
                     "精简代理查询模块，并在随机输入中加入日期彩蛋特例。"
                 ],
                 tw: [
-                    "新增三人立直麻將算點（支援北加分牌、拔北與多種自摸損結算規則）及算分分頁切換。",
+                    "新增{player_3}立直麻將算點（支援北加分牌、拔北與多種自摸損結算規則）及算分分頁切換。",
                     "精簡內部模組，並在隨機輸入中加入日期彩蛋特例。"
                 ],
                 hk: [
-                    "新增三人立直麻雀算點（支援北懸賞牌、拔北同多種自摸損結算規則）及算分分頁切換。",
+                    "新增{player_3}立直麻雀算點（支援北懸賞牌、拔北同多種自摸損結算規則）及算分分頁切換。",
                     "精簡內部模組，並喺隨機輸入加入日期彩蛋特例。"
                 ],
                 ja: [
-                    "三人立直麻雀の点数計算（北ドラ・抜きドラ・各種ツモ損精算）と計算タブ切替を追加。",
+                    "{player_3}立直麻雀の点数計算（北ドラ・抜きドラ・各種ツモ損精算）と計算タブ切替を追加。",
                     "内部計算モジュールを整理。"
                 ],
                 en: [
-                    "Added 3-Player Riichi scoring (North/Nuki Dora and tsumo-loss payout rules) and score tab switching.",
+                    "Added {player_3} Riichi scoring (North/Nuki Dora and tsumo-loss payout rules) and score tab switching.",
                     "Streamlined internal scoring modules."
                 ]
             }
@@ -684,11 +715,11 @@
             ver: "v4.7.1",
             date: "2025-10-10",
             items: {
-                cn: ["新增{skin_op}与日本三人麻将牌理计算，支持快速预设与规则单选状态记忆。"],
-                tw: ["新增{skin_op}與日本三人麻將牌理計算，支援快捷預設與規則單選狀態記憶。"],
-                hk: ["新增{skin_op}同日本三人麻雀牌理計算，支援快捷預設同規則單選狀態記憶。"],
-                ja: ["{skin_op}と三人立直の牌理計算を追加し、プリセットと設定状態の保存に対応。"],
-                en: ["Added {skin_op}, 3-Player Riichi efficiency analysis, and rule preference persistence."]
+                cn: ["新增{skin_op}与日本{player_3}麻将牌理计算，支持快速预设与规则单选状态记忆。"],
+                tw: ["新增{skin_op}與日本{player_3}麻將牌理計算，支援快捷預設與規則單選狀態記憶。"],
+                hk: ["新增{skin_op}同日本{player_3}麻雀牌理計算，支援快捷預設同規則單選狀態記憶。"],
+                ja: ["{skin_op}と{player_3}立直の牌理計算を追加し、プリセットと設定状態の保存に対応。"],
+                en: ["Added {skin_op}, {player_3} Riichi efficiency analysis, and rule preference persistence."]
             }
         },
         {
@@ -816,10 +847,10 @@
             ver: "v4.4.0",
             date: "2025-05-31",
             items: {
-                cn: ["立直麻将点数计算器上线，支持场风、自风与多种{win}状态结算。"],
-                tw: ["立直麻將點數計算機上線，支援場風、自風與多種{win}狀態結算。"],
-                hk: ["立直麻雀點數計算機上線，支援場風、自風同多種{win}狀態結算。"],
-                ja: ["立直麻雀の点数計算機を公開し、場風・自風・各種{win}状況に対応。"],
+                cn: ["立直麻将点数计算器上线，支持{jp_prevailing_wind}、{jp_seat_wind}与多种{win}状态结算。"],
+                tw: ["立直麻將點數計算機上線，支援{jp_prevailing_wind}、{jp_seat_wind}與多種{win}狀態結算。"],
+                hk: ["立直麻雀點數計算機上線，支援{jp_prevailing_wind}、{jp_seat_wind}同多種{win}狀態結算。"],
+                ja: ["立直麻雀の点数計算機を公開し、{jp_prevailing_wind}・{jp_seat_wind}・各種{win}状況に対応。"],
                 en: ["Launched the Riichi Mahjong score calculator with wind and winning-condition options."]
             }
         },

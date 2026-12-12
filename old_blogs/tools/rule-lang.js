@@ -4,6 +4,7 @@ const rule_loc_all = {
     rule_tab_gb: { cn: "国标麻将", tw: "國標麻將", hk: "國標麻雀", ja: "中国国標麻雀", en: "<span class='cmp-word-long'>Chinese Official Mahjong</span><span class='cmp-word-short'>MCR</span>" },
     rule_tab_jp: { cn: "立直麻将", tw: "立直麻將", hk: "立直麻雀", ja: "立直麻雀", en: "<span class='cmp-word-long'>Riichi Mahjong</span><span class='cmp-word-short'>RCR</span>" },
     rule_tab_sc: { cn: "四川麻将", tw: "四川麻將", hk: "四川麻雀", ja: "四川麻雀<small>(赤血の戦)</small>", en: "Sichuan<span class='cmp-word-long'> Mahjong</span>" },
+    rule_tab_tw: { cn: "台湾麻将", tw: "台灣麻將", hk: "台灣麻雀", ja: "台湾麻雀<small>(16枚)</small>", en: "Taiwanese<span class='cmp-word-long'> Mahjong</span>" },
     rule_settings_summary: { cn: "规则设置", tw: "規則設定", hk: "規則設定", ja: "ルール設定", en: "Rule Settings" },
     rule_notes_summary: { cn: "注释", tw: "註釋", hk: "註釋", ja: "注釈", en: "Notes" },
     rule_ref_summary: { cn: "相关规则", tw: "相關規則", hk: "相關規則", ja: "関連ルール", en: "Related Rules" },
@@ -149,18 +150,18 @@ const rule_loc_all = {
     // --- GB Settings: Row 11 (Knitted Straight) ---
     rule_gb_r11_label: { cn: "{GB_FANNAME_35}{win}", tw: "{GB_FANNAME_35}{win}", hk: "{GB_FANNAME_35}{win}", ja: "{GB_FANNAME_35}{win}", en: "<span class='fan'>{GB_FANNAME_35}</span>" },
     rule_gb_opt_25_0: {
-        cn: "和牌张可解释为{GB_FANNAME_35}部分时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "胡牌張可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "食糊章可以解釋做{GB_FANNAME_35}部分嗰陣，唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "和了牌が{GB_FANNAME_35}の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
-        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when the winning tile can be interpreted as part of <span class='fan'>{GB_FANNAME_35}</span>"
+        cn: "{win_tile}可解释为{GB_FANNAME_35}部分时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "{win_tile}可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "{win_tile}可以解釋做{GB_FANNAME_35}部分嗰陣，唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{win_tile}が{GB_FANNAME_35}の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
+        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of <span class='fan'>{GB_FANNAME_35}</span>"
     },
     rule_gb_opt_25_1: {
-        cn: "和牌张可解释为顺子或雀头部分时可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "胡牌張可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "食糊章可以解釋做順子或者將眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "和了牌が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
-        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when the winning tile can be interpreted as part of chow or pair"
+        cn: "{win_tile}可解释为顺子或雀头部分时可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "{win_tile}可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "{win_tile}可以解釋做順子或者將眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{win_tile}が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
+        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of chow or pair"
     },
 
     // --- GB Settings: Row 12 (Multi-Wait) ---
@@ -204,7 +205,7 @@ const rule_loc_all = {
     rule_gb_max_fan_suf: { cn: "{GB_FAN_unit}{GB_max_fan}", tw: "{GB_FAN_unit}{GB_max_fan}", hk: "{GB_FAN_unit}{GB_max_fan}", ja: "{GB_FAN_unit}{GB_max_fan}", en: " {GB_FAN_unit}" },
     rule_gb_max_fan_title: { cn: "JMSA规则采用 88 {GB_FAN_unit}{GB_max_fan}。", tw: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", hk: "JMSA規則採用 88 {GB_FAN_unit}{GB_max_fan}。", ja: "JMSAルールでは 88 {GB_FAN_unit}{GB_max_fan}制が適用される。", en: "JMSA Rules use 88 points as the maximum limit." },
     rule_gb_opt_39: { cn: "{GB_FANNAME_80}分三", tw: "{GB_FANNAME_80}分三", hk: "{GB_FANNAME_80}三家分", ja: "{ui_draw}点数を三分割", en: "{GB_FAN_unit} divided by 3 on self-draw" },
-    rule_gb_opt_59: { cn: "庄家幺二制", tw: "莊家么二制", hk: "莊家幺二制", ja: "么二払い", en: "Dealer 1-2 System" },
+    rule_gb_opt_59: { cn: "{dealer}幺二制", tw: "{dealer}么二制", hk: "{dealer}幺二制", ja: "么二払い", en: "{dealer} 1-2 System" },
 
     // --- GB Settings: Rows 16-18 (First-Turn Labels) ---
     rule_gb_opt_no_special_def: { cn: "无特别定义", tw: "無特別定義", hk: "冇特別定義", ja: "個別定義なし", en: "No special definition" },
@@ -215,8 +216,8 @@ const rule_loc_all = {
         ja: "下記の「{rule_gb_r17_label}」とみなし、同じ設定を適用する。",
         en: "Treat as the following <i>{rule_gb_r17_label}</i> and use the same settings."
     },
-    rule_gb_r17_label: { cn: "一巡{ui_claim}", tw: "一輪{ui_claim}", hk: "第一巡{ui_claim}", ja: "一巡{ui_claim}", en: "Claim on First Turn" },
-    rule_gb_r18_label: { cn: "一巡{ui_draw}", tw: "一輪{ui_draw}", hk: "第一巡{ui_draw}", ja: "一巡{ui_draw}", en: "Draw on First Turn" },
+    rule_gb_r17_label: { cn: "一巡{ui_claim}", tw: "一輪{ui_claim}", hk: "第一巡{ui_claim}", ja: "一巡{ui_claim}", en: "{ui_claim} on First Turn" },
+    rule_gb_r18_label: { cn: "一巡{ui_draw}", tw: "一輪{ui_draw}", hk: "第一巡{ui_draw}", ja: "一巡{ui_draw}", en: "{ui_draw} on First Turn" },
 
     // --- GB Settings: Row 21 (Duplicate Components) ---
     rule_gb_r_dup_label: { cn: "重复组分", tw: "重複組分", hk: "重複組分", ja: "重複構成", en: "Duplicate Components" },
@@ -259,17 +260,87 @@ const rule_loc_all = {
     rule_jp_opt_incl_ippatsu: { cn: "包含{JP_YAKUNAME_3}", tw: "包含{JP_YAKUNAME_3}", hk: "包含{JP_YAKUNAME_3}", ja: "{JP_YAKUNAME_3}を含める", en: "<span class='fan'>{JP_YAKUNAME_3}</span> Included" },
     rule_jp_opt_incl_ippatsu_title: { cn: "雀魂{rule_jp_r6_label}模式采用。", tw: "雀魂{rule_jp_r6_label}模式採用。", hk: "雀魂{rule_jp_r6_label}模式採用。", ja: "雀魂の{rule_jp_r6_label}モードでは適用される。", en: "Used in MahjongSoul {rule_jp_r6_label} Mode." },
 
-    rule_jp_r7_label: { cn: "三人麻将", tw: "三人麻將", hk: "三人麻雀", ja: "三人麻雀", en: "3-Player Mahjong" },
+    rule_jp_r7_label: { cn: "{player_3}麻将", tw: "{player_3}麻將", hk: "{player_3}麻雀", ja: "{player_3}麻雀", en: "{player_3} Mahjong" },
     rule_jp_opt_tsumo_loss: { cn: "{ui_draw}损", tw: "{ui_draw}損", hk: "{ui_draw}損", ja: "{ui_draw}損", en: "{JP_FUNAME_11} Loss" },
-    rule_jp_opt_north_half: { cn: "北家折半", tw: "北家折半", hk: "北家折半", ja: "北家折半", en: "North Half-Split" },
-    rule_jp_opt_north_half_title: { cn: "雀魂无{rule_jp_opt_tsumo_loss}模式采用。", tw: "雀魂無{rule_jp_opt_tsumo_loss}模式採用。", hk: "雀魂無{rule_jp_opt_tsumo_loss}模式採用。", ja: "雀魂の{rule_jp_opt_tsumo_loss}無効のモードでは適用される。", en: "Used in MahjongSoul {rule_jp_opt_tsumo_loss} Disabled Mode." },
-    rule_jp_opt_north_dealer: { cn: "北家庄付", tw: "北家莊付", hk: "北家莊付", ja: "北家親払い", en: "North Dealer-Cover" },
+    rule_jp_opt_tsumo_loss_title: {
+        cn: "{JP_FUNAME_11}时按{player_4}麻将规则支付，{card_wind_30}家不支付。",
+        tw: "{JP_FUNAME_11}時按{player_4}麻將規則支付，{card_wind_30}家不支付。",
+        hk: "{JP_FUNAME_11}嗰陣按{player_4}麻雀規則支付，{card_wind_30}家唔支付。",
+        ja: "{JP_FUNAME_11}時は{player_4}麻雀の基準で支払い、{card_wind_30}家の分は支払われない。",
+        en: "On a {JP_FUNAME_11:lower}, payments follow {player_4:lower} rules, with {card_wind_30}'s share omitted."
+    },
+    rule_jp_opt_north_half: { cn: "{card_wind_30}家折半", tw: "{card_wind_30}家折半", hk: "{card_wind_30}家折半", ja: "{card_wind_30}家折半", en: "{card_wind_30} Half-Split" },
+    rule_jp_opt_north_half_title: {
+        cn: "{JP_FUNAME_11}时先按{player_4}麻将规则支付，之后两家各自再支付{card_wind_30}家应付点数的一半。雀魂无{rule_jp_opt_tsumo_loss}模式采用。",
+        tw: "{JP_FUNAME_11}時先按{player_4}麻將規則支付，之後兩家各自再支付{card_wind_30}家應付分數的一半。雀魂無{rule_jp_opt_tsumo_loss}模式採用。",
+        hk: "{JP_FUNAME_11}嗰陣先按{player_4}麻雀規則支付，之後兩家各自再支付{card_wind_30}家應付分數嘅一半。雀魂無{rule_jp_opt_tsumo_loss}模式採用。",
+        ja: "{JP_FUNAME_11}時はまず{player_4}麻雀の基準で支払い、その後各自が{card_wind_30}家の支払額の半分を追加で支払う。雀魂の{rule_jp_opt_tsumo_loss}無効のモードでは適用される。",
+        en: "On a {JP_FUNAME_11:lower}, each opponent first pays according to {player_4:lower} rules, then additionally pays half of {card_wind_30}'s share. Used in MahjongSoul {rule_jp_opt_tsumo_loss} Disabled Mode."
+    },
+    rule_jp_opt_north_dealer: { cn: "{card_wind_30}家{dealer}付", tw: "{card_wind_30}家{dealer}付", hk: "{card_wind_30}家{dealer}付", ja: "{card_wind_30}家{dealer}払い", en: "{card_wind_30} {dealer}-Cover" },
+    rule_jp_opt_north_dealer_title: {
+        cn: "{JP_FUNAME_11}时先按{player_4}麻将规则支付，之后：若{dealer}{JP_FUNAME_11}则两家各自再支付{card_wind_30}家应付点数的一半；若{non_dealer}{JP_FUNAME_11}则{dealer}再支付{card_wind_30}家的应付点数。",
+        tw: "{JP_FUNAME_11}時先按{player_4}麻將規則支付，之後：若{dealer}{JP_FUNAME_11}則兩家各自再支付{card_wind_30}家應付分數的一半；若{non_dealer}{JP_FUNAME_11}則{dealer}再支付{card_wind_30}家的應付分數。",
+        hk: "{JP_FUNAME_11}嗰陣先按{player_4}麻雀規則支付，之後：如果{dealer}{JP_FUNAME_11}，兩家各自再支付{card_wind_30}家應付分數嘅一半；如果{non_dealer}{JP_FUNAME_11}，{dealer}再支付{card_wind_30}家嘅應付分數。",
+        ja: "{JP_FUNAME_11}時はまず{player_4}麻雀の基準で支払い、さらに{dealer}の{JP_FUNAME_11}時は各自が{card_wind_30}家の支払額の半分を、{non_dealer}の{JP_FUNAME_11}時は{dealer}が{card_wind_30}家の支払額の全額を追加で支払う。",
+        en: "On a {JP_FUNAME_11:lower}, each opponent first pays according to {player_4:lower} rules; additionally, each pays half of {card_wind_30}'s share on a {dealer:lower} {JP_FUNAME_11:lower}, or the {dealer:lower} pays all of {card_wind_30}'s share on a {non_dealer:lower} {JP_FUNAME_11:lower}."
+    },
     rule_jp_opt_half_pay: { cn: "折半支付", tw: "折半支付", hk: "折半支付", ja: "折半払い", en: "1:1 of Total" },
+    rule_jp_opt_half_pay_title: {
+        cn: "{dealer}{JP_FUNAME_11}时两家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}时两家各支付 2 倍{base_value}。",
+        tw: "{dealer}{JP_FUNAME_11}時兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}時兩家各支付 2 倍{base_value}。",
+        hk: "{dealer}{JP_FUNAME_11}嗰陣兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}嗰陣兩家各支付 2 倍{base_value}。",
+        ja: "{dealer}の{JP_FUNAME_11}時は各自が{base_value}の 3 倍を支払う。{non_dealer}の{JP_FUNAME_11}時は各自が{base_value}の 2 倍を支払う。",
+        en: "Each opponent pays 3× {base_value:lower} on a {dealer:lower} {JP_FUNAME_11:lower}, or 2× {base_value:lower} on a {non_dealer:lower} {JP_FUNAME_11:lower}."
+    },
     rule_jp_opt_21_pay: { cn: "幺二比例支付", tw: "么二比例支付", hk: "幺二比例支付", ja: "么二比例払い", en: "2:1 of Total" },
+    rule_jp_opt_21_pay_title: {
+        cn: "{dealer}{JP_FUNAME_11}时两家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}时{dealer}支付 8/3 倍{base_value}，{non_dealer}支付 4/3 倍{base_value}。",
+        tw: "{dealer}{JP_FUNAME_11}時兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}時{dealer}支付 8/3 倍{base_value}，{non_dealer}支付 4/3 倍{base_value}。",
+        hk: "{dealer}{JP_FUNAME_11}嗰陣兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}嗰陣{dealer}支付 8/3 倍{base_value}，{non_dealer}支付 4/3 倍{base_value}。",
+        ja: "{dealer}の{JP_FUNAME_11}時は各自が{base_value}の 3 倍を支払う。{non_dealer}の{JP_FUNAME_11}時は{dealer}が{base_value}の 8/3 倍、{non_dealer}が 4/3 倍を支払う。",
+        en: "On a {dealer:lower} {JP_FUNAME_11:lower}, each opponent pays 3× {base_value:lower}. On a {non_dealer:lower} {JP_FUNAME_11:lower}, the {dealer:lower} pays 8/3× {base_value:lower} and the {non_dealer:lower} pays 4/3× {base_value:lower}."
+    },
     rule_jp_opt_31_pay: { cn: "幺三支付", tw: "么三支付", hk: "幺三支付", ja: "么三払い", en: "3:1 of Total" },
+    rule_jp_opt_31_pay_title: {
+        cn: "{dealer}{JP_FUNAME_11}时两家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}时{dealer}支付 3 倍{base_value}，{non_dealer}支付 1 倍{base_value}。",
+        tw: "{dealer}{JP_FUNAME_11}時兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}時{dealer}支付 3 倍{base_value}，{non_dealer}支付 1 倍{base_value}。",
+        hk: "{dealer}{JP_FUNAME_11}嗰陣兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}嗰陣{dealer}支付 3 倍{base_value}，{non_dealer}支付 1 倍{base_value}。",
+        ja: "{dealer}の{JP_FUNAME_11}時は各自が{base_value}の 3 倍を支払う。{non_dealer}の{JP_FUNAME_11}時は{dealer}が{base_value}の 3 倍、{non_dealer}が 1 倍を支払う。",
+        en: "On a {dealer:lower} {JP_FUNAME_11:lower}, each opponent pays 3× {base_value:lower}. On a {non_dealer:lower} {JP_FUNAME_11:lower}, the {dealer:lower} pays 3× {base_value:lower} and the {non_dealer:lower} pays 1× {base_value:lower}."
+    },
     rule_jp_opt_tsumo_ron_loss: { cn: "{ui_draw}{ui_ron}损", tw: "{ui_draw}{ui_ron}損", hk: "{ui_draw}{ui_ron}損", ja: "{ui_draw}損・{ui_ron}損", en: "{JP_FUNAME_11} and Discard Loss" },
+    rule_jp_opt_tsumo_ron_loss_title: {
+        cn: "{JP_FUNAME_11}时按{player_4}麻将规则支付，{card_wind_30}家不支付。{ui_ron}时{dealer}收取 4 倍{base_value}，{non_dealer}收取 3 倍{base_value}。",
+        tw: "{JP_FUNAME_11}時按{player_4}麻將規則支付，{card_wind_30}家不支付。{ui_ron}時{dealer}收取 4 倍{base_value}，{non_dealer}收取 3 倍{base_value}。",
+        hk: "{JP_FUNAME_11}嗰陣按{player_4}麻雀規則支付，{card_wind_30}家唔支付。{ui_ron}嗰陣{dealer}收取 4 倍{base_value}，{non_dealer}收取 3 倍{base_value}。",
+        ja: "{JP_FUNAME_11}時は{player_4}麻雀の基準で支払い、{card_wind_30}家の分は支払われない。{ui_ron}時は{dealer}が{base_value}の 4 倍、{non_dealer}が 3 倍を受け取る。",
+        en: "On a {JP_FUNAME_11:lower}, payments follow {player_4:lower} rules, with {card_wind_30}'s share omitted. When winning by {ui_ron:lower}, the {dealer:lower} receives 4× {base_value:lower} and a {non_dealer:lower} receives 3× {base_value:lower}."
+    },
     rule_jp_opt_mj3_pay: { cn: "幺二比例(MJ3)", tw: "么二比例(MJ3)", hk: "幺二比例(MJ3)", ja: "么二比例(MJ3)", en: "2:1 of Total (MJ3)" },
+    rule_jp_opt_mj3_pay_title: {
+        cn: "{dealer}{JP_FUNAME_11}时两家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}时{dealer}支付{player_4}麻将{ui_ron}点数的 2/3，{non_dealer}支付 1/3。",
+        tw: "{dealer}{JP_FUNAME_11}時兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}時{dealer}支付{player_4}麻將{ui_ron}分數的 2/3，{non_dealer}支付 1/3。",
+        hk: "{dealer}{JP_FUNAME_11}嗰陣兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}嗰陣{dealer}支付{player_4}麻雀{ui_ron}分數嘅 2/3，{non_dealer}支付 1/3。",
+        ja: "{dealer}の{JP_FUNAME_11}時は各自が{base_value}の 3 倍を支払う。{non_dealer}の{JP_FUNAME_11}時は{dealer}が{player_4}麻雀の{ui_ron}点数の 2/3、{non_dealer}が 1/3 を支払う。",
+        en: "On a {dealer:lower} {JP_FUNAME_11:lower}, each opponent pays 3× {base_value:lower}. On a {non_dealer:lower} {JP_FUNAME_11:lower}, the {dealer:lower} pays 2/3 and the {non_dealer:lower} pays 1/3 of the {player_4:lower} discard-win {rule_jp_cap_pt_unit}."
+    },
+    rule_jp_opt_35_pay: { cn: "三五支付", tw: "三五支付", hk: "三五支付", ja: "三五払い", en: "5:3 of Total" },
+    rule_jp_opt_35_pay_title: {
+        cn: "{dealer}{JP_FUNAME_11}时两家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}时{dealer}支付 2.5 倍{base_value}，{non_dealer}支付 1.5 倍{base_value}。",
+        tw: "{dealer}{JP_FUNAME_11}時兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}時{dealer}支付 2.5 倍{base_value}，{non_dealer}支付 1.5 倍{base_value}。",
+        hk: "{dealer}{JP_FUNAME_11}嗰陣兩家各支付 3 倍{base_value}。{non_dealer}{JP_FUNAME_11}嗰陣{dealer}支付 2.5 倍{base_value}，{non_dealer}支付 1.5 倍{base_value}。",
+        ja: "{dealer}の{JP_FUNAME_11}時は各自が{base_value}の 3 倍を支払う。{non_dealer}の{JP_FUNAME_11}時は{dealer}が{base_value}の 2.5 倍、{non_dealer}が 1.5 倍を支払う。",
+        en: "On a {dealer:lower} {JP_FUNAME_11:lower}, each opponent pays 3× {base_value:lower}. On a {non_dealer:lower} {JP_FUNAME_11:lower}, the {dealer:lower} pays 2.5× {base_value:lower} and the {non_dealer:lower} pays 1.5× {base_value:lower}."
+    },
     rule_jp_opt_1000_fu: { cn: "千点加符", tw: "千點加符", hk: "千點加符", ja: "千点加符", en: "1000 {JP_FUNAME_11} Bonus" },
+    rule_jp_opt_1000_fu_title: {
+        cn: "{JP_FUNAME_11}时两家各自额外支付 1000 {rule_jp_cap_pt_unit}。",
+        tw: "{JP_FUNAME_11}時兩家各自額外支付 1000 {rule_jp_cap_pt_unit}。",
+        hk: "{JP_FUNAME_11}嗰陣兩家各自額外支付 1000 {rule_jp_cap_pt_unit}。",
+        ja: "{JP_FUNAME_11}時、各自が追加で 1000 {rule_jp_cap_pt_unit}を支払う。",
+        en: "On a {JP_FUNAME_11:lower}, each opponent pays an extra 1000 {rule_jp_cap_pt_unit}."
+    },
 
     rule_jp_r8_title: {
         cn: "「{ui_ron}」和「{ui_first_turn}」同时选择时算作{JP_YAKUNAME_30}。由于{JP_YAKUNAME_30}的定义有差异，是否符合「{ui_first_turn}」请自行根据规则判断。",
@@ -281,14 +352,14 @@ const rule_loc_all = {
     rule_jp_opt_renhou_indep: { cn: "不与通常役复合", tw: "不與通常役複合", hk: "唔同通常役複合", ja: "通常役と複合しない", en: "Calculate Independently" },
     rule_jp_opt_renhou_indep_title: { cn: "联盟规则、EMA规则采用。", tw: "聯盟規則、EMA規則採用。", hk: "聯盟規則、EMA規則採用。", ja: "連盟ルール・EMAルールでは適用される。", en: "Used in JPML Rules and EMA Rules." },
 
-    rule_jp_opt_seat_wind_ban: { cn: "自风刻禁止", tw: "自風刻禁止", hk: "自風刻禁止", ja: "自風刻不可", en: "<span class='fan'>{JP_YAKUNAME_6}</span> Disallowed" },
+    rule_jp_opt_seat_wind_ban: { cn: "{jp_seat_wind}刻禁止", tw: "{jp_seat_wind}刻禁止", hk: "{jp_seat_wind}刻禁止", ja: "{jp_seat_wind}刻不可", en: "<span class='fan'>{JP_YAKUNAME_6}</span> Disallowed" },
     rule_jp_opt_seat_wind_ban_title: { cn: "显示为{JP_YAKUNAME_70_EX}。", tw: "顯示為「{JP_YAKUNAME_70_EX}」。", hk: "顯示做「{JP_YAKUNAME_70_EX}」。", ja: "{JP_YAKUNAME_70_EX}として表示されます。", en: "Regarded as <span class='fan'>{JP_YAKUNAME_70_EX}</span>." },
-    rule_jp_opt_prev_wind_ban: { cn: "场风刻禁止", tw: "場風刻禁止", hk: "場風刻禁止", ja: "場風刻不可", en: "<span class='fan'>{JP_YAKUNAME_5}</span> Disallowed" },
-    rule_jp_opt_dealer_only: { cn: "仅限庄家", tw: "僅限莊家", hk: "只限莊家", ja: "親限定", en: "Dealer Only" },
+    rule_jp_opt_prev_wind_ban: { cn: "{jp_prevailing_wind}刻禁止", tw: "{jp_prevailing_wind}刻禁止", hk: "{jp_prevailing_wind}刻禁止", ja: "{jp_prevailing_wind}刻不可", en: "<span class='fan'>{JP_YAKUNAME_5}</span> Disallowed" },
+    rule_jp_opt_dealer_only: { cn: "仅限{dealer}", tw: "僅限{dealer}", hk: "只限{dealer}", ja: "{dealer}限定", en: "{dealer} Only" },
 
     rule_jp_opt_chiitoi_ban: { cn: "{JP_YAKUNAME_17}禁止", tw: "{JP_YAKUNAME_17}禁止", hk: "{JP_YAKUNAME_17}禁止", ja: "{JP_YAKUNAME_17}不可", en: "<span class='fan'>{JP_YAKUNAME_17}</span> Disallowed" },
     rule_jp_opt_toitoi_only: { cn: "仅限{JP_YAKUNAME_18}", tw: "僅限{JP_YAKUNAME_18}", hk: "只限{JP_YAKUNAME_18}", ja: "{JP_YAKUNAME_18}限定", en: "<span class='fan'>{JP_YAKUNAME_18}</span> Required" },
-    rule_jp_opt_seat_pair_only: { cn: "仅限自风牌雀头", tw: "僅限自風牌雀頭", hk: "只限自風牌將眼", ja: "自風牌雀頭限定", en: "<span class='fan'>{JP_FUNAME_13}</span> Required" },
+    rule_jp_opt_seat_pair_only: { cn: "仅限{jp_seat_wind}牌雀头", tw: "僅限{jp_seat_wind}牌雀頭", hk: "只限{jp_seat_wind}牌將眼", ja: "{jp_seat_wind}牌雀頭限定", en: "<span class='fan'>{JP_FUNAME_13}</span> Required" },
 
     rule_jp_opt_18_0: { cn: "（无发）{JP_YAKUNAME_44}", tw: "（無發）{JP_YAKUNAME_44}", hk: "（無發）{JP_YAKUNAME_44}", ja: "（発無し）{JP_YAKUNAME_44}", en: "<span class=\"fan\">{JP_YAKUNAME_44} (without Dragon)</span>" },
     rule_jp_opt_18_1: { cn: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", tw: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", hk: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", ja: "{JP_YAKUNAME_4}・{JP_YAKUNAME_31}", en: "<span class='fan'>{JP_YAKUNAME_31}</span> + <span class='fan'>{JP_YAKUNAME_4}</span>" },
@@ -302,26 +373,25 @@ const rule_loc_all = {
     rule_jp_opt_need_chinitsu: { cn: "{JP_YAKUNAME_31}必要", tw: "{JP_YAKUNAME_31}必要", hk: "{JP_YAKUNAME_31}必要", ja: "{JP_YAKUNAME_31}必要", en: "<span class='fan'>{JP_YAKUNAME_31}</span> Required" },
 
     rule_jp_r25_label: { cn: "跳{JP_FU_unit}", tw: "跳{JP_FU_unit}", hk: "跳{JP_FU_unit}", ja: "{JP_FU_unit}跳ね", en: "{JP_FU_unit} Jumping" },
-    rule_jp_r26_label: { cn: "基本点", tw: "基本分", hk: "基本分", ja: "基本点", en: "Base Value" },
     rule_jp_opt_round_ten: { cn: "十位四舍六入", tw: "十位四捨六入", hk: "十位四捨六入", ja: "10 単位で四捨六入", en: "Round to the nearest ten" },
     rule_jp_r27_label: { cn: "支付点数", tw: "支付分數", hk: "支付分數", ja: "負担額", en: "Scores Payment" },
     rule_jp_r28_label: { cn: "{rule_fan_furo}{JP_YAKUNAME_10}型", tw: "{rule_fan_furo}{JP_YAKUNAME_10}型", hk: "{rule_fan_furo}{JP_YAKUNAME_10}型", ja: "{rule_fan_furo}{JP_YAKUNAME_10}形", en: "{rule_fan_furo} <span class='fan'>{JP_YAKUNAME_10}</span> Shape" },
     rule_jp_opt_allow_20_fu: { cn: "允许 20 {JP_FU_unit}", tw: "允許 20 {JP_FU_unit}", hk: "准許 20 {JP_FU_unit}", ja: "20 {JP_FU_unit}可能", en: "Allow 20 {JP_FU_unit}" },
 
-    // --- JP Ceiling / Limit Settings ---
-    rule_jp_cap_title: { cn: "天井设置", tw: "天井設定", hk: "天井設定", ja: "天井設定", en: "Limit Settings" },
+    // --- JP Mangan / Limit Settings ---
+    rule_jp_cap_title: { cn: "{mangan}设置", tw: "{mangan}設定", hk: "{mangan}設定", ja: "{mangan}設定", en: "{mangan} Settings" },
     rule_jp_cap_base_han: { cn: "场底{JP_FAN_unit}", tw: "場底{JP_FAN_unit}", hk: "場底{JP_FAN_unit}", ja: "場ゾロ", en: "Base {JP_FAN_unit}" },
     rule_jp_cap_yakuman_han: { cn: "{yakuman}等价{JP_FAN_unit}数", tw: "{yakuman}等價{JP_FAN_unit}數", hk: "{yakuman}等價{JP_FAN_unit}數", ja: "{yakuman}換算{JP_FAN_unit}数", en: "{yakuman} Equivalent {JP_FAN_unit}" },
     rule_jp_cap_col_tier: { cn: "档位", tw: "檔位", hk: "級別", ja: "段階", en: "Limit" },
     rule_jp_cap_col_han: { cn: "{JP_FAN_unit}数", tw: "{JP_FAN_unit}數", hk: "{JP_FAN_unit}數", ja: "{JP_FAN_unit}数", en: "{JP_FAN_unit}" },
     rule_jp_cap_or: { cn: "或", tw: "或", hk: "或", ja: "または", en: "or" },
-    rule_jp_cap_col_out: { cn: "→ {rule_jp_r26_label}", tw: "→ {rule_jp_r26_label}", hk: "→ {rule_jp_r26_label}", ja: "→ {rule_jp_r26_label}", en: "→ {rule_jp_r26_label}" },
-    rule_jp_cap_col_ko: { cn: "闲家{ui_ron}", tw: "平家{ui_ron}", hk: "閒家{ui_ron}", ja: "子{ui_ron}", en: "Non-D. {ui_ron}" },
-    rule_jp_cap_col_oya: { cn: "庄家{ui_ron}", tw: "莊家{ui_ron}", hk: "莊家{ui_ron}", ja: "親{ui_ron}", en: "Dealer {ui_ron}" },
-    rule_jp_cap_pt_unit: { cn: "点", tw: "分", hk: "分", ja: "点", en: "pt" },
+    rule_jp_cap_col_out: { cn: "→ {base_value}", tw: "→ {base_value}", hk: "→ {base_value}", ja: "→ {base_value}", en: "→ {base_value}" },
+    rule_jp_cap_col_ko: { cn: "{non_dealer}{ui_ron}", tw: "{non_dealer}{ui_ron}", hk: "{non_dealer}{ui_ron}", ja: "{non_dealer}{ui_ron}", en: "Non-D. {ui_ron}" },
+    rule_jp_cap_col_oya: { cn: "{dealer}{ui_ron}", tw: "{dealer}{ui_ron}", hk: "{dealer}{ui_ron}", ja: "{dealer}{ui_ron}", en: "{dealer} {ui_ron}" },
+    rule_jp_cap_pt_unit: { cn: "点", tw: "分", hk: "分", ja: "点", en: "points" },
 
     // --- SC Settings ---
-    rule_sc_opt_tsumo_base: { cn: "{SC_FAN_NAME_16}加底", tw: "{SC_FAN_NAME_16}加底", hk: "{SC_FAN_NAME_16}加底", ja: "符増し", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with Base Point" },
+    rule_sc_opt_tsumo_base: { cn: "{SC_FAN_NAME_16}加底", tw: "{SC_FAN_NAME_16}加底", hk: "{SC_FAN_NAME_16}加底", ja: "符増し", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with {base_value}" },
     rule_sc_opt_tsumo_double: { cn: "{SC_FAN_NAME_16}加倍", tw: "{SC_FAN_NAME_16}加倍", hk: "{SC_FAN_NAME_16}加倍", ja: "飜増し", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with Double" },
     rule_sc_opt_tsumo_none: { cn: "{SC_FAN_NAME_16}不加", tw: "{SC_FAN_NAME_16}不加", hk: "{SC_FAN_NAME_16}唔加", ja: "増しなし", en: "<span class='fan'>{SC_FAN_NAME_16}</span> with no Bonus" },
     rule_sc_max_fan_pre: { cn: "", tw: "", hk: "", ja: "", en: "{SC_max_fan} " },
@@ -338,6 +408,141 @@ const rule_loc_all = {
     rule_sc_opt_13_1: { cn: "{rule_sc_r8_label}算{ready}", tw: "{rule_sc_r8_label}算{ready}", hk: "{rule_sc_r8_label}算{ready}", ja: "{rule_sc_r8_label}は{ready}", en: "{rule_sc_r8_label} as {ready}" },
     rule_sc_opt_13_0: { cn: "{rule_sc_r8_label}不算{ready}", tw: "{rule_sc_r8_label}不算{ready}", hk: "{rule_sc_r8_label}唔算{ready}", ja: "{rule_sc_r8_label}は不聴", en: "{rule_sc_r8_label} as Unready" },
 
+    // --- TW Settings ---
+    rule_tw_grp_melded: {
+        cn: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
+        tw: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
+        hk: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
+        ja: "{GB_FANNAME_52}・{TW_FAN_NAME_13}",
+        en: "<span class='fan'>{GB_FANNAME_52}</span> / <span class='fan'>{TW_FAN_NAME_13}</span>"
+    },
+    rule_tw_grp_tendi: {
+        cn: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
+        tw: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
+        hk: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
+        ja: "{GB_FANNAME_93}・{TW_FAN_NAME_21}",
+        en: "<span class='fan'>{GB_FANNAME_93}</span> / <span class='fan'>{TW_FAN_NAME_21}</span>"
+    },
+    rule_tw_opt_0: {
+        cn: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另计{TW_FAN_NAME_11}",
+        tw: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另計{TW_FAN_NAME_11}",
+        hk: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另計{TW_FAN_NAME_11}",
+        ja: "{GB_FANNAME_10}・{GB_FANNAME_2}に{TW_FAN_NAME_11}を複合",
+        en: "Combine <span class='fan'>{GB_FANNAME_10}</span> / <span class='fan'>{GB_FANNAME_2}</span> with <span class='fan'>{TW_FAN_NAME_11}</span>"
+    },
+    rule_tw_opt_1: {
+        cn: "另计{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
+        tw: "另計{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
+        hk: "另計{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
+        ja: "{GB_FANNAME_61}・{GB_FANNAME_60}を複合",
+        en: "Combine with <span class='fan'>{GB_FANNAME_61}</span> / <span class='fan'>{GB_FANNAME_60}</span>"
+    },
+    rule_tw_opt_2: {
+        cn: "另计该组{TW_FAN_NAME_9}",
+        tw: "另計該組{TW_FAN_NAME_9}",
+        hk: "另計該組{TW_FAN_NAME_9}",
+        ja: "対応する{TW_FAN_NAME_9}を複合",
+        en: "Combine with matching <span class='fan'>{TW_FAN_NAME_9}</span>"
+    },
+    rule_tw_opt_3: {
+        cn: "另计{TW_FAN_NAME_12}",
+        tw: "另計{TW_FAN_NAME_12}",
+        hk: "另計{TW_FAN_NAME_12}",
+        ja: "{TW_FAN_NAME_12}を複合",
+        en: "Combine with <span class='fan'>{TW_FAN_NAME_12}</span>"
+    },
+    rule_tw_opt_4: {
+        cn: "另计{GB_FANNAME_48}",
+        tw: "另計{GB_FANNAME_48}",
+        hk: "另計{GB_FANNAME_48}",
+        ja: "{GB_FANNAME_48}を複合",
+        en: "Combine with <span class='fan'>{GB_FANNAME_48}</span>"
+    },
+    rule_tw_opt_12: {
+        cn: "不计{SC_FAN_NAME_14}",
+        tw: "不計{SC_FAN_NAME_14}",
+        hk: "唔計{SC_FAN_NAME_14}",
+        ja: "{SC_FAN_NAME_14}を複合しない",
+        en: "Exclude <span class='fan'>{SC_FAN_NAME_14}</span>"
+    },
+    rule_tw_opt_6_0: {
+        cn: "真{TW_FAN_NAME_12}（仅{ready} 1 种牌）",
+        tw: "真{TW_FAN_NAME_12}（僅{ready} 1 種牌）",
+        hk: "真{TW_FAN_NAME_12}（淨係{ready} 1 種牌）",
+        ja: "厳密な{TW_FAN_NAME_12}（1 種待ちのみ）",
+        en: "True <span class='fan'>{TW_FAN_NAME_12}</span> (1 {win_tile} type only)"
+    },
+    rule_tw_opt_6_1: {
+        cn: "拆法{TW_FAN_NAME_12}（允许假{TW_FAN_NAME_12}）",
+        tw: "拆法{TW_FAN_NAME_12}（允許假{TW_FAN_NAME_12}）",
+        hk: "拆法{TW_FAN_NAME_12}（容許假{TW_FAN_NAME_12}）",
+        ja: "分解上の{TW_FAN_NAME_12}（偽{TW_FAN_NAME_12}可）",
+        en: "Decomposed <span class='fan'>{TW_FAN_NAME_12}</span> (fake single wait allowed)"
+    },
+    rule_tw_opt_7: {
+        cn: "允许复合{SC_FAN_NAME_14}",
+        tw: "允許複合{SC_FAN_NAME_14}",
+        hk: "容許複合{SC_FAN_NAME_14}",
+        ja: "{SC_FAN_NAME_14}との複合可",
+        en: "Allow combining with <span class='fan'>{SC_FAN_NAME_14}</span>"
+    },
+    rule_tw_opt_8: {
+        cn: "允许无{TW_FAN_unit}{suit_z}作将",
+        tw: "允許無{TW_FAN_unit}{suit_z}作將",
+        hk: "容許無{TW_FAN_unit}{suit_z}做將眼",
+        ja: "役なし{suit_z}雀頭可",
+        en: "Allow non-scoring {suit_z} pair"
+    },
+    rule_tw_opt_9: {
+        cn: "允许无{TW_FAN_unit}{flowers}",
+        tw: "允許無{TW_FAN_unit}{flowers}",
+        hk: "容許無{TW_FAN_unit}{flowers}",
+        ja: "役なし{flowers}可",
+        en: "Allow non-scoring flowers"
+    },
+    rule_tw_r1_label: {
+        cn: "{GB_FANNAME_63}复合{ready}",
+        tw: "{GB_FANNAME_63}複合{ready}",
+        hk: "{GB_FANNAME_63}複合{ready}",
+        ja: "{GB_FANNAME_63}の待ち判定",
+        en: "<span class='fan'>{GB_FANNAME_63}</span> Multiple Wait"
+    },
+    rule_tw_opt_10_0: {
+        cn: "{win_tile}可拆出两面{ready}即可",
+        tw: "{win_tile}可拆出兩面{ready}即可",
+        hk: "{win_tile}可拆出兩面{ready}即可",
+        ja: "{win_tile}で両面待ちに取れれば可",
+        en: "Two-sided wait on {win_tile} only"
+    },
+    rule_tw_opt_10_1: {
+        cn: "严格全{ready}面皆为两面{ready}",
+        tw: "嚴格全{ready}面皆為兩面{ready}",
+        hk: "嚴格全部{ready}面都係兩面{ready}",
+        ja: "すべての待ちが両面待ちである必要あり",
+        en: "Strict (all waits must be two-sided)"
+    },
+    rule_tw_opt_11: {
+        cn: "复合{TW_FAN_NAME_16}",
+        tw: "複合{TW_FAN_NAME_16}",
+        hk: "複合{TW_FAN_NAME_16}",
+        ja: "{TW_FAN_NAME_16}と複合する",
+        en: "Combine with <span class='fan'>{TW_FAN_NAME_16}</span>"
+    },
+    rule_tw_opt_13: {
+        cn: "{GB_FANNAME_80}加计{GB_FANNAME_56}",
+        tw: "{GB_FANNAME_80}加計{GB_FANNAME_56}",
+        hk: "{GB_FANNAME_80}加計{GB_FANNAME_56}",
+        ja: "{GB_FANNAME_80}時に{GB_FANNAME_56}も加算",
+        en: "Add <span class='fan'>{GB_FANNAME_56}</span> on <span class='fan'>{GB_FANNAME_80}</span>"
+    },
+    rule_tw_opt_14: {
+        cn: "加计{GB_FANNAME_80}与{GB_FANNAME_56}",
+        tw: "加計{GB_FANNAME_80}與{GB_FANNAME_56}",
+        hk: "加計{GB_FANNAME_80}同{GB_FANNAME_56}",
+        ja: "{GB_FANNAME_80}・{GB_FANNAME_56}を加算",
+        en: "Add <span class='fan'>{GB_FANNAME_80}</span> & <span class='fan'>{GB_FANNAME_56}</span>"
+    },
+
     // --- Rule Comparison Table ---
     rule_jp_double_wind_label: {
         cn: "连风牌雀头",
@@ -347,11 +552,11 @@ const rule_loc_all = {
         en: "Double Wind Pair"
     },
     rule_cmp_double_wind: {
-        cn: "连风牌雀头",
-        tw: "連風牌雀頭",
-        hk: "連風牌將眼",
-        ja: "連風牌雀頭",
-        en: "{JP_FU_unit} of<span class='cmp-word-long'> </span><span class='cmp-word-short'><br></span>Double Wind Pair"
+        cn: "{rule_jp_double_wind_label}",
+        tw: "{rule_jp_double_wind_label}",
+        hk: "{rule_jp_double_wind_label}",
+        ja: "{rule_jp_double_wind_label}",
+        en: "{JP_FU_unit} of{auto_division}{rule_jp_double_wind_label}"
     },
     rule_cmp_fu4: { cn: "4 {JP_FU_unit}", tw: "4 {JP_FU_unit}", hk: "4 {JP_FU_unit}", ja: "4 {JP_FU_unit}", en: "4" },
     rule_cmp_fu2: { cn: "2 {JP_FU_unit}", tw: "2 {JP_FU_unit}", hk: "2 {JP_FU_unit}", ja: "2 {JP_FU_unit}", en: "2" },
@@ -362,6 +567,7 @@ const rule_loc_all = {
     rule_fu_table_title: { cn: "{JP_FU_unit}数表", tw: "{JP_FU_unit}數表", hk: "{JP_FU_unit}數表", ja: "{JP_FU_unit}一覧", en: "{JP_FU_unit} Table" },
     rule_sc_fan_table_title: { cn: "{SC_FAN_unit}种表", tw: "{SC_FAN_unit}種表", hk: "{SC_FAN_unit}種表", ja: "役一覧", en: "{SC_FAN_unit} Table" },
     rule_sc_combo_table_title: { cn: "组合{SC_FAN_unit}种表", tw: "組合{SC_FAN_unit}種表", hk: "組合{SC_FAN_unit}種表", ja: "複合役一覧", en: "Combined {SC_FAN_unit} Table" },
+    rule_tw_fan_table_title: { cn: "{TW_FAN_unit}种表", tw: "{TW_FAN_unit}種表", hk: "{TW_FAN_unit}種表", ja: "役一覧", en: "{TW_FAN_unit} Table" },
     rule_fan_def_label: { cn: "牌型定义", tw: "牌型定義", hk: "牌型定義", ja: "成立条件", en: "Definition" },
     rule_fan_example_label: { cn: "牌例", tw: "牌例", hk: "牌例", ja: "牌例", en: "Example" },
     rule_fan_menzen: { cn: "门前", tw: "門前", hk: "門前", ja: "門前", en: "Conc." },
@@ -379,7 +585,7 @@ const rule_loc_all = {
     rule_filter_all: { cn: "全部", tw: "全部", hk: "全部", ja: "すべて", en: "All" },
     rule_filter_nonzero: { cn: "大于 0", tw: "大於 0", hk: "大於 0", ja: "有効のみ", en: "> 0" },
     rule_filter_normal_yaku: { cn: "普通役", tw: "普通役", hk: "普通役", ja: "通常役", en: "Normal" },
-    rule_filter_by_score: { cn: "按番数筛选", tw: "依番數篩選", hk: "按番數篩選", ja: "{GB_FAN_unit}数・{JP_FAN_unit}数で絞り込み", en: "Filter by score" },
+    rule_filter_by_score: { cn: "按%s数筛选", tw: "依%s數篩選", hk: "按%s數篩選", ja: "%s数で絞り込み", en: "Filter by %s" },
 
     // --- Quick Start Unset Slot Warnings ---
     rule_unset_banner_msg: { cn: "当前{rule_quick_start}未指定 %d 项配置，已保留原值并以黄色标出。", tw: "目前所選{rule_quick_start}未指定 %d 個項目，已保留原值並以黃色標示。", hk: "目前揀嘅{rule_quick_start}未指定 %d 個項目，已經保留原值同埋用黃色標示。", ja: "この{rule_quick_start}では %d 項目が未指定のため、元の値を保持し黄色で強調表示しています。", en: "This {rule_quick_start} preset leaves %d settings unspecified; previous values are kept and highlighted." },

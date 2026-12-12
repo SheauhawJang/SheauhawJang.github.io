@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
   <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
   <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-  <link rel="stylesheet" href="mahjong.css?v=202612100308" />
+  <link rel="stylesheet" href="mahjong.css?v=202612130445" />
   <script>
     try {
       const savedTheme = localStorage.getItem("mahjong-theme");
@@ -142,10 +142,11 @@
             <li>Use a half-width prefix symbol + single character to specify calculation environment and winning conditions. No whitespace is needed and commands can be mixed anywhere with hand tiles. For checkbox options (commands starting with <b>!</b> or <b>~</b>), uppercase letters check/enable the option, lowercase letters forcibly uncheck/disable it, and omitting them preserves current UI settings.</li>
             <li><span data-i18n="gb_prevalent_wind">Prevalent Wind</span><span data-i18n="slash"> / </span><span data-i18n="jp_prevailing_wind">Prevailing Wind</span> is represented by half-width plus <b>+</b>: <b>+E/+S/+W/+N</b> for East/South/West/North, and <b>+0</b> for none.</li>
             <li><span data-i18n="gb_seat_wind">Seat Wind</span> is represented by half-width minus <b>-</b>: <b>-E/-S/-W/-N</b> for East/South/West/North.</li>
-            <li><span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="ready">Ready</span> is represented by half-width exclamation mark <b>!</b> (uppercase to check, lowercase to forcibly uncheck): <b>!R/!r</b> for <span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="GB_FANNAME_84">Declare Ready</span> (<b>!r</b> for no Riichi), <b>!W/!w</b> for <span data-i18n="JP_YAKUNAME_16">Double Riichi</span><span data-i18n="slash"> / </span><span data-i18n="GB_FANNAME_93">Heavenly Ready</span>, <b>!O/!o</b> for <span data-i18n="JP_YAKUNAME_71">Open Riichi</span>, and <b>!I/!i</b> for <span data-i18n="JP_YAKUNAME_3">Ippatsu</span>.</li>
-            <li><span data-i18n="ui_win_way">Winning Method</span> and <span data-i18n="ui_dealer_claim">East Claim</span> are represented by half-width equal sign <b>=</b>: <b>=0/=R</b> for <span data-i18n="ui_claim">Claim</span>, <b>=1/=2/=3</b> for <span data-i18n="ui_draw">Draw</span> (from 1, 2, or 3 players), and <b>=E/=e</b> for <span data-i18n="ui_dealer_claim">East Claim</span> (uppercase to check, lowercase to forcibly uncheck; can be chained with winning method e.g. <b>=E=0</b>).</li>
+            <li><span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="ready">Ready</span> is represented by half-width exclamation mark <b>!</b> (uppercase to check, lowercase to forcibly uncheck): <b>!R/!r</b> for <span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="GB_FANNAME_84">Declare Ready</span> (<b>!r</b> for no Riichi), <b>!W/!w</b> for <span data-i18n="JP_YAKUNAME_16">Double Riichi</span><span data-i18n="slash"> / </span>Taiwanese <span data-i18n="TW_FAN_NAME_21">Earthly Ready</span>, <b>!O/!o</b> for <span data-i18n="JP_YAKUNAME_71">Open Riichi</span>, <b>!I/!i</b> for <span data-i18n="JP_YAKUNAME_3">Ippatsu</span>, and <b>!H/!h</b> for <span data-i18n="GB_FANNAME_93">Heavenly Ready</span>.</li>
+            <li><span data-i18n="ui_win_way">Winning Method</span> and <span data-i18n="ui_dealer_claim">East Claim</span> are represented by half-width equal sign <b>=</b>: <b>=0/=R</b> for <span data-i18n="ui_claim">Claim</span>, <b>=1/=2/=3</b> for <span data-i18n="ui_draw">Draw</span> (from 1, 2, or 3 players), and <b>=E/=e</b> for <span data-i18n="ui_dealer_claim">East Claim</span> and Taiwanese <span data-i18n="TW_FAN_NAME_1">Dealer</span> (uppercase to check, lowercase to forcibly uncheck; can be chained with winning method e.g. <b>=E=0</b>).</li>
             <li><span data-i18n="ui_win_tile_judge">Winning Tile</span> Selection is represented by half-width caret <b>^</b>: <b>^R</b> for <span data-i18n="ui_rightmost">Rightmost</span>, <b>^L</b> for <span data-i18n="ui_leftmost">Leftmost</span>, <b>^X</b> for <span data-i18n="ui_maximum">Maximum</span>, and <b>^N</b> for <span data-i18n="ui_minimum">Minimum</span>.</li>
             <li><span data-i18n="ui_win_status">Winning Status</span> and Situational Yaku are represented by half-width tilde <b>~</b> (uppercase to check, lowercase to forcibly uncheck): <b>~F/~f</b> for <span data-i18n="ui_first_turn">First Turn</span>, <b>~A/~a</b> for Sichuan <span data-i18n="SC_FAN_NAME_12">Blessing of Heaven</span>, <b>~B/~b</b> for Sichuan <span data-i18n="SC_FAN_NAME_13">Blessing of Earth</span>, <b>~L/~l</b> for <span data-i18n="ui_last_tile">Last Tile</span> (<span data-i18n="JP_YAKUNAME_13">Under the Sea</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_14">Under the River</span>), <b>~K/~k</b> for <span data-i18n="GB_FANNAME_46">Out with Replacement Tile</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_12">After a Kong</span> (also bound to Qingque Kong), <b>~R/~r</b> for <span data-i18n="JP_YAKUNAME_15">Robbing the Kong</span>, <b>~S/~s</b> for <span data-i18n="SC_FAN_NAME_9">Shoot after Kong</span><span data-i18n="slash"> / </span><span data-i18n="JP_YAKUNAME_61">Shoot After a Kong</span>, <b>~Q/~q</b> for <span data-i18n="GB_FANNAME_58">Last of its Kind</span>, <b>~E/~e</b> for <span data-i18n="ui_earth_win">Claim of Earth Tile</span>, and <b>~C/~c</b> for <span data-i18n="JP_YAKUNAME_60">Swallow Counter</span>.</li>
+            <li><span data-i18n="ui_honba">Counters</span> and Taiwanese <span data-i18n="TW_FAN_NAME_2">Consecutive Dealer</span> are represented by half-width <b>@</b> followed by digits (greedily consuming consecutive digits): e.g. <b>@3</b> for 3 <span data-i18n="ui_honba">Counters</span> / 3 <span data-i18n="TW_FAN_NAME_2">Consecutive Dealer</span>, <b>@0</b> for 0; separate from following hand tiles with a space (e.g. <b>@3 123m</b>).</li>
           </ul>
         </div>
       </div>
@@ -257,6 +258,7 @@
         <button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)"><span class="cmp-word-long">Chinese Official Mahjong</span><span class="cmp-word-short">MCR</span> <span data-i18n="GB_FAN_unit"></span> Calc.</button>
         <button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span data-i18n-title="rule_jp_classical_note" title="In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage."><span class="cmp-word-long">Riichi Mahjong</span><span class="cmp-word-short">RCR</span></span> Scores Calc.</button>
         <button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">Sichuan<span class="cmp-word-long"> Mahjong</span> Calc.</button>
+        <button class="tab" data-scoretabid="4" onclick="switchScoreTab(4)"><span class="cmp-word-long">Taiwanese Mahjong</span><span class="cmp-word-short">TW</span> <span data-i18n="TW_FAN_unit"></span> Calc.</button>
       </div>
       <div id="score-global-viewer">
         <div class="tab-panel" id="score-gb">
@@ -308,7 +310,7 @@
               <label id="gb-tianting" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="93" /><span class="fan" data-i18n="GB_FANNAME_93"></span></label>
             </div>
             <button id="score-gb-button" onclick="processGBScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=gb" class="link-to-rule" data-rule="gb" target="_blank" rel="noopener">Rule Settings</a></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=gb" class="link-to-rule" data-rule="gb">Rule Settings</a></div>
           </div>
           <div class="output-options" data-quick-start="gb">
             <div></div>
@@ -344,6 +346,7 @@
             <div class="output-option-group">
               <label><input type="radio" name="score-jp-wintype" value="0" onchange="SwitchOption(this, 'jp-wint-details', [true], true)" checked>Claim</label>
               <label><input type="radio" name="score-jp-wintype" value="1" onchange="SwitchOption(this, 'jp-wint-details', [true])">Draw</label>
+              <label><input type="number" id="score-jp-honba" value="0" min="0" /> <span data-i18n="ui_honba" data-i18n-count-for="score-jp-honba">Counters</span></label>
               <details id="jp-wint-details" style="display: none;">
                 <summary>Winning Tile</summary>
                 <label><input type="radio" name="score-jp-setting-25" value="0" checked />Rightmost</label>
@@ -370,7 +373,7 @@
               <label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span> Payment of <span class="fan" data-i18n="JP_YAKUNAME_71"></span></span></label>
             </div>
             <button id="score-jp-button" onclick="processJPScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=jp" class="link-to-rule" data-rule="jp" target="_blank" rel="noopener">Rule Settings</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />3-Player Mahjong</label></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=jp" class="link-to-rule" data-rule="jp">Rule Settings</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />3-Player Mahjong</label></div>
           </div>
             <div class="output-options jp-quick-start" data-quick-start="jp">
               <div class="output-time" data-i18n="rule_quick_start_disclaimer">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
@@ -410,7 +413,7 @@
               <label><input type="checkbox" name="score-sc-wininfo" value="11" /><span class="fan" data-i18n="SC_FAN_NAME_11"></span></label>
             </div>
             <button id="score-sc-button" onclick="processSCScore()" class="score-button">Calculate</button>
-            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=sc" class="link-to-rule" data-rule="sc" target="_blank" rel="noopener">Rule Settings</a></div>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=sc" class="link-to-rule" data-rule="sc">Rule Settings</a></div>
           </div>
           <div class="output-options" data-quick-start="sc">
             <div></div>
@@ -420,6 +423,62 @@
         <div class="output-context" id="output-score-sc"></div>
         <div class="output-context" id="brief-output-score-sc" style="display: none"></div>
         <div class="output-time" id="time-output-score-sc">Ready to start!</div>
+      </div>
+      <div class="tab-panel" id="score-tw">
+        <div class="title-button-container">
+          <div class="output-title">Taiwanese Mahjong <span data-i18n="TW_FAN_unit"></span> Calculator</div>
+          <button class="toggle-button" id="toggle-output-score-tw" onclick="toggleOutput('output-score-tw')">Fold ▲</button>
+        </div>
+        <div id="options-output-score-tw">
+          <div class="output-grid-div">
+            <span>Prevalent</span>
+            <div class="output-option-group">
+              <label><input type="radio" name="score-tw-global-wind" value="27" checked />East</label>
+              <label><input type="radio" name="score-tw-global-wind" value="28" />South</label>
+              <label><input type="radio" name="score-tw-global-wind" value="29" />West</label>
+              <label><input type="radio" name="score-tw-global-wind" value="30" />North</label>
+            </div>
+            <span>Seat</span>
+            <div class="output-option-group">
+              <label><input type="radio" name="score-tw-local-wind" value="27" checked />East</label>
+              <label><input type="radio" name="score-tw-local-wind" value="28" />South</label>
+              <label><input type="radio" name="score-tw-local-wind" value="29" />West</label>
+              <label><input type="radio" name="score-tw-local-wind" value="30" />North</label>
+            </div>
+            <span>Winning Method</span>
+            <div class="output-option-group">
+              <label><input type="radio" name="score-tw-wintype" value="0" onchange="SwitchOption(this, 'tw-wint-details', [true], true)" checked />Claim</label>
+              <label><input type="radio" name="score-tw-wintype" value="1" onchange="SwitchOption(this, 'tw-wint-details', [true])" />Draw</label>
+              <label id="tw-dealer"><input type="checkbox" name="score-tw-dealer" value="1" onchange="SwitchOption(this, 'tw-renchan-wrap')" /><span data-i18n="TW_FAN_NAME_1">Dealer</span></label>
+              <label id="tw-renchan-wrap" style="display: none;"><span id="tw-renchan-sub"><span data-i18n="TW_FAN_NAME_2">Consecutive Dealer</span> <input type="number" id="score-tw-renchan" value="0" min="0" /></span></label>
+              <details id="tw-wint-details" style="display: none;">
+                <summary>Winning Tile</summary>
+                <label><input type="radio" name="score-tw-wintmode" value="0" checked />Rightmost</label>
+                <label><input type="radio" name="score-tw-wintmode" value="3" />Leftmost</label>
+                <label data-title-ref="gb-wint-max"><input type="radio" name="score-tw-wintmode" value="1" />Maximum</label>
+                <label data-title-ref="gb-wint-min"><input type="radio" name="score-tw-wintmode" value="2" />Minimum</label>
+              </details>
+            </div>
+            <span>Winning Status</span>
+            <div class="output-option-group">
+              <label id="tw-first-round"><input type="checkbox" name="score-tw-wininfo" value="33" />First Turn</label>
+              <label id="tw-last-tile"><input type="checkbox" name="score-tw-wininfo" value="16" />Last Tile</label>
+              <label id="tw-rinshan"><input type="checkbox" name="score-tw-wininfo" value="14" /><span class="fan" data-i18n="GB_FANNAME_46"></span></label>
+              <label id="tw-chankan"><input type="checkbox" name="score-tw-wininfo" value="10" /><span class="fan" data-i18n="JP_YAKUNAME_15"></span></label>
+              <label id="tw-tianting"><input type="checkbox" name="score-tw-wininfo" value="26" /><span class="fan" data-i18n="GB_FANNAME_93"></span></label>
+              <label id="tw-diting"><input type="checkbox" name="score-tw-wininfo" value="21" /><span class="fan" data-i18n="TW_FAN_NAME_21"></span></label>
+            </div>
+            <button id="score-tw-button" onclick="processTWScore()" class="score-button">Calculate</button>
+            <div class="output-option-group"><a href="rule.html?lang=en&amp;rule=tw" class="link-to-rule" data-rule="tw">Rule Settings</a></div>
+          </div>
+          <div class="output-options" data-quick-start="tw">
+            <div></div>
+            <div class="output-time" data-i18n="rule_quick_start_disclaimer">When using Quick Start, the configurations and calculation results are for reference only. Please refer to the official settlement results for accuracy. If there are any discrepancies, please contact the author.</div>
+          </div>
+        </div>
+        <div class="output-context" id="output-score-tw"></div>
+        <div class="output-context" id="brief-output-score-tw" style="display: none"></div>
+        <div class="output-time" id="time-output-score-tw">Ready to start!</div>
       </div>
       </div>
     </div>
@@ -441,10 +500,10 @@
 		<div class="footer-line" data-i18n="main_footer_line2">Contact: <a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">Sanbaiman Automahime</a></div>
 	</footer>
   <script>var lang = "en";</script>
-  <script src="mahjong.js?v=202612100308"></script>
-  <script src="mahjong-generator.js?v=202612100308"></script>
-  <script src="mahjong-document.js?v=202612100308"></script>
-  <script src="mahjong-worker-lang.js?v=202612100308"></script>
+  <script src="mahjong.js?v=202612130445"></script>
+  <script src="mahjong-generator.js?v=202612130445"></script>
+  <script src="mahjong-document.js?v=202612130445"></script>
+  <script src="mahjong-worker-lang.js?v=202612130445"></script>
   <script>
     window.onload = function () {
       loadStorage();

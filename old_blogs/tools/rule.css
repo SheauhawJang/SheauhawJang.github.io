@@ -331,6 +331,10 @@ label.rule-unset-warn::after,
   font-size: 12.5px;
 }
 
+:lang(en) .jp-cap-unit {
+  display: none;
+}
+
 .jp-cap-mono {
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);

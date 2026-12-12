@@ -9,13 +9,19 @@ const EN_SINGULAR = {
     windvd_else_tail: "winning tiles dividing way.",
     readydvd_else_tail: "ready tiles dividing way.",
     res_ways: "{cnt} way",
-    res_listen_count: "{ready}: {cnt} tile"
+    res_listen_count: "{ready}: {cnt} tile",
+    ui_honba: "Counter"
 };
+function resolveLocToken(dict, refKey, mod, fallback) {
+    const val = dict[refKey];
+    if (val === undefined) return fallback;
+    return mod === "lower" && typeof val === "string" ? val.toLowerCase() : val;
+}
 function formatUnit(key, n, dict = loc) {
     const num = typeof n === "bigint" ? (n < 0n ? -n : n) : Math.abs(Number(n));
     const raw = (dict._lang === "en" && (num === 1 || num === 1n) && EN_SINGULAR[key]) || dict[key];
     return typeof raw === "string" && raw.indexOf("{") !== -1
-        ? raw.replace(/\{([A-Za-z0-9_]+)\}/g, (m, refKey) => (dict[refKey] !== undefined ? dict[refKey] : m))
+        ? raw.replace(/\{([A-Za-z0-9_]+)(?::(lower))?\}/g, (m, refKey, mod) => resolveLocToken(dict, refKey, mod, m))
         : raw;
 }
 function setLoc(lang) {
@@ -29,10 +35,11 @@ function setLoc(lang) {
         depth++;
         for (const [key, val] of Object.entries(loc)) {
             if (typeof val === 'string' && (val.indexOf('{') !== -1 || val.indexOf('$') !== -1)) {
-                const newVal = val.replace(/(\$)?\{([A-Za-z0-9_]+)\}/g, (match, prefix, refKey) => {
-                    if (loc[refKey] !== undefined) {
+                const newVal = val.replace(/(\$)?\{([A-Za-z0-9_]+)(?::(lower))?\}/g, (match, prefix, refKey, mod) => {
+                    const resolved = resolveLocToken(loc, refKey, mod);
+                    if (resolved !== undefined) {
                         changed = true;
-                        return loc[refKey];
+                        return resolved;
                     }
                     return match;
                 });
@@ -197,6 +204,11 @@ const loc_all = {
     other_player: { cn: "未和牌方", hk: "未食糊者", tw: "未胡者", ja: "非和了者", en: "Non-winner" },
     loser: { cn: "点炮方", hk: "出銃者", tw: "放槍者", ja: "放銃者", en: "Discarder" },
     observer: { cn: "陪付方", hk: "陪輸者", tw: "陪付者", ja: "傍観者", en: "Observer" }, 
+    dealer: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
+    non_dealer: { cn: "闲家", hk: "閒家", tw: "平家", ja: "子", en: "Non-Dealer" },
+    player_3: { cn: "三人", hk: "三人", tw: "三人", ja: "三人", en: "3-Player" },
+    player_4: { cn: "四人", hk: "四人", tw: "四人", ja: "四人", en: "4-Player" },
+    win_tile: { cn: "和牌张", hk: "食糊章", tw: "胡牌張", ja: "和了牌", en: "winning tile" },
     note_dealer: { cn: "<sub>庄</sub>", hk: "<sub>莊</sub>", tw: "<sub>莊</sub>", ja: "<sub>親</sub>", en: "<sub>Dealer</sub>" },
     note_non_dealer: { cn: "<sub>闲</sub>", hk: "<sub>閒</sub>", tw: "<sub>平</sub>", ja: "<sub>子</sub>", en: "<sub>Non-D.</sub>" },
     GB_max_fan: { cn: "封顶", hk: "例牌", tw: "封頂", ja: "満貫", en: "Maximum" },
@@ -320,6 +332,7 @@ const loc_all = {
     counted_yakuman: { cn: "累计役满", hk: "累計役滿", tw: "數役滿", ja: "数え役満", en: "Counted Yakuman" },
     JP_FAN_unit: { cn: "番", hk: "番", tw: "番", ja: "飜", en: "Fan" },
     JP_FU_unit: { cn: "符", hk: "符", tw: "分", ja: "符", en: "Minipoints" },
+    base_value: { cn: "基本点", hk: "基本分", tw: "基本分", ja: "基本点", en: "Base Value" },
     kiri_mangan: { cn: "切上满贯", hk: "切上滿貫", tw: "切上滿貫", ja: "切り上げ満貫", en: "Rounded-Up Mangan" },
     wrong_win: { cn: "错和", hk: "錯糊", tw: "錯胡", ja: "錯和", en: "False Win" },
     auto_division: { cn: " ", hk: " ", tw: " ", ja: " ", en: "<span class='cmp-word-long'> </span><span class='cmp-word-short'><br></span>" },
@@ -371,7 +384,8 @@ const loc_all = {
     ui_ron: { cn: "荣和", hk: "榮和", tw: "榮胡", ja: "ロン", en: "Claim" },
     ui_draw: { cn: "自摸", hk: "自摸", tw: "自摸", ja: "ツモ", en: "Draw" },
     ui_dealer_claim: { cn: "东家点和", hk: "東家出銃", tw: "東家點胡", ja: "東からアガリ", en: "East Claim" },
-    ui_win_tile_judge: { cn: "和牌张判定", hk: "食糊章判定", tw: "胡牌張判定", ja: "アガリ牌判定", en: "Winning Tile" },
+    ui_honba: { cn: "本场", hk: "本場", tw: "本場", ja: "本場", en: "Counters" },
+    ui_win_tile_judge: { cn: "{win_tile}判定", hk: "{win_tile}判定", tw: "{win_tile}判定", ja: "{win_tile}判定", en: "Winning Tile" },
     ui_rightmost: { cn: "最右侧", hk: "最右側", tw: "最右側", ja: "右端", en: "Rightmost" },
     ui_leftmost: { cn: "最左侧", hk: "最左側", tw: "最左側", ja: "左端", en: "Leftmost" },
     ui_maximum: { cn: "最大值", hk: "最大值", tw: "最大值", ja: "最大値", en: "Maximum" },
@@ -526,9 +540,9 @@ const loc_all = {
         en: "In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage."
     },
     rule_name_jp_101: { cn: "101规则", tw: "101規則", hk: "101規則", ja: "101ルール", en: "101 Rules" },
-    rule_name_jp_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
+    rule_name_jp_ema: { cn: "EMA立直", tw: "EMA立直", hk: "EMA立直", ja: "EMA立直", en: "EMA RCR" },
     rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
-    rule_name_jp_hkma: { cn: "香港麻雀协会", tw: "香港麻雀協會", hk: "香港麻雀協會", ja: "香港麻雀協会", en: "HKMA Rules" },
+    rule_name_jp_hkma: { cn: "港雀协规则", tw: "港雀協規則", hk: "港雀協規則", ja: "香港雀協ルール", en: "HKMA Rules" },
     rule_name_jp_mjsoul: { cn: "雀魂", tw: "雀魂", hk: "雀魂", ja: "雀魂", en: "MahjongSoul" },
     rule_name_jp_mjsoul_local: { cn: "雀魂古役模式", tw: "雀魂古役模式", hk: "雀魂古役模式", ja: "雀魂ﾛｰｶﾙ役モード", en: "MahjongSoul Local Yaku Mode" },
     rule_name_jp_tenhou: { cn: "天凤", tw: "天鳳", hk: "天鳳", ja: "天鳳", en: "Tenhou" },
@@ -536,7 +550,7 @@ const loc_all = {
     rule_name_gb_mil: { cn: "MIL规则", tw: "MIL規則", hk: "MIL規則", ja: "MILルール", en: "MIL Rules" },
     rule_name_gb_wmo: { cn: "世麻规则", tw: "世麻規則", hk: "世麻規則", ja: "WMOルール", en: "WMO Rules" },
     rule_name_gb_jmsa: { cn: "JMSA规则", tw: "JMSA規則", hk: "JMSA規則", ja: "JMSAルール", en: "JMSA Rules" },
-    rule_name_gb_ema: { cn: "EMA规则", tw: "EMA規則", hk: "EMA規則", ja: "EMAルール", en: "EMA Rules" },
+    rule_name_gb_ema: { cn: "EMA国标", tw: "EMA國標", hk: "EMA國標", ja: "EMA国標", en: "EMA MCR" },
     rule_name_gb_tziakcha: { cn: "雀渣", tw: "雀渣", hk: "雀渣", ja: "雀渣", en: "Tziakcha" },
     rule_name_gb_mahjongsoft: { cn: "MahjongSoft", tw: "MahjongSoft", hk: "MahjongSoft", ja: "MahjongSoft", en: "MahjongSoft" },
     rule_name_gb_ourgame_old: { cn: "联众竞技麻将", tw: "聯眾競技麻將", hk: "聯眾競技麻雀", ja: "Ourgame競技麻雀", en: "Ourgame Competitive Mahjong" },
@@ -559,6 +573,19 @@ const loc_all = {
     rule_name_sc_mjsoul: { cn: "雀魂赤羽之战", tw: "雀魂赤羽之戰", hk: "雀魂赤羽之戰", ja: "雀魂・赤血の戦", en: "MahjongSoul Bloodshed Skirmish" },
     rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
     rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
+    rule_name_tw_atawmj: { cn: "中华麻将竞技协会", tw: "中華麻將競技協會", hk: "中華麻將競技協會", ja: "中華麻将競技協会", en: "Chinese Mahjong Sports Association" },
+
+    TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
+    TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Consecutive Dealer" },
+    TW_FAN_NAME_3: { cn: "拉庄", hk: "拉莊", tw: "拉莊", ja: "拉荘", en: "Dealer Streak Bonus" },
+    TW_FAN_NAME_9: { cn: "正花", hk: "正花", tw: "正花", ja: "自花", en: "Seat Flower" },
+    TW_FAN_NAME_11: { cn: "三元牌", hk: "三元牌", tw: "三元牌", ja: "三元牌", en: "Dragon Pung" },
+    TW_FAN_NAME_12: { cn: "独听", hk: "獨聽", tw: "獨聽", ja: "独聴", en: "Single Wait" },
+    TW_FAN_NAME_13: { cn: "半求人", hk: "半求人", tw: "半求人", ja: "半求人", en: "Half Melded Hand" },
+    TW_FAN_NAME_16: { cn: "海底捞月", hk: "海底撈月", tw: "海底撈月", ja: "海底摸月", en: "Under the Sea" },
+    TW_FAN_NAME_19: { cn: "花杠", hk: "花槓", tw: "花槓", ja: "花槓", en: "Flower Set" },
+    TW_FAN_NAME_21: { cn: "地听", hk: "地聽", tw: "地聽", ja: "地聴", en: "Earthly Ready" },
+    TW_FAN_NAME_27: { cn: "五暗刻", hk: "五暗刻", tw: "五暗刻", ja: "五暗刻", en: "Five Concealed Pungs" },
 
     // --- Result Display & Status Texts ---
     res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },
@@ -568,6 +595,8 @@ const loc_all = {
     res_section_fu: { cn: "{JP_FU_unit}数", tw: "{JP_FU_unit}數", hk: "{JP_FU_unit}數", ja: "{JP_FU_unit}", en: "{JP_FU_unit}" },
     res_section_gb_fan: { cn: "番种", tw: "台種", hk: "番種", ja: "役", en: "{GB_FAN_unit}" },
     res_section_sc_fan: { cn: "番种", tw: "{SC_FAN_unit}種", hk: "{SC_FAN_unit}種", ja: "役", en: "{SC_FAN_unit}" },
+    TW_FAN_unit: { cn: "台", hk: "台", tw: "台", ja: "台", en: "Tai" },
+    res_section_tw_fan: { cn: "台种", tw: "台種", hk: "台種", ja: "役", en: "{TW_FAN_unit}" },
     res_total: { cn: "合计", tw: "合計", hk: "合計", ja: "合計", en: "Total" },
     res_settle: { cn: "收支", tw: "收支", hk: "收支", ja: "精算", en: "Payouts" },
     res_status: { cn: "状态", tw: "狀態", hk: "狀態", ja: "状態", en: "Status" },

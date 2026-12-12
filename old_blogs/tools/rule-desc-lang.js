@@ -152,7 +152,7 @@ const rule_desc_loc_all = {
         tw: "{ui_claim}時，{ui_claim}牌是河底牌。",
         hk: "{ui_claim}嗰陣，{ui_claim}牌係河底牌。",
         ja: "{ui_claim}の際、{ui_claim}牌が河底牌である。",
-        en: "Winning by claim on the final discard."
+        en: "Winning by {ui_claim:lower} on the final discard."
     },
     GB_FANDESC_46: {
         cn: "{ui_draw}时，{ui_draw}牌是开杠后立即摸入的岭上牌（补花后摸入的牌不算）。",
@@ -166,7 +166,7 @@ const rule_desc_loc_all = {
         tw: "{ui_claim}時，{ui_claim}牌來自他家的{kb_extend_kong}。",
         hk: "{ui_claim}嗰陣，{ui_claim}牌來自其他家嘅{kb_extend_kong}。",
         ja: "{ui_claim}の際、{ui_claim}牌が他家の{kb_extend_kong}牌である。",
-        en: "Winning by claim on another player's extended kong."
+        en: "Winning by {ui_claim:lower} on another player's extended kong."
     },
     GB_FANDESC_50: {
         cn: "三种花色各 1 个顺子，各顺子序数的最小值构成公差为 1 的等差数列。",
@@ -180,7 +180,7 @@ const rule_desc_loc_all = {
         tw: "所有面子均為{rule_fan_furo}，手牌僅餘雀頭，並以{ui_claim}方式{win}。",
         hk: "所有面子都係{rule_fan_furo}，手牌淨係得返將眼，而且用{ui_claim}方式{win}。",
         ja: "すべての面子が{rule_fan_furo}であり、手牌が雀頭のみの状態で{ui_claim}する。",
-        en: "Winning by claim with all melds open and only the pair remaining in the closed hand."
+        en: "Winning by {ui_claim:lower} with all melds open and only the pair remaining in the closed hand."
     },
     GB_FANDESC_53: {
         cn: "有 2 个杠子，且均为{kang}。",
@@ -204,11 +204,11 @@ const rule_desc_loc_all = {
         en: "Contains 2 kongs, both melded."
     },
     GB_FANDESC_58: {
-        cn: "除所和牌本身外，其余与其牌名相同的牌均已对所有人可见。",
-        tw: "除所胡牌本身外，其餘與其牌名相同的牌均已對所有人可見。",
-        hk: "除咗食糊章本身之外，其餘同佢牌名相同嘅牌已經畀晒人可見。",
-        ja: "和了牌そのものを除き、和了牌と同名の牌がすべて全員に見える状態である。",
-        en: "Other than the winning tile itself, all other copies of that tile are visible to all players."
+        cn: "除{win_tile}本身外，其余与其牌名相同的牌均已对所有人可见。",
+        tw: "除{win_tile}本身外，其餘與其牌名相同的牌均已對所有人可見。",
+        hk: "除咗{win_tile}本身之外，其餘同佢牌名相同嘅牌已經畀晒人可見。",
+        ja: "{win_tile}そのものを除き、{win_tile}と同名の牌がすべて全員に見える状態である。",
+        en: "Other than the {win_tile} itself, all other copies of that tile are visible to all players."
     },
     GB_FANDESC_59: {
         cn: "三元牌的刻子。",
@@ -222,14 +222,14 @@ const rule_desc_loc_all = {
         tw: "{gb_prevalent_wind}的刻子。",
         hk: "{gb_prevalent_wind}嘅刻子。",
         ja: "{gb_prevalent_wind}の刻子。",
-        en: "A pung of the prevalent wind."
+        en: "A pung of the {gb_prevalent_wind:lower}."
     },
     GB_FANDESC_61: {
         cn: "{gb_seat_wind}的刻子。",
         tw: "{gb_seat_wind}的刻子。",
         hk: "{gb_seat_wind}嘅刻子。",
         ja: "{gb_seat_wind}の刻子。",
-        en: "A pung of the seat wind."
+        en: "A pung of the {gb_seat_wind:lower}."
     },
     GB_FANDESC_62: {
         cn: "无{rule_fan_furo}的{win}。",
@@ -358,18 +358,18 @@ const rule_desc_loc_all = {
         en: "The pair consists of suited tiles of rank 2, 5, or 8."
     },
     GB_FANDESC_87: {
-        cn: "本局无人鸣牌的情况下，所和牌是庄家打出的第一张牌。",
-        tw: "本局無人鳴牌的情況下，所胡牌是莊家打出的第一張牌。",
-        hk: "本局冇人鳴牌嘅情況下，食糊章係莊家打出嘅第一張牌。",
-        ja: "対局開始から誰の鳴きも挟まず、親の第一打牌で{win}する。",
-        en: "Winning on the dealer's first discard, with no prior calls in the hand."
+        cn: "本局无人鸣牌的情况下，{win_tile}是{dealer}打出的第一张牌。",
+        tw: "本局無人鳴牌的情況下，{win_tile}是{dealer}打出的第一張牌。",
+        hk: "本局冇人鳴牌嘅情況下，{win_tile}係{dealer}打出嘅第一張牌。",
+        ja: "対局開始から誰の鳴きも挟まず、{dealer}の第一打牌で{win}する。",
+        en: "Winning on the {dealer:lower}'s first discard, with no prior calls in the hand."
     },
     GB_FANDESC_88: {
         cn: "本局无人鸣牌，在{ui_first_turn}内{ui_claim}。",
         tw: "本局無人鳴牌，在{ui_first_turn}內{ui_claim}。",
         hk: "本局入面冇人鳴牌，喺{ui_first_turn}內{ui_claim}。",
         ja: "対局開始から誰の鳴きも挟まず、{ui_first_turn}内に{ui_claim}{win}する。",
-        en: "Winning by claim within the first turn, with no prior calls in the hand."
+        en: "Winning by {ui_claim:lower} within the first turn, with no prior calls in the hand."
     },
     GB_FANDESC_90: {
         cn: "所有牌均属于{suit_p}与发。",
@@ -400,18 +400,18 @@ const rule_desc_loc_all = {
         en: "Winning after declaring ready on the initial deal."
     },
     GB_FANDESC_94: {
-        cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列。",
-        tw: "包含三種花色的 4 個刻子，各刻子的序數構成公差為 1 的等差數列。",
-        hk: "包含三種花色嘅 4 個刻子，各刻子嘅序數構成公差係 1 嘅等差數列。",
-        ja: "3 色すべてを含む 4 組の刻子で、各刻子の数が公差 1 の等差数列をなす。",
-        en: "4 pungs spanning all three suits whose ranks form an arithmetic progression with common difference 1."
+        cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列（内部可拆移）。",
+        tw: "包含三種花色的 4 個刻子，各刻子的序數構成公差為 1 的等差數列（內部可拆移）。",
+        hk: "包含三種花色嘅 4 個刻子，各刻子嘅序數構成公差係 1 嘅等差數列（內部可拆移）。",
+        ja: "3 色すべてを含む 4 組の刻子で、各刻子の数が公差 1 の等差数列をなす（内部の組み替え可）。",
+        en: "4 pungs spanning all three suits whose ranks form an arithmetic progression with common difference 1 (internal separation allowed)."
     },
     GB_FANDESC_95: {
-        cn: "包含三种花色的 4 个顺子，各顺子序数的最小值构成公差为 1 的等差数列。",
-        tw: "包含三種花色的 4 個順子，各順子序數的最小值構成公差為 1 的等差數列。",
-        hk: "包含三種花色嘅 4 個順子，各順子序數嘅最小值構成公差係 1 嘅等差數列。",
-        ja: "3 色すべてを含む 4 組の順子で、各順子の最小の数が公差 1 の等差数列をなす。",
-        en: "4 chows spanning all three suits whose lowest ranks form an arithmetic progression with common difference 1."
+        cn: "包含三种花色的 4 个顺子，各顺子序数的最小值构成公差为 1 的等差数列（内部可拆移）。",
+        tw: "包含三種花色的 4 個順子，各順子序數的最小值構成公差為 1 的等差數列（內部可拆移）。",
+        hk: "包含三種花色嘅 4 個順子，各順子序數嘅最小值構成公差係 1 嘅等差數列（內部可拆移）。",
+        ja: "3 色すべてを含む 4 組の順子で、各順子の最小の数が公差 1 の等差数列をなす（内部の組み替え可）。",
+        en: "4 chows spanning all three suits whose lowest ranks form an arithmetic progression with common difference 1 (internal separation allowed)."
     },
     GB_FANDESC_96: {
         cn: "两种花色中的 3 个刻子，各刻子的序数构成公差为 1 的等差数列。",
@@ -428,11 +428,11 @@ const rule_desc_loc_all = {
         en: "3 chows in two suits whose lowest ranks form an arithmetic progression with common difference 1."
     },
     GB_FANDESC_98: {
-        cn: "两种花色中的 3 个顺子，序数组合分别为 123、456 与 789。",
-        tw: "兩種花色中的 3 個順子，序數組合分別為 123、456 與 789。",
-        hk: "兩種花色入面嘅 3 個順子，序數組合分別係 123、456 同 789。",
-        ja: "2 色の 123・456・789 の順子 3 組。",
-        en: "3 chows of 123, 456, and 789 in two suits."
+        cn: "两种花色中的 3 个顺子，序数组合分别为 123、456 与 789（内部可拆移）。",
+        tw: "兩種花色中的 3 個順子，序數組合分別為 123、456 與 789（內部可拆移）。",
+        hk: "兩種花色入面嘅 3 個順子，序數組合分別係 123、456 同 789（內部可拆移）。",
+        ja: "2 色の 123・456・789 の順子 3 組（内部の組み替え可）。",
+        en: "3 chows of 123, 456, and 789 in two suits (internal separation allowed)."
     },
     GB_FANDESC_99: {
         cn: "雀头的序数为 1 或 9。",
@@ -525,14 +525,14 @@ const rule_desc_loc_all = {
         tw: "{jp_prevailing_wind}的刻子。",
         hk: "{jp_prevailing_wind}嘅刻子。",
         ja: "{jp_prevailing_wind}の刻子。",
-        en: "A pung of the prevailing wind."
+        en: "A pung of the {jp_prevailing_wind:lower}."
     },
     JP_YAKUDESC_6: {
         cn: "{jp_seat_wind}的刻子。",
         tw: "{jp_seat_wind}的刻子。",
         hk: "{jp_seat_wind}嘅刻子。",
         ja: "{jp_seat_wind}の刻子。",
-        en: "A pung of the seat wind."
+        en: "A pung of the {jp_seat_wind:lower}."
     },
     JP_YAKUDESC_7: {
         cn: "白的刻子。",
@@ -588,14 +588,14 @@ const rule_desc_loc_all = {
         tw: "{ui_ron}時，{ui_ron}牌是河底牌。",
         hk: "{ui_ron}嗰陣，{ui_ron}牌係河底牌。",
         ja: "{ui_ron}の際、{ui_ron}牌が河底牌である。",
-        en: "Winning by claim on the final discard."
+        en: "Winning by {ui_ron:lower} on the final discard."
     },
     JP_YAKUDESC_15: {
         cn: "{ui_ron}时，{ui_ron}牌来自他家的{kb_extend_kong}。",
         tw: "{ui_ron}時，{ui_ron}牌來自他家的{kb_extend_kong}。",
         hk: "{ui_ron}嗰陣，{ui_ron}牌來自其他家嘅{kb_extend_kong}。",
         ja: "{ui_ron}の際、{ui_ron}牌が他家の{kb_extend_kong}牌である。",
-        en: "Winning by claim on another player's extended kong."
+        en: "Winning by {ui_ron:lower} on another player's extended kong."
     },
     JP_YAKUDESC_16: {
         cn: "本局无人鸣牌时，在自己的第一回合宣告{JP_YAKUNAME_1}并{win}。",
@@ -700,7 +700,7 @@ const rule_desc_loc_all = {
         tw: "本局無人鳴牌，在{ui_first_turn}內{ui_ron}。",
         hk: "本局入面冇人鳴牌，喺{ui_first_turn}內{ui_ron}。",
         ja: "対局開始から誰の鳴きも挟まず、{ui_first_turn}内に{ui_ron}{win}する。",
-        en: "Winning by claim within the first turn, with no prior calls in the hand."
+        en: "Winning by {ui_ron:lower} within the first turn, with no prior calls in the hand."
     },
     JP_YAKUDESC_31: {
         cn: "所有牌均为同一种花色的数牌。",
@@ -710,18 +710,18 @@ const rule_desc_loc_all = {
         en: "All tiles are suited tiles of a single suit."
     },
     JP_YAKUDESC_32: {
-        cn: "庄家配牌后直接{ui_draw}{win}。",
-        tw: "莊家配牌後直接{ui_draw}{win}。",
-        hk: "莊家配牌之後直接{ui_draw}{win}。",
-        ja: "親が配牌を取った時点でそのまま{ui_draw}{win}する。",
-        en: "Winning as the dealer directly on the initial deal."
+        cn: "{dealer}配牌后直接{ui_draw}{win}。",
+        tw: "{dealer}配牌後直接{ui_draw}{win}。",
+        hk: "{dealer}配牌之後直接{ui_draw}{win}。",
+        ja: "{dealer}が配牌を取った時点でそのまま{ui_draw}{win}する。",
+        en: "Winning as the {dealer:lower} directly on the initial deal."
     },
     JP_YAKUDESC_33: {
-        cn: "本局无人鸣牌，闲家第一次摸牌后{ui_draw}{win}。",
-        tw: "本局無人鳴牌，平家第一次摸牌後{ui_draw}{win}。",
-        hk: "本局入面冇人鳴牌，閒家第一次摸牌之後{ui_draw}{win}。",
-        ja: "対局開始から誰の鳴きも挟まず、子が最初の{ui_draw}で{win}する。",
-        en: "Winning as a non-dealer on the first draw, with no prior calls in the hand."
+        cn: "本局无人鸣牌，{non_dealer}第一次摸牌后{ui_draw}{win}。",
+        tw: "本局無人鳴牌，{non_dealer}第一次摸牌後{ui_draw}{win}。",
+        hk: "本局入面冇人鳴牌，{non_dealer}第一次摸牌之後{ui_draw}{win}。",
+        ja: "対局開始から誰の鳴きも挟まず、{non_dealer}が最初の{ui_draw}で{win}する。",
+        en: "Winning as a {non_dealer:lower} on the first draw, with no prior calls in the hand."
     },
     JP_YAKUDESC_34: {
         cn: "暗刻或{kang}共 4 个。",
@@ -731,11 +731,11 @@ const rule_desc_loc_all = {
         en: "4 melds, each a concealed pung or concealed kong."
     },
     JP_YAKUDESC_35: {
-        cn: "暗刻或{kang}共 4 个，且所和牌在雀头中。",
-        tw: "暗刻或{kang}共 4 個，且所胡牌在雀頭中。",
-        hk: "暗刻或者{kang}共 4 個，而且食糊章喺對眼入面。",
-        ja: "暗刻または{kang}が計 4 組で、かつ和了牌が雀頭に含まれる。",
-        en: "4 melds, each a concealed pung or concealed kong, with the winning tile in the pair."
+        cn: "暗刻或{kang}共 4 个，且{win_tile}在雀头中。",
+        tw: "暗刻或{kang}共 4 個，且{win_tile}在雀頭中。",
+        hk: "暗刻或者{kang}共 4 個，而且{win_tile}喺對眼入面。",
+        ja: "暗刻または{kang}が計 4 組で、かつ{win_tile}が雀頭に含まれる。",
+        en: "4 melds, each a concealed pung or concealed kong, with the {win_tile} in the pair."
     },
     JP_YAKUDESC_36: {
         cn: "手牌为 14 张，每一种幺九牌均有至少 1 张，且不含非幺九牌。",
@@ -910,14 +910,14 @@ const rule_desc_loc_all = {
         tw: "{ui_ron}牌是他家宣告{JP_YAKUNAME_1}時打出的宣言牌。",
         hk: "{ui_ron}牌係其他家宣告{JP_YAKUNAME_1}嗰陣打出嘅宣言牌。",
         ja: "{ui_ron}牌が他家の{JP_YAKUNAME_1}宣言牌である。",
-        en: "Winning by claim on another player's <span class='fan'>{JP_YAKUNAME_1}</span> declaration tile."
+        en: "Winning by {ui_ron:lower} on another player's <span class='fan'>{JP_YAKUNAME_1}</span> declaration tile."
     },
     JP_YAKUDESC_61: {
         cn: "{ui_ron}牌是他家开杠后紧接着打出的舍牌。",
         tw: "{ui_ron}牌是他家開槓後緊接著打出的捨牌。",
         hk: "{ui_ron}牌係其他家開槓之後緊接住打出嘅捨牌。",
         ja: "{ui_ron}牌が他家の槓直後の捨て牌である。",
-        en: "Winning by claim on the tile discarded by another player immediately after a kong."
+        en: "Winning by {ui_ron:lower} on the tile discarded by another player immediately after a kong."
     },
     JP_YAKUDESC_62: {
         cn: "{ui_draw}时，{ui_draw}牌是海底牌且为一{suit_p_short}。",
@@ -931,7 +931,7 @@ const rule_desc_loc_all = {
         tw: "{ui_ron}時，{ui_ron}牌是河底牌且為九{suit_p_short}。",
         hk: "{ui_ron}嗰陣，{ui_ron}牌係河底牌而且係九{suit_p_short}。",
         ja: "{ui_ron}の際、{ui_ron}牌が河底牌かつ九{suit_p_short}である。",
-        en: "Winning by claim on 9 of {suit_p} as the final discard."
+        en: "Winning by {ui_ron:lower} on 9 of {suit_p} as the final discard."
     },
     JP_YAKUDESC_64: {
         cn: "{ui_draw}时，{ui_draw}牌是岭上牌且为五{suit_p_short}。",
@@ -945,14 +945,14 @@ const rule_desc_loc_all = {
         tw: "{ui_ron}時，{ui_ron}牌是他家{kb_extend_kong}的二{suit_s_short}。",
         hk: "{ui_ron}嗰陣，{ui_ron}牌係其他家{kb_extend_kong}嘅二{suit_s_short}。",
         ja: "{ui_ron}の際、{ui_ron}牌が他家の{kb_extend_kong}した二{suit_s_short}である。",
-        en: "Winning by claim on 2 of {suit_s} from another player's extended kong."
+        en: "Winning by {ui_ron:lower} on 2 of {suit_s} from another player's extended kong."
     },
     JP_YAKUDESC_66: {
         cn: "本局无人鸣牌时，在自己的第一回合宣告{JP_YAKUNAME_1}，且{ui_draw}牌是海底牌或{ui_ron}牌是河底牌。",
         tw: "本局無人鳴牌時，在自己的第一輪宣告{JP_YAKUNAME_1}，且{ui_draw}牌是海底牌或{ui_ron}牌是河底牌。",
         hk: "本局冇人鳴牌嗰陣，喺自己嘅第一巡宣告{JP_YAKUNAME_1}，而且{ui_draw}牌係海底牌或者{ui_ron}牌係河底牌。",
         ja: "対局開始から誰の鳴きも挟まず自分の第一ツモ巡に{JP_YAKUNAME_1}を宣言し、{ui_draw}牌が海底牌または{ui_ron}牌が河底牌である。",
-        en: "Declaring <span class='fan'>{JP_YAKUNAME_1}</span> on one's first uninterrupted turn with no prior calls, and winning by self-draw on the final wall tile or by claim on the final discard."
+        en: "Declaring <span class='fan'>{JP_YAKUNAME_1}</span> on one's first uninterrupted turn with no prior calls, and winning by self-draw on the final wall tile or by {ui_ron:lower} on the final discard."
     },
     JP_YAKUDESC_67: {
         cn: "同时包含{suit_m}、{suit_p}、{suit_s}、风牌与三元牌。",
@@ -980,14 +980,14 @@ const rule_desc_loc_all = {
         tw: "同時包含{suit_m}、{suit_p}、{suit_s}、風牌與三元牌，且雀頭為{jp_seat_wind}。",
         hk: "同時包含{suit_m}、{suit_p}、{suit_s}、風牌同三元牌，而且將眼係{jp_seat_wind}。",
         ja: "{suit_m}・{suit_p}・{suit_s}・風牌・三元牌のすべてを含み、かつ雀頭が{jp_seat_wind}である。",
-        en: "Contains {suit_m}, {suit_p}, {suit_s}, winds, and dragons, with a pair of the seat wind."
+        en: "Contains {suit_m}, {suit_p}, {suit_s}, winds, and dragons, with a pair of the {jp_seat_wind:lower}."
     },
     JP_YAKUDESC_67_TOI_SEAT: {
         cn: "所有面子均为刻子，雀头为{jp_seat_wind}，且同时包含{suit_m}、{suit_p}、{suit_s}、风牌与三元牌。",
         tw: "所有面子均為刻子，雀頭為{jp_seat_wind}，且同時包含{suit_m}、{suit_p}、{suit_s}、風牌與三元牌。",
         hk: "所有面子都係刻子，將眼係{jp_seat_wind}，而且同時包含{suit_m}、{suit_p}、{suit_s}、風牌同三元牌。",
         ja: "すべての面子が刻子、雀頭が{jp_seat_wind}で、かつ{suit_m}・{suit_p}・{suit_s}・風牌・三元牌のすべてを含む。",
-        en: "All melds are pungs, the pair consists of the seat wind, and the hand contains {suit_m}, {suit_p}, {suit_s}, winds, and dragons."
+        en: "All melds are pungs, the pair consists of the {jp_seat_wind:lower}, and the hand contains {suit_m}, {suit_p}, {suit_s}, winds, and dragons."
     },
     JP_YAKUDESC_68: {
         cn: "所有面子均为{rule_fan_furo}，手牌仅余雀头。",
@@ -997,11 +997,11 @@ const rule_desc_loc_all = {
         en: "All melds are open, leaving only the pair in the closed hand."
     },
     JP_YAKUDESC_69: {
-        cn: "三人麻将中，{card_wind_30}的刻子。",
-        tw: "三人麻將中，{card_wind_30}的刻子。",
-        hk: "三人麻雀入面，{card_wind_30}嘅刻子。",
-        ja: "三人麻雀での{card_wind_30}の刻子。",
-        en: "In 3-player mahjong, a pung of {card_wind_30}."
+        cn: "{player_3}麻将中，{card_wind_30}的刻子。",
+        tw: "{player_3}麻將中，{card_wind_30}的刻子。",
+        hk: "{player_3}麻雀入面，{card_wind_30}嘅刻子。",
+        ja: "{player_3}麻雀での{card_wind_30}の刻子。",
+        en: "In {player_3:lower} mahjong, a pung of {card_wind_30}."
     },
     JP_YAKUDESC_70: {
         cn: "3 个风牌的刻子。",
@@ -1015,49 +1015,49 @@ const rule_desc_loc_all = {
         tw: "不含{jp_seat_wind}的 3 個風牌刻子。",
         hk: "唔包{jp_seat_wind}嘅 3 個風牌刻子。",
         ja: "{jp_seat_wind}以外の風牌の刻子 3 組。",
-        en: "Pungs of 3 winds other than the seat wind."
+        en: "Pungs of 3 winds other than the {jp_seat_wind:lower}."
     },
     JP_YAKUDESC_70_NP: {
         cn: "不含{jp_prevailing_wind}的 3 个风牌刻子。",
         tw: "不含{jp_prevailing_wind}的 3 個風牌刻子。",
         hk: "唔包{jp_prevailing_wind}嘅 3 個風牌刻子。",
         ja: "{jp_prevailing_wind}以外の風牌の刻子 3 組。",
-        en: "Pungs of 3 winds other than the prevailing wind."
+        en: "Pungs of 3 winds other than the {jp_prevailing_wind:lower}."
     },
     JP_YAKUDESC_70_NS_NP: {
         cn: "不含{jp_seat_wind}与{jp_prevailing_wind}的 3 个风牌刻子。",
         tw: "不含{jp_seat_wind}與{jp_prevailing_wind}的 3 個風牌刻子。",
         hk: "唔包{jp_seat_wind}同{jp_prevailing_wind}嘅 3 個風牌刻子。",
         ja: "{jp_seat_wind}・{jp_prevailing_wind}以外の風牌の刻子 3 組。",
-        en: "Pungs of 3 winds other than the seat wind and prevailing wind."
+        en: "Pungs of 3 winds other than the {jp_seat_wind:lower} and {jp_prevailing_wind:lower}."
     },
     JP_YAKUDESC_70_D: {
-        cn: "庄家{win}时，3 个风牌的刻子。",
-        tw: "莊家{win}時，3 個風牌的刻子。",
-        hk: "莊家{win}嗰陣，3 個風牌嘅刻子。",
-        ja: "親の{win}における風牌の刻子 3 組。",
-        en: "Winning as the dealer with 3 pungs of winds."
+        cn: "{dealer}{win}时，3 个风牌的刻子。",
+        tw: "{dealer}{win}時，3 個風牌的刻子。",
+        hk: "{dealer}{win}嗰陣，3 個風牌嘅刻子。",
+        ja: "{dealer}の{win}における風牌の刻子 3 組。",
+        en: "Winning as the {dealer:lower} with 3 pungs of winds."
     },
     JP_YAKUDESC_70_NS_D: {
-        cn: "庄家{win}时，不含{jp_seat_wind}的 3 个风牌刻子。",
-        tw: "莊家{win}時，不含{jp_seat_wind}的 3 個風牌刻子。",
-        hk: "莊家{win}嗰陣，唔包{jp_seat_wind}嘅 3 個風牌刻子。",
-        ja: "親の{win}における{jp_seat_wind}以外の風牌の刻子 3 組。",
-        en: "Winning as the dealer with pungs of 3 winds other than the seat wind."
+        cn: "{dealer}{win}时，不含{jp_seat_wind}的 3 个风牌刻子。",
+        tw: "{dealer}{win}時，不含{jp_seat_wind}的 3 個風牌刻子。",
+        hk: "{dealer}{win}嗰陣，唔包{jp_seat_wind}嘅 3 個風牌刻子。",
+        ja: "{dealer}の{win}における{jp_seat_wind}以外の風牌の刻子 3 組。",
+        en: "Winning as the {dealer:lower} with pungs of 3 winds other than the {jp_seat_wind:lower}."
     },
     JP_YAKUDESC_70_NP_D: {
-        cn: "庄家{win}时，不含{jp_prevailing_wind}的 3 个风牌刻子。",
-        tw: "莊家{win}時，不含{jp_prevailing_wind}的 3 個風牌刻子。",
-        hk: "莊家{win}嗰陣，唔包{jp_prevailing_wind}嘅 3 個風牌刻子。",
-        ja: "親の{win}における{jp_prevailing_wind}以外の風牌の刻子 3 組。",
-        en: "Winning as the dealer with pungs of 3 winds other than the prevailing wind."
+        cn: "{dealer}{win}时，不含{jp_prevailing_wind}的 3 个风牌刻子。",
+        tw: "{dealer}{win}時，不含{jp_prevailing_wind}的 3 個風牌刻子。",
+        hk: "{dealer}{win}嗰陣，唔包{jp_prevailing_wind}嘅 3 個風牌刻子。",
+        ja: "{dealer}の{win}における{jp_prevailing_wind}以外の風牌の刻子 3 組。",
+        en: "Winning as the {dealer:lower} with pungs of 3 winds other than the {jp_prevailing_wind:lower}."
     },
     JP_YAKUDESC_70_NS_NP_D: {
-        cn: "庄家{win}时，不含{jp_seat_wind}与{jp_prevailing_wind}的 3 个风牌刻子。",
-        tw: "莊家{win}時，不含{jp_seat_wind}與{jp_prevailing_wind}的 3 個風牌刻子。",
-        hk: "莊家{win}嗰陣，唔包{jp_seat_wind}同{jp_prevailing_wind}嘅 3 個風牌刻子。",
-        ja: "親の{win}における{jp_seat_wind}・{jp_prevailing_wind}以外の風牌の刻子 3 組。",
-        en: "Winning as the dealer with pungs of 3 winds other than the seat wind and prevailing wind."
+        cn: "{dealer}{win}时，不含{jp_seat_wind}与{jp_prevailing_wind}的 3 个风牌刻子。",
+        tw: "{dealer}{win}時，不含{jp_seat_wind}與{jp_prevailing_wind}的 3 個風牌刻子。",
+        hk: "{dealer}{win}嗰陣，唔包{jp_seat_wind}同{jp_prevailing_wind}嘅 3 個風牌刻子。",
+        ja: "{dealer}の{win}における{jp_seat_wind}・{jp_prevailing_wind}以外の風牌の刻子 3 組。",
+        en: "Winning as the {dealer:lower} with pungs of 3 winds other than the {jp_seat_wind:lower} and {jp_prevailing_wind:lower}."
     },
     JP_YAKUDESC_71: {
         cn: "公开手牌{JP_YAKUNAME_1}状态下{win}。",
@@ -1191,7 +1191,7 @@ const rule_desc_loc_all = {
         tw: "{GB_FANNAME_62}狀態下{ui_ron}時的{normal}基礎{JP_FU_unit}。",
         hk: "{GB_FANNAME_62}狀態下{ui_ron}嗰陣嘅{normal}基礎{JP_FU_unit}。",
         ja: "{GB_FANNAME_62}の状態で{ui_ron}した際の{normal}の基本{JP_FU_unit}。",
-        en: "Base minipoints for a {normal} win by claim with a concealed hand."
+        en: "Base minipoints for a {normal} win by {ui_ron:lower} with a concealed hand."
     },
     JP_FUDESC_10: {
         cn: "{pair7}{win}时的固定{JP_FU_unit}，不叠加其他{JP_FU_unit}。",
@@ -1212,14 +1212,14 @@ const rule_desc_loc_all = {
         tw: "雀頭為{jp_prevailing_wind}。",
         hk: "將眼係{jp_prevailing_wind}。",
         ja: "雀頭が{jp_prevailing_wind}である。",
-        en: "The pair consists of the prevailing wind."
+        en: "The pair consists of the {jp_prevailing_wind:lower}."
     },
     JP_FUDESC_13: {
         cn: "雀头为{jp_seat_wind}。",
         tw: "雀頭為{jp_seat_wind}。",
         hk: "將眼係{jp_seat_wind}。",
         ja: "雀頭が{jp_seat_wind}である。",
-        en: "The pair consists of the seat wind."
+        en: "The pair consists of the {jp_seat_wind:lower}."
     },
     JP_FUDESC_14: {
         cn: "雀头为白。",
@@ -1243,25 +1243,25 @@ const rule_desc_loc_all = {
         en: "The pair consists of Red Dragons."
     },
     JP_FUDESC_17: {
-        cn: "所和牌在一个顺子中，且该顺子序数组合为 123、所和牌序数为 3，或序数组合为 789、所和牌序数为 7。",
-        tw: "所胡牌在一個順子中，且該順子序數組合為 123、所胡牌序數為 3，或序數組合為 789、所胡牌序數為 7。",
-        hk: "食糊章喺個順子入面，而且嗰個順子序數組合係 123、食糊章序數係 3，或者序數組合係 789、食糊章序數係 7。",
-        ja: "和了牌が順子に含まれ、その順子の数の並びが 123 で和了牌が 3、または 789 で和了牌が 7 である。",
-        en: "The winning tile is the 3 of a 123 chow, or the 7 of a 789 chow."
+        cn: "{win_tile}在一个顺子中，且该顺子序数组合为 123、{win_tile}序数为 3，或序数组合为 789、{win_tile}序数为 7。",
+        tw: "{win_tile}在一個順子中，且該順子序數組合為 123、{win_tile}序數為 3，或序數組合為 789、{win_tile}序數為 7。",
+        hk: "{win_tile}喺個順子入面，而且嗰個順子序數組合係 123、{win_tile}序數係 3，或者序數組合係 789、{win_tile}序數係 7。",
+        ja: "{win_tile}が順子に含まれ、その順子の数の並びが 123 で{win_tile}が 3、または 789 で{win_tile}が 7 である。",
+        en: "The {win_tile} is the 3 of a 123 chow, or the 7 of a 789 chow."
     },
     JP_FUDESC_18: {
-        cn: "所和牌在一个顺子中，且所和牌的序数为该顺子序数的中位数。",
-        tw: "所胡牌在一個順子中，且所胡牌的序數為該順子序數的中位數。",
-        hk: "食糊章喺個順子入面，而且食糊章嘅序數係嗰個順子序數嘅中位數。",
-        ja: "和了牌が順子に含まれ、その順子の中央の数である。",
-        en: "The winning tile is in a chow and its rank is the median of the chow's ranks."
+        cn: "{win_tile}在一个顺子中，且{win_tile}的序数为该顺子序数的中位数。",
+        tw: "{win_tile}在一個順子中，且{win_tile}的序數為該順子序數的中位數。",
+        hk: "{win_tile}喺個順子入面，而且{win_tile}嘅序數係嗰個順子序數嘅中位數。",
+        ja: "{win_tile}が順子に含まれ、その順子の中央の数である。",
+        en: "The {win_tile} is in a chow and its rank is the median of the chow's ranks."
     },
     JP_FUDESC_19: {
-        cn: "所和牌在雀头中。",
-        tw: "所胡牌在雀頭中。",
-        hk: "食糊章喺對眼入面。",
-        ja: "和了牌が雀頭に含まれる。",
-        en: "The winning tile is in the pair."
+        cn: "{win_tile}在雀头中。",
+        tw: "{win_tile}在雀頭中。",
+        hk: "{win_tile}喺對眼入面。",
+        ja: "{win_tile}が雀頭に含まれる。",
+        en: "The {win_tile} is in the pair."
     },
 
     // --- SC Fan Descriptions ---
@@ -1291,14 +1291,93 @@ const rule_desc_loc_all = {
         tw: "{ui_claim}牌是他家開槓後緊接著打出的捨牌。",
         hk: "{ui_claim}牌係其他家開槓之後緊接住打出嘅捨牌。",
         ja: "{ui_claim}牌が他家の槓直後の捨て牌である。",
-        en: "Winning by claim on the tile discarded by another player immediately after a kong."
+        en: "Winning by {ui_claim:lower} on the tile discarded by another player immediately after a kong."
     },
     SC_FANDESC_11: {
         cn: "{ui_draw}时，{ui_draw}牌是海底牌；或{ui_claim}时，{ui_claim}牌是河底牌。",
         tw: "{ui_draw}時，{ui_draw}牌是海底牌；或{ui_claim}時，{ui_claim}牌是河底牌。",
         hk: "{ui_draw}嗰陣，{ui_draw}牌係海底牌；或者{ui_claim}嗰陣，{ui_claim}牌係河底牌。",
         ja: "{ui_draw}の際、{ui_draw}牌が海底牌であるか、または{ui_claim}の際、{ui_claim}牌が河底牌である。",
-        en: "Winning by self-draw on the final wall tile, or by claim on the final discard."
+        en: "Winning by self-draw on the final wall tile, or by {ui_claim:lower} on the final discard."
+    },
+
+    // --- TW Fan Descriptions ---
+    TW_FANDESC_1: {
+        cn: "作为{TW_FAN_NAME_1}{win}时另行计入的{TW_FAN_unit}数。",
+        tw: "作為{TW_FAN_NAME_1}{win}時另行計入的{TW_FAN_unit}數。",
+        hk: "做{TW_FAN_NAME_1}{win}嗰陣另行計入嘅{TW_FAN_unit}數。",
+        ja: "{TW_FAN_NAME_1}として{win}した際に加算される。",
+        en: "Scored when winning as the {dealer:lower}."
+    },
+    TW_FANDESC_2: {
+        cn: "{TW_FAN_NAME_1}连续坐庄 N 次时，按{TW_FAN_NAME_2}次数 N 计入的{TW_FAN_unit}数（{TW_FAN_NAME_3}另计）。",
+        tw: "{TW_FAN_NAME_1}連續坐莊 N 次時，按{TW_FAN_NAME_2}次數 N 計入的{TW_FAN_unit}數（{TW_FAN_NAME_3}另計）。",
+        hk: "{TW_FAN_NAME_1}連續坐莊 N 次嗰陣，按{TW_FAN_NAME_2}次數 N 計入嘅{TW_FAN_unit}數（{TW_FAN_NAME_3}另計）。",
+        ja: "{TW_FAN_NAME_1}が N 回連続で{TW_FAN_NAME_2}している場合に N 回分加算される（{TW_FAN_NAME_3}は別計）。",
+        en: "Scored N times for N consecutive {dealer:lower} wins (<span class='fan'>{TW_FAN_NAME_3}</span> counted separately)."
+    },
+    TW_FANDESC_3: {
+        cn: "{TW_FAN_NAME_1}{TW_FAN_NAME_2} N 次时，与{TW_FAN_NAME_2}合并另计的 N 次附加{TW_FAN_unit}数。",
+        tw: "{TW_FAN_NAME_1}{TW_FAN_NAME_2} N 次時，與{TW_FAN_NAME_2}合併另計的 N 次附加{TW_FAN_unit}數。",
+        hk: "{TW_FAN_NAME_1}{TW_FAN_NAME_2} N 次嗰陣，同{TW_FAN_NAME_2}合併另計嘅 N 次附加{TW_FAN_unit}數。",
+        ja: "{TW_FAN_NAME_1}の N 回{TW_FAN_NAME_2}に伴い、{TW_FAN_NAME_2}とあわせて N 回分加算される。",
+        en: "Bonus N times added alongside <span class='fan'>{TW_FAN_NAME_2}</span> on N consecutive {dealer:lower} wins."
+    },
+    TW_FANDESC_9: {
+        cn: "补到与{gb_seat_wind}对应的{flowers}，每张计一次。",
+        tw: "補到與{gb_seat_wind}對應的{flowers}，每張計一次。",
+        hk: "補到同{gb_seat_wind}對應嘅{flowers}，每張計一次。",
+        ja: "{gb_seat_wind}に対応する{flowers}を補花する（1 枚ごとに加算）。",
+        en: "Collecting a flower tile matching the {gb_seat_wind:lower}; scored per tile."
+    },
+    TW_FANDESC_12: {
+        cn: "以{GB_FANNAME_77}、{GB_FANNAME_78}或{GB_FANNAME_79}形式{win}（默认仅当只{ready} 1 种牌时成立）。",
+        tw: "以{GB_FANNAME_77}、{GB_FANNAME_78}或{JP_FUNAME_19}形式{win}（預設僅當只{ready} 1 種牌時成立）。",
+        hk: "以{GB_FANNAME_77}、{GB_FANNAME_78}或者{GB_FANNAME_79}形式{win}（預設淨係喺只{ready} 1 種牌嗰陣先成立）。",
+        ja: "{JP_FUNAME_17}・{JP_FUNAME_18}・{JP_FUNAME_19}のいずれかで{win}する（初期設定では 1 種待ちのみ成立）。",
+        en: "Winning on an edge, closed, or pair wait (by default requires waiting on a single tile type only)."
+    },
+    TW_FANDESC_13: {
+        cn: "所有面子均为{rule_fan_furo}，手牌仅余雀头，并以{ui_draw}方式{win}。",
+        tw: "所有面子均為{rule_fan_furo}，手牌僅餘雀頭，並以{ui_draw}方式{win}。",
+        hk: "所有面子都係{rule_fan_furo}，手牌淨係得返將眼，而且用{ui_draw}方式{win}。",
+        ja: "すべての面子が{rule_fan_furo}であり、手牌が雀頭のみの状態で{ui_draw}する。",
+        en: "Winning by self-draw with all melds open and only the pair remaining in the closed hand."
+    },
+    TW_FANDESC_17: {
+        cn: "所有面子均为顺子，无{flowers}与{suit_z}，非{ui_draw}且以两面{ready}{win}。",
+        tw: "所有面子均為順子，無{flowers}與{suit_z}，非{ui_draw}且以兩面{ready}{win}。",
+        hk: "所有面子都係順子，冇{flowers}同{suit_z}，唔係{ui_draw}而且用兩面{ready}{win}。",
+        ja: "すべての面子が順子で{flowers}・{suit_z}がなく、{ui_claim}かつ両面待ちで{win}する。",
+        en: "Winning by {ui_claim:lower} on a two-sided wait with all chows, no flowers, and no {suit_z}."
+    },
+    TW_FANDESC_19: {
+        cn: "集齐{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37}或{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41}整组 4 张{flowers}。",
+        tw: "集齊{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37}或{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41}整組 4 張{flowers}。",
+        hk: "儲齊{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37}或者{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41}成組 4 張{flowers}。",
+        ja: "{card_flower_34}・{card_flower_35}・{card_flower_36}・{card_flower_37}または{card_flower_38}・{card_flower_39}・{card_flower_40}・{card_flower_41}の 4 枚の{flowers}を揃える。",
+        en: "Collecting a full set of 4 flowers ({card_flower_34}, {card_flower_35}, {card_flower_36}, {card_flower_37} or {card_flower_38}, {card_flower_39}, {card_flower_40}, {card_flower_41})."
+    },
+    TW_FANDESC_21: {
+        cn: "{non_dealer}在{ui_first_turn}内无人鸣牌且尚未摸牌前宣布{ready}并{win}。",
+        tw: "{non_dealer}在{ui_first_turn}內無人鳴牌且尚未摸牌前宣布{ready}並{win}。",
+        hk: "{non_dealer}喺{ui_first_turn}內冇人鳴牌而且未摸牌前宣布{ready}並{win}。",
+        ja: "対局開始から誰の鳴きも挟まず、{non_dealer}が最初の{ui_draw}の前に{ready}を宣言して{win}する。",
+        en: "Declaring ready as a {non_dealer:lower} within the first turn before drawing with no prior calls and winning."
+    },
+    TW_FANDESC_27: {
+        cn: "暗刻或{kang}共 5 个。",
+        tw: "暗刻或{kang}共 5 個。",
+        hk: "暗刻或者{kang}共 5 個。",
+        ja: "暗刻または{kang}が計 5 組。",
+        en: "5 melds, each a concealed pung or concealed kong."
+    },
+    TW_FANDESC_32: {
+        cn: "集齐全部 8 张{flowers}，补齐即可直接计为{win}。",
+        tw: "集齊全部 8 張{flowers}，補齊即可直接計為{win}。",
+        hk: "儲齊全部 8 張{flowers}，補齊就可以直接計做{win}。",
+        ja: "{flowers} 8 枚すべてを揃える（揃えた時点で即{win}扱いとなる）。",
+        en: "Collecting all 8 flower tiles, which immediately counts as a winning hand."
     }
 };
 

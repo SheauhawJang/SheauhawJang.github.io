@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612100308" />
-	<link rel="stylesheet" href="rule.css?v=202612100308" />
+	<link rel="stylesheet" href="mahjong.css?v=202612130445" />
+	<link rel="stylesheet" href="rule.css?v=202612130445" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -83,6 +83,7 @@
 			<button class="tab active" type="button" role="tab" id="tab-rule-gb" data-ruletabid="0" data-rule="gb" aria-controls="panel-gb" aria-selected="true" data-i18n="rule_tab_gb">国标麻将</button>
 			<button class="tab" type="button" role="tab" id="tab-rule-jp" data-ruletabid="1" data-rule="jp" aria-controls="panel-jp" aria-selected="false" data-i18n="rule_tab_jp" data-i18n-title="rule_jp_classical_note">立直麻将</button>
 			<button class="tab" type="button" role="tab" id="tab-rule-sc" data-ruletabid="2" data-rule="sc" aria-controls="panel-sc" aria-selected="false" data-i18n="rule_tab_sc">四川麻将</button>
+			<button class="tab" type="button" role="tab" id="tab-rule-tw" data-ruletabid="3" data-rule="tw" aria-controls="panel-tw" aria-selected="false" data-i18n="rule_tab_tw">台湾麻将</button>
 		</div>
 
 		<div class="rule-action-bar">
@@ -274,7 +275,7 @@
 				<div class="fan-table-toolbar">
 					<input type="search" class="fan-search-input" data-search-target="fan-table-gb" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
 					<div class="custom-select fan-score-filter" data-filter-target="fan-table-gb">
-						<button type="button" class="select-trigger" data-i18n-aria-label="rule_filter_by_score" aria-label="按番数筛选">全部</button>
+						<button type="button" class="select-trigger" aria-label="按番数筛选">全部</button>
 						<div class="select-options"></div>
 					</div>
 				</div>
@@ -327,15 +328,16 @@
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-jp-setting" value="52" /><span class="fan" data-i18n="JP_YAKUNAME_69">役牌-北</span></label>
 						<label><input type="checkbox" name="score-jp-setting" value="53" /><span class="fan" data-i18n="JP_YAKUNAME_100"></span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="0" checked /><span data-i18n="rule_jp_opt_tsumo_loss">自摸损</span></label>
+						<label data-i18n-title="rule_jp_opt_tsumo_loss_title"><input type="radio" name="score-jp-setting-22" value="0" checked /><span data-i18n="rule_jp_opt_tsumo_loss">自摸损</span></label>
 						<label data-i18n-title="rule_jp_opt_north_half_title"><input type="radio" name="score-jp-setting-22" value="50,1" /><span data-i18n="rule_jp_opt_north_half">北家折半</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,3" /><span data-i18n="rule_jp_opt_north_dealer">北家庄付</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,2" /><span data-i18n="rule_jp_opt_half_pay">折半支付</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,6" /><span data-i18n="rule_jp_opt_21_pay">幺二比例支付</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,7" /><span data-i18n="rule_jp_opt_31_pay">幺三支付</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,4" /><span data-i18n="rule_jp_opt_tsumo_ron_loss">自摸荣和损</span></label>
-						<label><input type="radio" name="score-jp-setting-22" value="50,8" /><span data-i18n="rule_jp_opt_mj3_pay">幺二比例(MJ3)</span></label>
-						<label><input type="checkbox" name="score-jp-setting" value="51" /><span data-i18n="rule_jp_opt_1000_fu">千点加符</span></label>
+						<label data-i18n-title="rule_jp_opt_north_dealer_title"><input type="radio" name="score-jp-setting-22" value="50,3" /><span data-i18n="rule_jp_opt_north_dealer">北家庄付</span></label>
+						<label data-i18n-title="rule_jp_opt_half_pay_title"><input type="radio" name="score-jp-setting-22" value="50,2" /><span data-i18n="rule_jp_opt_half_pay">折半支付</span></label>
+						<label data-i18n-title="rule_jp_opt_21_pay_title"><input type="radio" name="score-jp-setting-22" value="50,6" /><span data-i18n="rule_jp_opt_21_pay">幺二比例支付</span></label>
+						<label data-i18n-title="rule_jp_opt_31_pay_title"><input type="radio" name="score-jp-setting-22" value="50,7" /><span data-i18n="rule_jp_opt_31_pay">幺三支付</span></label>
+						<label data-i18n-title="rule_jp_opt_tsumo_ron_loss_title"><input type="radio" name="score-jp-setting-22" value="50,4" /><span data-i18n="rule_jp_opt_tsumo_ron_loss">自摸荣和损</span></label>
+						<label data-i18n-title="rule_jp_opt_mj3_pay_title"><input type="radio" name="score-jp-setting-22" value="50,8" /><span data-i18n="rule_jp_opt_mj3_pay">幺二比例(MJ3)</span></label>
+						<label data-i18n-title="rule_jp_opt_35_pay_title"><input type="radio" name="score-jp-setting-22" value="50,5" /><span data-i18n="rule_jp_opt_35_pay">三五支付</span></label>
+						<label data-i18n-title="rule_jp_opt_1000_fu_title"><input type="checkbox" name="score-jp-setting" value="51" /><span data-i18n="rule_jp_opt_1000_fu">千点加符</span></label>
 					</div>
 					<span id="rule-jp-renhou-note" class="fan" data-i18n="JP_YAKUNAME_30" data-i18n-title="rule_jp_r8_title"></span>
 					<div class="output-option-group">
@@ -376,7 +378,7 @@
 						<label><input type="radio" name="score-jp-setting-8" value="14" checked /><span data-i18n="rule_opt_on">开启</span></label>
 						<label><input type="radio" name="score-jp-setting-8" value="0" /><span data-i18n="rule_opt_off">关闭</span></label>
 					</div>
-					<span data-i18n="rule_jp_r26_label">基本点</span>
+					<span data-i18n="base_value">基本点</span>
 					<div class="output-option-group">
 						<label><input type="radio" name="score-jp-setting-19" value="45,1" /><span data-i18n="rule_jp_opt_round_ten">十位四舍六入</span></label>
 						<label><input type="radio" name="score-jp-setting-19" value="45,2" /><span data-i18n="rule_opt_ceil_100">百位上取整</span></label>
@@ -394,7 +396,7 @@
 				</div>
 			</details>
 			<details open class="jp-cap-section">
-				<summary data-i18n="rule_jp_cap_title">天井设置</summary>
+				<summary data-i18n="rule_jp_cap_title">满贯设置</summary>
 				<div class="jp-cap-card" id="jp-cap-editor"></div>
 			</details>
 			<details open class="fan-table-section">
@@ -402,7 +404,7 @@
 				<div class="fan-table-toolbar">
 					<input type="search" class="fan-search-input" data-search-target="fan-table-jp" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
 					<div class="custom-select fan-score-filter" data-filter-target="fan-table-jp">
-						<button type="button" class="select-trigger" data-i18n-aria-label="rule_filter_by_score" aria-label="按番数筛选">全部</button>
+						<button type="button" class="select-trigger" aria-label="按番数筛选">全部</button>
 						<div class="select-options"></div>
 					</div>
 					<div class="output-time" data-i18n="rule_jp_yaku_neg_note">注：负数表示役满倍数（如 -1 表示役满，-2 表示两倍役满）。</div>
@@ -477,6 +479,88 @@
 				<div class="fan-table" id="fan-table-sc-combo"></div>
 			</details>
 		</div>
+
+		<div class="tab-panel" id="panel-tw" role="tabpanel" aria-labelledby="tab-rule-tw">
+			<div class="output-options" data-quick-start="tw">
+				<span data-slot-label="tw" data-i18n="rule_custom_slots" hidden>自定义规则</span>
+				<div class="output-option-group rule-slot-group" data-slot-group="tw" hidden></div>
+				<div></div>
+				<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
+			</div>
+			<div class="rule-unset-banner" id="rule-unset-banner-tw" hidden>
+				<span class="rule-unset-banner-text"></span>
+				<button type="button" class="rule-unset-dismiss" data-unset-dismiss="tw" data-no-ref data-i18n-aria-label="rule_unset_dismiss" aria-label="关闭提示">×</button>
+			</div>
+			<details open>
+				<summary data-i18n="rule_settings_summary">规则设置</summary>
+				<div class="output-options">
+					<span class="fan" data-i18n="TW_FAN_NAME_11"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="0" /><span data-i18n="rule_tw_opt_0"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_9"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="1" checked /><span data-i18n="rule_tw_opt_1"></span></label>
+					</div>
+					<span class="fan" data-i18n="TW_FAN_NAME_19"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="2" /><span data-i18n="rule_tw_opt_2"></span></label>
+					</div>
+					<span data-i18n="rule_tw_grp_melded"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="3" checked /><span data-i18n="rule_tw_opt_3"></span></label>
+					</div>
+					<span class="fan" data-i18n="TW_FAN_NAME_27"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="4" checked /><span data-i18n="rule_tw_opt_4"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="12" /><span data-i18n="rule_tw_opt_12"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_11"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="5" checked /><span data-i18n="rule_tw_opt_4"></span></label>
+					</div>
+					<span class="fan" data-i18n="TW_FAN_NAME_12"></span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-tw-setting-0" value="0" checked /><span data-i18n="rule_tw_opt_6_0"></span></label>
+						<label><input type="radio" name="score-tw-setting-0" value="6" /><span data-i18n="rule_tw_opt_6_1"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_63"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="7" checked /><span data-i18n="rule_tw_opt_7"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="8" /><span data-i18n="rule_tw_opt_8"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="9" /><span data-i18n="rule_tw_opt_9"></span></label>
+					</div>
+					<span data-i18n="rule_tw_r1_label"></span>
+					<div class="output-option-group">
+						<label><input type="radio" name="score-tw-setting-1" value="0" checked /><span data-i18n="rule_tw_opt_10_0"></span></label>
+						<label><input type="radio" name="score-tw-setting-1" value="10" /><span data-i18n="rule_tw_opt_10_1"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_46"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="11" checked /><span data-i18n="rule_tw_opt_11"></span></label>
+					</div>
+					<span data-i18n="rule_tw_grp_tendi"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="13" /><span data-i18n="rule_tw_opt_13"></span></label>
+					</div>
+					<span class="fan" data-i18n="GB_FANNAME_8A"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="14" /><span data-i18n="rule_tw_opt_14"></span></label>
+					</div>
+				</div>
+			</details>
+			<details open class="fan-table-section">
+				<summary data-i18n="rule_tw_fan_table_title">台种表</summary>
+				<div class="fan-table-toolbar">
+					<input type="search" class="fan-search-input" data-search-target="fan-table-tw" data-i18n-placeholder="rule_search_placeholder" data-i18n-aria-label="rule_search_placeholder" placeholder="搜索名称、编号或定义..." aria-label="搜索名称、编号或定义..." />
+					<div class="custom-select fan-score-filter" data-filter-target="fan-table-tw">
+						<button type="button" class="select-trigger" aria-label="按台数筛选">全部</button>
+						<div class="select-options"></div>
+					</div>
+				</div>
+				<div class="fan-table" id="fan-table-tw"></div>
+			</details>
+		</div>
 	</main>
 
 	<div class="reference-box">
@@ -517,15 +601,15 @@
 		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612100308"></script>
-	<script src="mahjong-generator.js?v=202612100308"></script>
-	<script src="mahjong-document.js?v=202612100308"></script>
-	<script src="mahjong-worker-lang.js?v=202612100308"></script>
-	<script src="rule-lang.js?v=202612100308"></script>
-	<script src="rule-desc-lang.js?v=202612100308"></script>
-	<script src="rule-reading-lang.js?v=202612100308"></script>
-	<script src="rule-example-generator.js?v=202612100308"></script>
-	<script src="rule.js?v=202612100308"></script>
+	<script src="mahjong.js?v=202612130445"></script>
+	<script src="mahjong-generator.js?v=202612130445"></script>
+	<script src="mahjong-document.js?v=202612130445"></script>
+	<script src="mahjong-worker-lang.js?v=202612130445"></script>
+	<script src="rule-lang.js?v=202612130445"></script>
+	<script src="rule-desc-lang.js?v=202612130445"></script>
+	<script src="rule-reading-lang.js?v=202612130445"></script>
+	<script src="rule-example-generator.js?v=202612130445"></script>
+	<script src="rule.js?v=202612130445"></script>
 </body>
 
 </html>

@@ -13,7 +13,7 @@
  <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
  <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
  <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
- <link rel="stylesheet" href="mahjong.css?v=202612130445" />
+ <link rel="stylesheet" href="mahjong.css?v=202612140335" />
  <script>
   try {
    const savedTheme = localStorage.getItem("mahjong-theme");
@@ -99,18 +99,18 @@
     <div class="input-note" id="inputNote" style="display: none">
      入力欄は以下の形式を使用でき、以下の形式は混在可能である：
      <ol style="margin-top: 0">
-      <li>天鳳形式：数牌は数字（半角数字）＋色（小文字）で表します。さらに、<b>萬子=m</b>、<b>索子=s</b>、<b>筒子=p</b>。字牌の<b>東南西北白発中</b>は順に<b>1z2z3z4z5z6z7z</b>で表します。同じ綴りの色文字を持つ隣接する牌については、最も右側の牌の色文字のみを残すことが可能です。</li>
+      <li>天鳳形式：数牌は数字（半角数字）＋色（小文字）で表します。さらに、<b>万子=m</b>、<b>索子=s</b>、<b>筒子=p</b>。字牌の<b>東南西北白発中</b>は順に<b>1z2z3z4z5z6z7z</b>で表します。同じ綴りの色文字を持つ隣接する牌については、最も右側の牌の色文字のみを残すことが可能です。</li>
       <li>国標小助手形式：数牌は「天鳳形式」と同様です。字牌の<b>東南西北白発中</b>は順に大文字<b>ESWNPFC</b>で表します。</li>
       <li>英語版麻雀の印刷形式：数牌は「天鳳形式」と同様です。字牌の<b>東南西北</b>は順に大文字<b>ESWN</b>で表しますが、<b>白=Wh</b>，<b>発=G</b>，<b>中=R</b>。</li>
-      <li>中国語拼音形式：「天鳳形式」と同様ですが、但し、<b>萬子=w</b>、<b>筒子=b</b>。</li>
-      <li>採譜記号格式：萬子は漢数字の<b>一二三四五六七八九</b>で表します。筒子は丸付き数字の<b>①②③④⑤⑥⑦⑧⑨</b>で表します。索子は全角数字の<b>１２３４５６７８９</b>で表します。字牌は対応する漢字で表します。</li>
+      <li>中国語拼音形式：「天鳳形式」と同様ですが、但し、<b>万子=w</b>、<b>筒子=b</b>。</li>
+      <li>採譜記号格式：万子は漢数字の<b>一二三四五六七八九</b>で表します。筒子は丸付き数字の<b>①②③④⑤⑥⑦⑧⑨</b>で表します。索子は全角数字の<b>１２３４５６７８９</b>で表します。字牌は対応する漢字で表します。</li>
       <li>Unicode形式：Unicode U+1F000 から U+1F02B までの文字を用いて対応する牌を表します。</li>
      </ol>
      <p>花牌について：<b>春夏秋冬梅蘭菊竹</b>は順に<b>1h2h3h4h5h6h7h8h</b>または<b>1f2f3f4f5f6f7f8f</b>で表します。一部の麻雀ルールでは花牌を万能牌として扱いますが、本ツールの花牌にはその機能はありません。必要な場合は、専用の万能牌に変換してください。<br /></p>
      万能牌について：
      <ul style="margin-top: 0">
       <li><span data-i18n="joker_any">汎用万能牌</span> <img src="./cards/a1j.gif" style="vertical-align: middle" />：任意の数牌または<span data-i18n="suit_z">字牌</span>として扱うことができます。<b>1j／J</b>で表します。（一部の麻雀ルールでは、これを「百搭牌」「オールマイティ牌」や「ジョーカー」と呼ぶことがあります。）</li>
-      <li><span data-i18n="joker_m">萬子万能牌</span> <img src="./cards/a2j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_m">萬子</span>として扱うことができます。<b>2j／im／iw</b>で表します。</li>
+      <li><span data-i18n="joker_m">万子万能牌</span> <img src="./cards/a2j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_m">万子</span>として扱うことができます。<b>2j／im／iw</b>で表します。</li>
       <li><span data-i18n="joker_p">筒子万能牌</span> <img src="./cards/a3j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_p">筒子</span>として扱うことができます。<b>3j／ip／ib</b>で表します。</li>
       <li><span data-i18n="joker_s">索子万能牌</span> <img src="./cards/a4j.gif" style="vertical-align: middle" />：任意の<span data-i18n="suit_s">索子</span>として扱うことができます。<b>4j／is</b>で表します。</li>
       <li><span data-i18n="joker_num">数牌万能牌</span> <img src="./cards/a5j.gif" style="vertical-align: middle" />：任意の数牌として扱うことができます。<b>5j</b>で表します。</li>
@@ -494,14 +494,14 @@
   </div>
  </div>
  	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.1.0</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.1.1</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
 		<div class="footer-line" data-i18n="main_footer_line2">連絡先：<a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">三倍満自動姫</a></div>
 	</footer>
  <script>var lang = "ja";</script>
- <script src="mahjong.js?v=202612130445"></script>
- <script src="mahjong-generator.js?v=202612130445"></script>
- <script src="mahjong-document.js?v=202612130445"></script>
- <script src="mahjong-worker-lang.js?v=202612130445"></script>
+ <script src="mahjong.js?v=202612140335"></script>
+ <script src="mahjong-generator.js?v=202612140335"></script>
+ <script src="mahjong-document.js?v=202612140335"></script>
+ <script src="mahjong-worker-lang.js?v=202612140335"></script>
  <script>
   window.onload = function () {
    loadStorage();

@@ -694,7 +694,7 @@
 
         try {
             if (worker) worker.terminate();
-            worker = new Worker("tenhou-worker.js?v=202612130445");
+            worker = new Worker("tenhou-worker.js?v=202612140335");
             worker.onmessage = function (e) {
                 const data = e.data;
                 if (data.type === "progress") {

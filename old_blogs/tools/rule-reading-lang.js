@@ -175,6 +175,7 @@ const RULE_READING_DATA = {
         GB_FANNAME_98: "Hùn Lóng",
         GB_FANNAME_99: "Yāojiǔ Tóu",
         GB_FANNAME_100: "Bāxiān Guòhǎi",
+        GB_FANNAME_101: "Qīqiǎngyī",
         GB_FANNAME_102: "Méi Lán Jú Zhú",
         GB_FANNAME_103: "Chūn Xià Qiū Dōng",
         GB_FANNAME_104: "Jìhuā",

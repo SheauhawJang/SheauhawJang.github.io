@@ -101,7 +101,7 @@ const rule_desc_loc_all = {
     GB_FANDESC_34: {
         cn: "从一组{GB_FANNAME_35}和 7 张不同的{suit_z}组成的 16 张牌中挑选 14 张牌组成的{win}。",
         tw: "從一組{GB_FANNAME_35}和 7 張不同的{suit_z}組成的 16 張牌中挑選 14 張牌組成的{win}。",
-        hk: "由一組{GB_FANNAME_35}同 7 張唔同嘅{suit_z}組成嘅 16 張牌入面揀 14 張牌組成嘅{win}。",
+        hk: "由一組{GB_FANNAME_35}同 7 張唔同嘅{suit_z}組成嘅 16 章入面揀 14 章組成嘅{win}。",
         ja: "{GB_FANNAME_35} 1 組と異なる{suit_z} 7 枚の計 16 枚から 14 枚を選んで揃える{win}。",
         en: "A winning hand consisting of 14 tiles chosen from the 16 tiles formed by a <span class='fan'>{GB_FANNAME_35}</span> and 7 different {suit_z}."
     },
@@ -360,7 +360,7 @@ const rule_desc_loc_all = {
     GB_FANDESC_87: {
         cn: "本局无人鸣牌的情况下，{win_tile}是{dealer}打出的第一张牌。",
         tw: "本局無人鳴牌的情況下，{win_tile}是{dealer}打出的第一張牌。",
-        hk: "本局冇人鳴牌嘅情況下，{win_tile}係{dealer}打出嘅第一張牌。",
+        hk: "本局冇人鳴牌嘅情況下，{win_tile}係{dealer}打出嘅第一章。",
         ja: "対局開始から誰の鳴きも挟まず、{dealer}の第一打牌で{win}する。",
         en: "Winning on the {dealer:lower}'s first discard, with no prior calls in the hand."
     },
@@ -403,14 +403,14 @@ const rule_desc_loc_all = {
         cn: "包含三种花色的 4 个刻子，各刻子的序数构成公差为 1 的等差数列（内部可拆移）。",
         tw: "包含三種花色的 4 個刻子，各刻子的序數構成公差為 1 的等差數列（內部可拆移）。",
         hk: "包含三種花色嘅 4 個刻子，各刻子嘅序數構成公差係 1 嘅等差數列（內部可拆移）。",
-        ja: "3 色すべてを含む 4 組の刻子で、各刻子の数が公差 1 の等差数列をなす（内部の組み替え可）。",
+        ja: "3 色すべてを含む 4 組の刻子で、各刻子の数が公差 1 の等差数列をなす（内部の面子を分解できる）。",
         en: "4 pungs spanning all three suits whose ranks form an arithmetic progression with common difference 1 (internal separation allowed)."
     },
     GB_FANDESC_95: {
         cn: "包含三种花色的 4 个顺子，各顺子序数的最小值构成公差为 1 的等差数列（内部可拆移）。",
         tw: "包含三種花色的 4 個順子，各順子序數的最小值構成公差為 1 的等差數列（內部可拆移）。",
         hk: "包含三種花色嘅 4 個順子，各順子序數嘅最小值構成公差係 1 嘅等差數列（內部可拆移）。",
-        ja: "3 色すべてを含む 4 組の順子で、各順子の最小の数が公差 1 の等差数列をなす（内部の組み替え可）。",
+        ja: "3 色すべてを含む 4 組の順子で、各順子の最小の数が公差 1 の等差数列をなす（内部の面子を分解できる）。",
         en: "4 chows spanning all three suits whose lowest ranks form an arithmetic progression with common difference 1 (internal separation allowed)."
     },
     GB_FANDESC_96: {
@@ -431,7 +431,7 @@ const rule_desc_loc_all = {
         cn: "两种花色中的 3 个顺子，序数组合分别为 123、456 与 789（内部可拆移）。",
         tw: "兩種花色中的 3 個順子，序數組合分別為 123、456 與 789（內部可拆移）。",
         hk: "兩種花色入面嘅 3 個順子，序數組合分別係 123、456 同 789（內部可拆移）。",
-        ja: "2 色の 123・456・789 の順子 3 組（内部の組み替え可）。",
+        ja: "2 色の 123・456・789 の順子 3 組（内部の面子を分解できる）。",
         en: "3 chows of 123, 456, and 789 in two suits (internal separation allowed)."
     },
     GB_FANDESC_99: {
@@ -447,6 +447,13 @@ const rule_desc_loc_all = {
         hk: "儲齊全部 8 張{flowers}。",
         ja: "{flowers} 8 枚すべてを揃える。",
         en: "Collecting all 8 flower tiles."
+    },
+    GB_FANDESC_101: {
+        cn: "己方已集齐 7 张{flowers}，且他家补到第 8 张{flowers}时直接计为{win}。",
+        tw: "己方已集齊 7 張{flowers}，且他家補到第 8 張{flowers}時直接計為{win}。",
+        hk: "自己已經儲齊 7 張{flowers}，而且其他家補到第 8 張{flowers}嗰陣直接計做{win}。",
+        ja: "自分が{flowers}を 7 枚揃えた状態で他家が 8 枚目の{flowers}を補花した際に、そのまま{win}扱いとなる。",
+        en: "Holding 7 flower tiles when another player draws the 8th flower tile, which immediately counts as a winning hand."
     },
     GB_FANDESC_102: {
         cn: "集齐{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41} 4 张{flowers}，不计入起和范围。",
@@ -740,14 +747,14 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_36: {
         cn: "手牌为 14 张，每一种幺九牌均有至少 1 张，且不含非幺九牌。",
         tw: "手牌為 14 張，每一種么九牌均有至少 1 張，且不含非么九牌。",
-        hk: "手牌係 14 張，每種幺九牌都有至少 1 張，而且唔包含幺九牌以外嘅牌。",
+        hk: "手牌係 14 章，每種幺九牌都有至少 1 章，而且唔包含幺九牌以外嘅牌。",
         ja: "手牌が 14 枚で、すべての么九牌を少なくとも 1 枚ずつ含み、么九牌以外の牌を含まない。",
         en: "A 14-tile closed hand containing at least 1 of every terminal and honor tile, and no other tiles."
     },
     JP_YAKUDESC_37: {
         cn: "手牌为 14 张，每一种幺九牌均有至少 1 张，不含非幺九牌，且{ready}型包含所有幺九牌。",
         tw: "手牌為 14 張，每一種么九牌均有至少 1 張，不含非么九牌，且{ready}型包含所有么九牌。",
-        hk: "手牌係 14 張，每種幺九牌都有至少 1 張，唔包含幺九牌以外嘅牌，而且{ready}型包含所有幺九牌。",
+        hk: "手牌係 14 章，每種幺九牌都有至少 1 章，唔包含幺九牌以外嘅牌，而且{ready}型包含所有幺九牌。",
         ja: "手牌が 14 枚で、すべての么九牌を少なくとも 1 枚ずつ含み、么九牌以外の牌を含まず、かつ待ち牌がすべての么九牌である。",
         en: "A 14-tile closed hand containing at least 1 of every terminal and honor tile and no other tiles, waiting on all terminal and honor tiles."
     },
@@ -810,14 +817,14 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_46: {
         cn: "{win}由同一种花色的 14 张数牌组成，其中序数为 1 和 9 的手牌各不少于 3 张，序数为 2 到 8 的手牌各不少于 1 张。",
         tw: "{win}由同一種花色的 14 張序數牌組成，其中序數為 1 和 9 的手牌各不少於 3 張，序數為 2 到 8 的手牌各不少於 1 張。",
-        hk: "{win}由同一種花色嘅 14 張序數牌組成，其中序數係 1 同 9 嘅手牌各唔少過 3 張，序數係 2 到 8 嘅手牌各唔少過 1 張。",
+        hk: "{win}由同一種花色嘅 14 張序數牌組成，其中序數係 1 同 9 嘅手牌各唔少過 3 章，序數係 2 到 8 嘅手牌各唔少過 1 章。",
         ja: "同じ一色の数牌 14 枚による{win}であり、そのうち手牌に数が 1 と 9 の牌がそれぞれ 3 枚以上、数が 2 から 8 の牌がそれぞれ 1 枚以上含まれる。",
         en: "A winning hand of 14 suited tiles of a single suit, containing at least 3 each of 1 and 9 and at least 1 each of 2 through 8 in the closed hand."
     },
     JP_YAKUDESC_47: {
         cn: "{win}由同一种花色的 14 张数牌组成，其中序数为 1 和 9 的手牌各不少于 3 张，序数为 2 到 8 的手牌各不少于 1 张，且{ready}型有 9 种牌。",
         tw: "{win}由同一種花色的 14 張序數牌組成，其中序數為 1 和 9 的手牌各不少於 3 張，序數為 2 到 8 的手牌各不少於 1 張，且{ready}型有 9 種牌。",
-        hk: "{win}由同一種花色嘅 14 張序數牌組成，其中序數係 1 同 9 嘅手牌各唔少過 3 張，序數係 2 到 8 嘅手牌各唔少過 1 張，而且{ready}型有 9 種牌。",
+        hk: "{win}由同一種花色嘅 14 張序數牌組成，其中序數係 1 同 9 嘅手牌各唔少過 3 章，序數係 2 到 8 嘅手牌各唔少過 1 章，而且{ready}型有 9 種牌。",
         ja: "同じ一色の数牌 14 枚による{win}であり、そのうち手牌に数が 1 と 9 の牌がそれぞれ 3 枚以上、数が 2 から 8 の牌がそれぞれ 1 枚以上含まれ、かつ待ちが 9 種類である。",
         en: "A winning hand of 14 suited tiles of a single suit, containing at least 3 each of 1 and 9 and at least 1 each of 2 through 8 in the closed hand, with 9 wait tiles."
     },
@@ -1076,8 +1083,8 @@ const rule_desc_loc_all = {
     JP_YAKUDESC_72_NONE: {
         cn: "未允许任何花色，无法成立。",
         tw: "未允許任何花色，無法成立。",
-        hk: "未允許任何花色，無法成立。",
-        ja: "いずれの色も許可されていないため、成立しない。",
+        hk: "未准許任何花色，無法成立。",
+        ja: "対象となる色が指定されていないため、成立しない。",
         en: "Cannot be formed when no suit is allowed."
     },
     JP_YAKUDESC_72_ANY_1: {

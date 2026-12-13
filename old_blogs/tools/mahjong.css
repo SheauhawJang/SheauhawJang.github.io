@@ -1190,35 +1190,19 @@ details > .output-options,
 #score-global .output-grid-div:has(.output-option-group) {
   position: relative;
   margin-bottom: 10px;
-  padding-right: 40px;
+  padding-right: 78px;
 }
 
 #score-global .output-options[data-quick-start] {
   position: relative;
-  padding-right: 40px;
+  padding-right: 78px;
 }
 
 .card-collapse-btn {
   position: absolute;
-  top: 7px;
+  top: 5px;
   right: 8px;
-  background: none;
-  border: none;
-  font-size: 11px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 2px 7px;
-  border-radius: 6px;
-  transition:
-    color 0.15s,
-    background-color 0.15s;
-}
-
-.card-collapse-btn:hover {
-  color: var(--primary-strong);
-  background-color: var(--primary-soft);
+  margin-bottom: 0;
 }
 
 #score-global .output-grid-div.is-collapsed > :not(.card-collapse-btn):not(.score-button):not(.score-button + .output-option-group) {
@@ -1241,7 +1225,7 @@ details > .output-options,
 }
 
 details > .output-options > *,
-#score-global .output-grid-div:has(.output-option-group) > :not(.score-button):not(.score-button + .output-option-group) {
+#score-global .output-grid-div:has(.output-option-group) > :not(.score-button):not(.score-button + .output-option-group):not(.card-collapse-btn) {
   padding-top: 8px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border-normal);
@@ -2139,7 +2123,7 @@ a > .reference-sup {
   #score-global .output-options:not(details > .output-options),
   #score-global .output-grid-div:has(.output-option-group) {
     margin-right: 9px;
-    padding-right: 36px;
+    padding-right: 74px;
   }
 
   #score-global .output-grid-div.is-collapsed .card-collapse-btn {

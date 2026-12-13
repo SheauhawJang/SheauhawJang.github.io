@@ -138,7 +138,7 @@ const GBScoreArray = [
     24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12,
     8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, undefined, 0, 0, 0, 0, 0
+    0, 0, 0, 0, 0, 0, 0
 ];
 
 function GBGetFanValue(id) {
@@ -2174,7 +2174,7 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
     }
     return { val: pt, ...ans };
 }
-const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 52, 17, 7, 8, 9, 6, 5, 69, 4, 24, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 72, 54, 55, 56, 57, 58, 59, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
+const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 17, 7, 8, 9, 6, 5, 69, 4, 24, 52, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 72, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
 const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
@@ -2251,7 +2251,7 @@ function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
     const M6 = melds.length >= 6;
     const seventeen_type = melds.length === 6 && aids[0].length % 3 !== 0;
     const isMenqing = M6 && aids[1].length === ck;
-    let must_hunyise = false, must_pengpeng = false, must_menqing = false;
+    let must_hunyise = false, must_pengpeng = false, must_menqing = false, must_buqiu = false;
     if (M6 && isMask(marr, HonorArray) && update(31)) {
         must_hunyise = true;
         if (!setting[5]) must_pengpeng = true;
@@ -2260,7 +2260,8 @@ function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
     if (M6 && !must_hunyise && isSameColorWithHonor(melds)) update(24);
     if (concealedTri >= 5 && update(27)) {
         if (!setting[4] && seventeen_type) must_pengpeng = true;
-        if (setting[12] && seventeen_type) must_menqing = true;
+        if (!setting[12] && seventeen_type) must_menqing = true;
+        if (!setting[16] && seventeen_type) must_buqiu = true;
     } else if (concealedTri >= 4 && update(25)) ;
     else if (concealedTri >= 3) update(20);
     if (M6 && !must_pengpeng && isAllTri(melds)) update(22);
@@ -2276,7 +2277,7 @@ function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
         if (Math.min(tri[27], tri[28], tri[29], tri[30]) > bgwind) smwind = update(29);
         --tri[head];
     }
-    if (bgwind) for (let i = 27; i <= 30; ++i) tri[i] -= bgwind;
+    if (bgwind && !setting[15]) for (let i = 27; i <= 30; ++i) tri[i] -= bgwind;
     if (smwind && !setting[1]) for (let i = 27; i <= 30; ++i) if (i !== head) --tri[i];
     if (mw >= 27 && mw <= 30 && tri[mw] > 0) update(7, tri[mw]);
     if (gw >= 27 && gw <= 30 && tri[gw] > 0) update(8, tri[gw]);
@@ -2295,18 +2296,21 @@ function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
     }
     update(11, tri[31] + tri[32] + tri[33]);
 
-    let suppressSingleWait = false;
+    let suppressSingleWait = false, suppressZimo = blockZimo;
     if (aids[0].length === 2 && ck === 0 && aids[1].length >= 5) {
         if (!wt && update(18) && !setting[3]) suppressSingleWait = true;
-        else if (wt && update(13) && !setting[3]) suppressSingleWait = true;
+        else if (wt && update(13)) {
+            if (!setting[3]) suppressSingleWait = true;
+            if (!setting[20]) suppressZimo = true;
+        }
     }
     if (!suppressSingleWait && isSingleWait) update(12);
     if (isMenqing && !must_menqing && !blockMenqing) update(4);
     if (wt) {
-        if (!blockZimo) update(6);
-        if (isMenqing && !blockBuqiu) update(5);
+        if (isMenqing && !must_buqiu && !blockBuqiu && update(5) && !setting[19]) suppressZimo = true;
+        if (!suppressZimo) update(6);
     }
-    if (M6 && !wt && !isSingleWait && canTwoSided && (!setting[10] || strictAllTwoSided) && (setting[7] || !isMenqing) && (setting[9] ? !hasScoringFlower : !hasAnyFlower) && isAllSeq(melds, allowPair)) {
+    if (M6 && !wt && !isSingleWait && canTwoSided && (setting[10] || strictAllTwoSided) && (setting[7] || !isMenqing) && (setting[9] ? !hasScoringFlower : !hasAnyFlower) && isAllSeq(melds, allowPair)) {
         update(17);
     }
     return ans;
@@ -3176,10 +3180,14 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     };
     let blockMenqing = false, blockBuqiu = false, blockZimo = false, blockTenDiTing = false, isTenhou = false;
     if (info.includes(33)) {
-        if (wt && isDealer && updateInfo(33)) blockMenqing = blockBuqiu = blockZimo = blockTenDiTing = isTenhou = true;
-        else if (wt && !isDealer && updateInfo(35)) {
+        if (wt && isDealer && updateInfo(33)) {
+            blockMenqing = blockTenDiTing = isTenhou = true;
+            if (!setting[23]) blockZimo = true;
+            if (!setting[17]) blockBuqiu = true;
+        } else if (wt && !isDealer && updateInfo(35)) {
             blockMenqing = blockTenDiTing = true;
-            if (!setting[14]) blockBuqiu = blockZimo = true;
+            if (!setting[14]) blockZimo = true;
+            if (!setting[18]) blockBuqiu = true;
         } else if (!wt && updateInfo(34)) blockMenqing = blockTenDiTing = true;
     }
     if (!blockTenDiTing) {
@@ -3191,10 +3199,11 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             if (!setting[13]) blockBuqiu = true;
         }
     }
-    const hasRinshan = Boolean(wt && info.includes(14) && updateInfo(14));
+    if (wt && info.includes(14) && updateInfo(14) && !setting[21]) blockZimo = true;
     if (info.includes(16)) {
-        if (wt && (!hasRinshan || setting[11])) updateInfo(16);
-        else if (!wt) updateInfo(15);
+        if (wt) {
+            if (updateInfo(16) && !setting[22]) blockZimo = true;
+        } else updateInfo(15);
     }
     if (!wt && info.includes(10)) updateInfo(10);
 
@@ -3220,7 +3229,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         p.submeld.every((alts) => alts.some((m) => m.length === 3));
 
     function checkStrictAllTwoSided(wint, listenList) {
-        if (!canPinfuPotentially || !setting[10] || listenList.length < 2) return true;
+        if (!canPinfuPotentially || setting[10] || listenList.length < 2) return true;
         --tiles[wint];
         let okAll = true;
         for (let idx = 0; idx < listenList.length; ++idx) {
@@ -3254,7 +3263,9 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         const strictAllTwoSided = checkStrictAllTwoSided(wint, listenList);
         const { itots, itsubots, ek, ck } = p;
         itots((ots, ota) => {
-            const scan = scanClosedWait(ots, ots.length, tiles, ota, wint);
+            const localExcl = setting[6] === 2 && listen_cnt >= 2;
+            const hasSeqEdge = localExcl ? (x, atEnd) => ots.some((m) => m.length === 3 && (atEnd ? m[2] === x : m[0] === x)) : null;
+            const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, hasSeqEdge);
             let cp = scan.cp;
             if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
             const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);

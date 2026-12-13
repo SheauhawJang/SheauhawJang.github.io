@@ -4,7 +4,7 @@ const rule_loc_all = {
     rule_tab_gb: { cn: "国标麻将", tw: "國標麻將", hk: "國標麻雀", ja: "中国国標麻雀", en: "<span class='cmp-word-long'>Chinese Official Mahjong</span><span class='cmp-word-short'>MCR</span>" },
     rule_tab_jp: { cn: "立直麻将", tw: "立直麻將", hk: "立直麻雀", ja: "立直麻雀", en: "<span class='cmp-word-long'>Riichi Mahjong</span><span class='cmp-word-short'>RCR</span>" },
     rule_tab_sc: { cn: "四川麻将", tw: "四川麻將", hk: "四川麻雀", ja: "四川麻雀<small>(赤血の戦)</small>", en: "Sichuan<span class='cmp-word-long'> Mahjong</span>" },
-    rule_tab_tw: { cn: "台湾麻将", tw: "台灣麻將", hk: "台灣麻雀", ja: "台湾麻雀<small>(16枚)</small>", en: "Taiwanese<span class='cmp-word-long'> Mahjong</span>" },
+    rule_tab_tw: { cn: "台湾麻将", tw: "台灣麻將", hk: "台灣麻雀", ja: "台湾麻雀", en: "Taiwanese<span class='cmp-word-long'> Mahjong</span>" },
     rule_settings_summary: { cn: "规则设置", tw: "規則設定", hk: "規則設定", ja: "ルール設定", en: "Rule Settings" },
     rule_notes_summary: { cn: "注释", tw: "註釋", hk: "註釋", ja: "注釈", en: "Notes" },
     rule_ref_summary: { cn: "相关规则", tw: "相關規則", hk: "相關規則", ja: "関連ルール", en: "Related Rules" },
@@ -37,15 +37,15 @@ const rule_loc_all = {
         ja: "WMOルール・EMAルールでは適用される。問答集ルール・MILルールでは適用されない。",
         en: "Used in WMO Rules and EMA Rules. Unused in Q&A Rules and MIL Rules."
     },
-    rule_gb_with_concealed: { cn: "复合{GB_FANNAME_62}", tw: "複合{GB_FANNAME_62}", hk: "複合{GB_FANNAME_62}", ja: "{GB_FANNAME_62}と複合する", en: "with <span class='fan'>{GB_FANNAME_62}</span>" },
-    rule_gb_with_fully_conc: { cn: "复合{GB_FANNAME_56}", tw: "複合{GB_FANNAME_56}", hk: "複合{GB_FANNAME_56}", ja: "{GB_FANNAME_56}と複合する", en: "with <span class='fan'>{GB_FANNAME_56}</span>" },
-    rule_gb_with_self_drawn: { cn: "复合{GB_FANNAME_80}", tw: "複合{GB_FANNAME_80}", hk: "複合{GB_FANNAME_80}", ja: "{GB_FANNAME_80}と複合する", en: "with <span class='fan'>{GB_FANNAME_80}</span>" },
+    rule_gb_with_concealed: { cn: "复合{GB_FANNAME_62}", tw: "複合{GB_FANNAME_62}", hk: "複合{GB_FANNAME_62}", ja: "{GB_FANNAME_62}を加算する", en: "with <span class='fan'>{GB_FANNAME_62}</span>" },
+    rule_gb_with_fully_conc: { cn: "复合{GB_FANNAME_56}", tw: "複合{GB_FANNAME_56}", hk: "複合{GB_FANNAME_56}", ja: "{GB_FANNAME_56}を加算する", en: "with <span class='fan'>{GB_FANNAME_56}</span>" },
+    rule_gb_with_self_drawn: { cn: "复合{GB_FANNAME_80}", tw: "複合{GB_FANNAME_80}", hk: "複合{GB_FANNAME_80}", ja: "{GB_FANNAME_80}を加算する", en: "with <span class='fan'>{GB_FANNAME_80}</span>" },
     rule_gb_with_wait_fans: {
-        cn: "复合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "複合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "複合{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}と複合する",
-        en: "with <span class='fan'>Edge/Closed/Pair Wait</span>"
+        cn: "允许{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "允許{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "准許{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
+        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span>"
     },
     rule_gb_as_earth: { cn: "算作{GB_FANNAME_8A}", tw: "算作{GB_FANNAME_8A}", hk: "算做{GB_FANNAME_8A}", ja: "{GB_FANNAME_8A}とする", en: "as <span class='fan'>{GB_FANNAME_8A}</span>" },
     rule_gb_as_man: { cn: "算作{GB_FANNAME_88}", tw: "算作{GB_FANNAME_88}", hk: "算做{GB_FANNAME_88}", ja: "{GB_FANNAME_88}とする", en: "as <span class='fan'>{GB_FANNAME_88}</span>" },
@@ -179,13 +179,13 @@ const rule_loc_all = {
         cn: "两面听时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
         tw: "兩面聽時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
         hk: "兩面叫嗰陣唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "両面待ちのときは{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
+        ja: "両面待ちの場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
         en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> on two-sided wait"
     },
     rule_gb_opt_26_2_title: {
         cn: "两面听指等待顺子两端的两张牌。国标原文为：“手中有 12345 和 3、56789 和 7 不算和{GB_FANNAME_77}；手中有 45567 和 6 不算{GB_FANNAME_78}，以此类推。”{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}采用。",
         tw: "兩面聽指等待順子兩端的兩張牌。國標原文為：「手中有 12345 胡 3、56789 胡 7 不算胡{GB_FANNAME_77}；手中有 45567 胡 6 不算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
-        hk: "兩面叫指等順子兩邊嗰兩張牌。國標原文係：「手中有 12345 糊 3、56789 糊 7 唔算糊{GB_FANNAME_77}；手中有 45567 糊 6 唔算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
+        hk: "兩面叫指等順子兩邊嗰兩章。國標原文係：「手中有 12345 糊 3、56789 糊 7 唔算糊{GB_FANNAME_77}；手中有 45567 糊 6 唔算{GB_FANNAME_78}，以此類推。」{rule_name_gb_ourgame_old}、{rule_name_gb_ourgame}、{rule_name_gb_qq}採用。",
         ja: "両面待ちとは順子の両端の 2 種を待つ形を指す。国標原文では「手中に 12345 があって 3 で{win}、56789 があって 7 で{win}の場合は{GB_FANNAME_77}としない。手中に 45567 があって 6 で{win}の場合は{GB_FANNAME_78}とせず、以下同様とする」と記載されている。{rule_name_gb_ourgame_old}・{rule_name_gb_ourgame}・{rule_name_gb_qq}では適用される。",
         en: "A two-sided wait is waiting on either end of two consecutive suited tiles to form a chow. The GB original states: \"Holding 12345 and winning on 3, or 56789 and winning on 7, does not count as <span class='fan'>{GB_FANNAME_77}</span>; holding 45567 and winning on 6 does not count as <span class='fan'>{GB_FANNAME_78}</span>, and so on.\" Used in {rule_name_gb_ourgame_old}, {rule_name_gb_ourgame}, and {rule_name_gb_qq}."
     },
@@ -224,8 +224,8 @@ const rule_loc_all = {
     rule_gb_r_dup_title: {
         cn: "含{joker}或同种牌超过 4 张时，允许由相同牌的刻子或雀头构成下述番种。",
         tw: "含{joker}或同種牌超過 4 張時，允許由相同牌的刻子或雀頭構成下述台種。",
-        hk: "有{joker}或者同款牌多過 4 張嗰陣，准許由相同牌嘅刻子或者將眼構成下述番種。",
-        ja: "{joker}を含む場合や同一牌が 4 枚を超える場合に、同一牌の刻子や雀頭で以下の役を構成することを許可する。",
+        hk: "有{joker}或者同款牌多過 4 章嗰陣，准許由相同牌嘅刻子或者將眼構成下述番種。",
+        ja: "{joker}を含む場合や同一牌が 4 枚を超える場合に、同一牌の刻子や雀頭で以下の役を構成することが許可される。",
         en: "When {joker} tiles are present or more than 4 copies of a tile exist, allow identical-tile pungs or pairs to form the following fan."
     },
     rule_gb_opt_85: { cn: "字同刻", tw: "字同刻", hk: "字同刻", ja: "字同刻", en: "Honor <span class='fan'>Same Pung</span>" },
@@ -233,7 +233,7 @@ const rule_loc_all = {
         cn: "允许相同的{suit_z}刻子构成{GB_FANNAME_65}或{GB_FANNAME_32}。",
         tw: "允許相同的{suit_z}刻子構成{GB_FANNAME_65}或{GB_FANNAME_32}。",
         hk: "准許相同嘅{suit_z}刻子構成{GB_FANNAME_65}或者{GB_FANNAME_32}。",
-        ja: "同一の{suit_z}の刻子で{GB_FANNAME_65}または{GB_FANNAME_32}を構成することを許可する。",
+        ja: "同一の{suit_z}の刻子で{GB_FANNAME_65}または{GB_FANNAME_32}を構成することが許可される。",
         en: "Allow identical pungs of {suit_z} to form <span class='fan'>{GB_FANNAME_65}</span> or <span class='fan'>{GB_FANNAME_32}</span>."
     },
 
@@ -361,14 +361,14 @@ const rule_loc_all = {
     rule_jp_opt_toitoi_only: { cn: "仅限{JP_YAKUNAME_18}", tw: "僅限{JP_YAKUNAME_18}", hk: "只限{JP_YAKUNAME_18}", ja: "{JP_YAKUNAME_18}限定", en: "<span class='fan'>{JP_YAKUNAME_18}</span> Required" },
     rule_jp_opt_seat_pair_only: { cn: "仅限{jp_seat_wind}牌雀头", tw: "僅限{jp_seat_wind}牌雀頭", hk: "只限{jp_seat_wind}牌將眼", ja: "{jp_seat_wind}牌雀頭限定", en: "<span class='fan'>{JP_FUNAME_13}</span> Required" },
 
-    rule_jp_opt_18_0: { cn: "（无发）{JP_YAKUNAME_44}", tw: "（無發）{JP_YAKUNAME_44}", hk: "（無發）{JP_YAKUNAME_44}", ja: "（発無し）{JP_YAKUNAME_44}", en: "<span class=\"fan\">{JP_YAKUNAME_44} (without Dragon)</span>" },
+    rule_jp_opt_18_0: { cn: "(无发){JP_YAKUNAME_44}", tw: "(無發){JP_YAKUNAME_44}", hk: "(無發){JP_YAKUNAME_44}", ja: "(発無し){JP_YAKUNAME_44}", en: "<span class=\"fan\">{JP_YAKUNAME_44} (without Dragon)</span>" },
     rule_jp_opt_18_1: { cn: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", tw: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", hk: "{JP_YAKUNAME_4}{JP_YAKUNAME_31}", ja: "{JP_YAKUNAME_4}・{JP_YAKUNAME_31}", en: "<span class='fan'>{JP_YAKUNAME_31}</span> + <span class='fan'>{JP_YAKUNAME_4}</span>" },
     rule_jp_opt_59_1: { cn: "复合去底", tw: "複合去底", hk: "複合去底", ja: "ベース抜き複合", en: "Combine without Base" },
     rule_jp_opt_59_2: { cn: "复合带底", tw: "複合帶底", hk: "複合帶底", ja: "ベース込み複合", en: "Combine with Base" },
 
-    rule_jp_opt_allow_man: { cn: "允许{suit_m}", tw: "允許{suit_m}", hk: "允許{suit_m}", ja: "{suit_m}を許可", en: "Allow {suit_m}" },
-    rule_jp_opt_allow_pin: { cn: "允许{suit_p}", tw: "允許{suit_p}", hk: "允許{suit_p}", ja: "{suit_p}を許可", en: "Allow {suit_p}" },
-    rule_jp_opt_allow_sou: { cn: "允许{suit_s}", tw: "允許{suit_s}", hk: "允許{suit_s}", ja: "{suit_s}を許可", en: "Allow {suit_s}" },
+    rule_jp_opt_allow_man: { cn: "允许{suit_m}", tw: "允許{suit_m}", hk: "准許{suit_m}", ja: "{suit_m}を認める", en: "Allow {suit_m}" },
+    rule_jp_opt_allow_pin: { cn: "允许{suit_p}", tw: "允許{suit_p}", hk: "准許{suit_p}", ja: "{suit_p}を認める", en: "Allow {suit_p}" },
+    rule_jp_opt_allow_sou: { cn: "允许{suit_s}", tw: "允許{suit_s}", hk: "准許{suit_s}", ja: "{suit_s}を認める", en: "Allow {suit_s}" },
     rule_jp_opt_need_honitsu: { cn: "{JP_YAKUNAME_28}必要", tw: "{JP_YAKUNAME_28}必要", hk: "{JP_YAKUNAME_28}必要", ja: "{JP_YAKUNAME_28}必要", en: "<span class='fan'>{JP_YAKUNAME_28}</span> Required" },
     rule_jp_opt_need_chinitsu: { cn: "{JP_YAKUNAME_31}必要", tw: "{JP_YAKUNAME_31}必要", hk: "{JP_YAKUNAME_31}必要", ja: "{JP_YAKUNAME_31}必要", en: "<span class='fan'>{JP_YAKUNAME_31}</span> Required" },
 
@@ -376,7 +376,7 @@ const rule_loc_all = {
     rule_jp_opt_round_ten: { cn: "十位四舍六入", tw: "十位四捨六入", hk: "十位四捨六入", ja: "10 単位で四捨六入", en: "Round to the nearest ten" },
     rule_jp_r27_label: { cn: "支付点数", tw: "支付分數", hk: "支付分數", ja: "負担額", en: "Scores Payment" },
     rule_jp_r28_label: { cn: "{rule_fan_furo}{JP_YAKUNAME_10}型", tw: "{rule_fan_furo}{JP_YAKUNAME_10}型", hk: "{rule_fan_furo}{JP_YAKUNAME_10}型", ja: "{rule_fan_furo}{JP_YAKUNAME_10}形", en: "{rule_fan_furo} <span class='fan'>{JP_YAKUNAME_10}</span> Shape" },
-    rule_jp_opt_allow_20_fu: { cn: "允许 20 {JP_FU_unit}", tw: "允許 20 {JP_FU_unit}", hk: "准許 20 {JP_FU_unit}", ja: "20 {JP_FU_unit}可能", en: "Allow 20 {JP_FU_unit}" },
+    rule_jp_opt_allow_20_fu: { cn: "允许 20 {JP_FU_unit}", tw: "允許 20 {JP_FU_unit}", hk: "准許 20 {JP_FU_unit}", ja: "20 {JP_FU_unit}できる", en: "Allow 20 {JP_FU_unit}" },
 
     // --- JP Mangan / Limit Settings ---
     rule_jp_cap_title: { cn: "{mangan}设置", tw: "{mangan}設定", hk: "{mangan}設定", ja: "{mangan}設定", en: "{mangan} Settings" },
@@ -402,147 +402,153 @@ const rule_loc_all = {
     rule_sc_opt_2: { cn: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", tw: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", hk: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", ja: "{SC_FAN_ADJ_2}{SC_FAN_ADJ_4}", en: "<span class='fan'>{SC_FAN_ADJ_2}</span> <span class='fan'>{SC_FAN_ADJ_4}</span>" },
     rule_sc_opt_3: { cn: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", tw: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", hk: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", ja: "{SC_FAN_ADJ_2}{SC_FAN_NAME_6}", en: "<span class='fan'>{SC_FAN_ADJ_2}</span> <span class='fan'>{SC_FAN_NAME_6}</span>" },
     rule_sc_opt_5: { cn: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", tw: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", hk: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", ja: "{SC_FAN_ADJ_3}{SC_FAN_ADJ_4}", en: "<span class='fan'>{SC_FAN_ADJ_3}</span> <span class='fan'>{SC_FAN_ADJ_4}</span>" },
-    rule_sc_opt_14: { cn: "复合{SC_FAN_NAME_4}", tw: "複合{SC_FAN_NAME_4}", hk: "複合{SC_FAN_NAME_4}", ja: "{SC_FAN_NAME_4}と複合する", en: "Combine with <span class='fan'>{SC_FAN_NAME_4}</span>" },
-    rule_sc_opt_10: { cn: "复合{SC_FAN_NAME_2}", tw: "複合{SC_FAN_NAME_2}", hk: "複合{SC_FAN_NAME_2}", ja: "{SC_FAN_NAME_2}と複合する", en: "Combine with <span class='fan'>{SC_FAN_NAME_2}</span>" },
+    rule_sc_opt_14: { cn: "复合{SC_FAN_NAME_4}", tw: "複合{SC_FAN_NAME_4}", hk: "複合{SC_FAN_NAME_4}", ja: "{SC_FAN_NAME_4}にも加算する", en: "Add to <span class='fan'>{SC_FAN_NAME_4}</span>" },
+    rule_sc_opt_10: { cn: "复合{SC_FAN_NAME_2}", tw: "複合{SC_FAN_NAME_2}", hk: "複合{SC_FAN_NAME_2}", ja: "{SC_FAN_NAME_2}にも加算する", en: "Add to <span class='fan'>{SC_FAN_NAME_2}</span>" },
     rule_sc_r8_label: { cn: "死听", tw: "死聽", hk: "死叫", ja: "死聴", en: "Dead Wait" },
     rule_sc_opt_13_1: { cn: "{rule_sc_r8_label}算{ready}", tw: "{rule_sc_r8_label}算{ready}", hk: "{rule_sc_r8_label}算{ready}", ja: "{rule_sc_r8_label}は{ready}", en: "{rule_sc_r8_label} as {ready}" },
     rule_sc_opt_13_0: { cn: "{rule_sc_r8_label}不算{ready}", tw: "{rule_sc_r8_label}不算{ready}", hk: "{rule_sc_r8_label}唔算{ready}", ja: "{rule_sc_r8_label}は不聴", en: "{rule_sc_r8_label} as Unready" },
 
     // --- TW Settings ---
+    rule_tw_r2_label: {
+        cn: "{TW_FAN_NAME_5}复合",
+        tw: "{TW_FAN_NAME_5}複合",
+        hk: "{TW_FAN_NAME_5}複合",
+        ja: "{TW_FAN_NAME_5}の複合",
+        en: "<span class='fan'>{TW_FAN_NAME_5}</span> with"
+    },
+    rule_tw_r3_label: {
+        cn: "{TW_FAN_NAME_6}复合",
+        tw: "{TW_FAN_NAME_6}複合",
+        hk: "{TW_FAN_NAME_6}複合",
+        ja: "{TW_FAN_NAME_6}の複合",
+        en: "<span class='fan'>{TW_FAN_NAME_6}</span> with"
+    },
     rule_tw_grp_melded: {
-        cn: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
-        tw: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
-        hk: "{GB_FANNAME_52}{slash}{TW_FAN_NAME_13}",
-        ja: "{GB_FANNAME_52}・{TW_FAN_NAME_13}",
-        en: "<span class='fan'>{GB_FANNAME_52}</span> / <span class='fan'>{TW_FAN_NAME_13}</span>"
+        cn: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
+        tw: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
+        hk: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
+        ja: "{TW_FAN_NAME_18}・{TW_FAN_NAME_13}",
+        en: "<span class='fan'>(Half) Meld Hand</span>"
     },
     rule_tw_grp_tendi: {
-        cn: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
-        tw: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
-        hk: "{GB_FANNAME_93}{slash}{TW_FAN_NAME_21}",
-        ja: "{GB_FANNAME_93}・{TW_FAN_NAME_21}",
-        en: "<span class='fan'>{GB_FANNAME_93}</span> / <span class='fan'>{TW_FAN_NAME_21}</span>"
+        cn: "{TW_FAN_NAME_26}{slash}{TW_FAN_NAME_21}",
+        tw: "{TW_FAN_NAME_26}{slash}{TW_FAN_NAME_21}",
+        hk: "{TW_FAN_NAME_26}{slash}{TW_FAN_NAME_21}",
+        ja: "{TW_FAN_NAME_26}・{TW_FAN_NAME_21}",
+        en: "<span class='fan'>{TW_FAN_NAME_26}</span> / <span class='fan'>{TW_FAN_NAME_21}</span>"
     },
     rule_tw_opt_0: {
-        cn: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另计{TW_FAN_NAME_11}",
-        tw: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另計{TW_FAN_NAME_11}",
-        hk: "{GB_FANNAME_10}{slash}{GB_FANNAME_2}另計{TW_FAN_NAME_11}",
-        ja: "{GB_FANNAME_10}・{GB_FANNAME_2}に{TW_FAN_NAME_11}を複合",
-        en: "Combine <span class='fan'>{GB_FANNAME_10}</span> / <span class='fan'>{GB_FANNAME_2}</span> with <span class='fan'>{TW_FAN_NAME_11}</span>"
+        cn: "复合{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}",
+        tw: "複合{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}",
+        hk: "複合{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}",
+        ja: "{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}にも加算する",
+        en: "Add to <span class='fan'>Big/Little Three Dragons</span>"
+    },
+    rule_tw_grp_wind: {
+        cn: "四喜牌",
+        tw: "四喜牌",
+        hk: "四喜牌",
+        ja: "四喜牌",
+        en: "Wind Pung"
     },
     rule_tw_opt_1: {
-        cn: "另计{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
-        tw: "另計{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
-        hk: "另計{GB_FANNAME_61}{slash}{GB_FANNAME_60}",
-        ja: "{GB_FANNAME_61}・{GB_FANNAME_60}を複合",
-        en: "Combine with <span class='fan'>{GB_FANNAME_61}</span> / <span class='fan'>{GB_FANNAME_60}</span>"
+        cn: "复合{TW_FAN_NAME_29}",
+        tw: "複合{TW_FAN_NAME_29}",
+        hk: "複合{TW_FAN_NAME_29}",
+        ja: "{TW_FAN_NAME_29}にも加算する",
+        en: "Add to <span class='fan'>{TW_FAN_NAME_29}</span>"
+    },
+    rule_tw_opt_15: {
+        cn: "复合{TW_FAN_NAME_36}",
+        tw: "複合{TW_FAN_NAME_36}",
+        hk: "複合{TW_FAN_NAME_36}",
+        ja: "{TW_FAN_NAME_36}にも加算する",
+        en: "Add to <span class='fan'>{TW_FAN_NAME_36}</span>"
     },
     rule_tw_opt_2: {
-        cn: "另计该组{TW_FAN_NAME_9}",
-        tw: "另計該組{TW_FAN_NAME_9}",
-        hk: "另計該組{TW_FAN_NAME_9}",
-        ja: "対応する{TW_FAN_NAME_9}を複合",
-        en: "Combine with matching <span class='fan'>{TW_FAN_NAME_9}</span>"
+        cn: "复合该组{TW_FAN_NAME_9}",
+        tw: "複合該組{TW_FAN_NAME_9}",
+        hk: "複合該組{TW_FAN_NAME_9}",
+        ja: "その組の{TW_FAN_NAME_9}を加算する",
+        en: "Add <span class='fan'>{TW_FAN_NAME_9}</span> in the set"
     },
     rule_tw_opt_3: {
         cn: "另计{TW_FAN_NAME_12}",
         tw: "另計{TW_FAN_NAME_12}",
         hk: "另計{TW_FAN_NAME_12}",
-        ja: "{TW_FAN_NAME_12}を複合",
-        en: "Combine with <span class='fan'>{TW_FAN_NAME_12}</span>"
+        ja: "{TW_FAN_NAME_12}を加算する",
+        en: "Add <span class='fan'>{TW_FAN_NAME_12}</span>"
     },
     rule_tw_opt_4: {
-        cn: "另计{GB_FANNAME_48}",
-        tw: "另計{GB_FANNAME_48}",
-        hk: "另計{GB_FANNAME_48}",
-        ja: "{GB_FANNAME_48}を複合",
-        en: "Combine with <span class='fan'>{GB_FANNAME_48}</span>"
+        cn: "另计{TW_FAN_NAME_22}",
+        tw: "另計{TW_FAN_NAME_22}",
+        hk: "另計{TW_FAN_NAME_22}",
+        ja: "{TW_FAN_NAME_22}を加算する",
+        en: "Add <span class='fan'>{TW_FAN_NAME_22}</span>"
     },
     rule_tw_opt_12: {
-        cn: "不计{SC_FAN_NAME_14}",
-        tw: "不計{SC_FAN_NAME_14}",
-        hk: "唔計{SC_FAN_NAME_14}",
-        ja: "{SC_FAN_NAME_14}を複合しない",
-        en: "Exclude <span class='fan'>{SC_FAN_NAME_14}</span>"
+        cn: "复合{TW_FAN_NAME_4}",
+        tw: "複合{TW_FAN_NAME_4}",
+        hk: "複合{TW_FAN_NAME_4}",
+        ja: "{TW_FAN_NAME_4}を加算する",
+        en: "Add <span class='fan'>{TW_FAN_NAME_4}</span>"
+    },
+    rule_tw_r0_label: {
+        cn: "假独",
+        tw: "假獨",
+        hk: "假獨",
+        ja: "假独",
+        en: "Fake Single Gate"
     },
     rule_tw_opt_6_0: {
-        cn: "真{TW_FAN_NAME_12}（仅{ready} 1 种牌）",
-        tw: "真{TW_FAN_NAME_12}（僅{ready} 1 種牌）",
-        hk: "真{TW_FAN_NAME_12}（淨係{ready} 1 種牌）",
-        ja: "厳密な{TW_FAN_NAME_12}（1 種待ちのみ）",
-        en: "True <span class='fan'>{TW_FAN_NAME_12}</span> (1 {win_tile} type only)"
+        cn: "不计{TW_FAN_NAME_12}",
+        tw: "不計{TW_FAN_NAME_12}",
+        hk: "唔計{TW_FAN_NAME_12}",
+        ja: "{TW_FAN_NAME_12}を加算しない",
+        en: "Omit <span class='fan'>{TW_FAN_NAME_12}</span>"
+    },
+    rule_tw_opt_6_2: {
+        cn: "两面听时不计{TW_FAN_NAME_12}",
+        tw: "兩面聽時不計{TW_FAN_NAME_12}",
+        hk: "兩面叫嗰陣唔計{TW_FAN_NAME_12}",
+        ja: "両面待ちの場合は{TW_FAN_NAME_12}を加算しない",
+        en: "Omit <span class='fan'>{TW_FAN_NAME_12}</span> on two-sided wait"
     },
     rule_tw_opt_6_1: {
-        cn: "拆法{TW_FAN_NAME_12}（允许假{TW_FAN_NAME_12}）",
-        tw: "拆法{TW_FAN_NAME_12}（允許假{TW_FAN_NAME_12}）",
-        hk: "拆法{TW_FAN_NAME_12}（容許假{TW_FAN_NAME_12}）",
-        ja: "分解上の{TW_FAN_NAME_12}（偽{TW_FAN_NAME_12}可）",
-        en: "Decomposed <span class='fan'>{TW_FAN_NAME_12}</span> (fake single wait allowed)"
+        cn: "可计{TW_FAN_NAME_12}",
+        tw: "可計{TW_FAN_NAME_12}",
+        hk: "可計{TW_FAN_NAME_12}",
+        ja: "{TW_FAN_NAME_12}を加算できる",
+        en: "Allow <span class='fan'>{TW_FAN_NAME_12}</span>"
     },
     rule_tw_opt_7: {
-        cn: "允许复合{SC_FAN_NAME_14}",
-        tw: "允許複合{SC_FAN_NAME_14}",
-        hk: "容許複合{SC_FAN_NAME_14}",
-        ja: "{SC_FAN_NAME_14}との複合可",
-        en: "Allow combining with <span class='fan'>{SC_FAN_NAME_14}</span>"
+        cn: "允许复合{TW_FAN_NAME_4}",
+        tw: "允許複合{TW_FAN_NAME_4}",
+        hk: "容許複合{TW_FAN_NAME_4}",
+        ja: "{TW_FAN_NAME_4}との複合を認める",
+        en: "Allow <span class='fan'>{TW_FAN_NAME_4}</span>"
     },
     rule_tw_opt_8: {
         cn: "允许无{TW_FAN_unit}{suit_z}作将",
         tw: "允許無{TW_FAN_unit}{suit_z}作將",
         hk: "容許無{TW_FAN_unit}{suit_z}做將眼",
-        ja: "役なし{suit_z}雀頭可",
-        en: "Allow non-scoring {suit_z} pair"
+        ja: "役なし{suit_z}の雀頭を認める",
+        en: "Allow non-scoring honor pair"
     },
     rule_tw_opt_9: {
         cn: "允许无{TW_FAN_unit}{flowers}",
         tw: "允許無{TW_FAN_unit}{flowers}",
         hk: "容許無{TW_FAN_unit}{flowers}",
-        ja: "役なし{flowers}可",
-        en: "Allow non-scoring flowers"
+        ja: "役なし{flowers}を認める",
+        en: "Allow non-scoring {flowers:lower}"
     },
-    rule_tw_r1_label: {
-        cn: "{GB_FANNAME_63}复合{ready}",
-        tw: "{GB_FANNAME_63}複合{ready}",
-        hk: "{GB_FANNAME_63}複合{ready}",
-        ja: "{GB_FANNAME_63}の待ち判定",
-        en: "<span class='fan'>{GB_FANNAME_63}</span> Multiple Wait"
+    rule_tw_opt_10: {
+        cn: "允许{rule_tw_r0_label}",
+        tw: "允許{rule_tw_r0_label}",
+        hk: "容許{rule_tw_r0_label}",
+        ja: "{rule_tw_r0_label}を認める",
+        en: "Allow {rule_tw_r0_label}"
     },
-    rule_tw_opt_10_0: {
-        cn: "{win_tile}可拆出两面{ready}即可",
-        tw: "{win_tile}可拆出兩面{ready}即可",
-        hk: "{win_tile}可拆出兩面{ready}即可",
-        ja: "{win_tile}で両面待ちに取れれば可",
-        en: "Two-sided wait on {win_tile} only"
-    },
-    rule_tw_opt_10_1: {
-        cn: "严格全{ready}面皆为两面{ready}",
-        tw: "嚴格全{ready}面皆為兩面{ready}",
-        hk: "嚴格全部{ready}面都係兩面{ready}",
-        ja: "すべての待ちが両面待ちである必要あり",
-        en: "Strict (all waits must be two-sided)"
-    },
-    rule_tw_opt_11: {
-        cn: "复合{TW_FAN_NAME_16}",
-        tw: "複合{TW_FAN_NAME_16}",
-        hk: "複合{TW_FAN_NAME_16}",
-        ja: "{TW_FAN_NAME_16}と複合する",
-        en: "Combine with <span class='fan'>{TW_FAN_NAME_16}</span>"
-    },
-    rule_tw_opt_13: {
-        cn: "{GB_FANNAME_80}加计{GB_FANNAME_56}",
-        tw: "{GB_FANNAME_80}加計{GB_FANNAME_56}",
-        hk: "{GB_FANNAME_80}加計{GB_FANNAME_56}",
-        ja: "{GB_FANNAME_80}時に{GB_FANNAME_56}も加算",
-        en: "Add <span class='fan'>{GB_FANNAME_56}</span> on <span class='fan'>{GB_FANNAME_80}</span>"
-    },
-    rule_tw_opt_14: {
-        cn: "加计{GB_FANNAME_80}与{GB_FANNAME_56}",
-        tw: "加計{GB_FANNAME_80}與{GB_FANNAME_56}",
-        hk: "加計{GB_FANNAME_80}同{GB_FANNAME_56}",
-        ja: "{GB_FANNAME_80}・{GB_FANNAME_56}を加算",
-        en: "Add <span class='fan'>{GB_FANNAME_80}</span> & <span class='fan'>{GB_FANNAME_56}</span>"
-    },
-
     // --- Rule Comparison Table ---
     rule_jp_double_wind_label: {
         cn: "连风牌雀头",

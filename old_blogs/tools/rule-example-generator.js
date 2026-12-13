@@ -38,12 +38,12 @@
     const GUSE_ALL_GREEN_PURE = makeGuse(ArraySeq(0, sizeUT).filter((i) => ![19, 20, 21, 23, 25].includes(i)).map((i) => [i, Infinity]));
     const WHEEL_BASE = [9, 18, 0]; // 54/57: 筒(9), 55/58: 条(18), 56/59: 万(0)
 
-    function complete14CalcHand(ex, baseGuse = guseall) {
+    function completeCalcHand(ex, baseGuse = guseall, target = 14) {
         const flat = (Array.isArray(ex) ? ex : ex.groups).flat();
-        if (flat.length === 14) return joinHand(pickWinningTile(flat));
+        if (flat.length === target) return joinHand(pickWinningTile(flat));
         const cnt = baseGuse.slice();
         for (const t of flat) ++cnt[t];
-        return joinHand(pickWinningTile([...flat, ...generateWinningGroups(14 - flat.length, cnt).flat()]));
+        return joinHand(pickWinningTile([...flat, ...generateWinningGroups(target - flat.length, cnt).flat()]));
     }
 
     function genShiftedPairs(base, shift = random(3)) {
@@ -123,16 +123,22 @@
         return makeKongMeld(t, (r - 0.88) / 0.12);
     }
 
-    function genToitoiExample(pool = default_tris, allowConcealed = true) {
-        const picked = shuffle(pool.slice()).slice(0, 5);
-        const pair = picked[4];
-        const melds = picked.slice(0, 4).sort((a, b) => a - b).map((t) => makeToitoiMeld(t, allowConcealed));
+    function genToitoiExample(pool = default_tris, allowConcealed = true, nMelds = 4, mustOpenOne = false) {
+        const picked = shuffle(pool.slice()).slice(0, nMelds + 1);
+        const pair = picked[nMelds];
+        const sorted = picked.slice(0, nMelds).sort((a, b) => a - b);
+        const melds = sorted.map((t) => makeToitoiMeld(t, allowConcealed));
+        if (mustOpenOne && melds.every((m) => m.closed || m.open?.type === 0)) {
+            const idx = random(melds.length);
+            melds[idx] = makeOpenMeld([sorted[idx], sorted[idx], sorted[idx]], random(3) + 1);
+        }
         const closed = melds.filter((m) => m.closed);
         const opened = melds.filter((m) => m.open);
         return {
             groups: [...closed.map((m) => m.display), [pair, pair], ...opened.map((m) => m.display)],
             closedTiles: [...closed.flatMap((m) => m.closed), pair, pair],
-            opens: opened.map((m) => m.open)
+            opens: opened.map((m) => m.open),
+            pair
         };
     }
 
@@ -221,8 +227,8 @@
         return { groups: melds.map((m) => m.display), opens: melds.map((m) => m.open), kongs };
     }
 
-    function genKongsCalc(ex) {
-        const rest = generateWinningGroups(14 - ex.kongs.length * 3, makeGuse(ex.kongs.map((t) => [t, 4]))).flat();
+    function genKongsCalc(ex, target = 14) {
+        const rest = generateWinningGroups(target - ex.kongs.length * 3, makeGuse(ex.kongs.map((t) => [t, 4]))).flat();
         return joinHand(pickWinningTile(rest)) + joinSubtiles(ex.opens);
     }
 
@@ -262,8 +268,9 @@
         };
     }
 
-    function fillGroups(melds, head, guse, opts) {
-        const rem = 14 - melds.length * 3 - (head ? 2 : 0);
+    function fillGroups(melds, head, guse = guseall, opts = {}, target = 14) {
+        const rem = target - melds.length * 3 - (head ? 2 : 0);
+        if (rem === 0) return [...melds.slice().sort((a, b) => a[0] - b[0]), head];
         const rest = generateWinningGroups(rem, guse, opts);
         const allMelds = [...rest.slice(0, Math.floor(rem / 3)), ...melds].sort((a, b) => a[0] - b[0]);
         return [...allMelds, head || rest[rest.length - 1]];
@@ -345,9 +352,9 @@
         return [...melds, pair];
     }
 
-    function genJuuNiRakudaiExample(addedKong = true) {
+    function genJuuNiRakudaiExample(addedKong = true, nMelds = 4) {
         const cnt = guseall.slice();
-        const melds = ArrayMap(4, () => pickSupportMeld(cnt, { seqProb: 0.55, kongProb: 0.12, maxTriCnt: 1, addedKong }));
+        const melds = ArrayMap(nMelds, () => pickSupportMeld(cnt, { seqProb: 0.55, kongProb: 0.12, maxTriCnt: 1, addedKong }));
         const avail = default_tris.filter((t) => cnt[t] <= 2);
         const pair = avail[random(avail.length)];
         return { groups: [[pair, pair], ...melds.map((m) => m.display)], opens: melds.map((m) => m.open), pair };
@@ -633,7 +640,7 @@
             case 57: // 小车轮
             case 58: // 小竹林
             case 59: // 小数邻
-                return complete14CalcHand(displayGroups?.length ? displayExample : generateJPDisplayExample(id, ruleData, allowPairs));
+                return completeCalcHand(displayGroups?.length ? displayExample : generateJPDisplayExample(id, ruleData, allowPairs));
             case 60: // 燕返
                 return `${joinHand(pickWinningTile(genWinHand(pairsRate)))}~C=0`;
             case 61: // 杠振
@@ -680,7 +687,7 @@
                 if (s && !s[60] && !s[61] && !s[62]) return null;
                 const ex = displayExample?.opens || displayGroups?.length ? displayExample : generateJPDisplayExample(72, ruleData);
                 if (ex?.opens) return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
-                return complete14CalcHand(ex);
+                return completeCalcHand(ex);
             }
             default:
                 return null;
@@ -865,7 +872,7 @@
         62: () => "=0",
         84: () => "!R",
         87: () => `~E=0-${WIND_REV[28 + random(3)]}`,
-        93: () => "!W"
+        93: () => "!H"
     };
     const GB_COMPLETE14_IDS = new Set([6, 13, 19, 20, 29, 31, 34, 35, 54, 59, 63, 64, 75, 85, 92, 94, 95]);
 
@@ -956,6 +963,10 @@
             }
             case 100: // 八仙过海
                 return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
+            case 101: { // 七抢一
+                const r = 34 + random(8);
+                return { groups: [ArraySeq(34, 42).filter((t) => t !== r), [r]], sep: "+" };
+            }
             case 102: // 梅兰菊竹
                 return { groups: [[38, 39, 40, 41]], fixed: true };
             case 103: // 春夏秋冬
@@ -1007,9 +1018,9 @@
         if (id === 73) {
             const ex = displayExample?.length ? displayExample : generateGBDisplayExample(73);
             const t = ex[0][0];
-            if (t < 27) return complete14CalcHand(ex);
+            if (t < 27) return completeCalcHand(ex);
             const others = [27, 28, 29, 30].filter((w) => w !== t);
-            return `${complete14CalcHand(ex)}+${WIND_REV[others[random(others.length)]]}-${WIND_REV[others[random(others.length)]]}`;
+            return `${completeCalcHand(ex)}+${WIND_REV[others[random(others.length)]]}-${WIND_REV[others[random(others.length)]]}`;
         }
         if (id === 96 || id === 97 || id === 98) {
             const ex = displayExample?.length ? displayExample : generateGBDisplayExample(id);
@@ -1040,7 +1051,7 @@
         if (id === 105) return `${joinHand(pickWinningTile(generateWinningGroups(11).flat()))}[1j1j1j1j]`;
         if (id === 106) return joinHand(pickWinningTile(generateWinningGroups(14).flat()));
         if (GB_COMPLETE14_IDS.has(id) || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id]) {
-            return complete14CalcHand(displayExample?.length ? displayExample : generateGBDisplayExample(id));
+            return completeCalcHand(displayExample?.length ? displayExample : generateGBDisplayExample(id));
         }
         return null;
     }
@@ -1140,7 +1151,7 @@
     function generateSCComboCalcExample(id, displayExample) {
         const ex = (Array.isArray(displayExample) ? displayExample.length : displayExample?.groups?.length) ? displayExample : generateSCComboDisplayExample(id);
         if (ex.closedTiles) return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
-        return complete14CalcHand(ex);
+        return completeCalcHand(ex);
     }
 
     function generateSCCalcExample(id, displayExample) {
@@ -1155,7 +1166,7 @@
                 return joinHand(pickWinningTile(rest)) + joinSubtiles(ex.opens);
             }
             const g = id === 7 ? GUSE_SC_LACK[(Math.floor((Array.isArray(ex) ? ex : ex.groups)[0][0] / 9) + 1 + random(2)) % 3] : guseall;
-            return complete14CalcHand(ex, g);
+            return completeCalcHand(ex, g);
         }
         if (id === 2 || id === 5 || id === 6) {
             const ex = displayExample?.closedTiles ? displayExample : generateSCDisplayExample(id);
@@ -1169,6 +1180,252 @@
         return null;
     }
 
+    const GUSE_NO_WINDS = makeGuse([[27, Infinity], [28, Infinity], [29, Infinity], [30, Infinity]]);
+
+    function genTWPinfuExample(ruleData) {
+        const needOpen = ruleData?.setting?.[7] === 0;
+        const wc = random(3);
+        const c = wc * 9 + random(7);
+        const w = c % 9 === 0 ? c : c % 9 === 6 ? c + 2 : (Math.random() < 0.5 ? c : c + 2);
+        const noWcGuse = makeGuse([
+            ...ArraySeq(wc * 9, wc * 9 + 9).map((i) => [i, Infinity]),
+            ...ArraySeq(27, sizeUT).map((i) => [i, Infinity])
+        ]);
+        const rest = generateWinningGroups(14, noWcGuse, { tris: [] });
+        let opens = [];
+        let closedMelds = rest.slice(0, 4);
+        const waitSeq = [c, c + 1, c + 2];
+        waitSeq.splice(waitSeq.indexOf(w), 1);
+        if (needOpen) {
+            const openMeld = makeOpenMeld(closedMelds[0], 1);
+            closedMelds = closedMelds.slice(1);
+            opens = [openMeld.open];
+        }
+        return {
+            groups: [...closedMelds, waitSeq, rest[4], [w], ...(opens.length ? [makeOpenMeld(opens[0].slice(), opens[0].type).display] : [])],
+            closedTiles: [...closedMelds.flat(), c, c + 1, c + 2, ...rest[4]],
+            opens,
+            win: w,
+            note: "ui_claim"
+        };
+    }
+
+    function generateTWDisplayExample(id, ruleData) {
+        switch (id) {
+            case 7:
+                return genWindPungExample("gb_seat_wind");
+            case 8:
+                return genWindPungExample("gb_prevalent_wind");
+            case 9: {
+                const f = 34 + random(8);
+                return { groups: [[f]], note: ["gb_seat_wind", `card_wind_${27 + ((f - 34) & 3)}`] };
+            }
+            case 11: {
+                const d = 31 + random(3);
+                return { groups: [[d, d, d]] };
+            }
+            case 12: {
+                const mode = random(3);
+                if (mode === 0) {
+                    const base = random(3) * 9 + (random(2) ? 0 : 6);
+                    const win = base % 9 === 0 ? base + 2 : base;
+                    const pair = base % 9 === 0 ? [base, base + 1] : [base + 1, base + 2];
+                    return { groups: [pair, [win]], waitMode: mode, waitBase: base, win };
+                }
+                if (mode === 1) {
+                    const base = random(3) * 9 + random(7);
+                    return { groups: [[base, base + 2], [base + 1]], waitMode: mode, waitBase: base, win: base + 1 };
+                }
+                const p = default_tris[random(default_tris.length)];
+                return { groups: [[p], [p]], waitMode: mode, win: p };
+            }
+            case 13:
+            case 18:
+                return Object.assign(genJuuNiRakudaiExample(true, 5), { note: id === 13 ? "ui_draw" : "ui_claim" });
+            case 14:
+                return Object.assign(genKongsExample(1, [true]), { note: "ui_draw" });
+            case 17:
+                return genTWPinfuExample(ruleData);
+            case 19:
+                return { groups: [Math.random() < 0.5 ? [34, 35, 36, 37] : [38, 39, 40, 41]] };
+            case 20:
+                return shuffle(default_tris.slice()).slice(0, 3).sort((a, b) => a - b).map((t) => [t, t, t]);
+            case 22:
+                return genToitoiExample(default_tris, true, 5, true);
+            case 23: {
+                const pairD = 31 + random(3);
+                const melds = [31, 32, 33].filter((d) => d !== pairD).map((d) => [d, d, d]);
+                return fillGroups(melds, [pairD, pairD], GUSE_NO_DRAGONS, {}, 17);
+            }
+            case 24: {
+                const { melds, head } = pickHonorGroups(random(3) + 1);
+                return fillGroups(melds, head, GUSE_CHINITSU[random(3)], {}, 17);
+            }
+            case 25:
+                return shuffle(default_tris.slice()).slice(0, 4).sort((a, b) => a - b).map((t) => [t, t, t]);
+            case 27: {
+                const picked = shuffle(default_tris.slice()).slice(0, 6);
+                const pungs = picked.slice(0, 5).sort((a, b) => a - b);
+                const pair = picked[5];
+                return { groups: [...pungs.map((t) => [t, t, t]), [pair], [pair]], pungs, pair };
+            }
+            case 28:
+                return [[31, 31, 31], [32, 32, 32], [33, 33, 33]];
+            case 29: {
+                const pairW = 27 + random(4);
+                const melds = [27, 28, 29, 30].filter((w) => w !== pairW).map((w) => [w, w, w]);
+                return fillGroups(melds, [pairW, pairW], GUSE_NO_WINDS, {}, 17);
+            }
+            case 30:
+                return generateWinningGroups(17, GUSE_CHINITSU[random(3)]);
+            case 31:
+                return genToitoiExample(ArraySeq(27, 34), true, 5);
+            case 32:
+                return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
+            case 36:
+                return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30]];
+            default:
+                return [];
+        }
+    }
+
+    function genTWSingleWaitCalc(ex) {
+        const win = ex.win ?? default_tris[random(default_tris.length)];
+        const seed = ex.waitMode === 0
+            ? [ex.waitBase, ex.waitBase + 1, ex.waitBase + 2]
+            : ex.waitMode === 1
+                ? [ex.waitBase, ex.waitBase + 2, ex.waitBase + 1]
+                : [win, win];
+        const forbid = makeGuse(seed.map((t) => [t, t < 27 ? 4 : 3]));
+        if (seed.length === 3) {
+            const c = ColorArray[win] * 9;
+            for (let i = c; i < c + 9; ++i) forbid[i] = Infinity;
+        }
+        for (let tries = 0; tries < 20; ++tries) {
+            const rem = 17 - seed.length;
+            const useOpen = seed.length === 2 || tries >= 10;
+            const cnt = forbid.slice();
+            const opens = [];
+            let closedRest;
+            if (useOpen) {
+                const melds = ArrayMap(Math.floor(rem / 3), () => pickSupportMeld(cnt, { seqProb: 0.6, kongProb: 0.1, maxTriCnt: 1 }));
+                melds.forEach((m) => opens.push(m.open));
+                closedRest = rem % 3 ? (() => {
+                    const avail = default_tris.filter((t) => cnt[t] <= 2 && t !== win);
+                    const p = avail[random(avail.length)];
+                    return [p, p];
+                })() : [];
+            } else {
+                closedRest = generateWinningGroups(rem, cnt).flat();
+            }
+            const hand = [...closedRest, ...seed];
+            const t16 = guseall.slice();
+            for (let i = 0; i < hand.length - 1; ++i) ++t16[hand[i]];
+            const waits = TWWaiting(t16, 0, [0, Infinity, Infinity, Infinity], hand.length - 1).ans;
+            if (waits.length === 1 && waits[0] === win) {
+                return `${joinHand(pickWinningTile(hand, false, win))}${joinSubtiles(opens)}=0`;
+            }
+        }
+        const fbCnt = makeGuse([[win, 4]]);
+        return `${joinHand([win, win])}${joinSubtiles(ArrayMap(5, () => pickSupportMeld(fbCnt, { seqProb: 0.6, kongProb: 0, maxTriCnt: 0 }).open))}=0`;
+    }
+
+    function genTWConcealedPungsCalc(pungs) {
+        const cnt = makeGuse(pungs.map((t) => [t, 3]));
+        const opens = ArrayMap(5 - pungs.length, () => pickSupportMeld(cnt, { seqProb: 0.65, kongProb: 0, maxTriCnt: 0 }).open);
+        const availPairs = default_tris.filter((t) => cnt[t] === 0);
+        const pair = availPairs[random(availPairs.length)];
+        return `${joinHand(pickWinningTile([...pungs.flatMap((t) => [t, t, t]), pair, pair], false, pair))}${joinSubtiles(opens)}`;
+    }
+
+    const TW_FLAG_CALC_CMDS = {
+        1: () => "=E",
+        4: () => "=0",
+        5: () => "=3",
+        10: () => "~R=0",
+        15: () => "~L=0",
+        16: () => "~L=3",
+        21: () => "!W=e",
+        26: () => "!H",
+        32: () => `(${joinHand(ArraySeq(34, 42))})`,
+        33: () => "~F=E=3",
+        34: () => "~F=e=0",
+        35: () => "~F=e=3"
+    };
+
+    const TW_COMPLETE17_GUSE = {
+        11: GUSE_NO_DRAGONS,
+        28: GUSE_NO_DRAGONS,
+        36: GUSE_NO_WINDS
+    };
+
+    function generateTWCalcExample(id, displayExample, ruleData) {
+        if (TW_FLAG_CALC_CMDS[id]) return `${joinHand(pickWinningTile(generateWinningGroups(17).flat()))}${TW_FLAG_CALC_CMDS[id]()}`;
+        if (id === 2 || id === 3) return null;
+        if (id === 6) {
+            const groups = generateWinningGroups(17);
+            const oi = random(5);
+            const open = Object.assign(groups[oi].slice(), { type: random(3) + 1 });
+            return `${joinHand(pickWinningTile(groups.filter((_, i) => i !== oi).flat()))}${joinSubtiles([open])}=3`;
+        }
+        if (id === 7 || id === 8) {
+            const ex = displayExample?.groups?.length ? displayExample : generateTWDisplayExample(id, ruleData);
+            const w = ex.groups[0][0];
+            const others = [27, 28, 29, 30].filter((x) => x !== w);
+            const other = others[random(others.length)];
+            const hand = pickWinningTile([...generateWinningGroups(14, makeGuse([[w, 3]])).flat(), w, w, w]);
+            return id === 7
+                ? `${joinHand(hand)}+${WIND_REV[other]}-${WIND_REV[w]}`
+                : `${joinHand(hand)}+${WIND_REV[w]}-${WIND_REV[other]}`;
+        }
+        if (id === 9) {
+            const ex = displayExample?.groups?.length ? displayExample : generateTWDisplayExample(9, ruleData);
+            const f0 = ex.groups[0][0];
+            const w = (f0 - 34) & 3;
+            const fls = Math.random() < 0.5 ? [f0] : [34 + w, 38 + w];
+            return `${joinHand(pickWinningTile(generateWinningGroups(17).flat()))}(${joinHand(fls)})-${WIND_REV[27 + w]}`;
+        }
+        if (id === 12) return genTWSingleWaitCalc(displayExample?.win !== undefined ? displayExample : generateTWDisplayExample(12, ruleData));
+        if (id === 13 || id === 18) {
+            const ex = displayExample?.opens ? displayExample : generateTWDisplayExample(id, ruleData);
+            return `${joinHand([ex.pair, ex.pair])}${joinSubtiles(ex.opens)}${id === 13 ? "=3" : "=0"}`;
+        }
+        if (id === 14) return `${genKongsCalc(displayExample?.kongs ? displayExample : generateTWDisplayExample(14, ruleData), 17)}~K=3`;
+        if (id === 17) {
+            const ex = (displayExample?.closedTiles && Boolean(displayExample.opens?.length) === (ruleData?.setting?.[7] === 0))
+                ? displayExample
+                : genTWPinfuExample(ruleData);
+            return `${joinHand(pickWinningTile(ex.closedTiles.slice(), false, ex.win))}${joinSubtiles(ex.opens)}=0`;
+        }
+        if (id === 19) {
+            const ex = displayExample?.groups?.length ? displayExample : generateTWDisplayExample(19, ruleData);
+            return `${joinHand(pickWinningTile(generateWinningGroups(17).flat()))}(${joinHand(ex.groups[0])})`;
+        }
+        if (id === 20 || id === 25) {
+            const ex = displayExample?.length === (id === 20 ? 3 : 4) ? displayExample : generateTWDisplayExample(id, ruleData);
+            return genTWConcealedPungsCalc(ex.map((g) => g[0]));
+        }
+        if (id === 22) {
+            const ex = displayExample?.closedTiles && displayExample?.opens?.length ? displayExample : generateTWDisplayExample(22, ruleData);
+            return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
+        }
+        if (id === 27) {
+            const ex = displayExample?.pungs ? displayExample : generateTWDisplayExample(27, ruleData);
+            return joinHand(pickWinningTile([...ex.pungs.flatMap((t) => [t, t, t]), ex.pair, ex.pair], false, ex.pair));
+        }
+        if (id === 31) {
+            const ex = displayExample?.closedTiles ? displayExample : generateTWDisplayExample(31, ruleData);
+            return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
+        }
+        if ([11, 23, 24, 28, 29, 30, 36].includes(id)) {
+            const ex = (Array.isArray(displayExample) ? displayExample.length : displayExample?.groups?.length)
+                ? displayExample
+                : generateTWDisplayExample(id, ruleData);
+            return completeCalcHand(ex, TW_COMPLETE17_GUSE[id] ?? guseall, 17);
+        }
+        return null;
+    }
+
     global.GB_JP_REF_MAP = GB_JP_REF_MAP;
     global.GB_JP_FU_REF_MAP = GB_JP_FU_REF_MAP;
     global.genShiftSeq = genShiftSeq;
@@ -1178,6 +1435,7 @@
         if (rule === "gb") return generateGBDisplayExample(id);
         if (rule === "sc") return generateSCDisplayExample(id);
         if (rule === "sc-combo") return generateSCComboDisplayExample(id);
+        if (rule === "tw") return generateTWDisplayExample(id, ruleData);
         if (rule === "jp-fu") return generateJPFuDisplayExample(id);
         return [];
     };
@@ -1187,6 +1445,7 @@
         if (rule === "gb") return generateGBCalcExample(id, displayGroups, ruleData);
         if (rule === "sc") return generateSCCalcExample(id, displayGroups);
         if (rule === "sc-combo") return generateSCComboCalcExample(id, displayGroups);
+        if (rule === "tw") return generateTWCalcExample(id, displayGroups, ruleData);
         if (rule === "jp-fu") return generateJPFuCalcExample(id, displayGroups);
         return null;
     };
@@ -1197,6 +1456,7 @@
             (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
+            (rule === "tw" && id >= 1 && id <= 36 && id !== 2 && id !== 3) ||
             rule === "jp-fu"
         );
     };

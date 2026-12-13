@@ -51,7 +51,8 @@
         [26, "rule_name_jp_hkma"],
         [9, "rule_name_jp_mjsoul"],
         [11, "rule_name_jp_tenhou"],
-        [16, "rule_name_jp_ff14"]
+        [16, "rule_name_jp_ff14"],
+        [27, "rule_name_jp_mahjongo"]
     ];
     const yesNoCell = (on) => (on ? `<span class="badge-yes" data-i18n="rule_opt_on"></span>` : `<span class="badge-no" data-i18n="rule_opt_off"></span>`);
     const JP_COMPARISON_ROWS = [
@@ -175,7 +176,7 @@
         if (hasTiles && note) replacei18n(cardContainer);
         const row = cardContainer.closest(".fan-row");
         row.querySelector(".fan-refresh-btn").hidden = !hasTiles || Boolean(example?.fixed);
-        row.querySelector(".fan-calc-btn").hidden = !(hasTiles || hasRuleCalcExample(row.dataset.fanRule, Number(row.dataset.fanId)));
+        row.querySelector(".fan-calc-btn").hidden = !hasRuleCalcExample(row.dataset.fanRule, Number(row.dataset.fanId));
     }
 
     function refreshExampleContainer(cardContainer) {
@@ -367,34 +368,36 @@
 
     function renderGBFanTable() {
         const setting = activeRules.gb.setting;
-        const items = [];
-        for (let i = 1; i < DEFAULT_GB_FANS.length; i++) {
-            if (DEFAULT_GB_FANS[i] === undefined) continue;
+        const order = [...ArraySeq(1, 83), 86, 87, 88, 89, 84, 93, 85, 99, 90, 91, 92, 94, 95, 96, 97, 98, ...ArraySeq(100, 107)];
+        const items = order.map((i, idx) => {
             const jpRef = GB_JP_REF_MAP[i];
             const jpFuRef = GB_JP_FU_REF_MAP[i];
             const spec = GB_DYNAMIC_ROW_SPECS[i];
-            items.push({
+            return {
                 index: i,
+                displayIndex: idx + 1,
                 nameKey: GB_FAN_NAME_KEYS[i] || ("GB_FANNAME_" + i),
                 ...(spec?.noteKey ? { noteKey: spec.noteKey(setting) } : {}),
                 ...(spec ? { ruleSig: spec.sig(setting) } : {}),
                 descKey: jpRef !== undefined ? ("JP_YAKUDESC_" + jpRef) : jpFuRef !== undefined ? ("JP_FUDESC_" + jpFuRef) : ("GB_FANDESC_" + i),
                 value: i === 81 ? 1 : activeRules.gb.fans[i],
                 readonly: i === 81
-            });
-        }
+            };
+        });
         renderSingleFieldTable("fan-table-gb", { rule: "gb", unitKey: "GB_FAN_unit", items });
     }
 
     function renderJPFanTable() {
         const setting = activeRules.jp.setting;
-        const items = [];
-        for (let i = 0; i < DEFAULT_JP_FAN0.length; i++) {
+        // 依 mahjong-score.js JPPrintSeq 語音／輸出順序排列（#0 流局滿貫置於最前），並將不常用地方役移至表尾
+        const order = [0, 1, 16, 3, 15, 12, 13, 14, 2, 10, 11, 29, 17, 7, 8, 9, 6, 5, 69, 4, 24, 52, 21, 48, 19, 20, 50, 23, 18, 22, 26, 25, 27, 28, 31, 32, 33, 30, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 35, 40, 37, 41, 47, 71, 60, 61, 68, 65, 64, 62, 63, 70, 67, 66, 54, 55, 56, 57, 58, 59, 72, 49];
+        const items = order.map((i, displayIndex) => {
             const spec = JP_DYNAMIC_ROW_SPECS[i];
             const defHtml = spec?.defHtml?.(setting);
-            items.push({
+            return {
                 rule: "jp",
                 index: i,
+                displayIndex,
                 nameKey: spec?.nameKey ? spec.nameKey(setting) : "JP_YAKUNAME_" + i,
                 ...(defHtml !== undefined ? { defHtml } : { descKey: spec?.descKey ? spec.descKey(setting) : "JP_YAKUDESC_" + i }),
                 ...(i === 30 ? { titleRef: "rule-jp-renhou-note" } : {}),
@@ -403,8 +406,8 @@
                     { variant: "closed", labelKey: "rule_fan_menzen", value: activeRules.jp.fan0[i] },
                     { variant: "open", labelKey: "rule_fan_furo", value: JP_CONCEALED_ONLY_SET.has(i) ? 0 : activeRules.jp.fan1[i], disabled: JP_CONCEALED_ONLY_SET.has(i) }
                 ]
-            });
-        }
+            };
+        });
         renderFanTable("fan-table-jp", items);
     }
 
@@ -494,7 +497,7 @@
             const spec = TW_DYNAMIC_ROW_SPECS[i];
             items.push({
                 index: i,
-                nameKey: TW_FAN_NAME_KEYS[i],
+                nameKey: "TW_FAN_NAME_" + i,
                 descKey: TW_REF_DESC_KEYS[i] ?? ("TW_FANDESC_" + i),
                 ...(spec ? { ruleSig: spec.sig(setting) } : {}),
                 value: activeRules.tw.fans[i]

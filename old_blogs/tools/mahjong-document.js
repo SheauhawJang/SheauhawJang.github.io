@@ -179,7 +179,7 @@ function renderSCBody(d) {
     return { rowsHtml, payHtml: rPayBlock([{ labelKey: "winner", parts: [{ amt }], cls: "plus" }]) };
 }
 function renderTWBody(d) {
-    const rowsHtml = d.rows.map((r) => rReceiptLine(loc[TW_FAN_NAME_KEYS[r.id]], `${r.pts} ${formatUnit("TW_FAN_unit", r.pts)}`, "", "", r.count)).join("");
+    const rowsHtml = d.rows.map((r) => rReceiptLine(loc[`TW_FAN_NAME_${r.id}`], `${r.pts} ${formatUnit("TW_FAN_unit", r.pts)}`, "", "", r.count)).join("");
     return { rowsHtml, payHtml: "" };
 }
 function renderJPReceipts(d) {
@@ -687,7 +687,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612130445");
+    worker = new Worker("mahjong-worker.js?v=202612140335");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -816,7 +816,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612130445");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612140335");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1598,7 +1598,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612130445"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612140335"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1883,7 +1883,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612130445`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612140335`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2214,7 +2214,7 @@ const RULE_DATA_KEYS = {
     tw: ["setting", "fans"]
 };
 // prettier-ignore
-const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, 0, 0, 0];
+const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 // prettier-ignore
 const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 // prettier-ignore
@@ -2257,45 +2257,6 @@ const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
 const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16];
-const TW_FAN_NAME_KEYS = [
-    undefined,
-    "TW_FAN_NAME_1",  // 1: 莊家 (1)
-    "TW_FAN_NAME_2",  // 2: 連莊 (1)
-    "TW_FAN_NAME_3",  // 3: 拉莊 (1)
-    "SC_FAN_NAME_14", // 4: 門清 (1)
-    "GB_FANNAME_56",  // 5: 不求人 (1)
-    "GB_FANNAME_80",  // 6: 自摸 (1)
-    "GB_FANNAME_61",  // 7: 門風刻 (1)
-    "GB_FANNAME_60",  // 8: 圈風刻 (1)
-    "TW_FAN_NAME_9",  // 9: 正花 (1)
-    "JP_YAKUNAME_15", // 10: 搶槓 (1)
-    "TW_FAN_NAME_11", // 11: 三元牌 (1)
-    "TW_FAN_NAME_12", // 12: 獨聽 (1)
-    "TW_FAN_NAME_13", // 13: 半求人 (1)
-    "GB_FANNAME_46",  // 14: 槓上開花 (1)
-    "JP_YAKUNAME_14", // 15: 河底撈魚 (1)
-    "TW_FAN_NAME_16", // 16: 海底撈月 (1)
-    "GB_FANNAME_63",  // 17: 平胡 (2)
-    "GB_FANNAME_52",  // 18: 全求人 (2)
-    "TW_FAN_NAME_19", // 19: 花槓 (2)
-    "GB_FANNAME_33",  // 20: 三暗刻 (2)
-    "TW_FAN_NAME_21", // 21: 地聽 (4)
-    "GB_FANNAME_48",  // 22: 碰碰胡 (4)
-    "GB_FANNAME_10",  // 23: 小三元 (4)
-    "GB_FANNAME_49",  // 24: 混一色 (4)
-    "GB_FANNAME_12",  // 25: 四暗刻 (5)
-    "GB_FANNAME_93",  // 26: 天聽 (8)
-    "TW_FAN_NAME_27", // 27: 五暗刻 (8)
-    "GB_FANNAME_2",   // 28: 大三元 (8)
-    "GB_FANNAME_9",   // 29: 小四喜 (8)
-    "GB_FANNAME_22",  // 30: 清一色 (8)
-    "GB_FANNAME_11",  // 31: 字一色 (8)
-    "GB_FANNAME_100", // 32: 八仙過海 (8)
-    "GB_FANNAME_86",  // 33: 天胡 (16)
-    "GB_FANNAME_88",  // 34: 人胡 (16)
-    "GB_FANNAME_8A",  // 35: 地胡 (16)
-    "GB_FANNAME_1"    // 36: 大四喜 (16)
-];
 const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
 const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
 for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
@@ -2318,15 +2279,16 @@ const GB_PRESETS = [
     [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 3, 2, 4, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 23, "24,1", 0, 0, 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahjongSoft (8)
     [[1, 3, 5, 9, 10, 11, 20, 21, 32, 34, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [19, 41, 42, 43, 2, 4, 6, 7, 8, 12, 40, 13, 14, 15, 16, 44, 17, 18, 22, 28, 29, "31,1", "31,2", 33, 35, 38, 39, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, "24,2", undefined, "26,2", undefined, 0, 0, 0, 0, 0, 0, 0, undefined, undefined, 0], [undefined, 0, undefined]], // Tencent Classic (9)
     [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
-    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1, 100: 88, 102: 1, 103: 1, 104: 1, 105: 88, 106: 2 }], // Ourgame Classic / MajiangZS PC (11)
+    [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1, 100: 88, 101: 32, 102: 1, 103: 1, 104: 1, 105: 88, 106: 2 }], // Ourgame Classic / MajiangZS PC (11)
+    [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 32, 40, 44, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [12, 18, 19, 22, 28, 29, "31,1", "31,2", 33, 34, 35, 38, 39, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahJongo (12)
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
 const JP_SINGLE_YAKUMAN = { 35: 0, 37: 0, 41: -1, 47: 0 };
 // prettier-ignore
 const JP_PRESETS = [
-    [[2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // XJTU (0)
-    [[3, 46], [2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // XJTU 7 Stars (1)
+    [[2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // XJTU (0)
+    [[3, 46], [2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // XJTU 7 Stars (1)
     [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // JPML (2)
     [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JPML WRC (3)
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikouisen (4)
@@ -2334,14 +2296,14 @@ const JP_PRESETS = [
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // ClubNPM (6=4)
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // M.League (7=4)
     [[39, 46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // EMA (8)
-    [[2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // Mahjong Soul (9)
-    [[2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0]], // Mahjong Soul Local Yaku (10)
-    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // Tenhou (11)
+    [[2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // Mahjong Soul (9)
+    [[2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0], { 0: 5 }], // Mahjong Soul Local Yaku (10)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // Tenhou (11)
     [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Shinhouchi (12)
     [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Mu (13=12)
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // RMU (14=4)
     [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Zendanshin (15)
-    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // FF14 (16)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // FF14 (16)
     [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Kenko Mahjong (17)
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // GakuJanren (18=7)
     [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikyosen (19=4)
@@ -2352,6 +2314,7 @@ const JP_PRESETS = [
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1954 Standard Rules (25)
     [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // HKMA (26)
+    [[1, 2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // MahJongo (27)
 ];
 // prettier-ignore
 const SC_PRESETS = [
@@ -2365,7 +2328,7 @@ const SC_PRESETS = [
 ];
 // prettier-ignore
 const TW_PRESETS = [
-    [[1, 3, 4, 5, 7, 11], [0, 2, 8, 9, 12, 13, 14], [0, 0]], // ATAWMJ (0)
+    [[1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22], [0, 2, 8, 9, 13, 14, 15, 17, 18, 23], [0]], // ATAWMJ (0)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {
@@ -2405,7 +2368,7 @@ const RULE_RADIO_MAP = {
         [5, 8, ["fans", 14]], [6, 9, ["fans", 15]], [7, 13]
     ],
     tw: [
-        [0, 6], [1, 10]
+        [0, 6]
     ]
 };
 const RULE_MODE_META = {
@@ -2428,8 +2391,8 @@ const RULE_MODE_META = {
     },
     tw: {
         defaultMaxCb: Infinity,
-        defaultOnes: [1, 3, 4, 5, 7, 11],
-        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 14],
+        defaultOnes: [1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22],
+        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
         inputs: []
     }
 };
@@ -2481,7 +2444,7 @@ function createDefaultRuleData(mode) {
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_SC_FANS.slice() };
     }
     if (mode === "tw") {
-        const setting = Array(15).fill(0);
+        const setting = Array(24).fill(0);
         RULE_MODE_META.tw.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_TW_FANS.slice() };
     }
@@ -2536,8 +2499,9 @@ function getRulePreset(mode, id) {
         if (fansPatch) {
             for (const [k, v] of Object.entries(fansPatch)) {
                 const fid = Number(k);
-                rule.fan0[fid] = v;
-                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = v;
+                const [v0, v1] = Array.isArray(v) ? v : [v, v];
+                rule.fan0[fid] = v0;
+                if (!JP_CONCEALED_ONLY_SET.has(fid)) rule.fan1[fid] = v1;
             }
         }
         rule.fus[21] = id === 0 || id === 1 ? 20 : undefined;
@@ -2559,7 +2523,7 @@ function getRulePreset(mode, id) {
     if (mode === "tw") {
         const resolvedId = TW_PRESETS[id] ? id : 0;
         const [positive, negative, radio, fansPatch] = TW_PRESETS[resolvedId];
-        const rule = { version: 1, mode, id: resolvedId, setting: Array(15), fans: DEFAULT_TW_FANS.slice() };
+        const rule = { version: 1, mode, id: resolvedId, setting: Array(24), fans: DEFAULT_TW_FANS.slice() };
         for (const n of negative) rule.setting[n] = 0;
         for (const n of positive) rule.setting[n] = 1;
         applyRuleRadios(rule, (i) => radio[i], true);
@@ -2749,16 +2713,24 @@ const INACTIVE_RULE_GUARDS = {
     tw: [
         [(r) => (r.fans[23] <= 0 && r.fans[28] <= 0) || r.fans[11] <= 0, [0]],
         [(r) => r.fans[29] <= 0 || (r.fans[7] <= 0 && r.fans[8] <= 0), [1]],
+        [(r) => r.fans[36] <= 0 || (r.fans[7] <= 0 && r.fans[8] <= 0), [15]],
         [(r) => r.fans[19] <= 0 || r.fans[9] <= 0, [2]],
         [(r) => (r.fans[18] <= 0 && r.fans[13] <= 0) || r.fans[12] <= 0, [3]],
         [(r) => r.fans[27] <= 0 || r.fans[22] <= 0, [4]],
         [(r) => r.fans[31] <= 0 || r.fans[22] <= 0, [5]],
         [(r) => r.fans[12] <= 0, [6]],
         [(r) => r.fans[17] <= 0, [7, 8, 9, 10]],
-        [(r) => r.fans[14] <= 0 || r.fans[16] <= 0, [11]],
         [(r) => r.fans[27] <= 0 || r.fans[4] <= 0, [12]],
         [(r) => (r.fans[26] <= 0 && r.fans[21] <= 0) || r.fans[5] <= 0, [13]],
-        [(r) => r.fans[35] <= 0 || (r.fans[5] <= 0 && r.fans[6] <= 0), [14]]
+        [(r) => r.fans[35] <= 0 || r.fans[6] <= 0, [14]],
+        [(r) => r.fans[27] <= 0 || r.fans[5] <= 0, [16]],
+        [(r) => r.fans[33] <= 0 || r.fans[5] <= 0, [17]],
+        [(r) => r.fans[35] <= 0 || r.fans[5] <= 0, [18]],
+        [(r) => r.fans[5] <= 0 || r.fans[6] <= 0, [19]],
+        [(r) => r.fans[13] <= 0 || r.fans[6] <= 0, [20]],
+        [(r) => r.fans[14] <= 0 || r.fans[6] <= 0, [21]],
+        [(r) => r.fans[16] <= 0 || r.fans[6] <= 0, [22]],
+        [(r) => r.fans[33] <= 0 || r.fans[6] <= 0, [23]]
     ]
 };
 function getInactiveRuleSlots(mode, active) {
@@ -2970,17 +2942,13 @@ function initScoreCardCollapsers() {
         if (card.querySelector(":scope > .card-collapse-btn")) return;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "card-collapse-btn";
+        btn.className = "toggle-button card-collapse-btn";
         const sync = () => {
             const collapsed = card.classList.contains("is-collapsed");
             const key = collapsed ? "toggle_expand" : "toggle_fold";
-            const label = loc[key];
-            btn.textContent = collapsed ? "▼" : "▲";
+            btn.dataset.i18n = key;
+            btn.textContent = loc[key];
             btn.setAttribute("aria-expanded", String(!collapsed));
-            btn.dataset.i18nTitle = key;
-            btn.dataset.i18nAriaLabel = key;
-            btn.title = label;
-            btn.setAttribute("aria-label", label);
         };
         btn.addEventListener("click", () => {
             card.classList.toggle("is-collapsed");

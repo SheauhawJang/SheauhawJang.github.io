@@ -24,31 +24,62 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.1.1",
+            date: "2026-12-14",
+            items: {
+                cn: [
+                    "台湾麻将规则升级与牌例补全：规则设置扩充至 24 项（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合开关、{TW_FAN_NAME_12}三态选项及{TW_FAN_NAME_17}假独开关），修复{TW_FAN_NAME_27}{TW_FAN_NAME_4}开关极性与{TW_FAN_NAME_17}严格两面{ready}判定，并补全 36 项台种的展示牌例与计算器牌例生成，同时统一台种专属词条键值。",
+                    "新增预设与规则表重排：国标与立直均新增「{rule_name_gb_mahjongo}」预设及{rule_quick_start}入口，部分立直标准预设补充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，国标新增「{GB_FANNAME_101}」番种（含说明、拼音与{rule_name_gb_ourgame}接入），并重新排列规则页国标与立直番／役表展示顺序。",
+                    "界面与术语校对：选项卡片折叠按钮复用标准切换按钮样式并展示文字提示，结果区{ready}统计改用「{wait}」，国标{GB_FANNAME_93}计算器牌例改用 <b>!H</b> 指令，并统一调整香港粤语与日语术语及说明文案。"
+                ],
+                tw: [
+                    "台灣麻將規則升級與牌例補全：規則設定擴充至 24 項（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合開關、{TW_FAN_NAME_12}三態選項及{TW_FAN_NAME_17}假獨開關），修正{TW_FAN_NAME_27}{TW_FAN_NAME_4}開關極性與{TW_FAN_NAME_17}嚴格兩面{ready}判定，並補全 36 項台種的展示牌例與計算機牌例生成，同時統一台種專屬詞條鍵值。",
+                    "新增預設與規則表重排：國標與立直均新增「{rule_name_gb_mahjongo}」預設及{rule_quick_start}入口，部分立直標準預設補充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，國標新增「{GB_FANNAME_101}」台種（含說明、拼音與{rule_name_gb_ourgame}接入），並重新排列規則頁國標與立直台／役表展示順序。",
+                    "介面與術語校對：選項卡片摺疊按鈕複用標準切換按鈕樣式並顯示文字提示，結果區{ready}統計改用「{wait}」，國標{GB_FANNAME_93}計算機牌例改用 <b>!H</b> 指令，並統一調整香港粵語與日語術語及說明文案。"
+                ],
+                hk: [
+                    "台灣麻雀規則升級同牌例補全：規則設定擴充至 24 項（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合開關、{TW_FAN_NAME_12}三態選項同{TW_FAN_NAME_17}假獨開關），修正{TW_FAN_NAME_27}{TW_FAN_NAME_4}開關極性同{TW_FAN_NAME_17}嚴格兩面{ready}判定，並補全 36 項台種嘅展示牌例同計算機牌例生成，同時統一台種專屬詞條鍵值。",
+                    "新增預設同規則表重排：國標同立直都新增「{rule_name_gb_mahjongo}」預設同{rule_quick_start}入口，部分立直標準預設補充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，國標新增「{GB_FANNAME_101}」番種（含說明、拼音同{rule_name_gb_ourgame}接入），並重新排列規則頁國標同立直番／役表展示順序。",
+                    "介面同術語校對：選項卡片收埋掣複用標準切換掣樣式並顯示文字提示，結果區{ready}統計改用「{wait}」，國標{GB_FANNAME_93}計算機牌例改用 <b>!H</b> 指令，並統一調整香港粵語同日語術語及說明文案。"
+                ],
+                ja: [
+                    "台湾麻雀のルール設定強化と牌例追加：ルール設定を 24 項目へ拡張（{TW_FAN_NAME_36}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定、{TW_FAN_NAME_12}の 3 段階選択、{TW_FAN_NAME_17}の仮独設定を追加）、{TW_FAN_NAME_27}の{TW_FAN_NAME_4}判定反転や{TW_FAN_NAME_17}の厳密両面待ち判定を修正し、全 36 種の表示牌例・計算器用牌例の生成に対応（あわせて台湾麻雀用辞書キーを統一）。",
+                    "プリセット追加と役一覧の並び替え：国標・立直の両方に「{rule_name_gb_mahjongo}」プリセットと{rule_quick_start}ボタンを追加し、一部立直プリセットの{JP_YAKUNAME_0}を 5 {JP_FAN_unit}に設定。国標に「{GB_FANNAME_101}」（解説・読み・{rule_name_gb_ourgame}対応）を追加し、ルールページの国標・立直役一覧の表示順を整理。",
+                    "UI と用語表現の調整：設定カードの折りたたみボタンを標準トグルボタン化してラベル表示に対応し、結果欄の待ち枚数表記を「{wait}」へ統一。国標{GB_FANNAME_93}の計算例コマンドを <b>!H</b> に更新し、広東語・日本語の表記や解説文を調整。"
+                ],
+                en: [
+                    "Expanded Taiwanese Mahjong rules and examples: extended settings to 24 toggles (adding compounding rules for <span class='fan'>{TW_FAN_NAME_36}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span>, a 3-way <span class='fan'>{TW_FAN_NAME_12}</span> selector, and fake single-wait option for <span class='fan'>{TW_FAN_NAME_17}</span>), fixed <span class='fan'>{TW_FAN_NAME_27}</span> <span class='fan'>{TW_FAN_NAME_4}</span> polarity and strict two-sided checks, and added display/calculator example generation across all 36 entries with unified Taiwanese dictionary keys.",
+                    "Added presets and reordered rule tables: added the {rule_name_gb_mahjongo} preset and {rule_quick_start} button for both MCR and Riichi, set <span class='fan'>{JP_YAKUNAME_0}</span> to 5 {JP_FAN_unit} in standard Riichi presets, added MCR <span class='fan'>{GB_FANNAME_101}</span> (with description, reading, and {rule_name_gb_ourgame} support), and reordered MCR and Riichi tables in the Rules page.",
+                    "Refined UI and terminology: restyled option-card collapse controls as labeled toggle buttons, switched the ready-count label to {wait}, updated the MCR <span class='fan'>{GB_FANNAME_93}</span> example command to <b>!H</b>, and standardized HK/JA terms and descriptions."
+                ]
+            }
+        },
+        {
             ver: "v5.1.0",
             date: "2026-12-13",
             items: {
                 cn: [
-                    "新增台湾麻将 16 张算{TW_FAN_unit}系统：主计算器新增「台湾麻将{TW_FAN_unit}数计算器」分页，规则管理页同步新增台湾麻将分页、36 项台种表（含动态牌例生成）与 15 项规则开关；完整支持{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}与{GB_FANNAME_63}两面{ready}判定等，并补充{rule_name_tw_atawmj}{rule_quick_start}及参考规则归档。",
+                    "新增台湾麻将 16 张算{TW_FAN_unit}系统：主计算器新增「台湾麻将{TW_FAN_unit}数计算器」分页，规则管理页同步新增台湾麻将分页、36 项台种表（含动态牌例生成）与 15 项规则开关；完整支持{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}与{TW_FAN_NAME_17}两面{ready}判定等，并补充{rule_name_tw_atawmj}{rule_quick_start}及参考规则归档。",
                     "扩展指令系统与交互控制：新增 <b>@数字</b> 指令设定立直{ui_honba}与台湾麻将{TW_FAN_NAME_2}（立直完整支持{player_4}／{player_3}{ui_honba}加点），新增 <b>!H</b>／<b>!h</b> 专指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步映射台湾麻将{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 联动台湾麻将{TW_FAN_NAME_1}；主计算器同步新增{ui_honba}／{TW_FAN_NAME_2}输入框与选项卡片折叠按钮。",
                     "将算分逻辑彻底抽离至纯计算核心并实现 Web Worker 零语系字典隔离；修复{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}复合番计算、十三幺拆解顺子校验及规则页索引 0 复选框保存问题，并补充立直{player_3}麻将支付方式提示、拆解分组间距与规则页筛选单位动态化。"
                 ],
                 tw: [
-                    "新增台灣麻將 16 張算{TW_FAN_unit}系統：主計算機新增「台灣麻將{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻將分頁、36 項台種表（含動態牌例生成）與 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}與{GB_FANNAME_63}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}及參考規則歸檔。",
+                    "新增台灣麻將 16 張算{TW_FAN_unit}系統：主計算機新增「台灣麻將{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻將分頁、36 項台種表（含動態牌例生成）與 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}與{TW_FAN_NAME_17}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}及參考規則歸檔。",
                     "擴充指令系統與互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}與台灣麻將{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻將{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻將{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框與選項卡片摺疊按鈕。",
                     "將算分邏輯徹底抽離至純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合台計算、十三么拆解順子校驗與規則頁索引 0 核取方塊儲存問題，並補充立直{player_3}麻將支付方式提示、拆解分組間距與規則頁篩選單位動態化。"
                 ],
                 hk: [
-                    "新增台灣麻雀 16 張計{TW_FAN_unit}系統：主計算機新增「台灣麻雀{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻雀分頁、36 項台種表（含動態牌例生成）同 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{GB_FANNAME_100}直接{win}、{TW_FAN_NAME_12}同{GB_FANNAME_63}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}同參考規則歸檔。",
+                    "新增台灣麻雀 16 張計{TW_FAN_unit}系統：主計算機新增「台灣麻雀{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻雀分頁、36 項台種表（含動態牌例生成）同 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}同{TW_FAN_NAME_17}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}同參考規則歸檔。",
                     "擴充指令系統同互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}同台灣麻雀{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻雀{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻雀{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框同選項卡片收埋掣。",
                     "將計分邏輯徹底抽離去純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合番計算、十三么拆解順子校驗同規則頁索引 0 複選框儲存問題，並補充立直{player_3}麻雀支付方式提示、拆解分組間距同規則頁篩選單位動態化。"
                 ],
                 ja: [
-                    "台湾麻雀 16 枚計算システムを追加：メイン計算機に「台湾麻雀{TW_FAN_unit}数計算」タブ、ルール管理ページに台湾麻雀タブ・全 36 種の役一覧（動的牌例生成対応）・15 項目のルール設定を追加。{TW_FAN_NAME_1}・{TW_FAN_NAME_2}・{TW_FAN_NAME_3}、{TW_FAN_NAME_9}・{TW_FAN_NAME_19}・{GB_FANNAME_100}の即時{win}、{TW_FAN_NAME_12}や{GB_FANNAME_63}の両面{ready}判定に対応し、{rule_name_tw_atawmj}の{rule_quick_start}と参考資料アーカイブを追加。",
+                    "台湾麻雀 16 枚計算システムを追加：メイン計算機に「台湾麻雀{TW_FAN_unit}数計算」タブ、ルール管理ページに台湾麻雀タブ・全 36 種の役一覧（動的牌例生成対応）・15 項目のルール設定を追加。{TW_FAN_NAME_1}・{TW_FAN_NAME_2}・{TW_FAN_NAME_3}、{TW_FAN_NAME_9}・{TW_FAN_NAME_19}・{TW_FAN_NAME_32}の即時{win}、{TW_FAN_NAME_12}や{TW_FAN_NAME_17}の両面{ready}判定に対応し、{rule_name_tw_atawmj}の{rule_quick_start}と参考資料アーカイブを追加。",
                     "入力コマンドと UI 操作を拡張：<b>@数字</b> で立直の{ui_honba}および台湾麻雀の{TW_FAN_NAME_2}を指定可能に（{player_4}・{player_3}の{ui_honba}加算に対応）。また <b>!H</b>／<b>!h</b> を{GB_FANNAME_93}専用に割り当て（<b>!W</b>／<b>!w</b> は台湾麻雀の{TW_FAN_NAME_21}にも連動）、<b>=E</b>／<b>=e</b> を台湾麻雀の{TW_FAN_NAME_1}に連携し、{ui_honba}・{TW_FAN_NAME_2}入力欄と設定カードの折りたたみボタンを追加。",
                     "点数計算ロジックを純粋な計算コアへ分離し、Web Worker から言語辞書を完全排除。{GB_FANNAME_94}・{GB_FANNAME_95}・{GB_FANNAME_98}の複合計算、国士無双形の順子判定チェック、およびルール設定画面のインデックス 0 チェックボックス保存不具合を修正し、{player_3}麻雀の支払いルール解説ツールチップ・分解表示のグループ間隔・スコア絞り込み単位の動的化を実施。"
                 ],
                 en: [
-                    "Added Taiwanese 16-tile Mahjong scoring: added the Taiwanese Mahjong {TW_FAN_unit} Calculator tab, Rules tab with 36 entries (including dynamic examples) and 15 rule toggles, supporting <span class='fan'>{TW_FAN_NAME_1}</span>/<span class='fan'>{TW_FAN_NAME_2}</span>/<span class='fan'>{TW_FAN_NAME_3}</span>, <span class='fan'>{TW_FAN_NAME_9}</span>/<span class='fan'>{TW_FAN_NAME_19}</span>/<span class='fan'>{GB_FANNAME_100}</span> instant wins, <span class='fan'>{TW_FAN_NAME_12}</span> and <span class='fan'>{GB_FANNAME_63}</span> wait checks, plus the {rule_name_tw_atawmj} {rule_quick_start} preset and rule archives.",
+                    "Added Taiwanese 16-tile Mahjong scoring: added the Taiwanese Mahjong {TW_FAN_unit} Calculator tab, Rules tab with 36 entries (including dynamic examples) and 15 rule toggles, supporting <span class='fan'>{TW_FAN_NAME_1}</span>/<span class='fan'>{TW_FAN_NAME_2}</span>/<span class='fan'>{TW_FAN_NAME_3}</span>, <span class='fan'>{TW_FAN_NAME_9}</span>/<span class='fan'>{TW_FAN_NAME_19}</span>/<span class='fan'>{TW_FAN_NAME_32}</span> instant wins, <span class='fan'>{TW_FAN_NAME_12}</span> and <span class='fan'>{TW_FAN_NAME_17}</span> wait checks, plus the {rule_name_tw_atawmj} {rule_quick_start} preset and rule archives.",
                     "Extended commands and controls: added <b>@N</b> for Riichi {ui_honba:lower} (both {player_4:lower} and {player_3:lower} payouts) and Taiwanese <span class='fan'>{TW_FAN_NAME_2}</span>, bound <b>!H</b>/<b>!h</b> to <span class='fan'>{GB_FANNAME_93}</span> (with <b>!W</b>/<b>!w</b> mapped to Taiwanese <span class='fan'>{TW_FAN_NAME_21}</span>), linked <b>=E</b>/<b>=e</b> to Taiwanese <span class='fan'>{TW_FAN_NAME_1}</span>, and added {ui_honba:lower}/<span class='fan'>{TW_FAN_NAME_2}</span> inputs plus collapsible option cards.",
                     "Decoupled scoring into the core module for strict language-free Web Worker isolation; fixed MCR <span class='fan'>{GB_FANNAME_94}</span>/<span class='fan'>{GB_FANNAME_95}</span>/<span class='fan'>{GB_FANNAME_98}</span> compounding, orphan meld sequence checks, and index-0 rule checkbox persistence; added {player_3:lower} Riichi payout tooltips, grouped decomposition spacing, and dynamic score-filter units."
                 ]

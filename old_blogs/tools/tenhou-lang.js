@@ -95,7 +95,7 @@ const tenhou_loc_all = {
     sim_desc_jp4: {
         cn: "标准 136 {unit}牌山（含序数牌与{suit_z}），起手 14 {unit}{ui_draw}{GB_FANNAME_86}。支持{normal}、{pair7}以及{kokushi}。全选时理论概率约为 <strong>1 / 330,530</strong>（仅{normal}约为 <strong>1 / 374,373</strong>，勾选{win}型将即时动态重算）。",
         tw: "標準 136 {unit}牌山（含序數牌與{suit_z}），起手 14 {unit}{ui_draw}{GB_FANNAME_86}。支援{normal}、{pair7}以及{kokushi}。全選時理論機率約為 <strong>1 / 330,530</strong>（僅{normal}約為 <strong>1 / 374,373</strong>，勾選{win}型將即時動態重算）。",
-        hk: "標準 136 {unit}牌山（序數牌同{suit_z}），起手 14 {unit}{ui_draw}{GB_FANNAME_86}。支援{normal}、{pair7}同埋{kokushi}。全選時理論概率約為 <strong>1 / 330,530</strong>（淨係{normal}約為 <strong>1 / 374,373</strong>，勾選{win}型會即時動態重算）。",
+        hk: "標準 136 張牌山（序數牌同{suit_z}），起手 14 {unit}{ui_draw}{GB_FANNAME_86}。支援{normal}、{pair7}同埋{kokushi}。全選時理論概率約為 <strong>1 / 330,530</strong>（淨係{normal}約為 <strong>1 / 374,373</strong>，勾選{win}型會即時動態重算）。",
         ja: "{suit_m}・{suit_p}・{suit_s}・{suit_z}からなる標準136{unit}の牌山。{dealer}の配牌14{unit}による{GB_FANNAME_86}。{normal}、{pair7}、{kokushi}に対応。全選択時の理論確率は約 <strong>1 / 330,530</strong>（{normal}のみは約 <strong>1 / 374,373</strong>、{win}形の選択に応じて動的に再計算）。",
         en: "Standard 136-tile wall with suited and {suit_z}. {dealer}'s 14-tile initial deal for <span class='fan'>{GB_FANNAME_86}</span>. Supports {normal}, {pair7}, and {kokushi}. Probability with all types: approx. <strong>1 / 330,530</strong> (only {normal} approx. <strong>1 / 374,373</strong>; dynamically updated on selection)."
     },
@@ -109,28 +109,28 @@ const tenhou_loc_all = {
     sim_desc_shura: {
         cn: "雀魂特色模式。{dealer}起手 13 {unit}常规配牌并固定自带 1 {unit}{joker}（共 14 {unit}）。由于{joker}可充当任意牌，起手{win}充要等价于「13 {unit}配牌已处于{ready}」。支持{normal}、{pair7}与{kokushi}。全选时理论概率约为 <strong>1 / 12,319</strong>（仅{normal}约为 <strong>1 / 15,003</strong>）。",
         tw: "雀魂特色模式。{dealer}起手 13 {unit}一般配牌並固定附帶 1 {unit}{joker}（共 14 {unit}）。由於{joker}可充當任意牌，起手{win}完全等價於「13 {unit}配牌已處於{ready}」。支援{normal}、{pair7}與{kokushi}。全選時理論機率約為 <strong>1 / 12,319</strong>（僅{normal}約為 <strong>1 / 15,003</strong>）。",
-        hk: "雀魂特色模式。{dealer}起手 13 {unit}常規配牌，再固定附帶 1 {unit}{joker}（共 14 {unit}）。因為{joker}可以當任何牌用，起手{win}完全等價於「13 {unit}配牌已經{ready}」。支援{normal}、{pair7}同{kokushi}。全選時理論概率約為 <strong>1 / 12,319</strong>（淨係{normal}約為 <strong>1 / 15,003</strong>）。",
+        hk: "雀魂特色模式。{dealer}起手 13 張常規配牌，再固定附帶 1 張{joker}（共 14 {unit}）。因為{joker}可以當任何牌用，起手{win}完全等價於「13 張配牌已經{ready}」。支援{normal}、{pair7}同{kokushi}。全選時理論概率約為 <strong>1 / 12,319</strong>（淨係{normal}約為 <strong>1 / 15,003</strong>）。",
         ja: "雀魂の特殊モード。{dealer}の配牌13{unit}に加え、{joker}を1{unit}所持（計14{unit}）。{joker}が任意の牌になるため、配牌{win}は「配牌13{unit}が既に{ready}」と数学的に等価。{normal}、{pair7}、{kokushi}に対応。全選択時の理論確率は約 <strong>1 / 12,319</strong>（{normal}のみは約 <strong>1 / 15,003</strong>）。",
         en: "Mahjong Soul special mode. 13 standard dealt {unit} plus 1 permanent {joker} (14 {unit} total). Winning on the initial deal is mathematically equivalent to the 13 dealt {unit} forming a ready hand. Supports {normal}, {pair7}, and {kokushi}. Probability with all types: approx. <strong>1 / 12,319</strong> (only {normal} approx. <strong>1 / 15,003</strong>)."
     },
     sim_desc_gb: {
         cn: "国标麻将标准 144 {unit}牌山，起手 14 {unit}{ui_draw}。遇花自动补花，集齐 14 {unit}正牌后判定。支持五大{win}型：{normal}、{pair7}（允许4{unit}相同牌作两对）、{orphan13}、{quanbukaoxing}与{zuhelongxing}。全选时理论概率约为 <strong>1 / 320,590</strong>（仅{normal}约为 <strong>1 / 374,373</strong>）。",
         tw: "國標麻將標準 144 {unit}牌山，起手 14 {unit}{ui_draw}。遇花自動補花，集齊 14 {unit}正牌後判定。支援五大{win}型：{normal}、{pair7}（允許4{unit}相同牌作兩對）、{orphan13}、{quanbukaoxing}與{zuhelongxing}。全選時理論機率約為 <strong>1 / 320,590</strong>（僅{normal}約為 <strong>1 / 374,373</strong>）。",
-        hk: "國標麻雀標準 144 {unit}牌山，起手 14 {unit}{ui_draw}。遇花自動補花，湊齊 14 {unit}正牌之後判定。支援五大{win}型：{normal}、{pair7}（容許 4 {unit}相同牌當作兩對）、{orphan13}、{quanbukaoxing}同{zuhelongxing}。全選時理論概率約為 <strong>1 / 320,590</strong>（淨係{normal}約為 <strong>1 / 374,373</strong>）。",
+        hk: "國標麻雀標準 144 張牌山，起手 14 {unit}{ui_draw}。遇花自動補花，湊齊 14 張正牌之後判定。支援五大{win}型：{normal}、{pair7}（容許 4 張相同牌當作兩對）、{orphan13}、{quanbukaoxing}同{zuhelongxing}。全選時理論概率約為 <strong>1 / 320,590</strong>（淨係{normal}約為 <strong>1 / 374,373</strong>）。",
         ja: "中国国標麻雀標準の144{unit}の牌山。{dealer}配牌14{unit}。{flowers}を引いた場合は自動的に補花を行い、正牌が14{unit}揃った時点で判定。五大{win}形：{normal}、{pair7}（4{unit}使い可）、{orphan13}、{quanbukaoxing}、{zuhelongxing}に対応。全選択時の理論確率は約 <strong>1 / 320,590</strong>（{normal}のみは約 <strong>1 / 374,373</strong>）。",
         en: "Chinese Official Mahjong standard 144-tile wall, 14-tile hand. Automatically draws replacement tiles for flowers. Supports all 5 winning types: {normal}, {pair7} (4 identical tiles may form 2 pairs), {orphan13}, {quanbukaoxing}, and {zuhelongxing}. Probability with all types: approx. <strong>1 / 320,590</strong> (only {normal} approx. <strong>1 / 374,373</strong>)."
     },
     sim_desc_sc: {
         cn: "包含{suit_m_short}、{suit_p_short}、{suit_s_short}共 108 {unit}序数牌，起手 14 {unit}。先{GB_FANNAME_86}后定缺（起手自然缺一门）。支持{normal}与{pair7}。全选时理论概率约为 <strong>1 / 118,627</strong>（仅{normal}约为 <strong>1 / 121,316</strong>）。",
         tw: "包含{suit_m_short}、{suit_p_short}、{suit_s_short}共 108 {unit}序數牌，起手 14 {unit}。先{GB_FANNAME_86}後定缺（起手自然缺一門）。支援{normal}與{pair7}。全選時理論機率約為 <strong>1 / 118,627</strong>（僅{normal}約為 <strong>1 / 121,316</strong>）。",
-        hk: "包含{suit_m_short}、{suit_p_short}、{suit_s_short}共 108 {unit}序數牌，起手 14 {unit}。先{GB_FANNAME_86}後定缺（起手自然缺一門）。支援{normal}同{pair7}。全選時理論概率約為 <strong>1 / 118,627</strong>（淨係{normal}約為 <strong>1 / 121,316</strong>）。",
+        hk: "包含{suit_m_short}、{suit_p_short}、{suit_s_short}共 108 張序數牌，起手 14 {unit}。先{GB_FANNAME_86}後定缺（起手自然缺一門）。支援{normal}同{pair7}。全選時理論概率約為 <strong>1 / 118,627</strong>（淨係{normal}約為 <strong>1 / 121,316</strong>）。",
         ja: "{suit_m}・{suit_p}・{suit_s}の数牌108{unit}、{dealer}配牌14{unit}。配牌時に少なくとも1色が欠けている自然定缺が必要。{normal}・{pair7}に対応。全選択時の理論確率は約 <strong>1 / 118,627</strong>（{normal}のみは約 <strong>1 / 121,316</strong>）。",
         en: "Suited tiles only (108-tile wall), 14-tile hand for <span class='fan'>{GB_FANNAME_86}</span>. Naturally voids at least 1 suit on deal. Supports {normal} and {pair7}. Probability with all types: approx. <strong>1 / 118,627</strong> (only {normal} approx. <strong>1 / 121,316</strong>)."
     },
     sim_desc_tw: {
         cn: "标准 144 {unit}牌山，{dealer}起手 17 {unit}（16{unit}配牌 + 1{unit}摸牌）。遇花自动补花，集齐 17 {unit}正牌后判定。支持{normal}、{niconico}、{orphan13}与{shiliubudaxing}。{normal}理论概率约为 <strong>1 / 1,187,130</strong>（全选特殊型时约为 <strong>1 / 1,009,113</strong>）。",
         tw: "標準 144 {unit}牌山，{dealer}起手 17 {unit}（16{unit}配牌 + 1{unit}摸牌）。遇花自動補花，集齊 17 {unit}正牌後判定。支援{normal}、{niconico}、{orphan13}與{shiliubudaxing}。{normal}理論機率約為 <strong>1 / 1,187,130</strong>（全選特殊型時約為 <strong>1 / 1,009,113</strong>）。",
-        hk: "標準 144 {unit}牌山，{dealer}起手 17 {unit}（16{unit}配牌 + 1{unit}摸牌）。遇花自動補花，湊齊 17 {unit}正牌之後判定。支援{normal}、{niconico}、{orphan13}同{shiliubudaxing}。{normal}理論概率約為 <strong>1 / 1,187,130</strong>（全選特殊型時約為 <strong>1 / 1,009,113</strong>）。",
+        hk: "標準 144 張牌山，{dealer}起手 17 {unit}（16張配牌 + 1張摸牌）。遇花自動補花，湊齊 17 張正牌之後判定。支援{normal}、{niconico}、{orphan13}同{shiliubudaxing}。{normal}理論概率約為 <strong>1 / 1,187,130</strong>（全選特殊型時約為 <strong>1 / 1,009,113</strong>）。",
         ja: "標準144{unit}の牌山。{dealer}の配牌17{unit}（16{unit}配牌 + 1{unit}{ui_draw}）。{flowers}を引いた場合は自動的に補花を行い、正牌が17{unit}揃った時点で判定。{normal}、{niconico}、{orphan13}、{shiliubudaxing}に対応。{normal}の理論確率は約 <strong>1 / 1,187,130</strong>（特殊形全選択時は約 <strong>1 / 1,009,113</strong>）。",
         en: "Standard 144-tile wall. {dealer}'s 17-tile initial deal (16 dealt + 1 drawn) for <span class='fan'>{GB_FANNAME_86}</span>. Automatically draws replacement tiles for flowers. Supports {normal}, {niconico}, {orphan13}, and {shiliubudaxing}. Probability with {normal}: approx. <strong>1 / 1,187,130</strong> (all special types approx. <strong>1 / 1,009,113</strong>)."
     },

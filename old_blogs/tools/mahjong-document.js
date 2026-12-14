@@ -687,7 +687,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612140335");
+    worker = new Worker("mahjong-worker.js?v=202612142017");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -816,7 +816,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612140335");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612142017");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1598,7 +1598,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612140335"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612142017"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1883,7 +1883,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612140335`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612142017`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);

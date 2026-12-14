@@ -24,6 +24,32 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.1.2",
+            date: "2026-12-14",
+            items: {
+                cn: [
+                    "校对并统一台湾麻将英文术语：依据香港麻雀协会《港式十六张新章麻雀规则（通用版）》英文版规则书，更新{niconico}、36 项台种名称及规则管理页开关与说明文案的英文表述（保持「台湾麻将」与「{TW_FAN_unit}」体系名称及其余语系不变）；同时将主计算器 5 语系页面的台湾麻将选项复选框统一绑定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 与 {TW_FAN_NAME_26} 标准键值。",
+                    "规则归档与术语文档更新：下载并合并香港麻雀协会《港式十六张新章麻雀规则（通用版）》繁体中文与英文双语规则书（HKMA-16Tile.pdf），同步收录至 5 语系「相关规则」参考表格，并在术语规范文档中登记为台湾麻将英文译名权威来源。"
+                ],
+                tw: [
+                    "校對並統一台灣麻將英文術語：依據香港麻雀協會《港式十六張新章麻雀規則（通用版）》英文版規則書，更新{niconico}、36 項台種名稱及規則管理頁開關與說明文案的英文表述（維持「台灣麻將」與「{TW_FAN_unit}」體系名稱及其餘語系不變）；同時將主計算機 5 語系頁面的台灣麻將選項核取方塊統一綁定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 與 {TW_FAN_NAME_26} 標準鍵值。",
+                    "規則歸檔與術語文件更新：下載並合併香港麻雀協會《港式十六張新章麻雀規則（通用版）》繁體中文與英文雙語規則書（HKMA-16Tile.pdf），同步收錄至 5 語系「相關規則」參考表格，並在術語規範文件中登記為台灣麻將英文譯名權威來源。"
+                ],
+                hk: [
+                    "校對並統一台灣麻雀英文術語：根據香港麻雀協會《港式十六張新章麻雀規則（通用版）》英文版規則書，更新{niconico}、36 項台種名稱同規則管理頁開關及說明文案嘅英文表述（維持「台灣麻雀」同「{TW_FAN_unit}」體系名稱及其餘語系不變）；同時將主計算機 5 語系頁面嘅台灣麻雀選項複選框統一綁定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 同 {TW_FAN_NAME_26} 標準鍵值。",
+                    "規則歸檔同術語文件更新：下載並合併香港麻雀協會《港式十六張新章麻雀規則（通用版）》繁體中文同英文雙語規則書（HKMA-16Tile.pdf），同步收錄至 5 語系「相關規則」參考表格，並喺術語規範文件中登記為台灣麻雀英文譯名權威來源。"
+                ],
+                ja: [
+                    "台湾麻雀の英語表記を校訂・統一：香港麻雀協会『香港式16枚新章麻雀規則（通用版）』英語版に基づき、{niconico}・全 36 種の役名・ルール設定ラベル・解説文の英語表現を更新（「台湾麻雀」および「{TW_FAN_unit}」の系統名と他言語の表記は維持）。あわせてメイン計算機 5 言語ページの台湾麻雀オプションチェックボックスを {TW_FAN_NAME_14}・{TW_FAN_NAME_10}・{TW_FAN_NAME_26} の標準キーへ統一。",
+                    "ルール資料アーカイブと用語規範の更新：香港麻雀協会の『香港式16枚新章麻雀規則（通用版）』繁体字版・英語版を統合した PDF（HKMA-16Tile.pdf）を 5 言語の「関連ルール」一覧へ追加し、用語規範ドキュメントに台湾麻雀の英語表記の典拠として記録。"
+                ],
+                en: [
+                    "Aligned English Taiwanese Mahjong terminology: updated English translations for {niconico}, all 36 Taiwanese scoring entries, and rule toggle labels/descriptions based on the Hong Kong Mahjong Association 16-Tile Modern Mahjong Rulebook (keeping Taiwanese Mahjong and {TW_FAN_unit} system names and non-English locales unchanged), and bound Taiwanese bonus checkboxes across all 5 main HTML pages to the standard <span class='fan'>{TW_FAN_NAME_14}</span>, <span class='fan'>{TW_FAN_NAME_10}</span>, and <span class='fan'>{TW_FAN_NAME_26}</span> keys.",
+                    "Updated rule archives and terminology specs: downloaded and merged the bilingual Traditional Chinese and English Hong Kong Mahjong Association 16-Tile Modern Mahjong Rulebook (HKMA-16Tile.pdf), added it to the Related Rules tables across all 5 locales, and recorded it in TERMINOLOGY.md as the authoritative English reference for Taiwanese Mahjong."
+                ]
+            }
+        },
+        {
             ver: "v5.1.1",
             date: "2026-12-14",
             items: {

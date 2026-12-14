@@ -1,6 +1,6 @@
 // Multi-rule Tenhou / Tianhu Simulator Web Worker (Optimized & Mathematically Unbiased)
 // Uses existing mahjong.js functions without modifying Win.
-importScripts("mahjong.js?v=202612140335");
+importScripts("mahjong.js?v=202612142017");
 
 let isRunning = false;
 let currentMode = "jp4";

@@ -1356,7 +1356,7 @@ const rule_desc_loc_all = {
         tw: "所有面子均為順子，無{flowers}與{suit_z}，非{ui_draw}且以兩面{ready}{win}。",
         hk: "所有面子都係順子，冇{flowers}同{suit_z}，唔係{ui_draw}而且用兩面{ready}{win}。",
         ja: "すべての面子が順子で{flowers}・{suit_z}がなく、{ui_claim}かつ両面待ちで{win}する。",
-        en: "Winning by {ui_claim:lower} on a two-sided wait with all chows, no flowers, and no {suit_z}."
+        en: "Winning by {ui_claim:lower} on a two-sided wait with all sequences, no flowers, and no {suit_z}."
     },
     TW_FANDESC_19: {
         cn: "集齐{card_flower_34}、{card_flower_35}、{card_flower_36}、{card_flower_37}或{card_flower_38}、{card_flower_39}、{card_flower_40}、{card_flower_41}整组 4 张{flowers}。",
@@ -1377,7 +1377,7 @@ const rule_desc_loc_all = {
         tw: "暗刻或{kang}共 5 個。",
         hk: "暗刻或者{kang}共 5 個。",
         ja: "暗刻または{kang}が計 5 組。",
-        en: "5 melds, each a concealed pung or concealed kong."
+        en: "5 melds, each a concealed triplet or concealed quad."
     },
     TW_FANDESC_32: {
         cn: "集齐全部 8 张{flowers}，补齐即可直接计为{win}。",

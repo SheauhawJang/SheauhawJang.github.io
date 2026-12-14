@@ -428,7 +428,7 @@ const rule_loc_all = {
         tw: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
         hk: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
         ja: "{TW_FAN_NAME_18}・{TW_FAN_NAME_13}",
-        en: "<span class='fan'>(Half) Melded Hand</span>"
+        en: "<span class='fan'>{TW_FAN_NAME_18}</span> / <span class='fan'>{TW_FAN_NAME_13}</span>"
     },
     rule_tw_grp_tendi: {
         cn: "{TW_FAN_NAME_26}{slash}{TW_FAN_NAME_21}",
@@ -442,14 +442,14 @@ const rule_loc_all = {
         tw: "複合{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}",
         hk: "複合{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}",
         ja: "{TW_FAN_NAME_28}{slash}{TW_FAN_NAME_23}にも加算する",
-        en: "Add to <span class='fan'>Big/Little Three Dragons</span>"
+        en: "Add to <span class='fan'>Big/Small Dragons</span>"
     },
     rule_tw_grp_wind: {
         cn: "四喜牌",
         tw: "四喜牌",
         hk: "四喜牌",
         ja: "四喜牌",
-        en: "Wind Pung"
+        en: "4 Winds"
     },
     rule_tw_opt_1: {
         cn: "复合{TW_FAN_NAME_29}",
@@ -498,7 +498,7 @@ const rule_loc_all = {
         tw: "假獨",
         hk: "假獨",
         ja: "仮独",
-        en: "Fake Single Wait"
+        en: "Fake Single Gate"
     },
     rule_tw_opt_6_0: {
         cn: "不计{TW_FAN_NAME_12}",

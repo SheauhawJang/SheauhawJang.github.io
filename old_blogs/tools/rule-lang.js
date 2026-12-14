@@ -428,7 +428,7 @@ const rule_loc_all = {
         tw: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
         hk: "{TW_FAN_NAME_18}{slash}{TW_FAN_NAME_13}",
         ja: "{TW_FAN_NAME_18}・{TW_FAN_NAME_13}",
-        en: "<span class='fan'>(Half) Meld Hand</span>"
+        en: "<span class='fan'>(Half) Melded Hand</span>"
     },
     rule_tw_grp_tendi: {
         cn: "{TW_FAN_NAME_26}{slash}{TW_FAN_NAME_21}",
@@ -497,8 +497,8 @@ const rule_loc_all = {
         cn: "假独",
         tw: "假獨",
         hk: "假獨",
-        ja: "假独",
-        en: "Fake Single Gate"
+        ja: "仮独",
+        en: "Fake Single Wait"
     },
     rule_tw_opt_6_0: {
         cn: "不计{TW_FAN_NAME_12}",

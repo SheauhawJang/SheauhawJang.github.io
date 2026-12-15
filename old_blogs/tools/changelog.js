@@ -28,24 +28,24 @@
             date: "2026-12-14",
             items: {
                 cn: [
-                    "校对并统一台湾麻将英文术语：依据香港麻雀协会《港式十六张新章麻雀规则（通用版）》英文版规则书，更新{niconico}、36 项台种名称及规则管理页开关与说明文案的英文表述（保持「台湾麻将」与「{TW_FAN_unit}」体系名称及其余语系不变）；同时将主计算器 5 语系页面的台湾麻将选项复选框统一绑定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 与 {TW_FAN_NAME_26} 标准键值。",
-                    "规则归档与术语文档更新：下载并合并香港麻雀协会《港式十六张新章麻雀规则（通用版）》繁体中文与英文双语规则书（HKMA-16Tile.pdf），同步收录至 5 语系「相关规则」参考表格，并在术语规范文档中登记为台湾麻将英文译名权威来源。"
+                    "依据香港麻雀协会规则书校对并统一台湾麻将英文术语（含{niconico}、全部台种及规则说明）。",
+                    "收录香港麻雀协会《港式十六张新章麻雀规则（通用版）》中英双语规则书至「相关规则」参考表格。"
                 ],
                 tw: [
-                    "校對並統一台灣麻將英文術語：依據香港麻雀協會《港式十六張新章麻雀規則（通用版）》英文版規則書，更新{niconico}、36 項台種名稱及規則管理頁開關與說明文案的英文表述（維持「台灣麻將」與「{TW_FAN_unit}」體系名稱及其餘語系不變）；同時將主計算機 5 語系頁面的台灣麻將選項核取方塊統一綁定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 與 {TW_FAN_NAME_26} 標準鍵值。",
-                    "規則歸檔與術語文件更新：下載並合併香港麻雀協會《港式十六張新章麻雀規則（通用版）》繁體中文與英文雙語規則書（HKMA-16Tile.pdf），同步收錄至 5 語系「相關規則」參考表格，並在術語規範文件中登記為台灣麻將英文譯名權威來源。"
+                    "依據香港麻雀協會規則書校對並統一台灣麻將英文術語（含{niconico}、全部台種及規則說明）。",
+                    "收錄香港麻雀協會《港式十六張新章麻雀規則（通用版）》中英雙語規則書至「相關規則」參考表格。"
                 ],
                 hk: [
-                    "校對並統一台灣麻雀英文術語：根據香港麻雀協會《港式十六張新章麻雀規則（通用版）》英文版規則書，更新{niconico}、36 項台種名稱同規則管理頁開關及說明文案嘅英文表述（維持「台灣麻雀」同「{TW_FAN_unit}」體系名稱及其餘語系不變）；同時將主計算機 5 語系頁面嘅台灣麻雀選項複選框統一綁定至 {TW_FAN_NAME_14}、{TW_FAN_NAME_10} 同 {TW_FAN_NAME_26} 標準鍵值。",
-                    "規則歸檔同術語文件更新：下載並合併香港麻雀協會《港式十六張新章麻雀規則（通用版）》繁體中文同英文雙語規則書（HKMA-16Tile.pdf），同步收錄至 5 語系「相關規則」參考表格，並喺術語規範文件中登記為台灣麻雀英文譯名權威來源。"
+                    "根據香港麻雀協會規則書校對並統一台灣麻雀英文術語（含{niconico}、全部台種同規則說明）。",
+                    "收錄香港麻雀協會《港式十六張新章麻雀規則（通用版）》中英雙語規則書至「相關規則」參考表格。"
                 ],
                 ja: [
-                    "台湾麻雀の英語表記を校訂・統一：香港麻雀協会『香港式16枚新章麻雀規則（通用版）』英語版に基づき、{niconico}・全 36 種の役名・ルール設定ラベル・解説文の英語表現を更新（「台湾麻雀」および「{TW_FAN_unit}」の系統名と他言語の表記は維持）。あわせてメイン計算機 5 言語ページの台湾麻雀オプションチェックボックスを {TW_FAN_NAME_14}・{TW_FAN_NAME_10}・{TW_FAN_NAME_26} の標準キーへ統一。",
-                    "ルール資料アーカイブと用語規範の更新：香港麻雀協会の『香港式16枚新章麻雀規則（通用版）』繁体字版・英語版を統合した PDF（HKMA-16Tile.pdf）を 5 言語の「関連ルール」一覧へ追加し、用語規範ドキュメントに台湾麻雀の英語表記の典拠として記録。"
+                    "香港麻雀協会の規則書に基づき、台湾麻雀の英語表記（{niconico}・全役名・ルール解説）を統一。",
+                    "香港麻雀協会の『香港式16枚新章麻雀規則（通用版）』中英対訳版を「関連ルール」資料に追加。"
                 ],
                 en: [
-                    "Aligned English Taiwanese Mahjong terminology: updated English translations for {niconico}, all 36 Taiwanese scoring entries, and rule toggle labels/descriptions based on the Hong Kong Mahjong Association 16-Tile Modern Mahjong Rulebook (keeping Taiwanese Mahjong and {TW_FAN_unit} system names and non-English locales unchanged), and bound Taiwanese bonus checkboxes across all 5 main HTML pages to the standard <span class='fan'>{TW_FAN_NAME_14}</span>, <span class='fan'>{TW_FAN_NAME_10}</span>, and <span class='fan'>{TW_FAN_NAME_26}</span> keys.",
-                    "Updated rule archives and terminology specs: downloaded and merged the bilingual Traditional Chinese and English Hong Kong Mahjong Association 16-Tile Modern Mahjong Rulebook (HKMA-16Tile.pdf), added it to the Related Rules tables across all 5 locales, and recorded it in TERMINOLOGY.md as the authoritative English reference for Taiwanese Mahjong."
+                    "Aligned English Taiwanese Mahjong terminology (including {niconico}, all scoring entries, and rule descriptions) with the HKMA 16-Tile Rulebook.",
+                    "Added the bilingual Hong Kong Mahjong Association 16-Tile Modern Mahjong Rulebook to the Related Rules reference tables."
                 ]
             }
         },
@@ -54,29 +54,29 @@
             date: "2026-12-14",
             items: {
                 cn: [
-                    "台湾麻将规则升级与牌例补全：规则设置扩充至 24 项（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合开关、{TW_FAN_NAME_12}三态选项及{TW_FAN_NAME_17}假独开关），修复{TW_FAN_NAME_27}{TW_FAN_NAME_4}开关极性与{TW_FAN_NAME_17}严格两面{ready}判定，并补全 36 项台种的展示牌例与计算器牌例生成，同时统一台种专属词条键值。",
-                    "新增预设与规则表重排：国标与立直均新增「{rule_name_gb_mahjongo}」预设及{rule_quick_start}入口，部分立直标准预设补充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，国标新增「{GB_FANNAME_101}」番种（含说明、拼音与{rule_name_gb_ourgame}接入），并重新排列规则页国标与立直番／役表展示顺序。",
-                    "界面与术语校对：选项卡片折叠按钮复用标准切换按钮样式并展示文字提示，结果区{ready}统计改用「{wait}」，国标{GB_FANNAME_93}计算器牌例改用 <b>!H</b> 指令，并统一调整香港粤语与日语术语及说明文案。"
+                    "台湾麻将规则开关扩充至 24 项，补全 36 项台种展示与计算器牌例，并修正{TW_FAN_NAME_27}与{TW_FAN_NAME_17}判定。",
+                    "国标与立直新增「{rule_name_gb_mahjongo}」预设，国标新增「{GB_FANNAME_101}」番种，并调整规则页番／役表排序。",
+                    "优化选项卡片折叠按钮与结果区「{wait}」标注，调整国标{GB_FANNAME_93}牌例指令为 <b>!H</b>，并校对粤语与日语术语。"
                 ],
                 tw: [
-                    "台灣麻將規則升級與牌例補全：規則設定擴充至 24 項（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合開關、{TW_FAN_NAME_12}三態選項及{TW_FAN_NAME_17}假獨開關），修正{TW_FAN_NAME_27}{TW_FAN_NAME_4}開關極性與{TW_FAN_NAME_17}嚴格兩面{ready}判定，並補全 36 項台種的展示牌例與計算機牌例生成，同時統一台種專屬詞條鍵值。",
-                    "新增預設與規則表重排：國標與立直均新增「{rule_name_gb_mahjongo}」預設及{rule_quick_start}入口，部分立直標準預設補充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，國標新增「{GB_FANNAME_101}」台種（含說明、拼音與{rule_name_gb_ourgame}接入），並重新排列規則頁國標與立直台／役表展示順序。",
-                    "介面與術語校對：選項卡片摺疊按鈕複用標準切換按鈕樣式並顯示文字提示，結果區{ready}統計改用「{wait}」，國標{GB_FANNAME_93}計算機牌例改用 <b>!H</b> 指令，並統一調整香港粵語與日語術語及說明文案。"
+                    "台灣麻將規則開關擴充至 24 項，補全 36 項台種展示與計算機牌例，並修正{TW_FAN_NAME_27}與{TW_FAN_NAME_17}判定。",
+                    "國標與立直新增「{rule_name_gb_mahjongo}」預設，國標新增「{GB_FANNAME_101}」台種，並調整規則頁台／役表排序。",
+                    "優化選項卡片摺疊按鈕與結果區「{wait}」標註，調整國標{GB_FANNAME_93}牌例指令為 <b>!H</b>，並校對粵語與日語術語。"
                 ],
                 hk: [
-                    "台灣麻雀規則升級同牌例補全：規則設定擴充至 24 項（新增{TW_FAN_NAME_36}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合開關、{TW_FAN_NAME_12}三態選項同{TW_FAN_NAME_17}假獨開關），修正{TW_FAN_NAME_27}{TW_FAN_NAME_4}開關極性同{TW_FAN_NAME_17}嚴格兩面{ready}判定，並補全 36 項台種嘅展示牌例同計算機牌例生成，同時統一台種專屬詞條鍵值。",
-                    "新增預設同規則表重排：國標同立直都新增「{rule_name_gb_mahjongo}」預設同{rule_quick_start}入口，部分立直標準預設補充 5 {JP_FAN_unit}{JP_YAKUNAME_0}，國標新增「{GB_FANNAME_101}」番種（含說明、拼音同{rule_name_gb_ourgame}接入），並重新排列規則頁國標同立直番／役表展示順序。",
-                    "介面同術語校對：選項卡片收埋掣複用標準切換掣樣式並顯示文字提示，結果區{ready}統計改用「{wait}」，國標{GB_FANNAME_93}計算機牌例改用 <b>!H</b> 指令，並統一調整香港粵語同日語術語及說明文案。"
+                    "台灣麻雀規則開關擴充至 24 項，補全 36 項台種展示同計算機牌例，並修正{TW_FAN_NAME_27}同{TW_FAN_NAME_17}判定。",
+                    "國標同立直新增「{rule_name_gb_mahjongo}」預設，國標新增「{GB_FANNAME_101}」番種，並調整規則頁番／役表排序。",
+                    "優化選項卡片收埋掣同結果區「{wait}」標註，調整國標{GB_FANNAME_93}牌例指令做 <b>!H</b>，並校對粵語同日語術語。"
                 ],
                 ja: [
-                    "台湾麻雀のルール設定強化と牌例追加：ルール設定を 24 項目へ拡張（{TW_FAN_NAME_36}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定、{TW_FAN_NAME_12}の 3 段階選択、{TW_FAN_NAME_17}の仮独設定を追加）、{TW_FAN_NAME_27}の{TW_FAN_NAME_4}判定反転や{TW_FAN_NAME_17}の厳密両面待ち判定を修正し、全 36 種の表示牌例・計算器用牌例の生成に対応（あわせて台湾麻雀用辞書キーを統一）。",
-                    "プリセット追加と役一覧の並び替え：国標・立直の両方に「{rule_name_gb_mahjongo}」プリセットと{rule_quick_start}ボタンを追加し、一部立直プリセットの{JP_YAKUNAME_0}を 5 {JP_FAN_unit}に設定。国標に「{GB_FANNAME_101}」（解説・読み・{rule_name_gb_ourgame}対応）を追加し、ルールページの国標・立直役一覧の表示順を整理。",
-                    "UI と用語表現の調整：設定カードの折りたたみボタンを標準トグルボタン化してラベル表示に対応し、結果欄の待ち枚数表記を「{wait}」へ統一。国標{GB_FANNAME_93}の計算例コマンドを <b>!H</b> に更新し、広東語・日本語の表記や解説文を調整。"
+                    "台湾麻雀のルール設定を 24 項目へ拡張し、全 36 種の牌例生成に対応。{TW_FAN_NAME_27}・{TW_FAN_NAME_17}の判定を修正。",
+                    "国標・立直に「{rule_name_gb_mahjongo}」プリセット、国標に「{GB_FANNAME_101}」を追加し、ルール一覧の表示順を整理。",
+                    "設定カードの折りたたみ操作や結果欄の「{wait}」表記を改善し、国標{GB_FANNAME_93}の例牌コマンドを <b>!H</b> へ変更。"
                 ],
                 en: [
-                    "Expanded Taiwanese Mahjong rules and examples: extended settings to 24 toggles (adding compounding rules for <span class='fan'>{TW_FAN_NAME_36}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span>, a 3-way <span class='fan'>{TW_FAN_NAME_12}</span> selector, and fake single-wait option for <span class='fan'>{TW_FAN_NAME_17}</span>), fixed <span class='fan'>{TW_FAN_NAME_27}</span> <span class='fan'>{TW_FAN_NAME_4}</span> polarity and strict two-sided checks, and added display/calculator example generation across all 36 entries with unified Taiwanese dictionary keys.",
-                    "Added presets and reordered rule tables: added the {rule_name_gb_mahjongo} preset and {rule_quick_start} button for both MCR and Riichi, set <span class='fan'>{JP_YAKUNAME_0}</span> to 5 {JP_FAN_unit} in standard Riichi presets, added MCR <span class='fan'>{GB_FANNAME_101}</span> (with description, reading, and {rule_name_gb_ourgame} support), and reordered MCR and Riichi tables in the Rules page.",
-                    "Refined UI and terminology: restyled option-card collapse controls as labeled toggle buttons, switched the ready-count label to {wait}, updated the MCR <span class='fan'>{GB_FANNAME_93}</span> example command to <b>!H</b>, and standardized HK/JA terms and descriptions."
+                    "Expanded Taiwanese Mahjong settings to 24 options, completed examples for all 36 entries, and fixed <span class='fan'>{TW_FAN_NAME_27}</span> and <span class='fan'>{TW_FAN_NAME_17}</span> checks.",
+                    "Added the {rule_name_gb_mahjongo} preset to MCR and Riichi, added MCR <span class='fan'>{GB_FANNAME_101}</span>, and reordered the Rules tables.",
+                    "Improved option-card toggles and {wait} labels, switched the MCR <span class='fan'>{GB_FANNAME_93}</span> example command to <b>!H</b>, and refined HK/JA terms."
                 ]
             }
         },
@@ -85,29 +85,29 @@
             date: "2026-12-13",
             items: {
                 cn: [
-                    "新增台湾麻将 16 张算{TW_FAN_unit}系统：主计算器新增「台湾麻将{TW_FAN_unit}数计算器」分页，规则管理页同步新增台湾麻将分页、36 项台种表（含动态牌例生成）与 15 项规则开关；完整支持{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}与{TW_FAN_NAME_17}两面{ready}判定等，并补充{rule_name_tw_atawmj}{rule_quick_start}及参考规则归档。",
-                    "扩展指令系统与交互控制：新增 <b>@数字</b> 指令设定立直{ui_honba}与台湾麻将{TW_FAN_NAME_2}（立直完整支持{player_4}／{player_3}{ui_honba}加点），新增 <b>!H</b>／<b>!h</b> 专指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步映射台湾麻将{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 联动台湾麻将{TW_FAN_NAME_1}；主计算器同步新增{ui_honba}／{TW_FAN_NAME_2}输入框与选项卡片折叠按钮。",
-                    "将算分逻辑彻底抽离至纯计算核心并实现 Web Worker 零语系字典隔离；修复{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}复合番计算、十三幺拆解顺子校验及规则页索引 0 复选框保存问题，并补充立直{player_3}麻将支付方式提示、拆解分组间距与规则页筛选单位动态化。"
+                    "新增台湾麻将 16 张算{TW_FAN_unit}系统：主计算器与规则管理页同步上线台湾麻将分页、36 项台种、15 项规则开关与{rule_name_tw_atawmj}预设。",
+                    "新增 <b>@数字</b> 指令与输入框设定{ui_honba}／{TW_FAN_NAME_2}，新增 <b>!H</b> 专指{GB_FANNAME_93}，并支持选项卡片折叠。",
+                    "修正国标{GB_FANNAME_94}等复合番计算、十三幺顺子校验与规则保存问题，并补充立直{player_3}麻将支付说明。"
                 ],
                 tw: [
-                    "新增台灣麻將 16 張算{TW_FAN_unit}系統：主計算機新增「台灣麻將{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻將分頁、36 項台種表（含動態牌例生成）與 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}與{TW_FAN_NAME_17}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}及參考規則歸檔。",
-                    "擴充指令系統與互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}與台灣麻將{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻將{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻將{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框與選項卡片摺疊按鈕。",
-                    "將算分邏輯徹底抽離至純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合台計算、十三么拆解順子校驗與規則頁索引 0 核取方塊儲存問題，並補充立直{player_3}麻將支付方式提示、拆解分組間距與規則頁篩選單位動態化。"
+                    "新增台灣麻將 16 張算{TW_FAN_unit}系統：主計算機與規則管理頁同步上線台灣麻將分頁、36 項台種、15 項規則開關與{rule_name_tw_atawmj}預設。",
+                    "新增 <b>@數字</b> 指令與輸入框設定{ui_honba}／{TW_FAN_NAME_2}，新增 <b>!H</b> 專指{GB_FANNAME_93}，並支援選項卡片摺疊。",
+                    "修正國標{GB_FANNAME_94}等複合台計算、十三么順子校驗與規則儲存問題，並補充立直{player_3}麻將支付說明。"
                 ],
                 hk: [
-                    "新增台灣麻雀 16 張計{TW_FAN_unit}系統：主計算機新增「台灣麻雀{TW_FAN_unit}數計算機」分頁，規則管理頁同步新增台灣麻雀分頁、36 項台種表（含動態牌例生成）同 15 項規則開關；完整支援{TW_FAN_NAME_1}／{TW_FAN_NAME_2}／{TW_FAN_NAME_3}、{TW_FAN_NAME_9}／{TW_FAN_NAME_19}／{TW_FAN_NAME_32}直接{win}、{TW_FAN_NAME_12}同{TW_FAN_NAME_17}兩面{ready}判定等，並補充{rule_name_tw_atawmj}{rule_quick_start}同參考規則歸檔。",
-                    "擴充指令系統同互動控制：新增 <b>@數字</b> 指令設定立直{ui_honba}同台灣麻雀{TW_FAN_NAME_2}（立直完整支援{player_4}／{player_3}{ui_honba}加點），新增 <b>!H</b>／<b>!h</b> 專指{GB_FANNAME_93}（<b>!W</b>／<b>!w</b> 同步對應台灣麻雀{TW_FAN_NAME_21}），<b>=E</b>／<b>=e</b> 聯動台灣麻雀{TW_FAN_NAME_1}；主計算機同步新增{ui_honba}／{TW_FAN_NAME_2}輸入框同選項卡片收埋掣。",
-                    "將計分邏輯徹底抽離去純計算核心並實現 Web Worker 零語系字典隔離；修復{GB_FANNAME_94}／{GB_FANNAME_95}／{GB_FANNAME_98}複合番計算、十三么拆解順子校驗同規則頁索引 0 複選框儲存問題，並補充立直{player_3}麻雀支付方式提示、拆解分組間距同規則頁篩選單位動態化。"
+                    "新增台灣麻雀 16 張計{TW_FAN_unit}系統：主計算機同規則管理頁同步上線台灣麻雀分頁、36 項台種、15 項規則開關同{rule_name_tw_atawmj}預設。",
+                    "新增 <b>@數字</b> 指令同輸入框設定{ui_honba}／{TW_FAN_NAME_2}，新增 <b>!H</b> 專指{GB_FANNAME_93}，並支援選項卡片收埋。",
+                    "修正國標{GB_FANNAME_94}等複合番計算、十三么順子校驗同規則儲存問題，並補充立直{player_3}麻雀支付說明。"
                 ],
                 ja: [
-                    "台湾麻雀 16 枚計算システムを追加：メイン計算機に「台湾麻雀{TW_FAN_unit}数計算」タブ、ルール管理ページに台湾麻雀タブ・全 36 種の役一覧（動的牌例生成対応）・15 項目のルール設定を追加。{TW_FAN_NAME_1}・{TW_FAN_NAME_2}・{TW_FAN_NAME_3}、{TW_FAN_NAME_9}・{TW_FAN_NAME_19}・{TW_FAN_NAME_32}の即時{win}、{TW_FAN_NAME_12}や{TW_FAN_NAME_17}の両面{ready}判定に対応し、{rule_name_tw_atawmj}の{rule_quick_start}と参考資料アーカイブを追加。",
-                    "入力コマンドと UI 操作を拡張：<b>@数字</b> で立直の{ui_honba}および台湾麻雀の{TW_FAN_NAME_2}を指定可能に（{player_4}・{player_3}の{ui_honba}加算に対応）。また <b>!H</b>／<b>!h</b> を{GB_FANNAME_93}専用に割り当て（<b>!W</b>／<b>!w</b> は台湾麻雀の{TW_FAN_NAME_21}にも連動）、<b>=E</b>／<b>=e</b> を台湾麻雀の{TW_FAN_NAME_1}に連携し、{ui_honba}・{TW_FAN_NAME_2}入力欄と設定カードの折りたたみボタンを追加。",
-                    "点数計算ロジックを純粋な計算コアへ分離し、Web Worker から言語辞書を完全排除。{GB_FANNAME_94}・{GB_FANNAME_95}・{GB_FANNAME_98}の複合計算、国士無双形の順子判定チェック、およびルール設定画面のインデックス 0 チェックボックス保存不具合を修正し、{player_3}麻雀の支払いルール解説ツールチップ・分解表示のグループ間隔・スコア絞り込み単位の動的化を実施。"
+                    "台湾麻雀 16 枚計算システムを追加：計算機・ルール管理ページに台湾麻雀タブ（全 36 種・15 設定項目）と{rule_name_tw_atawmj}プリセットを実装。",
+                    "<b>@数字</b> コマンドと入力欄での{ui_honba}・{TW_FAN_NAME_2}指定、<b>!H</b> による{GB_FANNAME_93}指定、設定カードの折りたたみに対応。",
+                    "国標{GB_FANNAME_94}などの複合計算や設定保存の不具合を修正し、{player_3}立直の支払い解説や表示間隔を調整。"
                 ],
                 en: [
-                    "Added Taiwanese 16-tile Mahjong scoring: added the Taiwanese Mahjong {TW_FAN_unit} Calculator tab, Rules tab with 36 entries (including dynamic examples) and 15 rule toggles, supporting <span class='fan'>{TW_FAN_NAME_1}</span>/<span class='fan'>{TW_FAN_NAME_2}</span>/<span class='fan'>{TW_FAN_NAME_3}</span>, <span class='fan'>{TW_FAN_NAME_9}</span>/<span class='fan'>{TW_FAN_NAME_19}</span>/<span class='fan'>{TW_FAN_NAME_32}</span> instant wins, <span class='fan'>{TW_FAN_NAME_12}</span> and <span class='fan'>{TW_FAN_NAME_17}</span> wait checks, plus the {rule_name_tw_atawmj} {rule_quick_start} preset and rule archives.",
-                    "Extended commands and controls: added <b>@N</b> for Riichi {ui_honba:lower} (both {player_4:lower} and {player_3:lower} payouts) and Taiwanese <span class='fan'>{TW_FAN_NAME_2}</span>, bound <b>!H</b>/<b>!h</b> to <span class='fan'>{GB_FANNAME_93}</span> (with <b>!W</b>/<b>!w</b> mapped to Taiwanese <span class='fan'>{TW_FAN_NAME_21}</span>), linked <b>=E</b>/<b>=e</b> to Taiwanese <span class='fan'>{TW_FAN_NAME_1}</span>, and added {ui_honba:lower}/<span class='fan'>{TW_FAN_NAME_2}</span> inputs plus collapsible option cards.",
-                    "Decoupled scoring into the core module for strict language-free Web Worker isolation; fixed MCR <span class='fan'>{GB_FANNAME_94}</span>/<span class='fan'>{GB_FANNAME_95}</span>/<span class='fan'>{GB_FANNAME_98}</span> compounding, orphan meld sequence checks, and index-0 rule checkbox persistence; added {player_3:lower} Riichi payout tooltips, grouped decomposition spacing, and dynamic score-filter units."
+                    "Added Taiwanese 16-tile Mahjong scoring with calculator and Rules tabs, 36 scoring entries, 15 rule toggles, and the {rule_name_tw_atawmj} preset.",
+                    "Added <b>@N</b> commands and inputs for {ui_honba:lower}/<span class='fan'>{TW_FAN_NAME_2}</span>, bound <b>!H</b> to <span class='fan'>{GB_FANNAME_93}</span>, and added collapsible option cards.",
+                    "Fixed MCR <span class='fan'>{GB_FANNAME_94}</span> compounding, orphan sequence checks, and rule saving; added {player_3:lower} Riichi payout tooltips."
                 ]
             }
         },
@@ -116,29 +116,29 @@
             date: "2026-12-10",
             items: {
                 cn: [
-                    "立直／古典麻将新增地方役种「{JP_YAKUNAME_72}」：完整支持算点（含杠子计 4 张与剪枝上界）、花色与{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定开关、动态规则说明、日文读音及例牌生成；并在立直分页补充古典麻将计分说明，无{JP_YAKUNAME_1}系状态时自动隐藏相关选项栏。",
-                    "将国标拓展番种「{GB_FANNAME_102}」统一正名并校对说明牌序与读音，同时将「{GB_FANNAME_92}」例牌标记为固定牌型。",
-                    "优化计算结果与移动端排版：将明细计数移至数值侧对齐、为立直无役试算补充{wrong_win}印章、将英文国标明细标题统一为 {GB_FAN_unit}；新增触控悬停隔离与手机端栅格适配，并精简状态栏提示。"
+                    "立直／古典麻将新增地方役「{JP_YAKUNAME_72}」，支持算点、条件设置、动态说明与例牌生成，并补充古典麻将计分说明。",
+                    "统一国标拓展番种「{GB_FANNAME_102}」正名与读音，并将「{GB_FANNAME_92}」例牌设为固定牌型。",
+                    "优化计算结果与移动端排版，并为立直无役试算补充{wrong_win}印章。"
                 ],
                 tw: [
-                    "立直／古典麻將新增地方役種「{JP_YAKUNAME_72}」：完整支援計分（含槓子計 4 張與剪枝上界）、花色與{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定開關、動態規則說明、日文讀音及牌例生成；並在立直分頁補充古典麻將計分說明，無{JP_YAKUNAME_1}系狀態時自動隱藏相關選項列。",
-                    "將國標拓展台種「{GB_FANNAME_102}」統一正名並校對說明牌序與讀音，同時將「{GB_FANNAME_92}」牌例標記為固定牌型。",
-                    "優化計算結果與行動端排版：將明細計數移至數值側對齊、為立直無役試算補充{wrong_win}印章、將英文國標明細標題統一為 {GB_FAN_unit}；新增觸控懸停隔離與手機端格線適配，並精簡狀態列提示。"
+                    "立直／古典麻將新增地方役「{JP_YAKUNAME_72}」，支援計分、條件設定、動態說明與牌例生成，並補充古典麻將計分說明。",
+                    "統一國標拓展台種「{GB_FANNAME_102}」正名與讀音，並將「{GB_FANNAME_92}」牌例設為固定牌型。",
+                    "優化計算結果與行動端排版，並為立直無役試算補充{wrong_win}印章。"
                 ],
                 hk: [
-                    "立直／古典麻雀新增地方役種「{JP_YAKUNAME_72}」：完整支援計分（含槓子計 4 張同剪枝上界）、花色同{JP_YAKUNAME_28}／{JP_YAKUNAME_31}限定開關、動態規則說明、日文讀音同埋牌例生成；並喺立直分頁補充古典麻雀計分說明，冇{JP_YAKUNAME_1}系狀態嗰陣自動收埋相關選項欄。",
-                    "將國標拓展番種「{GB_FANNAME_102}」統一正名同校對說明牌序同讀音，同時將「{GB_FANNAME_92}」牌例標記做固定牌型。",
-                    "優化計算結果同手機端排版：將明細計數移去數值側對齊、為立直無役試算補充{wrong_win}印章、將英文國標明細標題統一做 {GB_FAN_unit}；新增觸控懸停隔離同手機端格線適配，並精簡狀態欄提示。"
+                    "立直／古典麻雀新增地方役「{JP_YAKUNAME_72}」，支援計分、條件設定、動態說明同牌例生成，並補充古典麻雀計分說明。",
+                    "統一國標拓展番種「{GB_FANNAME_102}」正名同讀音，並將「{GB_FANNAME_92}」牌例設做固定牌型。",
+                    "優化計算結果同手機端排版，並為立直無役試算補充{wrong_win}印章。"
                 ],
                 ja: [
-                    "立直・古典麻雀にローカル役「{JP_YAKUNAME_72}」を追加：点数計算（槓子の 4 枚換算・枝刈り上界対応）、対象色や{JP_YAKUNAME_28}／{JP_YAKUNAME_31}必須設定、動的解説、読み・ローマ字、牌例生成に対応。また立直タブ等に古典麻雀対応の注記を追加し、{JP_YAKUNAME_1}系ステータスが無効な場合は入力欄を自動非表示化。",
-                    "国標拡張役「{GB_FANNAME_102}」の表記・解説の牌順・読みを統一し、「{GB_FANNAME_92}」の牌例を固定形として扱うよう修正。",
-                    "計算結果とモバイル表示を調整：明細の複数回表記を数値側へ配置し、立直の役無し試算に{wrong_win}スタンプを追加、英語版の国標明細見出しを {GB_FAN_unit} に統一。さらにタッチ端末向けのホバー制御、モバイル用レイアウト調整、ステータス表示の簡素化を実施。"
+                    "立直・古典麻雀にローカル役「{JP_YAKUNAME_72}」を追加し、点数計算・条件設定・解説・牌例生成と古典麻雀の注記に対応。",
+                    "国標拡張役「{GB_FANNAME_102}」の表記・読みを統一し、「{GB_FANNAME_92}」の例牌を固定形へ修正。",
+                    "計算結果とモバイル表示を改善し、立直の役無し試算に{wrong_win}スタンプを追加。"
                 ],
                 en: [
-                    "Added local Riichi/Traditional yaku <span class='fan'>{JP_YAKUNAME_72}</span> with full scoring (counting 4 tiles for kongs and pruning bounds), suit and <span class='fan'>{JP_YAKUNAME_28}</span>/<span class='fan'>{JP_YAKUNAME_31}</span> toggles, dynamic descriptions, readings, and example generation; added a Traditional Mahjong tooltip on Riichi tabs and auto-hid the <span class='fan'>{JP_YAKUNAME_1}</span> status bar when inactive.",
-                    "Standardized the tile order, Chinese name, and reading for MCR <span class='fan'>{GB_FANNAME_102}</span>, and marked <span class='fan'>{GB_FANNAME_92}</span> as a fixed example hand.",
-                    "Refined result and mobile layouts: aligned multiplier tags next to item values, added {wrong_win} stamps on no-yaku Riichi trials, switched MCR receipt headers to {GB_FAN_unit}, scoped hover highlights to hover-capable devices, improved mobile grids/tile sizing, and simplified status-bar text."
+                    "Added local Riichi/Traditional yaku <span class='fan'>{JP_YAKUNAME_72}</span> with scoring, rule options, descriptions, examples, and Traditional Mahjong tooltips.",
+                    "Standardized the name and reading for MCR <span class='fan'>{GB_FANNAME_102}</span>, and marked <span class='fan'>{GB_FANNAME_92}</span> as a fixed example.",
+                    "Improved result breakdown and mobile layouts, and added {wrong_win} stamps on no-yaku Riichi trials."
                 ]
             }
         },
@@ -147,29 +147,29 @@
             date: "2026-12-10",
             items: {
                 cn: [
-                    "全面改版计算结果显示界面：牌理区新增向听总览卡片、{kyushukyuhai}状态标识、{win}／{ready}拆解卡片与语义化{goodshape}／{badshape}分布；算分／算点区升级为条列式结算单，并重设计{ready}试算手风琴与可全部展开／折叠的并排明细栏。",
-                    "将结果区所有麻将牌统一接入标准牌面组件（支持全部 14 套牌画皮肤与英文角标），新增五语系进度条与状态提示，支持无刷新切换语系时实时重绘既有计算结果，并完善英文单复数单位格式。",
-                    "新增 6 项国标拓展番种（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）并接入{rule_name_gb_ourgame}预设；立直新增{rule_name_jp_hkma}预设及参考资料，并更新{rule_name_sc_qq}规则设定与组合联动判定。"
+                    "全面改版计算结果显示界面：新增向听总览、{kyushukyuhai}标识与{win}／{ready}拆解卡片，算分与{ready}试算升级为条列式结算单与可折叠明细栏。",
+                    "结果区全部麻将牌接入标准牌画皮肤与英文角标，支持无刷新切换语系时实时重绘结果，并新增多语系进度条。",
+                    "新增 6 项国标拓展番种并接入{rule_name_gb_ourgame}预设，立直新增{rule_name_jp_hkma}预设，并更新{rule_name_sc_qq}规则判定。"
                 ],
                 tw: [
-                    "全面改版計算結果顯示介面：牌理區新增向聽總覽卡片、{kyushukyuhai}狀態標示、{win}／{ready}拆解卡片與語意化{goodshape}／{badshape}分佈；算分／算點區升級為條列式結算單，並重設計{ready}試算手風琴與可全部展開／摺疊的並排明細欄。",
-                    "將結果區所有麻將牌統一接入標準牌面元件（支援全部 14 套牌畫皮膚與英文角標），新增五語系進度條與狀態提示，支援無重新整理切換語系時即時重繪既有計算結果，並完善英文單複數單位格式。",
-                    "新增 6 項國標拓展台種（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）並接入{rule_name_gb_ourgame}預設；立直新增{rule_name_jp_hkma}預設及參考資料，並更新{rule_name_sc_qq}規則設定與組合連動判定。"
+                    "全面改版計算結果顯示介面：新增向聽總覽、{kyushukyuhai}標示與{win}／{ready}拆解卡片，算分與{ready}試算升級為條列式結算單與可摺疊明細欄。",
+                    "結果區全部麻將牌接入標準牌畫皮膚與英文角標，支援無重新整理切換語系時即時重繪結果，並新增多語系進度條。",
+                    "新增 6 項國標拓展台種並接入{rule_name_gb_ourgame}預設，立直新增{rule_name_jp_hkma}預設，並更新{rule_name_sc_qq}規則判定。"
                 ],
                 hk: [
-                    "全面改版計算結果顯示介面：牌理區新增向聽總覽卡片、{kyushukyuhai}狀態標示、{win}／{ready}拆解卡片同語意化{goodshape}／{badshape}分佈；算分／算點區升級為條列式結算單，並重設計{ready}試算手風琴同可全部展開／收埋嘅並排明細欄。",
-                    "將結果區所有麻雀牌統一接入標準牌面元件（支援全部 14 套牌畫皮膚同英文角標），新增五語系進度條同狀態提示，支援無重新整理切換語系時即時重繪既有計算結果，並完善英文單複數單位格式。",
-                    "新增 6 項國標拓展番種（{GB_FANNAME_100}、{GB_FANNAME_102}、{GB_FANNAME_103}、{GB_FANNAME_104}、{GB_FANNAME_105}、{GB_FANNAME_106}）並接入{rule_name_gb_ourgame}預設；立直新增{rule_name_jp_hkma}預設同參考資料，並更新{rule_name_sc_qq}規則設定同組合連動判定。"
+                    "全面改版計算結果顯示介面：新增向聽總覽、{kyushukyuhai}標示同{win}／{ready}拆解卡片，計分同{ready}試算升級做條列式結算單同可收埋明細欄。",
+                    "結果區全部麻雀牌接入標準牌畫皮膚同英文角標，支援無重新整理切換語系時即時重繪結果，並新增多語系進度條。",
+                    "新增 6 項國標拓展番種並接入{rule_name_gb_ourgame}預設，立直新增{rule_name_jp_hkma}預設，並更新{rule_name_sc_qq}規則判定。"
                 ],
                 ja: [
-                    "計算結果の表示デザインを全面刷新：牌理表示に向聴数サマリーカード、{kyushukyuhai}ステータス、{win}・{ready}分解カードおよび{goodshape}・{badshape}の内訳を追加し、点数計算をレシート風の明細表へ、{ready}試算をアコーディオン／一括開閉可能な並列カードへ再設計。",
-                    "結果欄のすべての牌を標準牌表示（全 14 種類のスキン・英語補助表記対応）へ統一し、5 言語の進捗バー・状態表示、言語切り替え時の即時再描画、および英語の単複単位表記に対応。",
-                    "6 種類の国標拡張役（{GB_FANNAME_100}・{GB_FANNAME_102}・{GB_FANNAME_103}・{GB_FANNAME_104}・{GB_FANNAME_105}・{GB_FANNAME_106}）を追加して{rule_name_gb_ourgame}プリセットへ組み込み、立直プリセットに{rule_name_jp_hkma}（参考資料付き）を追加、さらに{rule_name_sc_qq}の設定と複合役連動を更新。"
+                    "計算結果画面を全面刷新：向聴サマリー、{kyushukyuhai}表示、{win}・{ready}分解カード、レシート風明細表と開閉可能な試算一覧を追加。",
+                    "結果欄のすべての牌を標準スキン・英語角標に対応させ、言語切り替え時の即時再描画と多言語進捗表示を追加。",
+                    "国標拡張役 6 種を追加して{rule_name_gb_ourgame}へ組み込み、立直に{rule_name_jp_hkma}を追加、{rule_name_sc_qq}の判定を更新。"
                 ],
                 en: [
-                    "Redesigned the calculation result UI: added a theory summary card, {kyushukyuhai} status badge, winning/ready decomposition cards, and semantic good/bad-shape splits; upgraded scoring outputs into itemized receipts and redesigned ready-tile trials with an accordion and collapsible side-by-side columns.",
-                    "Unified all result tiles onto the standard card component (supporting all 14 tile skins and English corner labels), added a 5-locale progress bar and status messages, enabled instant result re-rendering on language switch, and added English singular/plural unit formatting.",
-                    "Added 6 custom MCR fan (<span class='fan'>{GB_FANNAME_100}</span>, <span class='fan'>{GB_FANNAME_102}</span>, <span class='fan'>{GB_FANNAME_103}</span>, <span class='fan'>{GB_FANNAME_104}</span>, <span class='fan'>{GB_FANNAME_105}</span>, and <span class='fan'>{GB_FANNAME_106}</span>) to {rule_name_gb_ourgame}, added the {rule_name_jp_hkma} Riichi preset with reference PDF, and updated {rule_name_sc_qq} rules and combo guards."
+                    "Redesigned calculation results with theory summary cards, {kyushukyuhai} badges, decomposition cards, itemized scoring receipts, and collapsible ready-tile columns.",
+                    "Unified result tiles onto standard skins and corner helpers, added instant result re-rendering on language switch, and localized progress status.",
+                    "Added 6 custom MCR fan for {rule_name_gb_ourgame}, added the {rule_name_jp_hkma} Riichi preset, and updated {rule_name_sc_qq} combo rules."
                 ]
             }
         },
@@ -178,29 +178,29 @@
             date: "2026-12-08",
             items: {
                 cn: [
-                    "新增{skin_lz}，并新增 8 项国标拓展番种（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）的算{GB_FAN_unit}、规则说明与例牌；前缀 <b>!W</b>／<b>!w</b> 同步支持标记{GB_FANNAME_93}。",
-                    "新增{rule_name_gb_ourgame}预设并完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}与{rule_name_sc_nikki}配置；新增两面听不计{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}复合上述番种、重复组分开关及{GB_FANNAME_93}不复计{GB_FANNAME_84}判定。",
-                    "优化规则配置迁移、示例生成与算{GB_FAN_unit}判定逻辑，并全面校对五语系文案、单位插值及 EMA 标准英文役名翻译。"
+                    "新增{skin_lz}与 8 项国标拓展番种（含算{GB_FAN_unit}、说明与例牌），<b>!W</b>／<b>!w</b> 同步支持标记{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}预设并完善多套平台预设，新增两面听、{GB_FANNAME_86}及{GB_FANNAME_93}复合开关设置。",
+                    "优化规则配置迁移与算{GB_FAN_unit}判定，并全面校对五语系文案与英文役名翻译。"
                 ],
                 tw: [
-                    "新增{skin_lz}，並新增 8 項國標拓展台種（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）的算{GB_FAN_unit}、規則說明與例牌；前綴 <b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
-                    "新增{rule_name_gb_ourgame}預設並完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}與{rule_name_sc_nikki}設定；新增兩面聽不計{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}複合上述台種、重複組分開關及{GB_FANNAME_93}不複計{GB_FANNAME_84}判定。",
-                    "優化規則設定遷移、範例生成與算{GB_FAN_unit}判定邏輯，並全面校對五語系文案、單位插值及 EMA 標準英文役名翻譯。"
+                    "新增{skin_lz}與 8 項國標拓展台種（含算{GB_FAN_unit}、說明與例牌），<b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}預設並完善多套平台預設，新增兩面聽、{GB_FANNAME_86}及{GB_FANNAME_93}複合開關設定。",
+                    "優化規則設定遷移與算{GB_FAN_unit}判定，並全面校對五語系文案與英文役名翻譯。"
                 ],
                 hk: [
-                    "新增{skin_lz}，同埋新增 8 項國標拓展番種（{GB_FANNAME_92}、{GB_FANNAME_93}、{GB_FANNAME_94}、{GB_FANNAME_95}、{GB_FANNAME_96}、{GB_FANNAME_97}、{GB_FANNAME_98}、{GB_FANNAME_99}）嘅計{GB_FAN_unit}、規則說明同例牌；前綴 <b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
-                    "新增{rule_name_gb_ourgame}預設並完善{rule_name_gb_ourgame_old}、{rule_name_gb_qq}、{rule_name_gb_nikki}、{rule_name_gb_nikki_twosuit}同{rule_name_sc_nikki}設定；新增兩面叫唔計{GB_FANNAME_77}／{GB_FANNAME_78}／{GB_FANNAME_79}、{GB_FANNAME_86}複合上述番種、重複組分開關同{GB_FANNAME_93}唔重複計{GB_FANNAME_84}判定。",
-                    "優化規則設定遷移、範例生成同計{GB_FAN_unit}判定邏輯，並全面校對五語系文案、單位插值同 EMA 標準英文役名翻譯。"
+                    "新增{skin_lz}同 8 項國標拓展番種（含計{GB_FAN_unit}、說明同例牌），<b>!W</b>／<b>!w</b> 同步支援標記{GB_FANNAME_93}。",
+                    "新增{rule_name_gb_ourgame}預設並完善多套平台預設，新增兩面叫、{GB_FANNAME_86}同{GB_FANNAME_93}複合開關設定。",
+                    "優化規則設定遷移同計{GB_FAN_unit}判定，並全面校對五語系文案同英文役名翻譯。"
                 ],
                 ja: [
-                    "「{skin_lz}」を追加し、8 種類の国標拡張役（{GB_FANNAME_92}・{GB_FANNAME_93}・{GB_FANNAME_94}・{GB_FANNAME_95}・{GB_FANNAME_96}・{GB_FANNAME_97}・{GB_FANNAME_98}・{GB_FANNAME_99}）の計算・解説・牌例に対応。入力コマンド <b>!W</b>／<b>!w</b> でも{GB_FANNAME_93}の指定が可能に。",
-                    "国標プリセットに{rule_name_gb_ourgame}を追加し、{rule_name_gb_ourgame_old}・{rule_name_gb_qq}・ニキ系プリセットを更新。両面待ち時の{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}不採用設定や{GB_FANNAME_86}との複合可否、重複構成オプション、{GB_FANNAME_93}による{GB_FANNAME_84}の抑止判定を追加。",
-                    "ルール移行・牌例生成・点数計算処理を整理し、5 言語の UI 文言・{GB_FAN_unit}数／{JP_FAN_unit}数表記・EMA 準拠の英語役名訳を統一・見直し。"
+                    "「{skin_lz}」と 8 種類の国標拡張役（計算・解説・牌例）を追加し、<b>!W</b>／<b>!w</b> での{GB_FANNAME_93}指定に対応。",
+                    "{rule_name_gb_ourgame}等のプリセットを拡充し、両面待ち・{GB_FANNAME_86}・{GB_FANNAME_93}に関する複合設定を追加。",
+                    "ルール移行と点数計算処理を整理し、5 言語の文言と英語役名表記を統一・見直し。"
                 ],
                 en: [
-                    "Added the {skin_lz} and 8 custom MCR fan (<span class='fan'>{GB_FANNAME_92}</span>, <span class='fan'>{GB_FANNAME_93}</span>, <span class='fan'>{GB_FANNAME_94}</span>, <span class='fan'>{GB_FANNAME_95}</span>, <span class='fan'>{GB_FANNAME_96}</span>, <span class='fan'>{GB_FANNAME_97}</span>, <span class='fan'>{GB_FANNAME_98}</span>, and <span class='fan'>{GB_FANNAME_99}</span>) with scoring, descriptions, and examples, and bound <b>!W</b>/<b>!w</b> to <span class='fan'>{GB_FANNAME_93}</span>.",
-                    "Added preset {rule_name_gb_ourgame} and updated {rule_name_gb_ourgame_old}, {rule_name_gb_qq}, and Nikki presets; added two-sided wait exclusions and <span class='fan'>{GB_FANNAME_86}</span> compounding options for wait fan, duplicate component toggles, and <span class='fan'>{GB_FANNAME_93}</span> suppression of <span class='fan'>{GB_FANNAME_84}</span>.",
-                    "Refined rule migration, example generation, and scoring logic, and proofread 5-locale UI text, unit interpolation, and EMA-aligned English yaku names (including <span class='fan'>{JP_YAKUNAME_29}</span>)."
+                    "Added the {skin_lz} and 8 custom MCR fan (scoring, descriptions, and examples), and bound <b>!W</b>/<b>!w</b> to <span class='fan'>{GB_FANNAME_93}</span>.",
+                    "Added the {rule_name_gb_ourgame} preset, updated platform presets, and added wait-fan, <span class='fan'>{GB_FANNAME_86}</span>, and <span class='fan'>{GB_FANNAME_93}</span> rule options.",
+                    "Refined rule migration and scoring logic, and proofread 5-locale text and EMA-aligned English yaku names."
                 ]
             }
         },
@@ -235,29 +235,29 @@
             date: "2026-12-06",
             items: {
                 cn: [
-                    "新增国标规则预设{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}与{rule_name_gb_nantonaku}，以及立直规则预设{rule_name_jp_jmf_1954}，并补充对应参考资料。",
-                    "修正国标杠子复合算{GB_FAN_unit}逻辑（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）与对应番种说明，并修复预设自定义{GB_FAN_unit}数被单选配置覆盖的问题。",
-                    "优化规则管理页{GB_FAN_unit}数／{JP_FAN_unit}数复选筛选器显示与停用项计数，停用项按 0 {GB_FAN_unit}／0 {JP_FAN_unit}处理。"
+                    "新增 6 套国标规则预设（含 {rule_name_gb_ema}、{rule_name_gb_qq} 等）与立直预设「{rule_name_jp_jmf_1954}」，并补充参考资料。",
+                    "修正国标杠子复合算{GB_FAN_unit}逻辑与对应说明，并修复预设自定义{GB_FAN_unit}数被覆盖的问题。",
+                    "优化规则管理页{GB_FAN_unit}数／{JP_FAN_unit}数复选筛选显示，停用项按 0 处理。"
                 ],
                 tw: [
-                    "新增國標規則預設{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}與{rule_name_gb_nantonaku}，以及立直規則預設{rule_name_jp_jmf_1954}，並補充對應參考資料。",
-                    "修正國標槓子複合算{GB_FAN_unit}邏輯（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）與對應台種說明，並修復預設自訂{GB_FAN_unit}數被單選設定覆蓋的問題。",
-                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選器顯示與停用項計數，停用項依 0 {GB_FAN_unit}／0 {JP_FAN_unit}處理。"
+                    "新增 6 套國標規則預設（含 {rule_name_gb_ema}、{rule_name_gb_qq} 等）與立直預設「{rule_name_jp_jmf_1954}」，並補充參考資料。",
+                    "修正國標槓子複合算{GB_FAN_unit}邏輯與對應說明，並修復預設自訂{GB_FAN_unit}數被覆蓋的問題。",
+                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選顯示，停用項依 0 處理。"
                 ],
                 hk: [
-                    "新增國標規則預設{rule_name_gb_ema}、{rule_name_gb_mahjongsoft}、{rule_name_gb_qq}、{rule_name_gb_ourgame_old}、{rule_name_gb_nikki_twosuit}同{rule_name_gb_nantonaku}，以及立直規則預設{rule_name_jp_jmf_1954}，並補充對應參考資料。",
-                    "修正國標槓子複合計{GB_FAN_unit}邏輯（{GB_FANNAME_53}、{GB_FANNAME_57}、{GB_FANNAME_67}、{GB_FANNAME_74}、{GB_FANNAME_82}）同對應番種說明，並修復預設自訂{GB_FAN_unit}數被單選設定覆蓋嘅問題。",
-                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選器顯示同停用項計數，停用項按 0 {GB_FAN_unit}／0 {JP_FAN_unit}處理。"
+                    "新增 6 套國標規則預設（含 {rule_name_gb_ema}、{rule_name_gb_qq} 等）同立直預設「{rule_name_jp_jmf_1954}」，並補充參考資料。",
+                    "修正國標槓子複合計{GB_FAN_unit}邏輯同對應說明，並修復預設自訂{GB_FAN_unit}數被覆蓋嘅問題。",
+                    "優化規則管理頁{GB_FAN_unit}數／{JP_FAN_unit}數複選篩選顯示，停用項按 0 處理。"
                 ],
                 ja: [
-                    "国標プリセットに{rule_name_gb_ema}・{rule_name_gb_mahjongsoft}・{rule_name_gb_qq}・{rule_name_gb_ourgame_old}・{rule_name_gb_nikki_twosuit}・{rule_name_gb_nantonaku}、立直プリセットに{rule_name_jp_jmf_1954}を追加し、参考資料を拡充。",
-                    "国標の槓子複合判定（{GB_FANNAME_53}・{GB_FANNAME_57}・{GB_FANNAME_67}・{GB_FANNAME_74}・{GB_FANNAME_82}）と解説文を修正し、プリセットの個別{GB_FAN_unit}数補正がラジオ設定で上書きされる不具合を解消。",
-                    "ルール管理ページの{GB_FAN_unit}数・{JP_FAN_unit}数フィルター表示を改善し、無効化された項目を 0 {GB_FAN_unit}・0 {JP_FAN_unit}扱いとして集計・絞り込みするよう調整。"
+                    "国標プリセット 6 種（{rule_name_gb_ema}・{rule_name_gb_qq} 等）と立直プリセット「{rule_name_jp_jmf_1954}」を追加し、参考資料を拡充。",
+                    "国標の槓子複合判定と解説文を修正し、プリセットの個別{GB_FAN_unit}数補正が上書きされる不具合を解消。",
+                    "ルール管理ページの{GB_FAN_unit}数・{JP_FAN_unit}数フィルター表示を改善し、無効化された項目を 0 扱いとして集計。"
                 ],
                 en: [
-                    "Added MCR presets ({rule_name_gb_ema}, {rule_name_gb_mahjongsoft}, {rule_name_gb_qq}, {rule_name_gb_ourgame_old}, {rule_name_gb_nikki_twosuit}, {rule_name_gb_nantonaku}) and Riichi preset {rule_name_jp_jmf_1954}, along with reference links.",
-                    "Fixed MCR kong scoring logic and descriptions (<span class='fan'>{GB_FANNAME_53}</span>, <span class='fan'>{GB_FANNAME_57}</span>, <span class='fan'>{GB_FANNAME_67}</span>, <span class='fan'>{GB_FANNAME_74}</span>, <span class='fan'>{GB_FANNAME_82}</span>), and fixed preset score patches being overwritten by radio options.",
-                    "Improved score multi-select filter summaries in the rule manager and treated disabled entries as 0 during filtering."
+                    "Added 6 MCR presets (including {rule_name_gb_ema} and {rule_name_gb_qq}) and Riichi preset {rule_name_jp_jmf_1954}, along with reference links.",
+                    "Fixed MCR kong scoring logic and descriptions, and resolved preset score overrides.",
+                    "Improved score multi-select filter summaries in the rule manager and treated disabled entries as 0."
                 ]
             }
         },

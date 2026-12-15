@@ -1067,13 +1067,14 @@ function calcMaxHuchiScore() {
 let PREDICT_HUCHI_MAX = 0;
 
 function calcDynamicHonorMax() {
-    const [lfk, stk, t3k, sfk, dsx, xsx] = [Math.max(GBScoreArray[60] + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[32], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
-    const [jk, sjk, dsy, xsy] = [GBScoreArray[59] > 0 ? GBScoreArray[59] : GBScoreArray[73], GBScoreArray[54], GBScoreArray[2], GBScoreArray[10]];
+    const qfk = GBScoreArray[60];
+    const [lfk, stk, t3k, sfk, dsx, xsx] = [Math.max(qfk + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[32], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
+    const [jk, sjk, dsy, xsy] = [GBScoreArray[59] > 0 ? GBScoreArray[59] + qfk : Math.max(qfk, GBScoreArray[73]), GBScoreArray[54], GBScoreArray[2], GBScoreArray[10]];
     const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk, t3k) + lfk * 3, Math.max(dsx, xsx + lfk * 3, Math.max(sfk, t3k) + stk + lfk * 4, stk * 2 + lfk * 4)];
-    const dragonmax = [0, jk, Math.max(sjk, stk + jk * 2), Math.max(dsy, xsy, sjk + stk + jk, Math.max(stk, t3k) + jk * 3)];
+    const dragonmax = [0, jk, Math.max(sjk + qfk * 2, stk + jk * 2), Math.max(dsy + qfk * 3, xsy + qfk * 2, sjk + qfk * 2 + stk + jk, Math.max(stk, t3k) + jk * 3)];
     const [wind_slope, dragon_slope] = [
         Math.ceil(Math.max(...TRI_WIND_CATALOG.map((p) => p.baseVal / p.rank + (p.baseFan[0] === 1 ? 0 : lfk)))),
-        Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => p.baseVal / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? 0 : jk)))),
+        Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => p.baseVal / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? qfk : jk)))),
     ];
     return [windmax, dragonmax, wind_slope, dragon_slope];
 }
@@ -1114,24 +1115,31 @@ function calculateBind(seq, tri, wind60, wind61, has48 = false, has49 = false, h
     seq = seq.sort((a, b) => a - b);
     tri = tri.sort((a, b) => a - b);
     let orphan = Array(tri.length).fill(0);
+    let extra60 = [];
     for (let i = 0; i < orphan.length; ++i)
         if (OrphanArray[tri[i]]) {
+            const isDragWind = tri[i] >= 31 && wind60 === tri[i] && GBScoreArray[60] > 0;
             if (tri[i] >= 27 && wind61 === wind60 && wind61 === tri[i] && GBGetFanValue(83) > 0) ((orphan[i] = 83), (v += GBGetFanValue(83)));
             else if (tri[i] >= 27 && wind61 === tri[i] && GBScoreArray[61] > 0) ((orphan[i] = 61), (v += GBScoreArray[61]));
-            else if (tri[i] >= 27 && wind60 === tri[i] && GBScoreArray[60] > 0) ((orphan[i] = 60), (v += GBScoreArray[60]));
+            else if (tri[i] >= 27 && tri[i] <= 30 && wind60 === tri[i] && GBScoreArray[60] > 0) ((orphan[i] = 60), (v += GBScoreArray[60]));
             else if (tri[i] >= 31 && GBScoreArray[59] > 0) ((orphan[i] = 59), (v += GBScoreArray[59]));
+            else if (isDragWind) ((orphan[i] = 60), (v += GBScoreArray[60]));
             else if (can73 && GBScoreArray[73] > 0) ((orphan[i] = 73), (v += GBScoreArray[73]));
             if (setting[33] && !can73 && orphan[i] && GBScoreArray[73] > 0) {
                 const ov = Get19KFan(orphan[i]);
                 if (ov > GBScoreArray[73]) ((orphan[i] += 100), (v -= GBScoreArray[73]));
                 else ((v -= ov), (orphan[i] = 0));
             }
+            if (isDragWind && GBScoreArray[59] > 0) {
+                extra60.push(60);
+                v += GBScoreArray[60];
+            }
         }
     const [seqans, trians] = [
         GBSeqBind(seq, Array(seq.length).fill(0), has75, setting),
         GBTriBind(tri, orphan, Array(tri.length).fill((can32 ? 0 : 64) | (can65 ? 0 : 1024)), has48 | (has49 ? 2 : 0) | (has75 ? 4 : 0), setting),
     ];
-    let fan = [...seqans.fan, ...trians.fan, ...orphan.filter(Boolean)];
+    let fan = [...seqans.fan, ...trians.fan, ...orphan.filter(Boolean), ...extra60];
     for (let i = 0; i < fan.length; ++i)
         if (fan[i] > 100) (fan.push(fan[i] - 100, -73), (fan[i] = 0));
         else if (fan[i] < -100) (fan.push(fan[i] + 100, 73), (fan[i] = 0));
@@ -1165,10 +1173,14 @@ function canBeListen(tiles, ta, tb, x, wint) {
     }
     return false;
 }
-function scanClosedWait(melds, hcnt, tiles, ta, wint, tb = buildHand(tiles, ta, wint), hasSeqEdge = null) {
+function scanClosedWait(melds, hcnt, tiles, ta, wint, tb = buildHand(tiles, ta, wint), localExcl = false) {
     let head = -1, cp = 0;
     let canPair = false, canEdge = false, canMid = false, canTwoSided = false;
     let triMid = -1, tri19 = -1;
+    const hasSeqEdge = localExcl ? (x, atEnd) => {
+        for (let j = 0; j < hcnt; ++j) if (melds[j].length === 3 && (atEnd ? melds[j][2] === x : melds[j][0] === x)) return true;
+        return false;
+    } : null;
     for (let i = 0; i < hcnt; ++i) {
         const m = melds[i];
         if (m.length === 1) {
@@ -1535,7 +1547,7 @@ function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, 
     fus.push(...koutsufu);
     if (setting[5] && head === wind5 && head === wind6) ((valfus += 2), fus.push(20));
     else {
-        if (head === wind5) ((valfus += 2), fus.push(12));
+        if (head === wind5 && !(setting[5] && head >= 31)) ((valfus += 2), fus.push(12));
         if (head === wind6) ((valfus += 2), fus.push(13));
     }
     if (head === 31) ((valfus += 2), fus.push(14));
@@ -1569,7 +1581,7 @@ function rebuildJPMaxYakuman() {
         const y = (mq ? JPScoreArray0 : JPScoreArray1).map((v) => (v < 0 ? -v : 0));
         JPMaxYakuman[mq] = {
             y,
-            yYakuhai: Math.max(y[5] + y[6], y[7], y[8], y[9]),
+            yYakuhai: y[5] + Math.max(y[6], y[7], y[8], y[9]),
             yYakuhaiMax: Math.max(y[5], y[6], y[7], y[8], y[9]),
             ySeq4: Math.max(y[53], y[29]),
             ySeq3: Math.max(y[52], y[21], y[19], y[48]),
@@ -1948,30 +1960,20 @@ function PairSelect(cot, ad, au, mask) {
     ((d *= 2), (u *= 2));
     return [d, u];
 }
-function PairSameColor(cot) {
+function PairSameColor(cot, allowHonor = false) {
     let color = -1;
-    for (let i = 0; i < 7; ++i) {
+    for (let i = 0; i < cot.length; ++i) {
         let tcolor = -1;
         if (cot[i] < sizeUT) {
-            if (HonorArray[cot[i]]) return null;
+            if (HonorArray[cot[i]]) {
+                if (allowHonor) continue;
+                return null;
+            }
             tcolor = ColorArray[cot[i]];
-        } else if (cot[i] >= 47) return null;
-        else if (cot[i] in JokerColor) tcolor = JokerColor[cot[i]];
-        if (tcolor === -1) continue;
-        if (color === -1) color = tcolor;
-        else if (color !== tcolor) return null;
-    }
-    return color;
-}
-function PairSameColorWithHonor(cot) {
-    let color = -1;
-    for (let i = 0; i < 7; ++i) {
-        let tcolor = -1;
-        if (cot[i] < sizeUT) {
-            if (HonorArray[cot[i]]) continue;
-            tcolor = ColorArray[cot[i]];
-        } else if (cot[i] >= 47) continue;
-        else if (cot[i] in JokerColor) tcolor = JokerColor[cot[i]];
+        } else if (cot[i] >= 47) {
+            if (allowHonor) continue;
+            return null;
+        } else if (cot[i] in JokerColor) tcolor = JokerColor[cot[i]];
         if (tcolor === -1) continue;
         if (color === -1) color = tcolor;
         else if (color !== tcolor) return null;
@@ -2032,7 +2034,7 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
         if (ot[i] < sizeUT && OrphanArray[ot[i]]) tan19 = false;
         else if (ot[i] >= 47) tan19 = false;
     const sc = PairSameColor(ot);
-    const scwh = PairSameColorWithHonor(ot);
+    const scwh = PairSameColor(ot, true);
     const arr19 = PairHun19Array(ot);
     const hun19 = arr19 && arr19[0] <= 2 && arr19[1] <= 2 && arr19[2] <= 2 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 6;
     const hunhun = arr19 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 2;
@@ -2232,36 +2234,38 @@ function applySCFans(fans) {
     for (let i = 0; i < SCScoreArray.length; ++i) SCScoreArray[i] = fans[i] ?? 0;
 }
 // prettier-ignore
-const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16];
+const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0];
 function applyTWFans(fans) {
     for (let i = 0; i < TWScoreArray.length; ++i) TWScoreArray[i] = fans[i] ?? 0;
 }
-function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
+function TWUpdateFan(ans, id, n = 1) {
+    if (!(TWScoreArray[id] > 0) || n <= 0) return 0;
+    ans.val += TWScoreArray[id] * n;
+    for (let i = 0; i < n; ++i) ans.fan.push(id);
+    return n;
+}
+function TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, waitInfo, ctx) {
     const { infov, infof, blockMenqing, blockBuqiu, blockZimo, hasAnyFlower, hasScoringFlower, allowPair } = ctx;
     const { cp, head, isSingleWait, canTwoSided, strictAllTwoSided } = waitInfo;
     const ans = { val: infov, fan: infof.slice() };
-    const update = (id, n = 1) => {
-        if (!(TWScoreArray[id] > 0) || n <= 0) return 0;
-        ans.val += TWScoreArray[id] * n;
-        for (let i = 0; i < n; ++i) ans.fan.push(id);
-        return n;
-    };
-    const marr = flattenMelds(melds);
+    const update = (id, n = 1) => TWUpdateFan(ans, id, n);
     const concealedTri = cp + ck;
     const M6 = melds.length >= 6;
     const seventeen_type = melds.length === 6 && aids[0].length % 3 !== 0;
     const isMenqing = M6 && aids[1].length === ck;
     let must_hunyise = false, must_pengpeng = false, must_menqing = false, must_buqiu = false;
-    if (M6 && isMask(marr, HonorArray) && update(31)) {
+    if (M6 && melds.every((m) => HonorArray[m[0]]) && update(31)) {
         must_hunyise = true;
         if (!setting[5]) must_pengpeng = true;
     }
     if (M6 && !must_hunyise && isSameColor(melds) && update(30)) must_hunyise = true;
     if (M6 && !must_hunyise && isSameColorWithHonor(melds)) update(24);
     if (concealedTri >= 5 && update(27)) {
-        if (!setting[4] && seventeen_type) must_pengpeng = true;
-        if (!setting[12] && seventeen_type) must_menqing = true;
-        if (!setting[16] && seventeen_type) must_buqiu = true;
+        if (seventeen_type) {
+            if (!setting[4]) must_pengpeng = true;
+            if (!setting[12]) must_menqing = true;
+            if (!setting[16]) must_buqiu = true;
+        }
     } else if (concealedTri >= 4 && update(25)) ;
     else if (concealedTri >= 3) update(20);
     if (M6 && !must_pengpeng && isAllTri(melds)) update(22);
@@ -2279,8 +2283,8 @@ function TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, waitInfo, ctx) {
     }
     if (bgwind && !setting[15]) for (let i = 27; i <= 30; ++i) tri[i] -= bgwind;
     if (smwind && !setting[1]) for (let i = 27; i <= 30; ++i) if (i !== head) --tri[i];
-    if (mw >= 27 && mw <= 30 && tri[mw] > 0) update(7, tri[mw]);
-    if (gw >= 27 && gw <= 30 && tri[gw] > 0) update(8, tri[gw]);
+    update(7, tri[mw]);
+    if (gw >= 27) update(8, tri[gw]);
 
     const max28 = Math.min(tri[31], tri[32], tri[33]);
     const bgdragon = update(28, max28);
@@ -2345,7 +2349,10 @@ function getSCSubsteps(aids, tiles, tcnt, subcnt) {
     return [0, 1, 2].map((i) => (sublimit[i] ? SCStepArray(tiles, tcnt, subcnt, i) : [Infinity, Infinity]));
 }
 function getTWSubsteps(tiles, tcnt, subcnt) {
-    return [Step(tiles, tcnt, tcnt)];
+    return [
+        Step(tiles, tcnt),
+        subcnt === 0 && (tcnt === 16 || tcnt === 17) ? NiconicoStep(tiles) : Infinity,
+    ];
 }
 function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opts = {}) {
     const { report = true, onProgress = null } = opts;
@@ -2462,9 +2469,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         }
         const allowWaitFan = !(infof.includes(86) && !setting[76]);
         function cal(ots, ota, subots, ck, ek, f, others = []) {
-            const localExcl = setting[26] === 2 && listen_cnt >= 2;
-            const hasSeqEdge = localExcl ? (x, atEnd) => ots.some((m) => m.length === 3 && (atEnd ? m[2] === x : m[0] === x)) : null;
-            const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, hasSeqEdge);
+            const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, setting[26] === 2 && listen_cnt >= 2);
             let cp = scan.cp;
             let wintf = 0;
             if (scan.canEdge) wintf = 77;
@@ -2933,7 +2938,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                     break;
                 case 5:
                     if (gw === mw) audio.push(`JP_WD${gw}.mp3`);
-                    else audio.push(`JP_W${gw}.mp3`);
+                    else if (gw >= 27 && gw <= 30) audio.push(`JP_W${gw}.mp3`);
                     break;
                 case 70:
                     if (setting[55]) audio.push(`JP_70_EX.mp3`);
@@ -3115,6 +3120,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     const isDealer = info.includes(1);
     let renchanCnt = Math.max(0, Math.floor(renchan));
     for (let i = 0; i < info.length; ++i) if (info[i] === 2) ++renchanCnt;
+    const seqIds = ArraySeq(1, TWScoreArray.length).sort((a, b) => TWScoreArray[b] - TWScoreArray[a] || a - b);
     function TWFanRows(fan) {
         const counts = new Array(TWScoreArray.length).fill(0);
         for (let i = 0; i < fan.length; ++i) ++counts[fan[i]];
@@ -3122,7 +3128,6 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             counts[2] += renchanCnt;
             counts[3] += renchanCnt;
         }
-        const seqIds = ArraySeq(1, TWScoreArray.length).sort((a, b) => TWScoreArray[b] - TWScoreArray[a] || a - b);
         const rows = [];
         for (const i of seqIds) if (counts[i] && TWScoreArray[i] > 0) {
             rows.push({ id: i, pts: TWScoreArray[i], count: counts[i] });
@@ -3131,53 +3136,36 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     }
     const flMask = getFlowerMask(aids[2]);
     const sw = mw - 27;
-    const flFan = [];
-    let flVal = 0;
-    const addFlower = (id) => {
-        if (!(TWScoreArray[id] > 0)) return false;
-        flVal += TWScoreArray[id];
-        flFan.push(id);
-        return true;
-    };
-    if (flMask === 0xff && addFlower(32)) ;
-    else {
-        const hasSeat = (bit) => sw >= 0 && sw < 4 && ((flMask >> bit) & 1);
-        if ((flMask & 0x0f) === 0x0f && addFlower(19)) {
-            if (setting[2] && hasSeat(sw)) addFlower(9);
-        } else if (hasSeat(sw)) addFlower(9);
-        if ((flMask & 0xf0) === 0xf0 && addFlower(19)) {
-            if (setting[2] && hasSeat(sw + 4)) addFlower(9);
-        } else if (hasSeat(sw + 4)) addFlower(9);
+    const fixed = { val: 0, fan: [] };
+    if (!(flMask === 0xff && TWUpdateFan(fixed, 32))) {
+        for (const shift of [0, 4]) {
+            if (((flMask >> shift) & 0x0f) === 0x0f && TWUpdateFan(fixed, 19)) {
+                if (setting[2]) TWUpdateFan(fixed, 9);
+            } else if ((flMask >> (sw + shift)) & 1) TWUpdateFan(fixed, 9);
+        }
     }
-    const dealerFan = [];
-    let dealerVal = 0;
+    const hasScoringFlower = fixed.val > 0;
     if (isDealer) {
-        if (TWScoreArray[1] > 0) {
-            dealerVal += TWScoreArray[1];
-            dealerFan.push(1);
-        }
+        TWUpdateFan(fixed, 1);
         if (renchanCnt > 0) {
-            if (TWScoreArray[2] > 0) dealerVal += TWScoreArray[2] * renchanCnt;
-            if (TWScoreArray[3] > 0) dealerVal += TWScoreArray[3] * renchanCnt;
+            if (TWScoreArray[2] > 0) fixed.val += TWScoreArray[2] * renchanCnt;
+            if (TWScoreArray[3] > 0) fixed.val += TWScoreArray[3] * renchanCnt;
         }
     }
-    if (substeps[0] !== -1) {
+    const canNormal = substeps[0] === -1;
+    const isValidNicoPairs = ([, ...pairs]) =>
+        setting[28] || !pairs.some((pr, i) => pr[0] < sizeUT && pairs.some((q, j) => j < i && q[0] === pr[0]));
+    const nicoOts = TWScoreArray[37] > 0 && substeps[1] === -1 ? NiconicoOutput(tiles).filter(isValidNicoPairs) : [];
+    const canNico = nicoOts.length > 0;
+    if (!canNormal && !canNico) {
         if (flMask === 0xff && TWScoreArray[32] > 0) {
-            const fans = [...dealerFan, ...flFan];
-            return { data: { kind: "tw-score", isPreview: false, total: dealerVal + flVal, rows: TWFanRows(fans) } };
+            return { data: { kind: "tw-score", isPreview: false, total: fixed.val, rows: TWFanRows(fixed.fan) } };
         }
         return { data: { kind: "tw-score", isPreview: false, wrongWin: true, total: 0, rows: [] } };
     }
 
-    const fixedVal = dealerVal + flVal;
-    const fixedFan = [...dealerFan, ...flFan];
-    let [infov, infof] = [0, []];
-    const updateInfo = (id) => {
-        if (!(TWScoreArray[id] > 0)) return false;
-        infov += TWScoreArray[id];
-        infof.push(id);
-        return true;
-    };
+    const infoAns = { val: 0, fan: [] };
+    const updateInfo = (id) => TWUpdateFan(infoAns, id);
     let blockMenqing = false, blockBuqiu = false, blockZimo = false, blockTenDiTing = false, isTenhou = false;
     if (info.includes(33)) {
         if (wt && isDealer && updateInfo(33)) {
@@ -3190,14 +3178,9 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             if (!setting[18]) blockBuqiu = true;
         } else if (!wt && updateInfo(34)) blockMenqing = blockTenDiTing = true;
     }
-    if (!blockTenDiTing) {
-        if (info.includes(26) && updateInfo(26)) {
-            blockMenqing = true;
-            if (!setting[13]) blockBuqiu = true;
-        } else if (info.includes(21) && updateInfo(21)) {
-            blockMenqing = true;
-            if (!setting[13]) blockBuqiu = true;
-        }
+    if (!blockTenDiTing && ((info.includes(26) && updateInfo(26)) || (info.includes(21) && updateInfo(21)))) {
+        blockMenqing = true;
+        if (!setting[13]) blockBuqiu = true;
     }
     if (wt && info.includes(14) && updateInfo(14) && !setting[21]) blockZimo = true;
     if (info.includes(16)) {
@@ -3209,27 +3192,29 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
 
     const allowPair = (t) => t < 27 || (setting[8] && t <= 30 && t !== gw && t !== mw);
     const ctx = {
-        infov,
-        infof,
+        infov: infoAns.val,
+        infof: infoAns.fan,
         blockMenqing,
         blockBuqiu,
         blockZimo,
         hasAnyFlower: aids[2].length > 0,
-        hasScoringFlower: flVal > 0,
+        hasScoringFlower,
         allowPair,
     };
-    const p = MeldsPermutation(aids, tiles);
+    const p = canNormal ? MeldsPermutation(aids, tiles) : null;
     const { mode: wint_mode, wints } = resolveWinTiles(aids, report, wt, wintMode);
-    let [cm, m] = [0, p.nots * p.nsubots * wints.length];
+    let [cm, m] = [0, p ? p.nots * p.nsubots * wints.length : 0];
     const st = new Date();
-    const canPinfuPotentially =
+    const needStrictPinfu =
+        canNormal &&
+        !setting[10] &&
         !wt &&
         TWScoreArray[17] > 0 &&
-        (setting[9] ? flVal === 0 : aids[2].length === 0) &&
+        (setting[9] ? !hasScoringFlower : aids[2].length === 0) &&
         p.submeld.every((alts) => alts.some((m) => m.length === 3));
 
     function checkStrictAllTwoSided(wint, listenList) {
-        if (!canPinfuPotentially || setting[10] || listenList.length < 2) return true;
+        if (!needStrictPinfu || listenList.length < 2) return true;
         --tiles[wint];
         let okAll = true;
         for (let idx = 0; idx < listenList.length; ++idx) {
@@ -3251,39 +3236,96 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         return okAll;
     }
 
+    function evalTWNiconico(wint, listen_cnt, normalHasTwoSided) {
+        let best = { val: 0, fan: [] };
+        for (const [head, ...pairs] of nicoOts) {
+            const wintInPairs = pairs.some((pr) => pr.includes(wint));
+            const [kl, kr] = head[0] < sizeUT ? [head[0], head[0] + 1] : JokerRange[head[0]];
+            const ot = [kl, ...pairs.map((pr) => pr[0])];
+            for (let k = kl; k < kr; ++k) {
+                ot[0] = k;
+                const hasSingleShape = !isTenhou && (wintInPairs || (head.includes(wint) && pairs.some(([a, b]) =>
+                    (isJokerEqual(k, a) && isJokerEqual(wint, b)) || (isJokerEqual(k, b) && isJokerEqual(wint, a))
+                )));
+                const isSingleWait = setting[25] && hasSingleShape && (setting[6] === 1 || (setting[6] === 2 ? !normalHasTwoSided : listen_cnt === 1));
+                const ans = { val: infoAns.val, fan: infoAns.fan.slice() };
+                const update = (id) => TWUpdateFan(ans, id);
+                update(37);
+                const allHonor = ot.every((x) => (x < sizeUT ? HonorArray[x] : !(x >= 43 && x <= 46)));
+                if (allHonor && update(31)) ;
+                else if (PairSameColor(ot) !== null && update(30)) ;
+                else if (PairSameColor(ot, true) !== null) update(24);
+                if (setting[27]) {
+                    if (k === mw) update(7);
+                    if (gw >= 27 && k === gw) update(8);
+                    if (k >= 31) update(11);
+                }
+                if (isSingleWait) update(12);
+                if (setting[24] && !blockMenqing) update(4);
+                if (wt) {
+                    let suppressZimo = blockZimo;
+                    if (setting[26] && !blockBuqiu && update(5) && !setting[19]) suppressZimo = true;
+                    if (!suppressZimo) update(6);
+                }
+                if (ans.val > best.val) best = ans;
+            }
+        }
+        return best;
+    }
+
     function TWScoreByWint(wint) {
         let gans = { val: 0, fan: [] };
-        let listenList = [];
+        let waitList = [];
+        let listen_cnt = 999;
         if (wint !== undefined) {
             --tiles[wint];
-            listenList = NormalWaiting(tiles, 0, aids[0].length).ans;
+            waitList = TWWaiting(
+                tiles,
+                0,
+                [Math.max(0, substeps[0]), TWScoreArray[37] > 0 ? Math.max(0, substeps[1]) : Infinity, Infinity, Infinity],
+                aids[0].length,
+            ).ans;
+            if (TWScoreArray[37] > 0 && !setting[28] && substeps[1] <= 0) {
+                waitList = waitList.filter((cand) => {
+                    ++tiles[cand];
+                    const ok = StepCheck(tiles, 0, aids[0].length, aids[0].length) || NiconicoOutput(tiles).some(isValidNicoPairs);
+                    --tiles[cand];
+                    return ok;
+                });
+            }
             ++tiles[wint];
+            listen_cnt = waitList.length;
         }
-        const listen_cnt = wint === undefined ? 999 : listenList.length;
-        const strictAllTwoSided = checkStrictAllTwoSided(wint, listenList);
-        const { itots, itsubots, ek, ck } = p;
-        itots((ots, ota) => {
-            const localExcl = setting[6] === 2 && listen_cnt >= 2;
-            const hasSeqEdge = localExcl ? (x, atEnd) => ots.some((m) => m.length === 3 && (atEnd ? m[2] === x : m[0] === x)) : null;
-            const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, hasSeqEdge);
-            let cp = scan.cp;
-            if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
-            const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);
-            const singleWaitModes = setting[6]
-                ? (hasSingleShape && scan.canTwoSided ? [false, true] : [hasSingleShape])
-                : [hasSingleShape && listen_cnt === 1];
-            itsubots((subots) => {
-                const melds = [...ots, ...subots];
-                for (const isSingleWait of singleWaitModes) {
-                    const ans = TaiwanKernel(melds, aids, ck, ek, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided }, ctx);
-                    if (ans.val > gans.val) gans = ans;
-                }
-                ++cm;
-                if (!(cm & 1048575) && report && onProgress) {
-                    onProgress(st, m, cm, { kind: "tw-score", isPreview: true, total: gans.val + fixedVal, rows: TWFanRows([...gans.fan, ...fixedFan]) });
-                }
+        let normalHasTwoSided = false;
+        if (canNormal) {
+            const strictAllTwoSided = checkStrictAllTwoSided(wint, waitList);
+            const { itots, itsubots, ck } = p;
+            itots((ots, ota) => {
+                const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, setting[6] === 2 && listen_cnt >= 2);
+                if (scan.canTwoSided) normalHasTwoSided = true;
+                let cp = scan.cp;
+                if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
+                const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);
+                const singleWaitModes = setting[6]
+                    ? (hasSingleShape && scan.canTwoSided ? [false, true] : [hasSingleShape])
+                    : [hasSingleShape && listen_cnt === 1];
+                itsubots((subots) => {
+                    const melds = [...ots, ...subots];
+                    for (const isSingleWait of singleWaitModes) {
+                        const ans = TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided }, ctx);
+                        if (ans.val > gans.val) gans = ans;
+                    }
+                    ++cm;
+                    if (!(cm & 1048575) && report && onProgress) {
+                        onProgress(st, m, cm, { kind: "tw-score", isPreview: true, total: gans.val + fixed.val, rows: TWFanRows([...gans.fan, ...fixed.fan]) });
+                    }
+                });
             });
-        });
+        }
+        if (canNico) {
+            const nicoAns = evalTWNiconico(wint, listen_cnt, normalHasTwoSided);
+            if (nicoAns.val > gans.val) gans = nicoAns;
+        }
         return gans;
     }
     let gans = null;
@@ -3291,8 +3333,8 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         const ans = TWScoreByWint(w);
         if (gans === null || (wint_mode === 2 ? ans.val < gans.val : ans.val > gans.val)) gans = ans;
     }
-    const allFans = [...gans.fan, ...fixedFan];
-    return { data: { kind: "tw-score", isPreview: false, total: gans.val + fixedVal, rows: TWFanRows(allFans) } };
+    const allFans = [...gans.fan, ...fixed.fan];
+    return { data: { kind: "tw-score", isPreview: false, total: gans.val + fixed.val, rows: TWFanRows(allFans) } };
 }
 function runListenScore(aids, tiles, scoreFn, stepFn, fake = true, mode = "jp", onItem = null) {
     const items = [];

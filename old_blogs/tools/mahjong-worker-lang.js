@@ -422,7 +422,7 @@ const loc_all = {
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
-    app_version: "v5.1.3",
+    app_version: "v5.1.4 Beta",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -577,6 +577,8 @@ const loc_all = {
     rule_name_sc_hime: { cn: "雀姬川麻场", tw: "雀姬川麻場", hk: "雀姬川麻場", ja: "姫麻雀・血戦麻雀", en: "Mahjong Hime Sichuan Mode" },
     rule_name_sc_nikki: { cn: "无限暖暖巴适麻将", tw: "無限暖暖巴適麻將", hk: "無限暖暖巴適麻將", ja: "ニキ・快哉麻将", en: "Infinity Nikki Thrilling Mahjong" },
     rule_name_tw_atawmj: { cn: "中华麻将竞技协会", tw: "中華麻將競技協會", hk: "中華麻將競技協會", ja: "中華麻将競技協会", en: "Chinese Mahjong Sports Association" },
+    rule_name_tw_mjking: { cn: "MJ罗汉规则", tw: "MJ羅漢規則", hk: "MJ羅漢規則", ja: "MJ羅漢ルール", en: "MJ Luohan Rules" },
+    rule_name_tw_mjking_nico: { cn: "MJ罗汉选用{TW_FAN_NAME_37}", tw: "MJ羅漢選用{TW_FAN_NAME_37}", hk: "MJ羅漢選用{TW_FAN_NAME_37}", ja: "MJ羅漢・{TW_FAN_NAME_37}", en: "MJ Luohan + {TW_FAN_NAME_37}" },
 
     TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
     TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Continuance" },
@@ -614,6 +616,7 @@ const loc_all = {
     TW_FAN_NAME_34: { cn: "人和", hk: "人糊", tw: "人胡", ja: "人和", en: "Bless of Human" },
     TW_FAN_NAME_35: { cn: "地和", hk: "地糊", tw: "地胡", ja: "地和", en: "Bless of Earth" },
     TW_FAN_NAME_36: { cn: "大四喜", hk: "大四喜", tw: "大四喜", ja: "大四喜", en: "Big 4 Winds" },
+    TW_FAN_NAME_37: { cn: "呖咕呖咕", hk: "嚦咕嚦咕", tw: "嚦咕嚦咕", ja: "ニコニコ", en: "Nico Nico" },
 
     // --- Result Display & Status Texts ---
     res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },

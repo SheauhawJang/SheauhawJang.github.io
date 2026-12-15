@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
   <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
   <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-  <link rel="stylesheet" href="mahjong.css?v=202612160022" />
+  <link rel="stylesheet" href="mahjong.css?v=202612160342" />
   <script>
     try {
       const savedTheme = localStorage.getItem("mahjong-theme");
@@ -101,7 +101,7 @@
           <ol style="margin-top: 0">
             <li>Tenhou Format: Suits are represented by number + color (lowercase), where: <b>Character=m</b>, <b>Bamboo=s</b>, <b>Circle=p</b>. Honors, <b>East<span data-i18n="slash"></span>South<span data-i18n="slash"></span>West<span data-i18n="slash"></span>North<span data-i18n="slash"></span>White Dragon<span data-i18n="slash"></span>Green Dragon<span data-i18n="slash"></span>Red Dragon</b>, are represented by <b>1z2z3z4z5z6z7z</b> in order. Adjacent tiles with the same color suffix can only keep the suffix of the rightmost tile.</li>
             <li>Chinese Official Mahjong Helper Format: Suits are the same as "Tenhou Format". Honors, <b>East<span data-i18n="slash"></span>South<span data-i18n="slash"></span>West<span data-i18n="slash"></span>North<span data-i18n="slash"></span>White Dragon<span data-i18n="slash"></span>Green Dragon<span data-i18n="slash"></span>Red Dragon</b>, are represented by <b>ESWNPFC</b> in order.</li>
-            <li>English Mahjong Printing Format: Suits are the same as "Tenhou Format". Winds, <b>East<span data-i18n="slash"></span>South<span data-i18n="slash"></span>West<span data-i18n="slash"></span>North</b>, are represented by <b>ESWN</b> in order. Dragons, <b>White=Wh</b>, <b>Green=G</b>, <b>Red=R</b>.</li>
+            <li>English Mahjong Printing Format: Suits are the same as "Tenhou Format". Winds, <b>East<span data-i18n="slash"></span>South<span data-i18n="slash"></span>West<span data-i18n="slash"></span>North</b>, are represented by <b>ESWN</b> in order. Dragons, <b>White=Wh/O</b>, <b>Green=G</b>, <b>Red=R</b>.</li>
             <li>Hanyu Pinyin Format: Same as Tenhou Format. Except <b>Character=w</b>,<b>Circle=b</b>.</li>
             <li>Notation Format: Character tiles are represented by Chinese numbers <b>一二三四五六七八九</b>. Circle tiles are represented by circled numbers <b>①②③④⑤⑥⑦⑧⑨</b>. Bamboo tiles are represented by full-width numbers <b>１２３４５６７８９</b>. Honor tiles are represented by corresponding Chinese characters.</li>
             <li>Unicode Format: Use Unicode U+1F000 to U+1F02B character to represent the corresponding cards.</li>
@@ -140,8 +140,8 @@
           About <span data-i18n="ui_control_commands">Control Commands</span>:
           <ul style="margin-top: 0">
             <li>Use a half-width prefix symbol + single character to specify calculation environment and winning conditions. No whitespace is needed and commands can be mixed anywhere with hand tiles. For checkbox options (commands starting with <b>!</b> or <b>~</b>), uppercase letters check/enable the option, lowercase letters forcibly uncheck/disable it, and omitting them preserves current UI settings.</li>
-            <li><span data-i18n="gb_prevalent_wind">Prevalent Wind</span><span data-i18n="slash"> / </span><span data-i18n="jp_prevailing_wind">Prevailing Wind</span> is represented by half-width plus <b>+</b>: <b>+E/+S/+W/+N</b> for East/South/West/North, and <b>+0</b> for none.</li>
-            <li><span data-i18n="gb_seat_wind">Seat Wind</span> is represented by half-width minus <b>-</b>: <b>-E/-S/-W/-N</b> for East/South/West/North.</li>
+            <li><span data-i18n="gb_prevalent_wind">Prevalent Wind</span><span data-i18n="slash"> / </span><span data-i18n="jp_prevailing_wind">Prevailing Wind</span> is represented by half-width plus <b>+</b>: accepts any single letter, Chinese character, or Unicode tile resolving to a wind or dragon (e.g., <b>+E/+S/+W/+N/+P/+F/+C</b>, <b>+O/+G/+R</b>, <b>+東/+中</b>), and <b>+0</b> for none.</li>
+            <li><span data-i18n="gb_seat_wind">Seat Wind</span> is represented by half-width minus <b>-</b>: accepts any single letter, Chinese character, or Unicode tile resolving to a wind (e.g., <b>-E/-S/-W/-N</b>, <b>-東/-南/-西/-北</b>).</li>
             <li><span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="ready">Ready</span> is represented by half-width exclamation mark <b>!</b> (uppercase to check, lowercase to forcibly uncheck): <b>!R/!r</b> for <span data-i18n="JP_YAKUNAME_1">Riichi</span><span data-i18n="slash"> / </span><span data-i18n="GB_FANNAME_84">Declare Ready</span> (<b>!r</b> for no Riichi), <b>!W/!w</b> for <span data-i18n="JP_YAKUNAME_16">Double Riichi</span><span data-i18n="slash"> / </span>Taiwanese <span data-i18n="TW_FAN_NAME_21">Ting of Earth</span>, <b>!O/!o</b> for <span data-i18n="JP_YAKUNAME_71">Open Riichi</span>, <b>!I/!i</b> for <span data-i18n="JP_YAKUNAME_3">Ippatsu</span>, and <b>!H/!h</b> for <span data-i18n="GB_FANNAME_93">Heavenly Ready</span>.</li>
             <li><span data-i18n="ui_win_way">Winning Method</span> and <span data-i18n="ui_dealer_claim">East Claim</span> are represented by half-width equal sign <b>=</b>: <b>=0/=R</b> for <span data-i18n="ui_claim">Claim</span>, <b>=1/=2/=3</b> for <span data-i18n="ui_draw">Draw</span> (from 1, 2, or 3 players), and <b>=E/=e</b> for <span data-i18n="ui_dealer_claim">East Claim</span> and Taiwanese <span data-i18n="TW_FAN_NAME_1">Dealer</span> (uppercase to check, lowercase to forcibly uncheck; can be chained with winning method e.g. <b>=E=0</b>).</li>
             <li><span data-i18n="ui_win_tile_judge">Winning Tile</span> Selection is represented by half-width caret <b>^</b>: <b>^R</b> for <span data-i18n="ui_rightmost">Rightmost</span>, <b>^L</b> for <span data-i18n="ui_leftmost">Leftmost</span>, <b>^X</b> for <span data-i18n="ui_maximum">Maximum</span>, and <b>^N</b> for <span data-i18n="ui_minimum">Minimum</span>.</li>
@@ -276,6 +276,9 @@
               <label><input type="radio" name="score-gb-global-wind" value="28" />South</label>
               <label><input type="radio" name="score-gb-global-wind" value="29" />West</label>
               <label><input type="radio" name="score-gb-global-wind" value="30" />North</label>
+              <label><input type="radio" name="score-gb-global-wind" value="33" />Red</label>
+              <label><input type="radio" name="score-gb-global-wind" value="32" />Green</label>
+              <label><input type="radio" name="score-gb-global-wind" value="31" />White</label>
               <label><input type="radio" name="score-gb-global-wind" value="0" checked />None</label>
             </div>
             <span>Seat</span>
@@ -334,6 +337,9 @@
               <label><input type="radio" name="score-jp-global-wind" value="28">South</label>
               <label><input type="radio" name="score-jp-global-wind" value="29">West</label>
               <label><input type="radio" name="score-jp-global-wind" value="30">North</label>
+              <label><input type="radio" name="score-jp-global-wind" value="31">White</label>
+              <label><input type="radio" name="score-jp-global-wind" value="32">Green</label>
+              <label><input type="radio" name="score-jp-global-wind" value="33">Red</label>
             </div>
             <span>Seat</span>
             <div class="output-option-group">
@@ -437,6 +443,9 @@
               <label><input type="radio" name="score-tw-global-wind" value="28" />South</label>
               <label><input type="radio" name="score-tw-global-wind" value="29" />West</label>
               <label><input type="radio" name="score-tw-global-wind" value="30" />North</label>
+              <label><input type="radio" name="score-tw-global-wind" value="33" />Red</label>
+              <label><input type="radio" name="score-tw-global-wind" value="32" />Green</label>
+              <label><input type="radio" name="score-tw-global-wind" value="31" />White</label>
             </div>
             <span>Seat</span>
             <div class="output-option-group">
@@ -496,14 +505,14 @@
     </div>
   </div>
   	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=en" class="link-to-changelog" style="color: inherit;">v5.1.3</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=en" class="link-to-changelog" style="color: inherit;">v5.1.4 Beta</a> · © 2026 Sheauhaw Jang · Mahjong Theory & Score Calculator</div>
 		<div class="footer-line" data-i18n="main_footer_line2">Contact: <a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">Sanbaiman Automahime</a></div>
 	</footer>
   <script>var lang = "en";</script>
-  <script src="mahjong.js?v=202612160022"></script>
-  <script src="mahjong-generator.js?v=202612160022"></script>
-  <script src="mahjong-document.js?v=202612160022"></script>
-  <script src="mahjong-worker-lang.js?v=202612160022"></script>
+  <script src="mahjong.js?v=202612160342"></script>
+  <script src="mahjong-generator.js?v=202612160342"></script>
+  <script src="mahjong-document.js?v=202612160342"></script>
+  <script src="mahjong-worker-lang.js?v=202612160342"></script>
   <script>
     window.onload = function () {
       loadStorage();

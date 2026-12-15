@@ -12,7 +12,7 @@ const NAME_TO_ID = Object.freeze({
     "萬": 43, "筒": 44, "索": 45, "合": 46, "喜": 47, "元": 48, "番": 49, "花": 50, 
     "万": 43, "饼": 44, "餅": 44, "条": 45, "條": 45, "字": 49,
     "E": 27, "S": 28, "W": 29, "N": 30, "P": 31, "F": 32, "C": 33,
-    "Wh": 31, "G": 32, "R": 33, "J": 42, "X": 50, "H": 50, "B": 45, "D": 48,
+    "Wh": 31, "O": 31, "G": 32, "R": 33, "J": 42, "X": 50, "H": 50, "B": 45, "D": 48,
     "🀇": 0, "🀈": 1, "🀉": 2, "🀊": 3, "🀋": 4, "🀌": 5, "🀍": 6, "🀎": 7, "🀏": 8,
     "🀙": 9, "🀚": 10, "🀛": 11, "🀜": 12, "🀝": 13, "🀞": 14, "🀟": 15, "🀠": 16, "🀡": 17,
     "🀐": 18, "🀑": 19, "🀒": 20, "🀓": 21, "🀔": 22, "🀕": 23, "🀖": 24, "🀗": 25, "🀘": 26,
@@ -158,15 +158,12 @@ function splitKernel(s, withRot = false) {
 const RIICHI_CODES = "RWOIH";       // R: 0, W: 1, O: 2, I: 3, H: 4
 const FLAG_CODES   = "FABLKRSQEC";  // F: 0, A: 1, B: 2, L: 3, K: 4, R: 5, S: 6, Q: 7, E: 8, C: 9
 
-const WIND_MAP   = { E: 27, S: 28, W: 29, N: 30, "0": 0, O: 0 };
-const WIND_REV   = { 27: "E", 28: "S", 29: "W", 30: "N", 0: "0" };
+const WIND_REV   = { 27: "E", 28: "S", 29: "W", 30: "N", 31: "O", 32: "G", 33: "R", 0: "0" };
 const WINTYPE_MAP = { "0": 0, R: 0, "1": 1, "2": 2, "3": 3 };
 const WINPOS_MAP = { R: 0, X: 1, N: 2, L: 3 };
 const WINPOS_REV = { 0: "R", 1: "X", 2: "N", 3: "L" };
 
 const CMD_PARSERS = {
-    "+": (cmd, code) => { if (code in WIND_MAP) cmd.gw = WIND_MAP[code]; },
-    "-": (cmd, code) => { if (code in WIND_MAP && code !== "0" && code !== "O") cmd.mw = WIND_MAP[code]; },
     "=": (cmd, code, isUpper) => {
         if (code === "E") cmd.dealer = isUpper;
         else if (code in WINTYPE_MAP) cmd.wintype = WINTYPE_MAP[code];
@@ -197,14 +194,18 @@ function parseMahjongCmd(s) {
         cmd.honba = parseInt(digits, 10);
         return " ";
     });
-    const regex = /[+\-!=^~][A-Za-z0-9]/g;
-    cleaned = cleaned.replace(regex, (match) => {
-        const parser = CMD_PARSERS[match[0]];
-        if (parser) {
-            const rawCode = match[1];
-            const code = rawCode.toUpperCase();
-            parser(cmd, code, rawCode === code);
-        }
+    cleaned = cleaned.replace(/([+\-])([^\s+\-!=^~@])/gu, (match, op, rawCode) => {
+        const isGlobal = op === "+";
+        const tid = rawCode === "0" ? (isGlobal ? 0 : undefined) : NAME_TO_ID[rawCode.toUpperCase()];
+        if (tid === undefined || (tid !== 0 && (tid < 27 || tid > (isGlobal ? 33 : 30)))) return match;
+        if (isGlobal) cmd.gw = tid;
+        else cmd.mw = tid;
+        return " ";
+    });
+    cleaned = cleaned.replace(/[!=^~][A-Za-z0-9]/g, (match) => {
+        const rawCode = match[1];
+        const code = rawCode.toUpperCase();
+        CMD_PARSERS[match[0]](cmd, code, rawCode === code);
         return " ";
     });
     return { cmd, cleaned };

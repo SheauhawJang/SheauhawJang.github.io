@@ -690,14 +690,18 @@ label.rule-unset-warn::after,
   display: none;
 }
 
+.fan-table .card-container {
+  --tile-w: 22px;
+}
+
 .fan-table .card-container .card-div {
-  width: 22px;
+  width: var(--tile-w);
   container-type: inline-size;
 }
 
 .fan-table .card-container .card-div.rotated-tile,
 .fan-table .card-container .kong-container {
-  width: 32.45px;
+  width: calc(var(--tile-w) * 118 / 80);
 }
 
 .fan-table .card-container .kong-container .card-div.rotated-tile {
@@ -705,7 +709,7 @@ label.rule-unset-warn::after,
 }
 
 .fan-table .card-container .card-padding {
-  width: 6px;
+  width: calc(var(--tile-w) * 0.27);
 }
 
 .fan-row-tile-note {
@@ -774,7 +778,8 @@ label.rule-unset-warn::after,
   border-radius: 6px;
 }
 
-#rule-main-box .output-option-group.fan-row-actions button[hidden] {
+#rule-main-box .output-option-group.fan-row-actions button[hidden],
+#rule-main-box .output-option-group.fan-row-actions .fan-expand-btn {
   display: none;
 }
 
@@ -831,6 +836,20 @@ label.rule-unset-warn::after,
     flex-direction: row-reverse;
   }
 
+  #rule-main-box .output-option-group.fan-row-actions .fan-expand-btn {
+    display: inline-flex;
+  }
+
+  /* 移動端預設收合牌型定義與牌例，點擊該列或箭頭展開 */
+  .fan-row:not(.is-open) .fan-row-right,
+  #rule-main-box .fan-row:not(.is-open) .fan-row-actions .fan-refresh-btn {
+    display: none;
+  }
+
+  .fan-row-left {
+    cursor: pointer;
+  }
+
   .fan-row-right,
   .fan-table--single .fan-row-right {
     grid-column: 1 / -1;
@@ -842,13 +861,8 @@ label.rule-unset-warn::after,
     width: 36px;
   }
 
-  .fan-table .card-container .card-div {
-    width: 20px;
-  }
-
-  .fan-table .card-container .card-div.rotated-tile,
-  .fan-table .card-container .kong-container {
-    width: 29.5px;
+  .fan-table .card-container {
+    --tile-w: 20px;
   }
 
   .fan-row-tile-sep {
@@ -879,17 +893,8 @@ label.rule-unset-warn::after,
     right: auto;
   }
 
-  .fan-table .card-container .card-div {
-    width: min(20px, 6.5%);
-  }
-
-  .fan-table .card-container .card-div.rotated-tile,
-  .fan-table .card-container .kong-container {
-    width: min(29.5px, 9.6%);
-  }
-
-  .fan-table .card-container .card-padding {
-    width: min(5px, 1.5%);
+  .fan-table .card-container {
+    --tile-w: min(20px, 6.5%);
   }
 
   .fan-row-tile-sep {

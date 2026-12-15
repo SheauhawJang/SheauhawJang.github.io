@@ -179,8 +179,9 @@ function renderSCBody(d) {
     return { rowsHtml, payHtml: rPayBlock([{ labelKey: "winner", parts: [{ amt }], cls: "plus" }]) };
 }
 function renderTWBody(d) {
+    if (d.wrongWin) return { wrongOnly: true };
     const rowsHtml = d.rows.map((r) => rReceiptLine(loc[`TW_FAN_NAME_${r.id}`], `${r.pts} ${formatUnit("TW_FAN_unit", r.pts)}`, "", "", r.count)).join("");
-    return { rowsHtml, payHtml: "" };
+    return { wrongOnly: false, rowsHtml, payHtml: "" };
 }
 function renderJPReceipts(d) {
     const yakuHtml = d.yakuRows.map((r, i) => {
@@ -243,13 +244,13 @@ function renderScoreData(d) {
             const body = isGB ? renderGBBody(s) : isTW ? renderTWBody(s) : renderSCBody(s);
             const badgeHtml = s.capped
                 ? `<span class="r-pill gold">${isGB ? loc.GB_max_fan : loc.SC_max_fan}</span>`
-                : isGB && s.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
+                : (isGB || isTW) && s.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
             const total = isGB || isTW ? s.total : s.totalFan;
             const unitKey = isGB ? "GB_FAN_unit" : isTW ? "TW_FAN_unit" : "SC_FAN_unit";
             const headSum = isGB
                 ? (s.wrongWin && s.noHand ? "" : `<span class="sum">${s.total}<small>${formatUnit("GB_FAN_unit", s.total)}</small></span>`)
                 : isTW
-                  ? `<span class="sum">${s.total}<small>${formatUnit("TW_FAN_unit", s.total)}</small></span>`
+                  ? (s.wrongWin ? "" : `<span class="sum">${s.total}<small>${formatUnit("TW_FAN_unit", s.total)}</small></span>`)
                   : `<span class="sum">+${s.pts}</span>`;
             const inner = body.wrongOnly
                 ? rWrongStamp()
@@ -666,8 +667,9 @@ function prepareInputUI(input = document.getElementById("inputText").value) {
         });
     }
     const tcnt = tids.length;
+    const totalCnt = getHandEquivCount(tids, aids[1]);
     document.getElementById("output-cnt").innerHTML = tilesInfo(tcnt);
-    document.getElementById("output-pic").innerHTML = tilesImage(tids) + subtilesImage(aids[1], tcnt);
+    document.getElementById("output-pic").innerHTML = tilesImage(tids, undefined, totalCnt) + subtilesImage(aids[1], totalCnt);
     document.getElementById("output-pic-bonus").innerHTML = tilesImage(bids, 1);
     document.getElementById("output-pic-doras").innerHTML = tilesImage(aids[3], 2);
     document.getElementById("output-pic-uras").innerHTML = tilesImage(aids[4], 2);
@@ -699,7 +701,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612160022");
+    worker = new Worker("mahjong-worker.js?v=202612160342");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -749,18 +751,14 @@ function startWorkerCalculation() {
                 }
                 break;
             case 3:
-                {
-                    const twFlMask = getFlowerMask(aids[2]);
-                    const canTwScore = worker_substeps[3][0] <= -1 + full_tcnt - tcnt || (twFlMask === 0xff && loadActiveRule("tw").fans[32] > 0);
-                    if (canTwScore && opencheck(aids[1]) && document.getElementById("score-tw")) {
-                        resetScoreWorkerUI("tw", "ready");
-                        updateScoreVisiable(4, "block");
-                        scoreWorkerInfos.tw = [worker_substeps[3][0]];
-                    }
+                if ((Math.min(worker_substeps[3][0], worker_substeps[3][1]) <= -1 + full_tcnt - tcnt || getFlowerMask(aids[2]) === 0xff) && opencheck(aids[1])) {
+                    resetScoreWorkerUI("tw", "ready");
+                    updateScoreVisiable(4, "block");
+                    scoreWorkerInfos.tw = worker_substeps[3].slice(0, 2);
                 }
                 break;
             case 5:
-                if (Math.min(...worker_substeps[5].flat()) <= -1 + full_tcnt - tcnt && opencheck(aids[1], false) && document.getElementById("score-sc")) {
+                if (Math.min(...worker_substeps[5].flat()) <= -1 + full_tcnt - tcnt && opencheck(aids[1], false)) {
                     resetScoreWorkerUI("sc", "ready");
                     updateScoreVisiable(3, "block");
                     scoreWorkerInfos.sc = worker_substeps[task];
@@ -828,7 +826,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612160022");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612160342");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1172,15 +1170,35 @@ function discard(i) {
     drawInputCards();
     processInput();
 }
-function tilesImage(tids, bonus) {
-    let output = "";
-    let width = 5;
-    let max_card = 35;
-    if (window.matchMedia("(width <= 512px)").matches) ((width = 7), (max_card = 20));
-    if (tids.length >= max_card) width = 100 / max_card;
-    else if (tids.length >= 100 / width) width = 100 / tids.length;
+// 依立牌與副露實際佔寬換算等價張數（含每組 0.2 空隙與橫置牌寬比；加槓雙牌疊放計一橫置寬）
+function getHandEquivCount(tids, sids) {
+    let total = tids.length;
+    const rotRatio = CARDSIZEWR / CARDSIZEW;
+    for (const s of sids) {
+        total += 0.2;
+        const t = getUnifiedType(s);
+        if (t % 4 === 0) total += s.length;
+        else {
+            const seq = isSeq(s.map((a) => a.id).sort((a, b) => a - b));
+            const kakan = !seq && t > 3 && s.length >= 2;
+            total += s.length - (kakan ? 2 : 1) + rotRatio;
+        }
+    }
+    return total;
+}
+function getHandCardWidth(cnt, bonus) {
+    const isMobile = window.matchMedia("(width <= 512px)").matches;
+    let width = isMobile ? 7 : 5;
+    const max_card = isMobile ? 25.5 : 35;
+    if (cnt >= max_card) width = 100 / max_card;
+    else if (cnt >= 100 / width) width = 100 / cnt;
     if (bonus === 1) width *= 0.5;
-    if (bonus === 2 && !window.matchMedia("(width <= 512px)").matches) width *= 0.5;
+    if (bonus === 2 && !isMobile) width *= 0.5;
+    return width;
+}
+function tilesImage(tids, bonus, totalCnt = tids.length) {
+    let output = "";
+    const width = getHandCardWidth(totalCnt, bonus);
     for (let i = 0; i < tids.length; ++i) output += outputCardImage(tids, i, width, !bonus);
     if (bonus === 2) for (let i = tids.length; i < 5; ++i) output += outputCardImageBack(width);
     return output;
@@ -1194,16 +1212,9 @@ function getRotatedLocation(t, l) {
     --rloc;
     return rloc;
 }
-function subtilesImage(sids, tcnt) {
+function subtilesImage(sids, totalCnt) {
     let output = "";
-    let width = 5;
-    let max_card = 35;
-    if (window.matchMedia("(width <= 512px)").matches) {
-        width = 7;
-        max_card = 20;
-    }
-    if (tcnt >= max_card) width = 100 / max_card;
-    else if (tcnt >= 100 / width) width = 100 / tcnt;
+    const width = getHandCardWidth(totalCnt);
     for (let i = 0; i < sids.length; ++i) {
         output += outputCardImageEmpty(width);
         let t = getUnifiedType(sids[i]);
@@ -1259,8 +1270,10 @@ function drawInputCards() {
     let height = (400 * CARDSIZEHRR) / 14 / CARDSIZEW;
     let unit = "px";
     if (window.matchMedia("(width <= 512px)").matches) {
-        width = div.clientWidth / 20;
-        height = (div.clientWidth * CARDSIZEHRR) / 20 / CARDSIZEW;
+        const cs = getComputedStyle(div);
+        const innerW = Math.max(0, div.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+        width = innerW / 20;
+        height = (innerW * CARDSIZEHRR) / 20 / CARDSIZEW;
         unit = "px";
     }
     const tids = ipids[0];
@@ -1291,8 +1304,7 @@ function drawInputCards() {
             output += `</div>`;
         }
     }
-    div.style.height = `${height + 10}${unit}`;
-    div.style.paddingTop = "";
+    div.style.setProperty("--input-pic-h", `${height}${unit}`);
     div.innerHTML = output;
     output = "";
     const bonusd = document.getElementById("input-pic-bonus");
@@ -1610,7 +1622,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612160022"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612160342"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1895,7 +1907,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612160022`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612160342`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -1981,15 +1993,15 @@ function initKeyboard() {
         if (red) cols += btn({ id: base + 4, sp: 1 }, `{ id: ${base + 4}, sp: 1 }`);
         rows += `\t\t<div class="input-row"><div></div>${cols}<div></div></div>\n`;
     }
-    boardInput.innerHTML = `<div class="card-container" id="input-pic"></div>
+    boardInput.innerHTML = `<div class="input-card-box"><div class="card-container" id="input-pic"></div></div>
 <div class="input-keyboard">
 	<div class="input-mainkey">
-${rows}\t\t<div class="card-container" id="input-pic-bonus"></div>
+${rows}\t\t<div class="input-card-box"><div class="card-container" id="input-pic-bonus"></div></div>
 		<div class="output-grid-div">
 			<span><span data-i18n="JP_YAKUNAME_96"></span><span data-i18n="kb_indicator_suffix">指示牌</span></span>
-			<div class="card-container" id="input-pic-dorap"></div>
+			<div class="input-card-box"><div class="card-container" id="input-pic-dorap"></div></div>
 			<span><span data-i18n="JP_YAKUNAME_97"></span><span data-i18n="kb_indicator_suffix">指示牌</span></span>
-			<div class="card-container" id="input-pic-urap"></div>
+			<div class="input-card-box"><div class="card-container" id="input-pic-urap"></div></div>
 		</div>
 	</div>
 	<div class="input-subkeys">
@@ -2268,7 +2280,7 @@ function deriveJPCapFromSetting(setting) {
 const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
-const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16];
+const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0];
 const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
 const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
 for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
@@ -2339,8 +2351,13 @@ const SC_PRESETS = [
     [[1, 2, 3, 5, 12], [10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
 ];
 // prettier-ignore
+const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28];
+const TW_MJLUOHAN_NEG = [0, 2, 4, 5, 8, 9, 12, 15, 17, 23, 24];
+const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12 };
 const TW_PRESETS = [
     [[1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22], [0, 2, 8, 9, 13, 14, 15, 17, 18, 23], [0]], // ATAWMJ (0)
+    [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], TW_MJLUOHAN_FANS], // MJ Luohan (1)
+    [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], { ...TW_MJLUOHAN_FANS, 37: 8 }], // MJ Luohan w/ Nico Nico (2)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {
@@ -2403,8 +2420,8 @@ const RULE_MODE_META = {
     },
     tw: {
         defaultMaxCb: Infinity,
-        defaultOnes: [1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22],
-        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+        defaultOnes: [1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22, 25, 26, 27, 28],
+        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
         inputs: []
     }
 };
@@ -2456,7 +2473,7 @@ function createDefaultRuleData(mode) {
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_SC_FANS.slice() };
     }
     if (mode === "tw") {
-        const setting = Array(24).fill(0);
+        const setting = Array(29).fill(0);
         RULE_MODE_META.tw.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_TW_FANS.slice() };
     }
@@ -2535,7 +2552,7 @@ function getRulePreset(mode, id) {
     if (mode === "tw") {
         const resolvedId = TW_PRESETS[id] ? id : 0;
         const [positive, negative, radio, fansPatch] = TW_PRESETS[resolvedId];
-        const rule = { version: 1, mode, id: resolvedId, setting: Array(24), fans: DEFAULT_TW_FANS.slice() };
+        const rule = { version: 1, mode, id: resolvedId, setting: Array(29), fans: DEFAULT_TW_FANS.slice() };
         for (const n of negative) rule.setting[n] = 0;
         for (const n of positive) rule.setting[n] = 1;
         applyRuleRadios(rule, (i) => radio[i], true);
@@ -2742,7 +2759,12 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fans[13] <= 0 || r.fans[6] <= 0, [20]],
         [(r) => r.fans[14] <= 0 || r.fans[6] <= 0, [21]],
         [(r) => r.fans[16] <= 0 || r.fans[6] <= 0, [22]],
-        [(r) => r.fans[33] <= 0 || r.fans[6] <= 0, [23]]
+        [(r) => r.fans[33] <= 0 || r.fans[6] <= 0, [23]],
+        [(r) => r.fans[37] <= 0 || r.fans[4] <= 0, [24]],
+        [(r) => r.fans[37] <= 0 || r.fans[12] <= 0, [25]],
+        [(r) => r.fans[37] <= 0 || r.fans[5] <= 0, [26]],
+        [(r) => r.fans[37] <= 0 || (r.fans[7] <= 0 && r.fans[8] <= 0 && r.fans[11] <= 0), [27]],
+        [(r) => r.fans[37] <= 0, [28]]
     ]
 };
 function getInactiveRuleSlots(mode, active) {

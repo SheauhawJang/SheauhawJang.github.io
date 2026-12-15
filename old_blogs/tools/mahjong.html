@@ -13,7 +13,7 @@
 	<link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
 	<link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
 	<link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-	<link rel="stylesheet" href="mahjong.css?v=202612160022" />
+	<link rel="stylesheet" href="mahjong.css?v=202612160342" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -101,7 +101,7 @@
 					<ol style="margin-top: 0">
 						<li>天凤格式：序数牌使用序数(阿拉伯数字)＋颜色(小写字母)表示，其中：<b>万=m</b>，<b>索/条=s</b>，<b>筒/饼=p</b>。字牌之<b>东南西北白发中</b>依次使用<b>1z2z3z4z5z6z7z</b>表示。同字母后缀的相邻牌可以只保留最右侧牌的字母后缀。</li>
 						<li>国标小助手格式：序数牌同「天凤格式」，字牌之<b>东南西北白发中</b>依次使用大写字母<b>ESWNPFC</b>表示。</li>
-						<li>英文麻将印刷格式：序数牌同「天凤格式」，字牌之<b>东南西北</b>依次使用大写字母<b>ESWN</b>表示，<strong>白=Wh</strong>，<strong>发=G</strong>，<strong>中=R</strong>。</li>
+						<li>英文麻将印刷格式：序数牌同「天凤格式」，字牌之<b>东南西北</b>依次使用大写字母<b>ESWN</b>表示，<strong>白=Wh/O</strong>，<strong>发=G</strong>，<strong>中=R</strong>。</li>
 						<li>汉语拼音格式：同天凤格式。惟<b>万=w</b>，<b>饼/筒=b</b>。</li>
 						<li>采谱记号格式：万子使用汉数字<b>一二三四五六七八九</b>表示，筒子/饼子使用带圈数字<b>①②③④⑤⑥⑦⑧⑨</b>表示，索子/条子使用全角数字<b>１２３４５６７８９</b>表示，字牌使用对应汉字表示。</li>
 						<li>Unicode格式：使用Unicode U+1F000 至 U+1F02B 的字符表示对应的牌。</li>
@@ -140,8 +140,8 @@
 					关于<span data-i18n="ui_control_commands">控制命令</span>：
 					<ul style="margin-top: 0">
 						<li>使用半角前缀符号＋半角字符表示，用于强制指定计算时的环境与状态。无需空格，可与手牌任意穿插使用。对于复选框状态（如 <b>!</b> 与 <b>~</b> 开头的命令），大写字母表示勾选，小写字母表示强制不勾选；未输入则保持当前界面状态不变。</li>
-						<li><span data-i18n="gb_prevalent_wind">圈风</span>与<span data-i18n="jp_prevailing_wind">场风</span>使用半角加号<b>+</b>表示：<b>+E/+S/+W/+N</b>依次表示<b>东南西北</b>，<b>+0</b>表示无圈风。</li>
-						<li><span data-i18n="gb_seat_wind">门风</span>与<span data-i18n="jp_seat_wind">自风</span>使用半角减号<b>-</b>表示：<b>-E/-S/-W/-N</b>依次表示<b>东南西北</b>。</li>
+						<li><span data-i18n="gb_prevalent_wind">圈风</span>与<span data-i18n="jp_prevailing_wind">场风</span>使用半角加号<b>+</b>表示：支持后接任意能解析为风牌或三元牌的单个字母、汉字或 Unicode 字符（如<b>+E/+S/+W/+N/+P/+F/+C</b>、<b>+O/+G/+R</b>、<b>+东/+中</b>等），<b>+0</b>表示无圈风。</li>
+						<li><span data-i18n="gb_seat_wind">门风</span>与<span data-i18n="jp_seat_wind">自风</span>使用半角减号<b>-</b>表示：支持后接任意能解析为风牌的单个字母、汉字或 Unicode 字符（如<b>-E/-S/-W/-N</b>、<b>-东/-南/-西/-北</b>等）。</li>
 						<li><span data-i18n="JP_YAKUNAME_1">立直</span>与<span data-i18n="ready">听牌</span>使用半角感叹号<b>!</b>表示（大写勾选、小写强制不勾选）：<b>!R/!r</b>表示<span data-i18n="JP_YAKUNAME_1">立直</span>与<span data-i18n="GB_FANNAME_84">报听</span>（<b>!r</b>为不立直），<b>!W/!w</b>表示<span data-i18n="JP_YAKUNAME_16">两立直</span>与台麻<span data-i18n="TW_FAN_NAME_21">地听</span>，<b>!O/!o</b>表示<span data-i18n="JP_YAKUNAME_71">开立直</span>，<b>!I/!i</b>表示<span data-i18n="JP_YAKUNAME_3">一发</span>，<b>!H/!h</b>表示<span data-i18n="GB_FANNAME_93">天听</span>。</li>
 						<li><span data-i18n="ui_win_way">和牌方式</span>与<span data-i18n="ui_dealer_claim">东家点和</span>使用半角等号<b>=</b>表示：<b>=0/=R</b>表示<span data-i18n="ui_claim">点和</span>与<span data-i18n="ui_ron">荣和</span>，<b>=1/=2/=3</b>依次表示<span data-i18n="ui_draw">自摸</span>（自摸一家、两家与三家），<b>=E/=e</b>表示<span data-i18n="ui_dealer_claim">东家点和</span>与台麻<span data-i18n="TW_FAN_NAME_1">庄家</span>（大写勾选、小写强制不勾选，可与和牌方式连写如<b>=E=0</b>）。</li>
 						<li><span data-i18n="ui_win_tile_judge">和牌张判定</span>使用半角脱字符<b>^</b>表示：<b>^R</b>表示<span data-i18n="ui_rightmost">最右侧</span>，<b>^L</b>表示<span data-i18n="ui_leftmost">最左侧</span>，<b>^X</b>表示<span data-i18n="ui_maximum">最大值</span>，<b>^N</b>表示<span data-i18n="ui_minimum">最小值</span>。</li>
@@ -277,6 +277,9 @@
 							<label><input type="radio" name="score-gb-global-wind" value="28" />南</label>
 							<label><input type="radio" name="score-gb-global-wind" value="29" />西</label>
 							<label><input type="radio" name="score-gb-global-wind" value="30" />北</label>
+							<label><input type="radio" name="score-gb-global-wind" value="33" />中</label>
+							<label><input type="radio" name="score-gb-global-wind" value="32" />发</label>
+							<label><input type="radio" name="score-gb-global-wind" value="31" />白</label>
 							<label><input type="radio" name="score-gb-global-wind" value="0" checked />无</label>
 						</div>
 						<span>门风</span>
@@ -335,6 +338,9 @@
 							<label><input type="radio" name="score-jp-global-wind" value="28" />南</label>
 							<label><input type="radio" name="score-jp-global-wind" value="29" />西</label>
 							<label><input type="radio" name="score-jp-global-wind" value="30" />北</label>
+							<label><input type="radio" name="score-jp-global-wind" value="31" />白</label>
+							<label><input type="radio" name="score-jp-global-wind" value="32" />发</label>
+							<label><input type="radio" name="score-jp-global-wind" value="33" />中</label>
 						</div>
 						<span>自风</span>
 						<div class="output-option-group">
@@ -482,6 +488,9 @@
 							<label><input type="radio" name="score-tw-global-wind" value="28" />南</label>
 							<label><input type="radio" name="score-tw-global-wind" value="29" />西</label>
 							<label><input type="radio" name="score-tw-global-wind" value="30" />北</label>
+							<label><input type="radio" name="score-tw-global-wind" value="33" />中</label>
+							<label><input type="radio" name="score-tw-global-wind" value="32" />发</label>
+							<label><input type="radio" name="score-tw-global-wind" value="31" />白</label>
 						</div>
 						<span>门风</span>
 						<div class="output-option-group">
@@ -541,14 +550,14 @@
 		</div>
 	</div>
 		<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.3 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.4 Beta Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 	<script>var lang = "cn";</script>
-	<script src="mahjong.js?v=202612160022"></script>
-	<script src="mahjong-generator.js?v=202612160022"></script>
-	<script src="mahjong-document.js?v=202612160022"></script>
-	<script src="mahjong-worker-lang.js?v=202612160022"></script>
+	<script src="mahjong.js?v=202612160342"></script>
+	<script src="mahjong-generator.js?v=202612160342"></script>
+	<script src="mahjong-document.js?v=202612160342"></script>
+	<script src="mahjong-worker-lang.js?v=202612160342"></script>
 	<script>
 		window.onload = function () {
 			loadStorage();

@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612160022" />
-	<link rel="stylesheet" href="rule.css?v=202612160022" />
+	<link rel="stylesheet" href="mahjong.css?v=202612160342" />
+	<link rel="stylesheet" href="rule.css?v=202612160342" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -200,8 +200,8 @@
 					</div>
 					<span data-i18n="rule_gb_r11_label">组合龙和牌</span>
 					<div class="output-option-group">
-						<label data-i18n-title="rule_gb_title_used_wmo"><input type="radio" name="score-gb-setting-3" value="25" /><span data-i18n="rule_gb_opt_25_0">和牌张可解释为组合龙部分时不计边张／坎张／单钓将</span></label>
-						<label data-i18n-title="rule_gb_title_used_mil"><input type="radio" name="score-gb-setting-3" value="0" checked /><span data-i18n="rule_gb_opt_25_1">和牌张可解释为顺子或雀头部分时可计边张／坎张／单钓将</span></label>
+						<label data-i18n-title="rule_gb_opt_25_0_title"><input type="radio" name="score-gb-setting-3" value="25" /><span data-i18n="rule_gb_opt_25_0">组合龙部分不计边张／坎张／单钓将</span></label>
+						<label data-i18n-title="rule_gb_opt_25_1_title"><input type="radio" name="score-gb-setting-3" value="0" checked /><span data-i18n="rule_gb_opt_25_1">组合龙部分可计边张／坎张／单钓将</span></label>
 					</div>
 					<span data-i18n="rule_gb_r12_label">多面听和牌</span>
 					<div class="output-option-group">
@@ -500,6 +500,7 @@
 						<label><input type="checkbox" name="score-tw-setting" value="17" /><span class="fan" data-i18n="TW_FAN_NAME_33"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="18" /><span class="fan" data-i18n="TW_FAN_NAME_35"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="13" /><span data-i18n="rule_tw_grp_tendi"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="26" checked /><span class="fan" data-i18n="TW_FAN_NAME_37"></span></label>
 					</div>
 					<span data-i18n="rule_tw_r3_label">自摸复合</span>
 					<div class="output-option-group">
@@ -549,6 +550,13 @@
 						<label><input type="checkbox" name="score-tw-setting" value="9" /><span data-i18n="rule_tw_opt_9"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="10" checked /><span data-i18n="rule_tw_opt_10"></span></label>
 					</div>
+					<span class="fan" data-i18n="TW_FAN_NAME_37"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="24" /><span data-i18n="rule_tw_opt_12"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="25" checked /><span data-i18n="rule_tw_opt_3"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="27" checked /><span data-i18n="rule_tw_opt_27"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="28" checked /><span data-i18n="rule_tw_opt_28"></span></label>
+					</div>
 				</div>
 			</details>
 			<details open class="fan-table-section">
@@ -584,7 +592,7 @@
 	</div>
 
 	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.3 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.4 Beta Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 
@@ -603,15 +611,15 @@
 		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612160022"></script>
-	<script src="mahjong-generator.js?v=202612160022"></script>
-	<script src="mahjong-document.js?v=202612160022"></script>
-	<script src="mahjong-worker-lang.js?v=202612160022"></script>
-	<script src="rule-lang.js?v=202612160022"></script>
-	<script src="rule-desc-lang.js?v=202612160022"></script>
-	<script src="rule-reading-lang.js?v=202612160022"></script>
-	<script src="rule-example-generator.js?v=202612160022"></script>
-	<script src="rule.js?v=202612160022"></script>
+	<script src="mahjong.js?v=202612160342"></script>
+	<script src="mahjong-generator.js?v=202612160342"></script>
+	<script src="mahjong-document.js?v=202612160342"></script>
+	<script src="mahjong-worker-lang.js?v=202612160342"></script>
+	<script src="rule-lang.js?v=202612160342"></script>
+	<script src="rule-desc-lang.js?v=202612160342"></script>
+	<script src="rule-reading-lang.js?v=202612160342"></script>
+	<script src="rule-example-generator.js?v=202612160342"></script>
+	<script src="rule.js?v=202612160342"></script>
 </body>
 
 </html>

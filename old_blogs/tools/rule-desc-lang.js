@@ -1385,6 +1385,13 @@ const rule_desc_loc_all = {
         hk: "儲齊全部 8 張{flowers}，補齊就可以直接計做{win}。",
         ja: "{flowers} 8 枚すべてを揃える（揃えた時点で即{win}扱いとなる）。",
         en: "Collecting all 8 flower tiles, which immediately counts as a winning hand."
+    },
+    TW_FANDESC_37: {
+        cn: "无{rule_fan_furo}且由 7 个对子与 1 个刻子组成的{win}。",
+        tw: "無{rule_fan_furo}且由 7 個對子與 1 個刻子組成的{win}。",
+        hk: "冇{rule_fan_furo}而且由 7 個對子同 1 個刻子組成嘅{win}。",
+        ja: "{rule_fan_furo}がなく、7 組の対子と 1 組の刻子で構成される{win}。",
+        en: "A winning hand without open melds consisting of 7 pairs and 1 triplet."
     }
 };
 

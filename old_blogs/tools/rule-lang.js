@@ -150,18 +150,32 @@ const rule_loc_all = {
     // --- GB Settings: Row 11 (Knitted Straight) ---
     rule_gb_r11_label: { cn: "{GB_FANNAME_35}{win}", tw: "{GB_FANNAME_35}{win}", hk: "{GB_FANNAME_35}{win}", ja: "{GB_FANNAME_35}{win}", en: "<span class='fan'>{GB_FANNAME_35}</span>" },
     rule_gb_opt_25_0: {
-        cn: "{win_tile}可解释为{GB_FANNAME_35}部分时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "{win_tile}可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "{win_tile}可以解釋做{GB_FANNAME_35}部分嗰陣，唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "{win_tile}が{GB_FANNAME_35}の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
-        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of <span class='fan'>{GB_FANNAME_35}</span>"
+        cn: "{GB_FANNAME_35}部分不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "{GB_FANNAME_35}部分不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "{GB_FANNAME_35}部分唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{GB_FANNAME_35}部分は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない",
+        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> in knitted melds"
+    },
+    rule_gb_opt_25_0_title: {
+        cn: "{win_tile}可解释为{GB_FANNAME_35}部分时不计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_wmo}",
+        tw: "{win_tile}可解釋為{GB_FANNAME_35}部分時不計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_wmo}",
+        hk: "{win_tile}可以解釋做{GB_FANNAME_35}部分嗰陣，唔計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_wmo}",
+        ja: "{win_tile}が{GB_FANNAME_35}の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算しない。{rule_gb_title_used_wmo}",
+        en: "Omit <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of <span class='fan'>{GB_FANNAME_35}</span>. {rule_gb_title_used_wmo}"
     },
     rule_gb_opt_25_1: {
-        cn: "{win_tile}可解释为顺子或雀头部分时可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        tw: "{win_tile}可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        hk: "{win_tile}可以解釋做順子或者將眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
-        ja: "{win_tile}が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
-        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of chow or pair"
+        cn: "{GB_FANNAME_35}部分可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        tw: "{GB_FANNAME_35}部分可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        hk: "{GB_FANNAME_35}部分可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}",
+        ja: "{GB_FANNAME_35}部分は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる",
+        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> in knitted melds"
+    },
+    rule_gb_opt_25_1_title: {
+        cn: "{win_tile}可解释为顺子或雀头部分时可计{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_mil}",
+        tw: "{win_tile}可解釋為順子或雀頭部分時可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_mil}",
+        hk: "{win_tile}可以解釋做順子或者將眼部分嗰陣，可計{GB_FANNAME_77}{slash}{GB_FANNAME_78}{slash}{GB_FANNAME_79}。{rule_gb_title_used_mil}",
+        ja: "{win_tile}が順子又は雀頭の一部と解釈できる場合は{GB_FANNAME_77}・{GB_FANNAME_78}・{GB_FANNAME_79}を加算できる。{rule_gb_title_used_mil}",
+        en: "Allow <span class='fan'>Edge/Closed/Pair Wait</span> when the {win_tile} can be interpreted as part of chow or pair. {rule_gb_title_used_mil}"
     },
 
     // --- GB Settings: Row 12 (Multi-Wait) ---
@@ -548,6 +562,20 @@ const rule_loc_all = {
         hk: "容許{rule_tw_r0_label}",
         ja: "{rule_tw_r0_label}を認める",
         en: "Allow {rule_tw_r0_label}"
+    },
+    rule_tw_opt_27: {
+        cn: "允许刻子{TW_FAN_unit}",
+        tw: "允許刻子{TW_FAN_unit}",
+        hk: "容許刻子{TW_FAN_unit}",
+        ja: "刻子の役を認める",
+        en: "Allow triplet {TW_FAN_unit:lower}"
+    },
+    rule_tw_opt_28: {
+        cn: "允许重复对子",
+        tw: "允許重複對子",
+        hk: "容許重複對子",
+        ja: "同一牌の対子重複を認める",
+        en: "Allow duplicate pairs"
     },
     // --- Rule Comparison Table ---
     rule_jp_double_wind_label: {

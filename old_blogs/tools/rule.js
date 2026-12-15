@@ -318,6 +318,7 @@
                 `<div class="card-container fan-row-tiles"></div>` +
             `</div>` +
             `<div class="output-option-group fan-row-actions">` +
+                `<button type="button" class="toggle-button toggle-button--icon fan-expand-btn" aria-expanded="false" data-no-ref data-i18n-title="toggle_expand" data-i18n-aria-label="toggle_expand"></button>` +
                 `<button type="button" class="fan-calc-btn"${calcHidden} data-no-ref data-i18n-title="rule_fan_calc" data-i18n-aria-label="rule_fan_calc">🧮</button>` +
                 `<button type="button" class="fan-refresh-btn" hidden data-no-ref data-i18n-title="rule_fan_refresh" data-i18n-aria-label="rule_fan_refresh">↻</button>` +
             `</div>`;
@@ -1320,8 +1321,18 @@
         });
         document.getElementById("btn-rule-reset").addEventListener("click", handleRuleReset);
         const mainBox = document.getElementById("rule-main-box");
+        const toggleFanRow = (row) => {
+            if (!window.matchMedia("(width <= 768px)").matches) return;
+            const expanded = row.classList.toggle("is-open");
+            setFoldBtn(row.querySelector(".fan-expand-btn"), expanded);
+            if (expanded) {
+                const cardContainer = row.querySelector(".card-container");
+                if (!fanExampleHands.has(cardContainer)) refreshExampleContainer(cardContainer);
+            }
+        };
         const clickRoutes = [
             ["[data-preset-mode]", (b) => applyQuickStartPreset(b.dataset.presetMode, Number(b.dataset.presetId))],
+            [".fan-expand-btn", (b) => toggleFanRow(b.closest(".fan-row"))],
             [".fan-refresh-btn", (b) => refreshExampleContainer(b.closest(".fan-row").querySelector(".card-container"))],
             [".fan-calc-btn", (b) => openExampleInCalculator(b.closest(".fan-row"))],
             [".fan-row-tiles", (el) => {
@@ -1329,12 +1340,15 @@
             }],
             [".rule-slot-load", (b) => handleSlotLoad(b.dataset.slotMode, b.dataset.slotName)],
             [".rule-slot-del", (b) => handleSlotDelete(b.dataset.slotMode, b.dataset.slotName)],
-            ["button[data-unset-dismiss]", (b) => clearUnsetWarnings(b.dataset.unsetDismiss)]
+            ["button[data-unset-dismiss]", (b) => clearUnsetWarnings(b.dataset.unsetDismiss)],
+            [".fan-row", (row, e) => {
+                if (!e.target.closest("input, label, a, button, .fan-row-right")) toggleFanRow(row);
+            }]
         ];
         mainBox.addEventListener("click", (e) => {
             for (const [sel, fn] of clickRoutes) {
                 const hit = e.target.closest(sel);
-                if (hit) return fn(hit);
+                if (hit) return fn(hit, e);
             }
         });
         mainBox.addEventListener("input", (e) => {

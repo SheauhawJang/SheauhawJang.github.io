@@ -1,5 +1,5 @@
-importScripts("mahjong.js?v=202612160022");
-importScripts("mahjong-score.js?v=202612160022");
+importScripts("mahjong.js?v=202612160342");
+importScripts("mahjong-score.js?v=202612160342");
 const MAX_OUTPUT_LENGTH = 12;
 let aids = undefined;
 let tiles, subtiles;
@@ -476,7 +476,7 @@ self.onmessage = function (e) {
         case "tw-score": {
             let { substeps, gw, mw, wt, info, setting, fans, wintMode, renchan = 0 } = e.data;
             if (fans) applyTWFans(fans);
-            if (full_tcnt === tcnt || substeps[0] !== 0) {
+            if (full_tcnt === tcnt || Math.min(substeps[0], substeps[1]) !== 0) {
                 result = TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, { onProgress: postDebugInfoGlobal, renchan });
             } else {
                 const flowerWin = getFlowerMask(aids[2]) === 0xff && TWScoreArray[32] > 0

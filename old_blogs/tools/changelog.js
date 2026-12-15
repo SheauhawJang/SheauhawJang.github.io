@@ -24,28 +24,64 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.1.4 Beta",
+            date: "2026-12-16",
+            items: {
+                cn: [
+                    "台湾麻将新增「{TW_FAN_NAME_37}」计台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台与重复对子 5 项规则开关及随机牌例），新增「{rule_name_tw_mjking}」与「{rule_name_tw_mjking_nico}」预设，并调整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合选项；台湾麻将算分入口与{ready}算分按牌理独立展示，未启用或违反规则时显示「{wrong_win}」。",
+                    "台湾、立直与国标麻将的{gb_prevalent_wind}／{jp_prevailing_wind}扩展支持三元牌（中、发、白），指令支持白板缩写 <b>O</b>、中英文单字符风位参数，以及立直{ui_honba}／台湾{TW_FAN_NAME_2}数指令 <b>@n</b>。",
+                    "优化台湾麻将与国标麻将算分代码结构并校对规则管理页多语系表述。"
+                ],
+                tw: [
+                    "台灣麻將新增「{TW_FAN_NAME_37}」計台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台與重複對子 5 項規則開關及隨機牌例），新增「{rule_name_tw_mjking}」與「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合選項；台灣麻將算分入口與{ready}算分依牌理獨立顯示，未啟用或違反規則時顯示「{wrong_win}」。",
+                    "台灣、立直與國標麻將的{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位參數，以及立直{ui_honba}／台灣{TW_FAN_NAME_2}數指令 <b>@n</b>。",
+                    "優化台灣麻將與國標麻將算分程式碼結構並校對規則管理頁多語系表述。"
+                ],
+                hk: [
+                    "台灣麻雀新增「{TW_FAN_NAME_37}」計台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台同重複對子 5 項規則開關同隨機牌例），新增「{rule_name_tw_mjking}」同「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合選項；台灣麻雀計分入口同{ready}計分按牌理獨立顯示，未啟用或者違反規則時顯示「{wrong_win}」。",
+                    "台灣、立直同國標麻雀嘅{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位參數，同埋立直{ui_honba}／台灣{TW_FAN_NAME_2}數指令 <b>@n</b>。",
+                    "優化台灣麻雀同國標麻雀計分程式碼結構並校對規則管理頁多語系表述。"
+                ],
+                ja: [
+                    "台湾麻雀に「{TW_FAN_NAME_37}」の計算（{TW_FAN_NAME_4}・{TW_FAN_NAME_12}・{TW_FAN_NAME_5}・刻子役・重複対子の 5 設定と牌例生成）および「{rule_name_tw_mjking}」「{rule_name_tw_mjking_nico}」プリセットを追加し、{TW_FAN_NAME_17}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定を整理。台湾麻雀の計算ボタンと{ready}計算はルール設定に依らず牌理条件で表示し、無効時は「{wrong_win}」を表示。",
+                    "台湾・立直・国標麻雀の{gb_prevalent_wind}・{jp_prevailing_wind}で三元牌（白・發・中）に対応し、白の省略記号 <b>O</b>・風位コマンドの単文字指定および{ui_honba}・{TW_FAN_NAME_2}数コマンド <b>@n</b> を追加。",
+                    "台湾麻雀・国標麻雀の点数計算ロジックを整理し、ルール管理ページの多言語表記を校閲。"
+                ],
+                en: [
+                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_37}</span> scoring (with 5 rule switches for <span class='fan'>{TW_FAN_NAME_4}</span>, <span class='fan'>{TW_FAN_NAME_12}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, triplet bonuses, and duplicate pairs, plus random examples), added the \"{rule_name_tw_mjking}\" and \"{rule_name_tw_mjking_nico}\" presets, and refined <span class='fan'>{TW_FAN_NAME_17}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span> options; Taiwanese score tabs and {ready} breakdowns now display purely by tile theory, showing \"{wrong_win}\" when disallowed by active rules.",
+                    "Extended {gb_prevalent_wind} / {jp_prevailing_wind} across Taiwanese, Riichi, and MCR rules to support Dragon tiles (Red/Green/White), added the <b>O</b> shorthand for White Dragon, single-character wind flags, and the <b>@n</b> command for {ui_honba} / <span class='fan'>{TW_FAN_NAME_2}</span> count.",
+                    "Refactored Taiwanese and MCR scoring internals and refined multilingual Rules-page wording."
+                ]
+            }
+        },
+        {
             ver: "v5.1.3",
             date: "2026-12-16",
             items: {
                 cn: [
-                    "统一全站折叠交互与旋转箭头图标（结果区与选项卡片改用纯图标按钮并优化首列排版），并为置顶手牌区新增卡片样式与滚动紧凑吸顶动效。",
-                    "全面优化移动端布局与操作体验：页首说明默认折叠可点按展开、计算后自动收起键盘并定位至结果区、分标签改为横向滑动，并使算分选项、{res_discard_choices}与结果牌面更紧凑对齐。"
+                    "统一全站折叠交互与旋转箭头图标（结果区与选项卡片改用纯图标按钮并优化首列排版）；置顶手牌区新增卡片样式与滚动紧凑吸顶动效，并按立牌与副露实际占位统一缩放手牌。",
+                    "优化主计算器移动端布局与体验：页首说明默认折叠可点按展开、计算后自动收起键盘并定位至结果区、分标签改为横向滑动，并使算分选项、{res_discard_choices}与结果牌面更紧凑对齐。",
+                    "规则管理页移动端默认收合各番／台／役种说明与牌例（点击行或展开箭头按需加载显示），并精简{GB_FANNAME_35}选项文案。"
                 ],
                 tw: [
-                    "統一全站摺疊互動與旋轉箭頭圖示（結果區與選項卡片改用純圖示按鈕並優化首列排版），並為置頂手牌區新增卡片樣式與捲動精簡吸頂動效。",
-                    "全面優化行動端佈局與操作體驗：頁首說明預設摺疊可點按展開、計算後自動收起鍵盤並定位至結果區、分頁籤改為橫向滑動，並使算分選項、{res_discard_choices}與結果牌面更緊湊對齊。"
+                    "統一全站摺疊互動與旋轉箭頭圖示（結果區與選項卡片改用純圖示按鈕並優化首列排版）；置頂手牌區新增卡片樣式與捲動精簡吸頂動效，並依立牌與副露實際佔寬統一縮放手牌。",
+                    "優化主計算機行動端佈局與體驗：頁首說明預設摺疊可點按展開、計算後自動收起鍵盤並定位至結果區、分頁籤改為橫向滑動，並使算分選項、{res_discard_choices}與結果牌面更緊湊對齊。",
+                    "規則管理頁行動端預設收合各台／役種說明與牌例（點擊列或展開箭頭按需載入顯示），並精簡{GB_FANNAME_35}選項文案。"
                 ],
                 hk: [
-                    "統一全站收埋互動同旋轉箭頭圖示（結果區同選項卡片改用純圖示掣並優化首列排版），並為置頂手牌區新增卡片樣式同捲動精簡吸頂動效。",
-                    "全面優化手機端佈局同操作體驗：頁首說明預設收埋可撳掣展開、計算後自動收起鍵盤並捲去結果區、分頁籤改做橫向滑動，並令算分選項、{res_discard_choices}同結果牌面更緊湊對齊。"
+                    "統一全站收埋互動同旋轉箭頭圖示（結果區同選項卡片改用純圖示掣並優化首列排版）；置頂手牌區新增卡片樣式同捲動精簡吸頂動效，並按立牌同副露實際佔寬統一縮放手牌。",
+                    "優化主計算機手機端佈局同體驗：頁首說明預設收埋可撳掣展開、計算後自動收起鍵盤並捲去結果區、分頁籤改做橫向滑動，並令算分選項、{res_discard_choices}同結果牌面更緊湊對齊。",
+                    "規則管理頁手機端預設收埋各番／役種說明同牌例（撳嗰行或者展開箭頭按需載入顯示），並精簡{GB_FANNAME_35}選項文案。"
                 ],
                 ja: [
-                    "サイト全体の折りたたみ操作と回転矢印アイコンを統一（結果欄・設定カードはアイコンボタン化）し、固定表示の手牌バーにカードデザインとスクロール連動の縮小アニメーションを追加。",
-                    "モバイル表示と操作性を全面改善：冒頭の概要を折りたたみ式にし、計算後に自動でキーボードを閉じて結果へスクロール、タブを横スクロール化して選択肢・{res_discard_choices}・結果牌をより見やすく調整。"
+                    "サイト全体の折りたたみ操作と回転矢印アイコンを統一（結果欄・設定カードはアイコンボタン化）；固定手牌バーにカードデザインとスクロール連動の縮小アニメを追加し、手牌と副露の実幅に応じて牌サイズを最適化。",
+                    "計算機のモバイル表示と操作性を改善：冒頭の概要を折りたたみ式にし、計算後に自動でキーボードを閉じて結果へスクロール、タブを横スクロール化して選択肢・{res_discard_choices}・結果牌をより見やすく調整。",
+                    "ルール管理ページのモバイル表示で各役の解説と牌例を初期折りたたみ化し（行または矢印のタップで展開・生成）、{GB_FANNAME_35}設定の選択肢表記を簡潔化。"
                 ],
                 en: [
-                    "Unified site-wide disclosure controls and rotating chevron icons (switching result-section and option-card toggles to icon buttons), and upgraded the sticky hand bar with card styling and scroll-compact transitions.",
-                    "Overhauled mobile layout and usability: made the intro collapsible, auto-dismissed the keyboard and scrolled to results on calculation, enabled horizontal tab scrolling, and tightened option cards, discard rows, and result tile sizing."
+                    "Unified site-wide disclosure controls and rotating chevron icons (switching result-section and option-card toggles to icon buttons); upgraded the sticky hand bar with card styling, scroll-compact transitions, and unified hand/meld width scaling.",
+                    "Overhauled calculator mobile layout and usability: made the intro collapsible, auto-dismissed the keyboard and scrolled to results on calculation, enabled horizontal tab scrolling, and tightened option cards, discard rows, and result tile sizing.",
+                    "Made Rules-page entry descriptions and example tiles collapsible on mobile (expanding and generating on demand), and streamlined <span class='fan'>{GB_FANNAME_35}</span> option labels."
                 ]
             }
         },
@@ -949,14 +985,47 @@
             }
         },
         {
-            ver: "v4.3.1–v4.3.4",
+            ver: "v4.3.4",
             date: "2025-05-29",
             items: {
-                cn: ["连续修正国标算{GB_FAN_unit}中的复合番种判定与界面状态重置问题。"],
-                tw: ["連續修正國標算{GB_FAN_unit}中的複合台種判定與介面狀態重置問題。"],
-                hk: ["連續修正國標算{GB_FAN_unit}中嘅複合番種判定同介面狀態重置問題。"],
-                ja: ["国標計算機の複合番判定および画面状態リセットの不具合を修正。"],
-                en: ["Fixed MCR composite-fan evaluation and UI state reset issues."]
+                cn: ["修正国标顺子组合番种（如{GB_FANNAME_16}等）的重复计番与掩码判定问题。"],
+                tw: ["修正國標順子組合台種（如{GB_FANNAME_16}等）的重複計台與遮罩判定問題。"],
+                hk: ["修正國標順子組合番種（例如{GB_FANNAME_16}等）嘅重複計番同遮罩判定問題。"],
+                ja: ["国標順子複合役（{GB_FANNAME_16}等）における重複加算のマスク判定不具合を修正。"],
+                en: ["Fixed duplicate MCR sequence-combination scoring (e.g., <span class='fan'>{GB_FANNAME_16}</span>) via bitmask deduplication."]
+            }
+        },
+        {
+            ver: "v4.3.3",
+            date: "2025-05-28",
+            items: {
+                cn: ["国标算{GB_FAN_unit}新增{GB_FANNAME_35}（含剩余面子／雀头组合）计算，并进一步强化组合番剪枝上界估算。"],
+                tw: ["國標算{GB_FAN_unit}新增{GB_FANNAME_35}（含剩餘面子／雀頭組合）計算，並進一步強化組合台種剪枝上界估算。"],
+                hk: ["國標計{GB_FAN_unit}新增{GB_FANNAME_35}（含剩餘面子／將眼組合）計算，並進一步強化組合番種剪枝上界估算。"],
+                ja: ["国標計算に{GB_FANNAME_35}の算定を追加し、面子・刻子複合役の上界枝刈り予測をさらに強化。"],
+                en: ["Added MCR <span class='fan'>{GB_FANNAME_35}</span> scoring and strengthened composite-fan upper-bound pruning."]
+            }
+        },
+        {
+            ver: "v4.3.2",
+            date: "2025-05-27",
+            items: {
+                cn: ["国标算{GB_FAN_unit}新增{GB_FANNAME_19}（含{joker}配对）与{GB_FANNAME_56}判定、各家点分收支明细输出，并加入上界剪枝优化与实时计算进度提示。"],
+                tw: ["國標算{GB_FAN_unit}新增{GB_FANNAME_19}（含{joker}配對）與{GB_FANNAME_56}判定、各家點分收支明細輸出，並加入上界剪枝優化與即時計算進度提示。"],
+                hk: ["國標計{GB_FAN_unit}新增{GB_FANNAME_19}（含{joker}配對）同{GB_FANNAME_56}判定、各家點數收支明細輸出，並加入上界剪枝優化同即時計算進度提示。"],
+                ja: ["国標計算に{GB_FANNAME_19}（{joker}対応）・{GB_FANNAME_56}と各家の精算収支出力を追加し、上界枝刈り最適化と進捗・残り時間表示を実装。"],
+                en: ["Added MCR <span class='fan'>{GB_FANNAME_19}</span> ({joker}-aware) and <span class='fan'>{GB_FANNAME_56}</span> scoring, per-player point payouts, upper-bound pruning, and live progress/ETA status."]
+            }
+        },
+        {
+            ver: "v4.3.1",
+            date: "2025-05-27",
+            items: {
+                cn: ["新增空手牌与花牌结尾时的副露及退格按键禁用逻辑，并修正重算时的结果区重置与部分国标番种判定细节。"],
+                tw: ["新增空手牌與花牌結尾時的副露及退格按鍵停用邏輯，並修正重算時的結果區重置與部分國標台種判定細節。"],
+                hk: ["新增空手牌同花牌結尾嗰陣嘅副露同退格按鍵停用邏輯，並修正重算時嘅結果區重置同部分國標番種判定細節。"],
+                ja: ["手牌が空または花牌末尾時の副露・削除ボタン無効化に対応し、再計算時の結果クリアや国標一部役の判定を修正。"],
+                en: ["Disabled unavailable call/backspace keys on empty or flower-ending hands, fixed result-area resets, and refined MCR fan checks."]
             }
         },
         {

@@ -1284,6 +1284,10 @@
                 return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
             case 36:
                 return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30]];
+            case 37: {
+                const picks = shuffle(ArraySeq(0, sizeUT)).slice(0, 8);
+                return [[picks[0], picks[0], picks[0]], ...picks.slice(1).map((t) => [t, t])].sort((a, b) => a[0] - b[0]);
+            }
             default:
                 return [];
         }
@@ -1417,6 +1421,10 @@
             const ex = displayExample?.closedTiles ? displayExample : generateTWDisplayExample(31, ruleData);
             return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
         }
+        if (id === 37) {
+            const ex = Array.isArray(displayExample) && displayExample.length === 8 ? displayExample : generateTWDisplayExample(37, ruleData);
+            return joinHand(pickWinningTile(ex.flat()));
+        }
         if ([11, 23, 24, 28, 29, 30, 36].includes(id)) {
             const ex = (Array.isArray(displayExample) ? displayExample.length : displayExample?.groups?.length)
                 ? displayExample
@@ -1456,7 +1464,7 @@
             (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
-            (rule === "tw" && id >= 1 && id <= 36 && id !== 2 && id !== 3) ||
+            (rule === "tw" && id >= 1 && id <= 37 && id !== 2 && id !== 3) ||
             rule === "jp-fu"
         );
     };

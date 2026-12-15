@@ -422,7 +422,7 @@ const loc_all = {
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
-    app_version: "v5.1.2",
+    app_version: "v5.1.3",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -480,12 +480,12 @@ const loc_all = {
     fan_css: { cn: false, hk: false, tw: false, ja: false, en: true },
 
     // --- Panel & Box Toggle Texts ---
-    toggle_in_open: { cn: "打开输入面板 ▼", tw: "打開輸入面板 ▼", hk: "打開輸入面板 ▼", ja: "入力パネルを開く ▼", en: "Open Input Panel ▼" },
-    toggle_in_close: { cn: "关闭输入面板 ▲", tw: "關閉輸入面板 ▲", hk: "關閉輸入面板 ▲", ja: "入力パネルを閉じる ▲", en: "Close Input Panel ▲" },
-    toggle_nt_show: { cn: "显示输入说明 ▼", tw: "顯示輸入說明 ▼", hk: "顯示輸入說明 ▼", ja: "入力説明を表示 ▼", en: "Show input instructions ▼" },
-    toggle_nt_hide: { cn: "隐藏输入说明 ▲", tw: "隱藏輸入說明 ▲", hk: "隱藏輸入說明 ▲", ja: "入力説明を非表示 ▲", en: "Hide input instructions ▲" },
-    toggle_expand: { cn: "展开 ▼", tw: "展開 ▼", hk: "展開 ▼", ja: "展開 ▼", en: "Expand ▼" },
-    toggle_fold: { cn: "折叠 ▲", tw: "摺疊 ▲", hk: "收埋 ▲", ja: "収納 ▲", en: "Fold ▲" },
+    toggle_in_open: { cn: "打开输入面板", tw: "打開輸入面板", hk: "打開輸入面板", ja: "入力パネルを開く", en: "Open Input Panel" },
+    toggle_in_close: { cn: "关闭输入面板", tw: "關閉輸入面板", hk: "關閉輸入面板", ja: "入力パネルを閉じる", en: "Close Input Panel" },
+    toggle_nt_show: { cn: "显示输入说明", tw: "顯示輸入說明", hk: "顯示輸入說明", ja: "入力説明を表示", en: "Show input instructions" },
+    toggle_nt_hide: { cn: "隐藏输入说明", tw: "隱藏輸入說明", hk: "隱藏輸入說明", ja: "入力説明を非表示", en: "Hide input instructions" },
+    toggle_expand: { cn: "展开", tw: "展開", hk: "展開", ja: "展開", en: "Expand" },
+    toggle_fold: { cn: "折叠", tw: "摺疊", hk: "收埋", ja: "収納", en: "Fold" },
 
     // --- Hand Tiles Info Texts ---
     tiles_info_count: { cn: "{cnt} 张手牌", tw: "{cnt} 張手牌", hk: "{cnt} 張手牌", ja: "{cnt} 枚手牌", en: "{cnt} tiles" },
@@ -629,8 +629,8 @@ const loc_all = {
     res_settle: { cn: "收支", tw: "收支", hk: "收支", ja: "精算", en: "Payouts" },
     res_status: { cn: "状态", tw: "狀態", hk: "狀態", ja: "状態", en: "Status" },
     res_listen_count: { cn: "{wait} {cnt} 张", tw: "{wait} {cnt} 張", hk: "{wait} {cnt} {unit}", ja: "{wait} {cnt} 枚", en: "{wait}: {cnt} tiles" },
-    res_fold_all: { cn: "全部折叠 ▲", tw: "全部摺疊 ▲", hk: "全部收埋 ▲", ja: "すべて収納 ▲", en: "Fold All ▲" },
-    res_expand_all: { cn: "全部展开 ▼", tw: "全部展開 ▼", hk: "全部展開 ▼", ja: "すべて展開 ▼", en: "Expand All ▼" }
+    res_fold_all: { cn: "全部折叠", tw: "全部摺疊", hk: "全部收埋", ja: "すべて収納", en: "Fold All" },
+    res_expand_all: { cn: "全部展开", tw: "全部展開", hk: "全部展開", ja: "すべて展開", en: "Expand All" }
 };
 
 if (typeof lang !== "undefined") setLoc(lang);

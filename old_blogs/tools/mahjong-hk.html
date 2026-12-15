@@ -13,7 +13,7 @@
  <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
  <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
  <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
- <link rel="stylesheet" href="mahjong.css?v=202612142017" />
+ <link rel="stylesheet" href="mahjong.css?v=202612160022" />
  <script>
   try {
    const savedTheme = localStorage.getItem("mahjong-theme");
@@ -90,12 +90,12 @@
  <div class="section">
  <div class="title-button-container">
   <label for="inputText">請輸入手牌</label>
-  <button class="toggle-button toggle-button--action" id="inputButton" onclick="toggleInput()">打開輸入面板 ▼</button>
+  <button type="button" class="toggle-button" id="inputButton" aria-expanded="false" onclick="toggleInput()">打開輸入面板</button>
  </div>
  <div class="input-area" id="textInput">
   <input type="text" id="inputText" placeholder="例如：1112345678999mE" />
   <div class="input-note-wrapper">
-   <button class="toggle-button toggle-button--success" id="inputNoteButton" onclick="toggleNote()">顯示輸入說明 ▼</button>
+   <button type="button" class="toggle-button" id="inputNoteButton" aria-expanded="false" onclick="toggleNote()">顯示輸入說明</button>
   <div class="input-note" id="inputNote" style="display: none">
    輸入欄支援以下格式，呢幾種格式可以混合使用：
    <ol style="margin-top: 0">
@@ -176,7 +176,7 @@
       <div class="output-title">
        <div><span data-i18n="normal"></span>牌理</div>
       </div>
-      <button class="toggle-button" id="toggle-output-std" onclick="toggleOutput('output-std')">收埋 ▲</button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-std" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-std')"></button>
      </div>
      <div class="output-context" id="output-std"></div>
      <div class="output-context" id="brief-output-std" style="display: none"></div>
@@ -185,7 +185,7 @@
     <div class="tab-panel" id="steps-tw">
      <div class="title-button-container">
       <div class="output-title">港式台灣牌牌理</div>
-      <button class="toggle-button" id="toggle-output-tw" onclick="toggleOutput('output-tw')">收埋 ▲</button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-tw" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-tw')"></button>
      </div>
      <div class="output-option-group">
       <label><input type="checkbox" name="step-tw-types" value="0" onchange="restartInput(3)" checked /><span data-i18n="normal"></span></label>
@@ -200,8 +200,8 @@
     <div class="tab-panel" id="steps-jp">
      <div class="title-button-container">
       <div class="output-title">立直麻雀標準型牌理<button id="mySwitch" class="switch on" aria-pressed="true" onclick="toggleSwitch(event, '四人', '三人', switchJP34)"><span class="label-text">四人</span><span class="thumb"></span></button></div>
-      <button class="toggle-button" id="toggle-output-jp" onclick="toggleOutput('output-jp'); toggleOutput('output-jp3p');">收埋 ▲</button>
-      <button class="toggle-button" id="toggle-output-jp3p" style="display: none;">收埋 ▲</button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-jp" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-jp'); toggleOutput('output-jp3p');"></button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-jp3p" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" style="display: none;"></button>
      </div>
      <div class="output-option-group">
       <label><input type="checkbox" name="step-jp-types" value="0" onchange="restartInput(1); restartInput(4)" checked /><span data-i18n="normal"></span></label>
@@ -222,7 +222,7 @@
     <div class="tab-panel" id="steps-gb">
      <div class="title-button-container">
       <div class="output-title">國標麻雀標準型牌理</div>
-      <button class="toggle-button" id="toggle-output-gb" onclick="toggleOutput('output-gb')">收埋 ▲</button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-gb" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-gb')"></button>
      </div>
      <div class="output-option-group">
       <label><input type="checkbox" name="step-gb-types" value="0" onchange="restartInput(2)" checked /><span data-i18n="normal"></span></label>
@@ -240,7 +240,7 @@
       <div class="output-title">
        <div>四川麻雀<span style="align-items: baseline;"><sub>(赤羽之戰)</sub></span>牌理</div><button style="margin-left: 10px;" onclick="randomInput(aids[0].length + aids[1].length * 3, 108)">隨機配牌</button>
       </div>
-      <button class="toggle-button" id="toggle-output-sc" onclick="toggleOutput('output-sc')">收埋 ▲</button>
+      <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-sc" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-sc')"></button>
      </div>
      <div class="output-option-group">
       <span><label><input type="checkbox" name="step-sc-types" value="0" onchange="restartInput(5)" checked /><span data-i18n="quewan"></span></label><span class="text-link-btn" onclick="randomWinningSC(0)">(例)</span></span>
@@ -264,7 +264,7 @@
     <div class="tab-panel" id="score-jp">
   <div class="title-button-container">
    <div class="output-title"><div><span data-i18n-title="rule_jp_classical_note" title="本計算機除咗現代立直麻雀之外，亦支援同體系嘅古典麻雀計分。">立直麻雀</span>分數計算機</div></div>
-   <button class="toggle-button" id="toggle-output-score-jp" onclick="toggleOutput('output-score-jp')">收埋 ▲</button>
+   <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-score-jp" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-score-jp')"></button>
   </div>
   <div id="options-output-score-jp">
    <div class="output-grid-div">
@@ -334,7 +334,7 @@
    <div class="output-title">
    <div>國標麻雀<span data-i18n="GB_FAN_unit"></span>數計算機</div>
    </div>
-   <button class="toggle-button" id="toggle-output-score-gb" onclick="toggleOutput('output-score-gb')">收埋 ▲</button>
+   <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-score-gb" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-score-gb')"></button>
   </div>
   <div id="options-output-score-gb">
    <div class="output-grid-div">
@@ -392,7 +392,7 @@
   <div class="tab-panel" id="score-sc">
   <div class="title-button-container">
    <div class="output-title">四川麻雀倍數計算機</div>
-   <button class="toggle-button" id="toggle-output-score-sc" onclick="toggleOutput('output-score-sc')">收埋 ▲</button>
+   <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-score-sc" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-score-sc')"></button>
   </div>
   <div id="options-output-score-sc">
    <div class="output-grid-div">
@@ -426,8 +426,8 @@
   </div>
   <div class="tab-panel" id="score-tw">
    <div class="title-button-container">
-    <div class="output-title">台灣麻雀<span data-i18n="TW_FAN_unit"></span>數計算機</div>
-    <button class="toggle-button" id="toggle-output-score-tw" onclick="toggleOutput('output-score-tw')">收埋 ▲</button>
+    <div class="output-title"><div>台灣麻雀<span data-i18n="TW_FAN_unit"></span>數計算機</div></div>
+    <button type="button" class="toggle-button toggle-button--icon" id="toggle-output-score-tw" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="收埋" aria-label="收埋" onclick="toggleOutput('output-score-tw')"></button>
    </div>
    <div id="options-output-score-tw">
     <div class="output-grid-div">
@@ -496,14 +496,14 @@
  </div>
  </div>
  	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=hk" class="link-to-changelog" style="color: inherit;">v5.1.2</a> · © 2026 Sheauhaw Jang · 麻雀多功能計算機</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=hk" class="link-to-changelog" style="color: inherit;">v5.1.3</a> · © 2026 Sheauhaw Jang · 麻雀多功能計算機</div>
 		<div class="footer-line" data-i18n="main_footer_line2">聯絡作者：<a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">三倍滿自動姬</a></div>
 	</footer>
  <script>var lang = "hk";</script>
- <script src="mahjong.js?v=202612142017"></script>
- <script src="mahjong-generator.js?v=202612142017"></script>
- <script src="mahjong-document.js?v=202612142017"></script>
- <script src="mahjong-worker-lang.js?v=202612142017"></script>
+ <script src="mahjong.js?v=202612160022"></script>
+ <script src="mahjong-generator.js?v=202612160022"></script>
+ <script src="mahjong-document.js?v=202612160022"></script>
+ <script src="mahjong-worker-lang.js?v=202612160022"></script>
  <script>
   window.onload = function () {
    loadStorage();

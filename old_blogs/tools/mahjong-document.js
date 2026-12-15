@@ -102,7 +102,7 @@ function renderStepData(d) {
         } else if (w.rows.length || w.backtrack || w.kangs.length) {
             const rowsHtml = w.rows.map((r) => renderStepRow(r)).join("");
             const backHtml = w.backtrack
-                ? `<details class="r-fold" data-fold-key="backtrack"><summary>${loc.tuixiang}${loc.brace_left}${rStepInline(w.backtrack.step)}${loc.brace_right}</summary>${w.backtrack.rows.map((r) => renderStepRow(r)).join("")}</details>`
+                ? `<details class="r-fold" data-fold-key="backtrack"><summary><span>${loc.tuixiang}${loc.brace_left}${rStepInline(w.backtrack.step)}${loc.brace_right}</span></summary>${w.backtrack.rows.map((r) => renderStepRow(r)).join("")}</details>`
                 : "";
             const kangHtml = w.kangs.length
                 ? `<details class="r-fold" data-fold-key="kangs"><summary>${loc.kang_list}</summary>${w.kangs.map((r) => renderStepRow(r, true)).join("")}</details>`
@@ -263,7 +263,7 @@ function renderScoreData(d) {
             return `<details class="r-ticket r-fold-col" data-fold-key="${it.tile}" ontoggle="syncListenFoldBtn(this)"><summary class="r-fold-head">${rTiles([it.tile])}<span class="r-fold-score">${headSum}${badgeHtml}</span></summary><div class="r-fold-body">${inner}</div></details>`;
         }).join("");
         const barCount = formatUnit("res_listen_count", d.items.length).replace("{cnt}", d.items.length);
-        const foldBtn = d.items.length ? `<button type="button" class="toggle-button" onclick="toggleAllListenCols(this)">${loc.res_expand_all}</button>` : "";
+        const foldBtn = d.items.length ? `<button type="button" class="toggle-button" data-i18n="res_expand_all" aria-expanded="false" onclick="toggleAllListenCols(this)">${loc.res_expand_all}</button>` : "";
         const flowerHtml = d.flowerWin ? renderScoreData(d.flowerWin) : "";
         return `${flowerHtml}<div class="r-listen-bar"><span class="r-muted">${barCount}</span>${foldBtn}</div><div class="r-tray"><div class="r-receipts r-listen-cols">${cols}</div></div>`;
     }
@@ -295,14 +295,25 @@ function renderScoreBrief(d) {
     }
     return "";
 }
+function setFoldBtn(btn, expanded, foldKey = "toggle_fold", expandKey = "toggle_expand") {
+    const key = expanded ? foldKey : expandKey;
+    btn.setAttribute("aria-expanded", String(expanded));
+    if (btn.classList.contains("toggle-button--icon")) {
+        btn.dataset.i18nTitle = btn.dataset.i18nAriaLabel = key;
+        btn.setAttribute("title", loc[key]);
+        btn.setAttribute("aria-label", loc[key]);
+        return;
+    }
+    btn.dataset.i18n = key;
+    btn.textContent = loc[key];
+}
 function syncListenFoldBtn(node) {
     const panel = node.closest(".output-context");
     if (!panel) return;
     const btn = panel.querySelector(".r-listen-bar button");
     if (!btn) return;
     const ds = panel.querySelectorAll("details.r-fold-col");
-    const hasOpen = Array.from(ds).some((d) => d.open);
-    btn.textContent = hasOpen ? loc.res_fold_all : loc.res_expand_all;
+    setFoldBtn(btn, Array.from(ds).some((d) => d.open), "res_fold_all", "res_expand_all");
 }
 function toggleAllListenCols(btn) {
     const panel = btn.closest(".output-context");
@@ -311,7 +322,7 @@ function toggleAllListenCols(btn) {
     const nextOpen = !hasOpen;
     panel.dataset.foldDefault = nextOpen ? "open" : "closed";
     ds.forEach((d) => (d.open = nextOpen));
-    btn.textContent = nextOpen ? loc.res_fold_all : loc.res_expand_all;
+    setFoldBtn(btn, nextOpen, "res_fold_all", "res_expand_all");
 }
 function renderResultById(id, data) {
     if (id.startsWith("brief-output-score-")) return renderScoreBrief(data);
@@ -622,7 +633,7 @@ function tilesInfo(tcnt) {
     let reqLine = loc.tiles_info_req.replace("{meld}", meld).replace("{pair}", pair);
     if (meld === 1) reqLine = reqLine.replace(/\b1 melds\b/, "1 meld");
     if (pair === 1) reqLine = reqLine.replace(/\b1 pairs\b/, "1 pair");
-    return `${countLine}\n${typeLabel}: ${reqLine}`;
+    return `<span class="hand-meta-count">${countLine}</span><span class="hand-meta-type">${typeLabel}</span><span class="hand-meta-req">${reqLine}</span>`;
 }
 window.tilesInfo = tilesInfo;
 function prepareInputUI(input = document.getElementById("inputText").value) {
@@ -655,7 +666,7 @@ function prepareInputUI(input = document.getElementById("inputText").value) {
         });
     }
     const tcnt = tids.length;
-    document.getElementById("output-cnt").textContent = tilesInfo(tcnt);
+    document.getElementById("output-cnt").innerHTML = tilesInfo(tcnt);
     document.getElementById("output-pic").innerHTML = tilesImage(tids) + subtilesImage(aids[1], tcnt);
     document.getElementById("output-pic-bonus").innerHTML = tilesImage(bids, 1);
     document.getElementById("output-pic-doras").innerHTML = tilesImage(aids[3], 2);
@@ -663,6 +674,7 @@ function prepareInputUI(input = document.getElementById("inputText").value) {
     document.getElementsByClassName("output-box-head")[0].style.display = "block";
     drawInputCards();
     syncStickyHeadHeight();
+    updateHeadCompact(true);
 }
 function startWorkerCalculation() {
     if (worker) {
@@ -687,7 +699,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612142017");
+    worker = new Worker("mahjong-worker.js?v=202612160022");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -816,7 +828,7 @@ function restartInput(i) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612142017");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612160022");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -929,11 +941,11 @@ function sakiSpecialInput() {
     const dd = String(now.getDate()).padStart(2, "0");
     switch (`${mm}-${dd}`) {
         case "12-15":
-            return "東東南南西西北白白発発中中北";
+            return "東東南南西西北白白発発中中北+S-E";
         case "10-27":
-            return "4445p0p[1111p,1][2222p][3333p]";
-        case "04-08":
-            return "222s444m西西西66p88m6p";
+            return "4445p0p[1111p,1][2222p][3333p]=3~K+S-N";
+        //case "04-08":
+            //return "222s444m西西西66p88m6p";
         case "02-18":
             return "1112345678999m9m";
     }
@@ -1598,7 +1610,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612142017"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612160022"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1883,7 +1895,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612142017`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612160022`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2942,14 +2954,9 @@ function initScoreCardCollapsers() {
         if (card.querySelector(":scope > .card-collapse-btn")) return;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "toggle-button card-collapse-btn";
-        const sync = () => {
-            const collapsed = card.classList.contains("is-collapsed");
-            const key = collapsed ? "toggle_expand" : "toggle_fold";
-            btn.dataset.i18n = key;
-            btn.textContent = loc[key];
-            btn.setAttribute("aria-expanded", String(!collapsed));
-        };
+        btn.className = "toggle-button toggle-button--icon card-collapse-btn";
+        btn.dataset.noRef = "";
+        const sync = () => setFoldBtn(btn, !card.classList.contains("is-collapsed"));
         btn.addEventListener("click", () => {
             card.classList.toggle("is-collapsed");
             sync();
@@ -2964,7 +2971,7 @@ function toggleOutput(id) {
     d.style.display = v ? "none" : "block";
     s.style.display = v ? "block" : "none";
     if (o) o.style.display = v ? "none" : "block";
-    if (b) b.textContent = v ? loc.toggle_expand : loc.toggle_fold;
+    if (b) setFoldBtn(b, !v);
 }
 function toggleSwitch(e, on, off, f = () => {}) {
     const btn = e.currentTarget;
@@ -3005,6 +3012,9 @@ function switchTab(group, activeIndex, panelIds) {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("active", idx === activeIndex);
     });
+    // 手機端分頁籤為單列橫向捲動：將作用中分頁捲至可見範圍中央（各語系頁分頁組成不同，可能不存在）
+    const active = document.querySelector(`.tab.active[data-${group}tabid]`);
+    if (active) active.parentElement.scrollLeft = active.offsetLeft - (active.parentElement.clientWidth - active.offsetWidth) / 2;
 }
 let steptab = -1;
 const document_steps_ids = ["steps-std", "steps-gb", "steps-jp", "steps-tw", "steps-sc"];
@@ -3139,21 +3149,87 @@ function syncStickyHeadHeight() {
     if (head && head !== observedStickyHead && typeof ResizeObserver === "function") {
         if (stickyHeadObserver) stickyHeadObserver.disconnect();
         stickyHeadObserver = new ResizeObserver(syncStickyHeadHeight);
-        stickyHeadObserver.observe(head);
+        stickyHeadObserver.observe(head, { box: "border-box" });
         observedStickyHead = head;
     }
+}
+// 置頂手牌台：精簡態以 margin-bottom 等量補回縮減高度，與尺寸同步過渡
+function setHeadCompact(head, on) {
+    head.classList.toggle("is-compact", on);
+    head.style.marginBottom = on ? `${head.dataset.gap}px` : "";
+}
+function updateHeadCompact(force = false) {
+    const head = document.querySelector(".output-box-head");
+    if (!head || head.style.display !== "block") return;
+    const was = head.classList.contains("is-compact");
+    if (force || !head.dataset.gap) {
+        head.classList.add("no-anim");
+        head.classList.remove("is-compact");
+        const full = head.getBoundingClientRect().height;
+        head.classList.add("is-compact");
+        head.dataset.gap = full - head.getBoundingClientRect().height;
+        head.classList.toggle("is-compact", was);
+        void head.offsetHeight;
+        head.classList.remove("no-anim");
+    }
+    // 單一切點 edge = 手牌台原位 + 收合高度差：scrollY < edge 展開、scrollY ≥ edge 收起，兩區間互斥。
+    // edge 取自上方兄弟節點，scrollY 不受版面影響（已關閉捲動錨定），兩者皆與過渡動畫無關，故不會振盪
+    const prev = head.previousElementSibling;
+    const edge = prev.getBoundingClientRect().bottom + parseFloat(getComputedStyle(prev).marginBottom) + window.scrollY + Number(head.dataset.gap);
+    const on = window.scrollY >= edge;
+    if (!force && on === was) return;
+    if (force) head.classList.add("no-anim");
+    setHeadCompact(head, on);
+    if (force) (void head.offsetHeight, head.classList.remove("no-anim"));
+}
+let headCompactBound = false;
+// 手機端由使用者觸發計算後，收起鍵盤並捲至手牌台，讓結果佔滿畫面
+function revealResults() {
+    if (!window.matchMedia("(width <= 512px)").matches) return;
+    const head = document.querySelector(".output-box-head");
+    if (head.classList.contains("is-compact")) return;
+    document.activeElement.blur();
+    window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+}
+// 頁首功能介紹：手機端預設收起，由標題旁的圖示鈕展開
+function initIntroToggle() {
+    const intro = document.querySelector("h1 + .input-note-wrapper");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toggle-button toggle-button--icon intro-toggle";
+    btn.dataset.noRef = "";
+    btn.addEventListener("click", () => setFoldBtn(btn, intro.classList.toggle("is-open")));
+    setFoldBtn(btn, false);
+    intro.previousElementSibling.appendChild(btn);
+}
+function bindHeadCompact() {
+    if (headCompactBound) return;
+    headCompactBound = true;
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => ((ticking = false), updateHeadCompact()));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => updateHeadCompact(true));
 }
 let mainPageRuleSyncBound = false;
 function bindListener() {
     syncStickyHeadHeight();
+    bindHeadCompact();
     const inputText = document.getElementById("inputText");
     if (inputText) {
         inputText.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" && !e.isComposing) processInput();
+            if (e.key === "Enter" && !e.isComposing) (processInput(), revealResults());
+        });
+        document.querySelector(".section > div:has(> .primary-button)").addEventListener("click", (e) => {
+            if (e.target.closest("button") && !e.target.closest("input")) revealResults();
         });
         inputText.addEventListener("input", () => {
             subkey_info = inputText.value;
         });
+        initIntroToggle();
         initCalculatorSpaRouter();
         initScoreCardCollapsers();
         loadAllQuickStarts(applyMainPagePreset);
@@ -3182,7 +3258,7 @@ function toggleBox(boxId, textId, btnId, openKey, closeKey, onOpen) {
         const text = document.getElementById(textId);
         if (text) text.style.display = isVis ? "block" : "none";
     }
-    btn.textContent = isVis ? loc[openKey] : loc[closeKey];
+    setFoldBtn(btn, !isVis, closeKey, openKey);
     if (!isVis && onOpen) onOpen();
 }
 window.toggleInput = () => toggleBox("boardInput", "textInput", "inputButton", "toggle_in_open", "toggle_in_close", () => { drawInputCards(); adjustButtonsFontSize(); });

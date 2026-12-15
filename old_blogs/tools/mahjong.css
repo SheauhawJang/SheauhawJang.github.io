@@ -427,12 +427,56 @@ html {
     background-color 0.15s;
 }
 
-.toggle-button--action {
+/* ===== 全站統一折疊控制（Disclosure） =====
+   單一 SVG 箭頭、單一旋轉語意：收合時朝下，展開時旋轉 180° 朝上。
+   1) .toggle-button[aria-expanded]：文字型（輸入面板、輸入說明、全部折疊）
+   2) .toggle-button--icon：純圖示型（結果區塊標題、選項卡片），文字由 title／aria-label 提供
+   3) details > summary::after：手風琴型（參考框、規則設定、結果明細）
+   狀態一律由 setFoldBtn() 寫入 aria-expanded 驅動，禁止在文案中手寫 ▲▼。 */
+:root {
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.toggle-button[aria-expanded]::after,
+details > summary::after {
+  content: "";
+  flex: none;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-chevron) center / contain no-repeat;
+  mask: var(--icon-chevron) center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.toggle-button[aria-expanded="true"]::after,
+details[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.toggle-button[aria-expanded] {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 8px;
   color: var(--primary-strong);
 }
 
-.toggle-button--success {
-  color: var(--primary-strong);
+.toggle-button.toggle-button--icon {
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.toggle-button.toggle-button--icon::after {
+  width: 16px;
+  height: 16px;
 }
 
 .toggle-button:hover {
@@ -1190,18 +1234,25 @@ details > .output-options,
 #score-global .output-grid-div:has(.output-option-group) {
   position: relative;
   margin-bottom: 10px;
-  padding-right: 78px;
 }
 
 #score-global .output-options[data-quick-start] {
   position: relative;
-  padding-right: 78px;
 }
 
-.card-collapse-btn {
+/* 折疊鈕僅與首列同列：只讓首列讓位，分隔線與其餘內容仍延伸至卡片右緣 */
+#score-global .output-grid-div:has(.output-option-group) > :nth-child(2),
+#score-global .output-options[data-quick-start]:not(.jp-quick-start) > :nth-child(2),
+#score-global .jp-quick-start-title {
+  padding-right: 32px;
+}
+
+/* grid-column 需重設為 auto：否則手機版 .output-options > :nth-child(even) 的 grid-column 會讓絕對定位改以格線區域（內容盒）為基準，導致按鈕內縮 */
+#score-global .card-collapse-btn {
   position: absolute;
-  top: 5px;
-  right: 8px;
+  top: 6px;
+  right: 6px;
+  grid-column: auto;
   margin-bottom: 0;
 }
 
@@ -1365,6 +1416,8 @@ details > .output-options .output-option-group,
 }
 
 .output-option-group details summary {
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
   white-space: nowrap;
   font-size: 13.5px;
@@ -1483,12 +1536,107 @@ input[type="checkbox"]:disabled {
   outline: none;
 }
 
+/* 置頂手牌台：未置頂時為獨立卡片；置頂後 (.is-compact) 收起資訊列、縮小牌面並貼齊頂端。
+   收合時以 margin-bottom 等量補回高度，與尺寸同步過渡 */
+html:has(.output-box-head) {
+  overflow-anchor: none; /* 關閉捲動錨定：scrollY 僅由使用者捲動決定，過渡動畫不會回推捲動位置 */
+}
+
 .output-box-head {
+  --head-anim: 0.22s ease;
   display: none;
   position: sticky;
   top: 0;
-  background: var(--bg-page);
   z-index: 1000;
+  padding: 10px 16px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow:
+    0 2px 8px var(--shadow-card),
+    0 6px 20px var(--shadow-soft);
+  transition:
+    padding var(--head-anim),
+    border-radius var(--head-anim),
+    box-shadow var(--head-anim),
+    margin-bottom var(--head-anim);
+}
+
+.output-box-head.is-compact {
+  padding: 4px 16px 8px;
+  border-top-color: transparent;
+  border-radius: 0 0 14px 14px;
+  box-shadow:
+    0 10px 24px var(--shadow-card),
+    0 2px 6px var(--shadow-soft);
+}
+
+.output-box-head #output-cnt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  max-height: 4em;
+  margin-bottom: 8px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: normal;
+  transition:
+    max-height var(--head-anim),
+    margin-bottom var(--head-anim),
+    opacity 0.15s ease;
+}
+
+.output-box-head.is-compact #output-cnt {
+  max-height: 0;
+  margin-bottom: 0;
+  opacity: 0;
+}
+
+.hand-meta-count,
+.hand-meta-type {
+  padding: 1px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand-meta-count {
+  color: var(--primary-strong);
+  background: var(--primary-soft);
+  border-color: var(--border-soft);
+}
+
+.hand-meta-type {
+  color: var(--text-normal);
+  border-color: var(--border-normal);
+}
+
+.output-box-head #output-pic {
+  width: 100%;
+  margin-inline: auto;
+  transition: width var(--head-anim);
+}
+
+.output-box-head.is-compact #output-pic {
+  width: 72%;
+}
+
+/* 量測展開／收合高度差時暫停過渡，取得終態尺寸 */
+.output-box-head.no-anim,
+.output-box-head.no-anim #output-cnt,
+.output-box-head.no-anim #output-pic {
+  transition: none;
+}
+
+/* 頁首功能介紹開關：僅手機端顯示 */
+.toggle-button.intro-toggle {
+  display: none;
 }
 
 .reference-sup {
@@ -1540,34 +1688,33 @@ a > .reference-sup {
     color 0.15s,
     background-color 0.15s;
 }
-.reference-box summary::-webkit-details-marker,
-.tab-panel > details > summary::-webkit-details-marker {
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
   display: none;
+}
+details > summary::after {
+  margin-left: 6px;
+  color: var(--text-muted);
+}
+details > summary:hover::after {
+  color: var(--primary-strong);
+}
+.reference-box summary::after,
+.tab-panel > details > summary::after,
+.output-context .r-fold > summary::after {
+  margin-left: auto;
 }
 .reference-box summary::after,
 .tab-panel > details > summary::after {
-  content: "›";
-  margin-left: auto;
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--text-muted);
-  transition:
-    transform 0.15s,
-    color 0.15s;
-}
-.reference-box details[open] > summary::after,
-.tab-panel > details[open] > summary::after {
-  transform: rotate(90deg);
+  width: 16px;
+  height: 16px;
 }
 .reference-box summary:hover,
 .tab-panel > details > summary:hover {
   color: var(--primary-strong);
   background-color: var(--bg-card);
-}
-.reference-box summary:hover::after,
-.tab-panel > details > summary:hover::after {
-  color: var(--primary-strong);
 }
 .reference-box ul {
   list-style: none;
@@ -2021,22 +2168,72 @@ a > .reference-sup {
   }
 
   .section {
-    margin-top: 15px;
+    margin-top: 10px;
   }
 
   h1 {
-    font-size: 24px;
+    font-size: 20px;
+    margin: 8px 0 0;
+  }
+
+  .output-box {
+    margin-top: 10px;
+  }
+
+  .title-button-container {
+    margin-bottom: 6px;
+  }
+
+  .input-area {
+    margin-bottom: 4px;
+  }
+
+  /* 功能介紹清單：手機端預設收起，由標題旁圖示鈕展開；圖示鈕脫離排版，標題文字維持置中 */
+  h1:has(> .intro-toggle) {
+    position: relative;
+  }
+
+  .toggle-button.intro-toggle {
+    display: inline-flex;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 2px;
+  }
+
+  h1 + .input-note-wrapper:not(.is-open) {
+    display: none;
   }
 
   input[type="text"] {
     font-size: 16px;
   }
 
+  /* 計算鈕整列，兩個隨機鈕並排為次要操作 */
+  .section > div:has(> .primary-button) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
   .primary-button,
   .random-button {
-    width: 100%;
-    padding: 12px;
+    margin-bottom: 0;
+  }
+
+  .primary-button {
+    flex: 1 1 100%;
+    padding: 11px;
     font-size: 15px;
+  }
+
+  .random-button {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 8px 6px;
+    font-size: 13px;
   }
 
   .output-box {
@@ -2044,7 +2241,7 @@ a > .reference-sup {
     padding-right: 0px;
   }
 
-  .output-box .toggle-button {
+  .output-box .toggle-button:not(.toggle-button--icon) {
     padding-right: 9px;
   }
 
@@ -2123,29 +2320,29 @@ a > .reference-sup {
   #score-global .output-options:not(details > .output-options),
   #score-global .output-grid-div:has(.output-option-group) {
     margin-right: 9px;
-    padding-right: 74px;
+  }
+
+  #score-global .output-options[data-quick-start]:not(.jp-quick-start) > :first-child {
+    padding-right: 32px;
   }
 
   #score-global .output-grid-div.is-collapsed .card-collapse-btn {
-    top: 10px;
+    top: 6px;
     transform: none;
   }
 
-  details > .output-options,
-  #score-global .output-grid-div:has(.output-option-group) {
+  details > .output-options {
     grid-template-columns: 1fr;
     padding: 2px 10px;
   }
 
-  details > .output-options > :nth-child(odd),
-  #score-global .output-grid-div:has(.output-option-group) > span {
+  details > .output-options > :nth-child(odd) {
     border-bottom: none;
     padding-top: 9px;
     padding-bottom: 3px;
   }
 
-  details > .output-options > :nth-child(even),
-  #score-global .output-grid-div:has(.output-option-group) > .output-option-group:not(.score-button + .output-option-group) {
+  details > .output-options > :nth-child(even) {
     padding-top: 2px;
     padding-bottom: 9px;
     padding-left: 6px;
@@ -2155,12 +2352,34 @@ a > .reference-sup {
     border-bottom: none;
   }
 
+  /* 算分設定卡：手機端維持「標籤｜選項」同列兩欄，每列一條分隔線；計算鈕與規則設定同列 */
+  #score-global .output-grid-div:has(.output-option-group) {
+    grid-template-columns: fit-content(6.5em) 1fr;
+    gap: 0 10px;
+    padding: 0 10px;
+  }
+
+  #score-global .output-grid-div:has(.output-option-group) > :not(.score-button):not(.score-button + .output-option-group):not(.card-collapse-btn) {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  #score-global .output-grid-div:has(.output-option-group) > span {
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: normal;
+  }
+
+  #score-global .output-grid-div:has(.output-option-group) .output-option-group {
+    gap: 4px 12px;
+  }
+
   #score-global .output-grid-div:has(.output-option-group) > .score-button {
-    margin: 10px 0 4px;
+    margin: 8px 0;
   }
 
   #score-global .output-grid-div:has(.output-option-group) > .score-button + .output-option-group {
-    padding: 2px 0 8px;
+    padding: 8px 0;
   }
 
   .cmp-word-long {
@@ -2190,12 +2409,38 @@ a > .reference-sup {
   .output-box .tabs {
     margin: -9px 0 12px -9px;
     padding: 0;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: none;
+    box-shadow: inset 0 -2px 0 var(--border-normal);
+  }
+
+  .output-box .tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .output-box .tab {
+    flex: none;
+    margin-bottom: 0;
     font-size: 12px;
     padding: 7px 8px;
+  }
+
+  .output-box-head {
+    padding: 8px 8px 10px;
+  }
+
+  .output-box-head.is-compact {
+    padding: 2px 8px 6px;
+  }
+
+  .output-box-head #output-cnt {
+    font-size: 12px;
+  }
+
+  .output-box-head.is-compact #output-pic {
+    width: 100%;
   }
 
   .card-container {
@@ -2204,9 +2449,19 @@ a > .reference-sup {
 
   /* 語言導航欄：行動端縮小內距，換行由 flex-wrap 自動處理 */
   .language-bar {
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    gap: 6px 0;
+    padding: 6px 10px;
+    margin-bottom: 4px;
+    gap: 4px 0;
+  }
+
+  .language-bar .select-trigger,
+  .lang-group a {
+    height: 28px;
+  }
+
+  .lang-group {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .lang-group a {
@@ -2699,6 +2954,8 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
 }
 
 .output-context .r-fold > summary {
+  display: flex;
+  align-items: center;
   cursor: pointer;
   padding: 9px 14px;
   font-size: 13.5px;
@@ -2995,20 +3252,6 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   list-style: none;
 }
 
-.output-context .r-acc summary::-webkit-details-marker {
-  display: none;
-}
-
-.output-context .r-acc summary::after {
-  content: "▾";
-  color: var(--text-muted);
-  transition: transform 0.2s;
-}
-
-.output-context .r-acc details[open] > summary::after {
-  transform: rotate(180deg);
-}
-
 .output-context .r-acc details[open] > summary {
   background: var(--primary-soft);
 }
@@ -3071,19 +3314,8 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   font-weight: 500;
 }
 
-.output-context .r-fold-col > summary::-webkit-details-marker {
-  display: none;
-}
-
 .output-context .r-fold-col > summary::after {
-  content: "▾";
   margin-left: 2px;
-  color: var(--text-muted);
-  transition: transform 0.2s;
-}
-
-.output-context .r-fold-col:not([open]) > summary::after {
-  transform: rotate(-90deg);
 }
 
 .r-fold-score {
@@ -3166,12 +3398,12 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   .r-hero {
     flex-direction: column;
     align-items: stretch;
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 6px 10px;
+    gap: 6px;
   }
 
   .r-hero-main {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .r-hero-main small {
@@ -3208,34 +3440,28 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
   }
 
   .r-card-head,
-  .r-row,
-  .r-row.compact-head,
   .r-decomp-item,
   .r-decomp-more,
   .output-context .r-acc summary {
     padding: 6px 10px;
   }
 
+  /* 何切列：借鏡舊版行內小牌，「打[牌] 待 N 枚」單行不折，左欄固定最小寬使各列進張對齊 */
   .r-row,
   .r-row.compact-head {
-    grid-template-columns: auto 1fr;
-    gap: 4px 10px;
+    grid-template-columns: minmax(max-content, 80px) 1fr;
+    gap: 2px 6px;
     align-items: start;
+    padding: 4px 8px;
   }
 
   .r-row:not(.compact-head) > .r-row-head {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    align-items: center;
-    gap: 2px 4px;
+    gap: 3px;
+    white-space: nowrap;
   }
 
-  .r-row:not(.compact-head) > .r-row-head > .r-count,
-  .r-row-head > .r-step-tag {
-    grid-column: 1 / -1;
-    margin-left: 0;
-    line-height: 1.2;
+  .r-row:not(.compact-head) > .r-row-head > .r-count {
+    margin-left: 2px;
   }
 
   .r-row-head .r-count b {
@@ -3319,37 +3545,38 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
     margin: 0 -6px;
   }
 
+  /* 結果區微縮牌：參照舊版 16×21 行內小牌，牌與牌緊貼 */
   .r-tiles {
-    gap: 1px;
+    gap: 0;
   }
 
   .r-tiles.r-tiles-grouped,
   .r-tiles.sm.r-tiles-grouped {
-    gap: 3px 7px;
+    gap: 3px 6px;
   }
 
   .r-tile-grp {
-    gap: 1px;
+    gap: 0;
   }
 
   .r-tiles .card-div {
-    width: 20px;
+    width: 15px;
   }
 
   .r-tiles .card-div .card-helper {
-    font-size: 6.5px;
+    font-size: 5px;
   }
 
   .r-tiles.sm .card-div {
-    width: clamp(17px, 4.6vw, 19px);
+    width: 14px;
   }
 
   .r-tiles.sm .card-div .card-helper {
-    font-size: 6px;
+    font-size: 4.5px;
   }
 
   .r-tiles .card-div.card-padding,
   .r-tiles.sm .card-div.card-padding {
-    width: 5px;
+    width: 4px;
   }
 }

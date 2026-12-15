@@ -1,5 +1,5 @@
-importScripts("mahjong.js?v=202612142017");
-importScripts("mahjong-score.js?v=202612142017");
+importScripts("mahjong.js?v=202612160022");
+importScripts("mahjong-score.js?v=202612160022");
 const MAX_OUTPUT_LENGTH = 12;
 let aids = undefined;
 let tiles, subtiles;

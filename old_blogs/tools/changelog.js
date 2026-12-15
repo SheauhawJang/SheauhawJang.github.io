@@ -24,6 +24,32 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.1.3",
+            date: "2026-12-16",
+            items: {
+                cn: [
+                    "统一全站折叠交互与旋转箭头图标（结果区与选项卡片改用纯图标按钮并优化首列排版），并为置顶手牌区新增卡片样式与滚动紧凑吸顶动效。",
+                    "全面优化移动端布局与操作体验：页首说明默认折叠可点按展开、计算后自动收起键盘并定位至结果区、分标签改为横向滑动，并使算分选项、{res_discard_choices}与结果牌面更紧凑对齐。"
+                ],
+                tw: [
+                    "統一全站摺疊互動與旋轉箭頭圖示（結果區與選項卡片改用純圖示按鈕並優化首列排版），並為置頂手牌區新增卡片樣式與捲動精簡吸頂動效。",
+                    "全面優化行動端佈局與操作體驗：頁首說明預設摺疊可點按展開、計算後自動收起鍵盤並定位至結果區、分頁籤改為橫向滑動，並使算分選項、{res_discard_choices}與結果牌面更緊湊對齊。"
+                ],
+                hk: [
+                    "統一全站收埋互動同旋轉箭頭圖示（結果區同選項卡片改用純圖示掣並優化首列排版），並為置頂手牌區新增卡片樣式同捲動精簡吸頂動效。",
+                    "全面優化手機端佈局同操作體驗：頁首說明預設收埋可撳掣展開、計算後自動收起鍵盤並捲去結果區、分頁籤改做橫向滑動，並令算分選項、{res_discard_choices}同結果牌面更緊湊對齊。"
+                ],
+                ja: [
+                    "サイト全体の折りたたみ操作と回転矢印アイコンを統一（結果欄・設定カードはアイコンボタン化）し、固定表示の手牌バーにカードデザインとスクロール連動の縮小アニメーションを追加。",
+                    "モバイル表示と操作性を全面改善：冒頭の概要を折りたたみ式にし、計算後に自動でキーボードを閉じて結果へスクロール、タブを横スクロール化して選択肢・{res_discard_choices}・結果牌をより見やすく調整。"
+                ],
+                en: [
+                    "Unified site-wide disclosure controls and rotating chevron icons (switching result-section and option-card toggles to icon buttons), and upgraded the sticky hand bar with card styling and scroll-compact transitions.",
+                    "Overhauled mobile layout and usability: made the intro collapsible, auto-dismissed the keyboard and scrolled to results on calculation, enabled horizontal tab scrolling, and tightened option cards, discard rows, and result tile sizing."
+                ]
+            }
+        },
+        {
             ver: "v5.1.2",
             date: "2026-12-14",
             items: {
@@ -56,27 +82,27 @@
                 cn: [
                     "台湾麻将规则开关扩充至 24 项，补全 36 项台种展示与计算器牌例，并修正{TW_FAN_NAME_27}与{TW_FAN_NAME_17}判定。",
                     "国标与立直新增「{rule_name_gb_mahjongo}」预设，国标新增「{GB_FANNAME_101}」番种，并调整规则页番／役表排序。",
-                    "优化选项卡片折叠按钮与结果区「{wait}」标注，调整国标{GB_FANNAME_93}牌例指令为 <b>!H</b>，并校对粤语与日语术语。"
+                    "调整结果区「{wait}」标注与国标{GB_FANNAME_93}牌例指令（<b>!H</b>），并校对粤语与日语术语。"
                 ],
                 tw: [
                     "台灣麻將規則開關擴充至 24 項，補全 36 項台種展示與計算機牌例，並修正{TW_FAN_NAME_27}與{TW_FAN_NAME_17}判定。",
                     "國標與立直新增「{rule_name_gb_mahjongo}」預設，國標新增「{GB_FANNAME_101}」台種，並調整規則頁台／役表排序。",
-                    "優化選項卡片摺疊按鈕與結果區「{wait}」標註，調整國標{GB_FANNAME_93}牌例指令為 <b>!H</b>，並校對粵語與日語術語。"
+                    "調整結果區「{wait}」標註與國標{GB_FANNAME_93}牌例指令（<b>!H</b>），並校對粵語與日語術語。"
                 ],
                 hk: [
                     "台灣麻雀規則開關擴充至 24 項，補全 36 項台種展示同計算機牌例，並修正{TW_FAN_NAME_27}同{TW_FAN_NAME_17}判定。",
                     "國標同立直新增「{rule_name_gb_mahjongo}」預設，國標新增「{GB_FANNAME_101}」番種，並調整規則頁番／役表排序。",
-                    "優化選項卡片收埋掣同結果區「{wait}」標註，調整國標{GB_FANNAME_93}牌例指令做 <b>!H</b>，並校對粵語同日語術語。"
+                    "調整結果區「{wait}」標註同國標{GB_FANNAME_93}牌例指令（<b>!H</b>），並校對粵語同日語術語。"
                 ],
                 ja: [
                     "台湾麻雀のルール設定を 24 項目へ拡張し、全 36 種の牌例生成に対応。{TW_FAN_NAME_27}・{TW_FAN_NAME_17}の判定を修正。",
                     "国標・立直に「{rule_name_gb_mahjongo}」プリセット、国標に「{GB_FANNAME_101}」を追加し、ルール一覧の表示順を整理。",
-                    "設定カードの折りたたみ操作や結果欄の「{wait}」表記を改善し、国標{GB_FANNAME_93}の例牌コマンドを <b>!H</b> へ変更。"
+                    "結果欄の「{wait}」表記や国標{GB_FANNAME_93}の例牌コマンド（<b>!H</b>）を調整し、広東語・日本語の用語表現を統一。"
                 ],
                 en: [
                     "Expanded Taiwanese Mahjong settings to 24 options, completed examples for all 36 entries, and fixed <span class='fan'>{TW_FAN_NAME_27}</span> and <span class='fan'>{TW_FAN_NAME_17}</span> checks.",
                     "Added the {rule_name_gb_mahjongo} preset to MCR and Riichi, added MCR <span class='fan'>{GB_FANNAME_101}</span>, and reordered the Rules tables.",
-                    "Improved option-card toggles and {wait} labels, switched the MCR <span class='fan'>{GB_FANNAME_93}</span> example command to <b>!H</b>, and refined HK/JA terms."
+                    "Updated {wait} labels and the MCR <span class='fan'>{GB_FANNAME_93}</span> example command to <b>!H</b>, and refined HK/JA terms."
                 ]
             }
         },

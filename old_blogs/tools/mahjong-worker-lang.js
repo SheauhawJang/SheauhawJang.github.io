@@ -422,7 +422,7 @@ const loc_all = {
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
-    app_version: "v5.1.4",
+    app_version: "v5.1.5",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -618,6 +618,7 @@ const loc_all = {
     TW_FAN_NAME_36: { cn: "大四喜", hk: "大四喜", tw: "大四喜", ja: "大四喜", en: "Big 4 Winds" },
     TW_FAN_NAME_37: { cn: "呖咕呖咕", hk: "嚦咕嚦咕", tw: "嚦咕嚦咕", ja: "ニコニコ", en: "Nico Nico" },
     TW_FAN_NAME_38: { cn: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", hk: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", tw: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", ja: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", en: "{TW_FAN_NAME_21} {JP_YAKUNAME_3}" },
+    TW_FAN_NAME_39: { cn: "七抢一", hk: "七搶一", tw: "七搶一", ja: "七搶一", en: "Seven Robbing One" },
 
     // --- Result Display & Status Texts ---
     res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },

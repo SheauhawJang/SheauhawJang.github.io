@@ -2234,7 +2234,7 @@ function applySCFans(fans) {
     for (let i = 0; i < SCScoreArray.length; ++i) SCScoreArray[i] = fans[i] ?? 0;
 }
 // prettier-ignore
-const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0];
+const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0, 0];
 function applyTWFans(fans) {
     for (let i = 0; i < TWScoreArray.length; ++i) TWScoreArray[i] = fans[i] ?? 0;
 }
@@ -2553,7 +2553,32 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     }
     (seqsave.clear(), trisave.clear());
     filter_cnt = 0;
-    const flMask = getFlowerMask(aids[2]);
+    const flStats = getFlowerStats(aids[2]);
+    const sw = mw - 27;
+    const w100 = Math.max(0, GBScoreArray[100] ?? 0);
+    const w102 = Math.max(0, GBScoreArray[102] ?? 0);
+    const w103 = Math.max(0, GBScoreArray[103] ?? 0);
+    const w104 = Math.max(0, GBScoreArray[104] ?? 0);
+    const extraK = [];
+    if (w100 > 0) {
+        if (setting[0] > gans.val) extraK.push(Math.ceil((setting[0] - gans.val) / w100));
+        if (setting[38] >= 0 && setting[38] > gans.val) {
+            extraK.push(Math.floor((setting[38] - gans.val) / w100), Math.ceil((setting[38] - gans.val) / w100));
+        }
+    }
+    let bestGBFl = null;
+    visitFlowerCandidates(flStats.cnt, flStats.jokers, sw, extraK, (nA, nB, maxS) => {
+        const k = w100 > 0 ? Math.min(nA, nB) : 0;
+        const flMin = k * w100;
+        const flNonMin = (w102 > 0 ? nB * w102 : 0) + (w103 > 0 ? nA * w103 : 0) + (w104 > 0 ? maxS * w104 : 0);
+        const ok = gans.val + flMin >= setting[0] ? 1 : 0;
+        const cappedMin = setting[38] >= 0 ? Math.min(setting[38], gans.val + flMin) : gans.val + flMin;
+        const eff = cappedMin + flNonMin;
+        const tot = gans.val + flMin + flNonMin;
+        if (!bestGBFl || ok > bestGBFl.ok || (ok === bestGBFl.ok && (eff > bestGBFl.eff || (eff === bestGBFl.eff && tot > bestGBFl.tot)))) {
+            bestGBFl = { ok, eff, tot, k, nA, nB, maxS };
+        }
+    });
     let flNonMin = aids[2].length;
     let flMin = 0;
     const flFan = Array(aids[2].length).fill(81);
@@ -2564,11 +2589,10 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         else flNonMin += v;
         flFan.push(...Array(n).fill(id));
     };
-    if (flMask === 0xff) addBonus(100, 1, true);
-    if ((flMask & 0xf0) === 0xf0) addBonus(102);
-    if ((flMask & 0x0f) === 0x0f) addBonus(103);
-    const sw = mw - 27;
-    if (sw >= 0 && sw < 4) addBonus(104, ((flMask >> sw) & 1) + ((flMask >> (sw + 4)) & 1));
+    addBonus(100, bestGBFl.k, true);
+    addBonus(102, bestGBFl.nB);
+    addBonus(103, bestGBFl.nA);
+    addBonus(104, bestGBFl.maxS);
     if (m > 0 && isNoJoker(tiles) && aids[1].every((meld) => meld.every((t) => t.id < 42 || t.id >= 50))) addBonus(106);
     let basept = (setting[38] >= 0 ? Math.min(setting[38], gans.val + flMin) : gans.val + flMin) + flNonMin;
     ((gans.val += flMin + flNonMin), gans.fan.push(...flFan));
@@ -3110,22 +3134,44 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         }
         return rows;
     }
-    const flMask = getFlowerMask(aids[2]);
+    const flStats = getFlowerStats(aids[2]);
     const sw = mw - 27;
-    const fixed = { val: 0, fan: [] };
-    if (!(flMask === 0xff && TWUpdateFan(fixed, 32))) {
-        for (const shift of [0, 4]) {
-            if (((flMask >> shift) & 0x0f) === 0x0f && TWUpdateFan(fixed, 19)) {
-                if (setting[2]) TWUpdateFan(fixed, 9);
-            } else if ((flMask >> (sw + shift)) & 1) TWUpdateFan(fixed, 9);
-        }
+    function solveTWFlowers(cnt, jokers, isRob7 = false, minFull8 = 0) {
+        const w32 = Math.max(0, TWScoreArray[32] ?? 0);
+        const w39 = isRob7 ? Math.max(0, TWScoreArray[39] ?? 0) : 0;
+        const w19 = Math.max(0, TWScoreArray[19] ?? 0);
+        const w9 = Math.max(0, TWScoreArray[9] ?? 0);
+        const s2 = setting[2];
+        const validSw = sw >= 0 && sw < 4;
+        let best = null;
+        visitFlowerCandidates(cnt, jokers, sw, [1], (nA, nB, maxS) => {
+            const m8 = Math.min(nA, nB);
+            const k39 = isRob7 && w39 > 0 && m8 >= 1 ? 1 : 0;
+            const k32 = w32 > 0 ? m8 - k39 : 0;
+            const k = k39 + k32;
+            if (k < minFull8) return;
+            const a = w19 > 0 ? nA - k : 0;
+            const b = w19 > 0 ? nB - k : 0;
+            const pos = validSw && w9 > 0 ? maxS - 2 * k - (s2 ? 0 : a + b) : 0;
+            const val = k39 * w39 + k32 * w32 + (a + b) * w19 + pos * w9;
+            if (!best || val > best.val || (val === best.val && (k > best.k || (k === best.k && a + b > best.setCnt)))) {
+                best = { val, k, k39, k32, setCnt: a + b, pos };
+            }
+        });
+        const ans = { val: 0, fan: [] };
+        if (!best) return ans;
+        if (best.k39 > 0) TWUpdateFan(ans, 39, best.k39);
+        if (best.k32 > 0) TWUpdateFan(ans, 32, best.k32);
+        if (best.setCnt > 0) TWUpdateFan(ans, 19, best.setCnt);
+        if (best.pos > 0) TWUpdateFan(ans, 9, best.pos);
+        return ans;
     }
-    const hasScoringFlower = fixed.val > 0;
+    const dealerFixed = { val: 0, fan: [] };
     if (isDealer) {
-        TWUpdateFan(fixed, 1);
+        TWUpdateFan(dealerFixed, 1);
         if (renchanCnt > 0) {
-            if (TWScoreArray[2] > 0) fixed.val += TWScoreArray[2] * renchanCnt;
-            if (TWScoreArray[3] > 0) fixed.val += TWScoreArray[3] * renchanCnt;
+            if (TWScoreArray[2] > 0) dealerFixed.val += TWScoreArray[2] * renchanCnt;
+            if (TWScoreArray[3] > 0) dealerFixed.val += TWScoreArray[3] * renchanCnt;
         }
     }
     const canNormal = substeps[0] === -1;
@@ -3134,11 +3180,21 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     const nicoOts = TWScoreArray[37] > 0 && substeps[1] === -1 ? NiconicoOutput(tiles).filter(isValidNicoPairs) : [];
     const canNico = nicoOts.length > 0;
     if (!canNormal && !canNico) {
-        if (flMask === 0xff && TWScoreArray[32] > 0) {
-            return { data: { kind: "tw-score", isPreview: false, noHand: true, total: fixed.val, rows: TWFanRows(fixed.fan) } };
+        const pureFull8Id = wt ? 32 : 39;
+        if (TWScoreArray[pureFull8Id] > 0 && maxFlowerSets(flStats.cnt, flStats.jokers, 0, 8) >= 1) {
+            const pureFl = solveTWFlowers(flStats.cnt, flStats.jokers, !wt, 1);
+            return { data: { kind: "tw-score", isPreview: false, noHand: true, total: pureFl.val + dealerFixed.val, rows: TWFanRows([...pureFl.fan, ...dealerFixed.fan]) } };
         }
         return { data: { kind: "tw-score", isPreview: false, wrongWin: true, noHand: true, total: 0, rows: [] } };
     }
+    const bestFl = solveTWFlowers(flStats.cnt, flStats.jokers, false, 0);
+    const canZeroFlForPinfu = Boolean(setting[9]) && flStats.jokers > 0 && bestFl.val > 0 && TWScoreArray[17] > 0 && solveTWFlowers(flStats.cnt, 0, false, 0).val === 0;
+    const flVariants = canZeroFlForPinfu
+        ? [
+              { val: bestFl.val + dealerFixed.val, fan: [...bestFl.fan, ...dealerFixed.fan], hasScoringFlower: true },
+              { val: dealerFixed.val, fan: dealerFixed.fan.slice(), hasScoringFlower: false },
+          ]
+        : [{ val: bestFl.val + dealerFixed.val, fan: [...bestFl.fan, ...dealerFixed.fan], hasScoringFlower: bestFl.val > 0 }];
 
     const infoAns = { val: 0, fan: [] };
     const updateInfo = (id) => TWUpdateFan(infoAns, id);
@@ -3179,7 +3235,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         blockBuqiu,
         blockZimo,
         hasAnyFlower: aids[2].length > 0,
-        hasScoringFlower,
+        hasScoringFlower: flVariants[0].hasScoringFlower,
         allowPair,
     };
     const p = canNormal ? MeldsPermutation(aids, tiles) : null;
@@ -3255,7 +3311,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     }
 
     function TWScoreByWint(wint) {
-        let gans = { val: 0, fan: [] };
+        let gans = { val: -1, fan: [] };
         let waitList = [];
         let listen_cnt = 999;
         if (wint !== undefined) {
@@ -3293,19 +3349,23 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                 itsubots((subots) => {
                     const melds = [...ots, ...subots];
                     for (const isSingleWait of singleWaitModes) {
-                        const ans = TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided }, ctx);
-                        if (ans.val > gans.val) gans = ans;
+                        for (const fv of flVariants) {
+                            ctx.hasScoringFlower = fv.hasScoringFlower;
+                            const ans = TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided }, ctx);
+                            if (ans.val + fv.val > gans.val) gans = { val: ans.val + fv.val, fan: [...ans.fan, ...fv.fan] };
+                        }
                     }
                     ++cm;
                     if (!(cm & 1048575) && report && onProgress) {
-                        onProgress(st, m, cm, { kind: "tw-score", isPreview: true, total: gans.val + fixed.val, rows: TWFanRows([...gans.fan, ...fixed.fan]) });
+                        onProgress(st, m, cm, { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) });
                     }
                 });
             });
         }
         if (canNico) {
             const nicoAns = evalTWNiconico(wint, listen_cnt, normalHasTwoSided);
-            if (nicoAns.val > gans.val) gans = nicoAns;
+            const fv0 = flVariants[0];
+            if (nicoAns.val + fv0.val > gans.val) gans = { val: nicoAns.val + fv0.val, fan: [...nicoAns.fan, ...fv0.fan] };
         }
         return gans;
     }
@@ -3314,8 +3374,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         const ans = TWScoreByWint(w);
         if (gans === null || (wint_mode === 2 ? ans.val < gans.val : ans.val > gans.val)) gans = ans;
     }
-    const allFans = [...gans.fan, ...fixed.fan];
-    return { data: { kind: "tw-score", isPreview: false, total: gans.val + fixed.val, rows: TWFanRows(allFans) } };
+    return { data: { kind: "tw-score", isPreview: false, total: gans.val, rows: TWFanRows(gans.fan) } };
 }
 function runListenScore(aids, tiles, scoreFn, stepFn, fake = true, mode = "jp", onItem = null) {
     const items = [];

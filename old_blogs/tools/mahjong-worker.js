@@ -1,5 +1,5 @@
-importScripts("mahjong.js?v=202612161851");
-importScripts("mahjong-score.js?v=202612161851");
+importScripts("mahjong.js?v=202612162138");
+importScripts("mahjong-score.js?v=202612162138");
 const MAX_OUTPUT_LENGTH = 12;
 let aids = undefined;
 let tiles, subtiles;
@@ -484,7 +484,8 @@ self.onmessage = function (e) {
             if (full_tcnt === tcnt || Math.min(substeps[0], substeps[1]) !== 0) {
                 result = run(substeps, { onProgress: postDebugInfoGlobal });
             } else {
-                const flowerWin = getFlowerMask(aids[2]) === 0xff && TWScoreArray[32] > 0 ? run(substeps, { report: false }).data : null;
+                const fw = hasFull8Flowers(aids[2]) ? run(substeps, { report: false }).data : null;
+                const flowerWin = fw && !fw.wrongWin ? fw : null;
                 result = listenScore(run, () => maskMultiply(TWStep(), [true, TWScoreArray[37] > 0, false, false]), "tw", true, (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d));
                 if (flowerWin) result.data.flowerWin = flowerWin;
             }

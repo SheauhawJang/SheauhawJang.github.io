@@ -700,7 +700,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612161851");
+    worker = new Worker("mahjong-worker.js?v=202612162138");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -751,7 +751,7 @@ function startWorkerCalculation() {
                 break;
             case 3: {
                 const twNicoStep = aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles) : Infinity;
-                if ((Math.min(worker_substeps[3][0], twNicoStep) <= -1 + full_tcnt - tcnt || getFlowerMask(aids[2]) === 0xff) && opencheck(aids[1])) {
+                if ((Math.min(worker_substeps[3][0], twNicoStep) <= -1 + full_tcnt - tcnt || hasFull8Flowers(aids[2])) && opencheck(aids[1])) {
                     resetScoreWorkerUI("tw", "ready");
                     updateScoreVisiable(4, "block");
                     scoreWorkerInfos.tw = [worker_substeps[3][0], twNicoStep];
@@ -832,7 +832,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612161851");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612162138");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1629,7 +1629,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612161851"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612162138"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1914,7 +1914,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612161851`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612162138`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2290,7 +2290,7 @@ function deriveJPCapFromSetting(setting) {
 const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
-const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0];
+const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0, 0];
 const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
 const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
 for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
@@ -2363,7 +2363,7 @@ const SC_PRESETS = [
 // prettier-ignore
 const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28];
 const TW_MJLUOHAN_NEG = [0, 2, 4, 5, 8, 9, 12, 15, 17, 23, 24];
-const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8 };
+const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8, 39: 8 };
 const TW_PRESETS = [
     [[1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22], [0, 2, 8, 9, 13, 14, 15, 17, 18, 23], [0]], // ATAWMJ (0)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], TW_MJLUOHAN_FANS], // MJ Luohan (1)

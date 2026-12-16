@@ -1492,5 +1492,106 @@ function getFlowerMask(flowers) {
     }
     return flMask;
 }
+function getFlowerStats(flowers) {
+    const cnt = [0, 0, 0, 0, 0, 0, 0, 0];
+    let jokers = 0;
+    for (let i = 0; i < flowers.length; ++i) {
+        const fid = flowers[i].id;
+        if (fid >= 34 && fid < 42) ++cnt[fid - 34];
+        else if (fid === 42 || fid === 50) ++jokers;
+    }
+    return { cnt, jokers };
+}
+function maxFlowerSets(cnt, jokers, start = 0, len = 8) {
+    const s = cnt.slice(start, start + len).sort((a, b) => a - b);
+    let rem = jokers;
+    for (let i = 0; i < len - 1; ++i) {
+        const need = (s[i + 1] - s[i]) * (i + 1);
+        if (rem < need) return s[i] + Math.floor(rem / (i + 1));
+        rem -= need;
+    }
+    return s[len - 1] + Math.floor(rem / len);
+}
+function hasFull8Flowers(flowers) {
+    const { cnt, jokers } = getFlowerStats(flowers);
+    return maxFlowerSets(cnt, jokers, 0, 8) >= 1;
+}
+function visitFlowerCandidates(cnt, jokers, sw, extraK, cb) {
+    const needJ = (start, n) => {
+        let r = 0;
+        for (let i = start; i < start + 4; ++i) if (cnt[i] < n) r += n - cnt[i];
+        return r;
+    };
+    const minA = Math.min(cnt[0], cnt[1], cnt[2], cnt[3]);
+    const minB = Math.min(cnt[4], cnt[5], cnt[6], cnt[7]);
+    const validSw = sw >= 0 && sw < 4;
+    if (jokers === 0) {
+        cb(minA, minB, validSw ? cnt[sw] + cnt[sw + 4] : 0);
+        return;
+    }
+    const maxA = maxFlowerSets(cnt, jokers, 0, 4);
+    const maxB = maxFlowerSets(cnt, jokers, 4, 4);
+    const maxK = maxFlowerSets(cnt, jokers, 0, 8);
+    let mA = Infinity, mB = Infinity;
+    if (validSw) {
+        for (let i = 0; i < 4; ++i) if (i !== sw) {
+            mA = Math.min(mA, cnt[i]);
+            mB = Math.min(mB, cnt[i + 4]);
+        }
+    }
+    const setA = new Set([minA, maxA]);
+    const setB = new Set([minB, maxB]);
+    const addA = (v) => { if (v >= minA && v <= maxA) setA.add(v); };
+    const addB = (v) => { if (v >= minB && v <= maxB) setB.add(v); };
+    for (let i = 0; i < 4; ++i) (addA(cnt[i]), addB(cnt[i + 4]));
+    if (validSw) (addA(mA - 1), addA(mA), addB(mB - 1), addB(mB));
+    for (const k of extraK) (addA(k), addB(k));
+    for (let d = 0; d <= 3; ++d) (addA(maxK - d), addB(maxK - d), addA(maxA - d), addB(maxB - d));
+    const baseA = [...setA], baseB = [...setB];
+    for (const a of baseA) {
+        const ja = needJ(0, a);
+        if (ja <= jokers) {
+            const mb = maxFlowerSets(cnt, jokers - ja, 4, 4);
+            for (let d = 0; d <= 3; ++d) addB(mb - d);
+        }
+        for (let d = 1; d <= 3; ++d) (addA(a - d), addA(a + d));
+    }
+    for (const b of baseB) {
+        const jb = needJ(4, b);
+        if (jb <= jokers) {
+            const ma = maxFlowerSets(cnt, jokers - jb, 0, 4);
+            for (let d = 0; d <= 3; ++d) addA(ma - d);
+        }
+        for (let d = 1; d <= 3; ++d) (addB(b - d), addB(b + d));
+    }
+    const seen = new Set();
+    const tryPair = (nA, nB) => {
+        if (nA < minA || nB < minB || nA > maxA || nB > maxB) return;
+        const key = `${nA},${nB}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const rem = jokers - needJ(0, nA) - needJ(4, nB);
+        if (rem < 0) return;
+        const maxS = validSw
+            ? Math.max(cnt[sw], nA) + Math.max(cnt[sw + 4], nB) + (nA >= mA || nB >= mB ? rem : 0)
+            : 0;
+        cb(nA, nB, maxS);
+    };
+    for (const a of setA) {
+        const ja = needJ(0, a);
+        if (ja > jokers) continue;
+        const mb = maxFlowerSets(cnt, jokers - ja, 4, 4);
+        for (let d = 0; d <= 3; ++d) tryPair(a, mb - d);
+        tryPair(a, a);
+        for (const b of setB) tryPair(a, b);
+    }
+    for (const b of setB) {
+        const jb = needJ(4, b);
+        if (jb > jokers) continue;
+        const ma = maxFlowerSets(cnt, jokers - jb, 0, 4);
+        for (let d = 0; d <= 3; ++d) tryPair(ma - d, b);
+        tryPair(b, b);
+    }
+}
 
 

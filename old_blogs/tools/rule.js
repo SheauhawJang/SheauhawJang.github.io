@@ -483,7 +483,8 @@
         31: "JP_YAKUDESC_39",
         33: "JP_YAKUDESC_32",
         35: "JP_YAKUDESC_33",
-        36: "JP_YAKUDESC_41"
+        36: "JP_YAKUDESC_41",
+        39: "GB_FANDESC_101"
     };
 
     const TW_DYNAMIC_ROW_SPECS = {

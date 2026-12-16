@@ -1354,7 +1354,8 @@
         32: () => `(${joinHand(ArraySeq(34, 42))})`,
         33: () => "~F=E=3",
         34: () => "~F=e=0",
-        35: () => "~F=e=3"
+        35: () => "~F=e=3",
+        38: () => "!W!I=e"
     };
 
     const TW_COMPLETE17_GUSE = {
@@ -1464,7 +1465,7 @@
             (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
-            (rule === "tw" && id >= 1 && id <= 37 && id !== 2 && id !== 3) ||
+            (rule === "tw" && id >= 1 && id <= 38 && id !== 2 && id !== 3) ||
             rule === "jp-fu"
         );
     };

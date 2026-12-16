@@ -283,14 +283,14 @@ function GBStep(mask, save, rsubstep = Array(5).fill(Infinity), dvds = Array(5))
     );
     return { data: { ...base, decomp, waitings: r.data }, substep: rsubstep, dvds };
 }
-function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4)) {
+function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4), nicoDisjoint = false) {
     const forms = [];
     let substep = Array(4).fill(Infinity);
     const pushForm = createFormPusher(forms);
     if (rsubstep[0] === Infinity) rsubstep[0] = Step(tiles, tcnt, full_tcnt);
     if (mask && mask[0]) substep[0] = pushForm("normal", rsubstep[0]);
     if (full_tcnt === 17 && subcnt === 0) {
-        if (rsubstep[1] === Infinity) rsubstep[1] = NiconicoStep(tiles);
+        if (rsubstep[1] === Infinity) rsubstep[1] = NiconicoStep(tiles, undefined, nicoDisjoint);
         if (mask && mask[1]) substep[1] = pushForm("niconico", rsubstep[1]);
         if (rsubstep[2] === Infinity) rsubstep[2] = OrphanMeldStep(tiles);
         if (mask && mask[2]) substep[2] = pushForm("orphan13", rsubstep[2]);
@@ -309,7 +309,7 @@ function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4))
         const odvd = [];
         let cnt = 0n;
         if (substep[1] === -1) {
-            dvds[1] ??= NiconicoOutput(tiles);
+            dvds[1] ??= NiconicoOutput(tiles, nicoDisjoint);
             cnt += BigInt(dvds[1].length);
             odvd.push(...dvds[1].map((groups) => ({ formKey: "niconico", groups })));
         }
@@ -329,10 +329,10 @@ function TWStep(mask, save, rsubstep = Array(4).fill(Infinity), dvds = Array(4))
     }
     const r = printWaiting(
         stepTW,
-        (s, d, g, f) => TWWaiting(tiles, s, substep, full_tcnt, f(save.waiting), d, g),
-        () => TWPrecheck(tiles, stepTW, substep, full_tcnt, save.subchecks),
+        (s, d, g, f) => TWWaiting(tiles, s, substep, full_tcnt, f(save.waiting), d, g, nicoDisjoint),
+        () => TWPrecheck(tiles, stepTW, substep, full_tcnt, save.subchecks, undefined, nicoDisjoint),
         () => {
-            const ans = maskMultiply(TWStep(), mask);
+            const ans = maskMultiply(TWStep(undefined, undefined, undefined, undefined, nicoDisjoint), mask);
             return { step: Math.min(...ans), discheck: ans.map((x) => x !== Infinity) };
         },
         SeqCheck,
@@ -412,6 +412,10 @@ function postDebugInfoGlobal(st, m, cm, data = null) {
     postMessage({ debug: { rate: rate.toFixed(2), used: t, est: predict_t, rem: predict_t - t }, data });
 }
 const postListenProgress = (data) => postMessage({ data, debug: { calculating: true } });
+function listenScore(run, stepFn, mode, fake = true, onItem = postListenProgress) {
+    tcnt = full_tcnt;
+    return runListenScore(aids, tiles, (s) => run(s, { report: false }), stepFn, fake, mode, onItem);
+}
 self.onmessage = function (e) {
     const st = new Date();
     let task = e.data.task;
@@ -438,8 +442,8 @@ self.onmessage = function (e) {
             break;
         }
         case 3: {
-            let { mask, steps, save, dvds } = e.data;
-            result = TWStep(mask, save, steps, dvds);
+            let { mask, steps, save, dvds, nicoDisjoint = false } = e.data;
+            result = TWStep(mask, save, steps, dvds, nicoDisjoint);
             break;
         }
         case 4: {
@@ -453,44 +457,35 @@ self.onmessage = function (e) {
             break;
         }
         case "gb-score": {
-            let { substeps, gw, mw, wt, info, setting, fans, wintMode } = e.data;
+            const { substeps, gw, mw, wt, info, setting, fans, wintMode } = e.data;
             if (fans) applyGBFans(fans);
-            if (full_tcnt === tcnt) result = GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, { onProgress: postDebugInfoGlobal });
-            else result = runListenScore(aids, tiles, (s) => GBScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { report: false }), (a, t) => getGBSubsteps(t, a[0].length, a[1].length), true, "gb", postListenProgress);
+            const run = (s, o) => GBScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, o);
+            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => maskMultiply(GBStep(), setting.slice(65, 70)), "gb");
             break;
         }
         case "jp-score": {
-            let { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, cap, wintMode, honba = 0 } = e.data;
+            const { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, cap, wintMode, honba = 0 } = e.data;
             applyJPScores(fan0, fan1, fus, setting, cap);
-            if (full_tcnt === tcnt) result = JPScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, { onProgress: postDebugInfoGlobal, honba });
-            else result = runListenScore(aids, tiles, (s) => JPScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { report: false, honba }), (a, t) => getJPSubsteps(t, a[0].length, a[1].length, setting[49] ? guse3p : guseall), true, "jp", postListenProgress);
+            const run = (s, o) => JPScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { ...o, honba });
+            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => maskMultiply((setting[49] ? JP3pStep : JPStep)(), [!setting[58], JPFuArray[10] > 0, !setting[58] && JPFuArray[21] > 0]), "jp");
             break;
         }
         case "sc-score": {
-            let { substeps, wt, info, setting, fans } = e.data;
+            const { substeps, wt, info, setting, fans } = e.data;
             if (fans) applySCFans(fans);
-            if (full_tcnt === tcnt) result = SCScore(aids, tiles, substeps, wt, info, setting, { onProgress: postDebugInfoGlobal });
-            else result = runListenScore(aids, tiles, (s) => SCScore(aids, tiles, s, wt, info, setting), (a, t) => getSCSubsteps(a, t, a[0].length, a[1].length), setting[13], "sc", postListenProgress);
+            const run = (s, o) => SCScore(aids, tiles, s, wt, info, setting, o);
+            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => SCStep(), "sc", setting[13]);
             break;
         }
         case "tw-score": {
-            let { substeps, gw, mw, wt, info, setting, fans, wintMode, renchan = 0 } = e.data;
+            const { substeps, gw, mw, wt, info, setting, fans, wintMode, renchan = 0 } = e.data;
             if (fans) applyTWFans(fans);
+            const run = (s, o) => TWScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { ...o, renchan });
             if (full_tcnt === tcnt || Math.min(substeps[0], substeps[1]) !== 0) {
-                result = TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, { onProgress: postDebugInfoGlobal, renchan });
+                result = run(substeps, { onProgress: postDebugInfoGlobal });
             } else {
-                const flowerWin = getFlowerMask(aids[2]) === 0xff && TWScoreArray[32] > 0
-                    ? TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, { report: false, renchan }).data
-                    : null;
-                result = runListenScore(
-                    aids,
-                    tiles,
-                    (s) => TWScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { report: false, renchan }),
-                    (a, t) => getTWSubsteps(t, a[0].length, a[1].length),
-                    true,
-                    "tw",
-                    (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d)
-                );
+                const flowerWin = getFlowerMask(aids[2]) === 0xff && TWScoreArray[32] > 0 ? run(substeps, { report: false }).data : null;
+                result = listenScore(run, () => maskMultiply(TWStep(), [true, TWScoreArray[37] > 0, false, false]), "tw", true, (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d));
                 if (flowerWin) result.data.flowerWin = flowerWin;
             }
             break;

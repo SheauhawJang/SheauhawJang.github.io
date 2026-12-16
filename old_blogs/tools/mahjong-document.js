@@ -179,9 +179,8 @@ function renderSCBody(d) {
     return { rowsHtml, payHtml: rPayBlock([{ labelKey: "winner", parts: [{ amt }], cls: "plus" }]) };
 }
 function renderTWBody(d) {
-    if (d.wrongWin) return { wrongOnly: true };
     const rowsHtml = d.rows.map((r) => rReceiptLine(loc[`TW_FAN_NAME_${r.id}`], `${r.pts} ${formatUnit("TW_FAN_unit", r.pts)}`, "", "", r.count)).join("");
-    return { wrongOnly: false, rowsHtml, payHtml: "" };
+    return { rowsHtml, payHtml: "" };
 }
 function renderJPReceipts(d) {
     const yakuHtml = d.yakuRows.map((r, i) => {
@@ -244,13 +243,13 @@ function renderScoreData(d) {
             const body = isGB ? renderGBBody(s) : isTW ? renderTWBody(s) : renderSCBody(s);
             const badgeHtml = s.capped
                 ? `<span class="r-pill gold">${isGB ? loc.GB_max_fan : loc.SC_max_fan}</span>`
-                : (isGB || isTW) && s.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
+                : isGB && s.wrongWin ? `<span class="r-pill bad">${loc.wrong_win}</span>` : "";
             const total = isGB || isTW ? s.total : s.totalFan;
             const unitKey = isGB ? "GB_FAN_unit" : isTW ? "TW_FAN_unit" : "SC_FAN_unit";
             const headSum = isGB
                 ? (s.wrongWin && s.noHand ? "" : `<span class="sum">${s.total}<small>${formatUnit("GB_FAN_unit", s.total)}</small></span>`)
                 : isTW
-                  ? (s.wrongWin ? "" : `<span class="sum">${s.total}<small>${formatUnit("TW_FAN_unit", s.total)}</small></span>`)
+                  ? `<span class="sum">${s.total}<small>${formatUnit("TW_FAN_unit", s.total)}</small></span>`
                   : `<span class="sum">+${s.pts}</span>`;
             const inner = body.wrongOnly
                 ? rWrongStamp()
@@ -464,7 +463,7 @@ const RIICHI_UI_TARGETS = [
     { jp: "1", gb: "84" }, // R: 立直 / 報聽
     { jp: "16", tw: "21" }, // W: 雙立直 / 地聽
     { jp: "71" },          // O: 開立直
-    { jp: "3" },           // I: 一發
+    { jp: "3", tw: "38" }, // I: 一發
     { gb: "93", tw: "26" } // H: 天聽
 ];
 const FLAG_UI_TARGETS = [
@@ -750,13 +749,15 @@ function startWorkerCalculation() {
                     }
                 }
                 break;
-            case 3:
-                if ((Math.min(worker_substeps[3][0], worker_substeps[3][1]) <= -1 + full_tcnt - tcnt || getFlowerMask(aids[2]) === 0xff) && opencheck(aids[1])) {
+            case 3: {
+                const twNicoStep = aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles) : Infinity;
+                if ((Math.min(worker_substeps[3][0], twNicoStep) <= -1 + full_tcnt - tcnt || getFlowerMask(aids[2]) === 0xff) && opencheck(aids[1])) {
                     resetScoreWorkerUI("tw", "ready");
                     updateScoreVisiable(4, "block");
-                    scoreWorkerInfos.tw = worker_substeps[3].slice(0, 2);
+                    scoreWorkerInfos.tw = [worker_substeps[3][0], twNicoStep];
                 }
                 break;
+            }
             case 5:
                 if (Math.min(...worker_substeps[5].flat()) <= -1 + full_tcnt - tcnt && opencheck(aids[1], false)) {
                     resetScoreWorkerUI("sc", "ready");
@@ -778,7 +779,7 @@ function startWorkerCalculation() {
                 worker.postMessage({ mask, task, save: save_normal, steps: [worker_substeps[0], Infinity, worker_substeps[1][2], Infinity, Infinity], dvds: [worker_dvds[0], worker_dvds[1][1], worker_dvds[1][2], undefined, undefined] });
                 break;
             case 3:
-                worker.postMessage({ mask, task, steps: [worker_substeps[0], Infinity, Infinity, Infinity], save: save_normal, dvds: [worker_dvds[0], undefined, undefined, undefined] });
+                worker.postMessage({ mask, task, steps: [worker_substeps[0], Infinity, Infinity, Infinity], save: save_normal, dvds: [worker_dvds[0], undefined, undefined, undefined], nicoDisjoint: twNicoDisjoint });
                 break;
             case 4:
                 worker.postMessage({ mask, task, steps: [Infinity, Infinity, worker_substeps[1][2]], dvds: [worker_dvds[0], worker_dvds[1][1], worker_dvds[1][2]] });
@@ -800,6 +801,7 @@ function processInput() {
     startWorkerCalculation();
 }
 let reworkers = Array(TASK_NUM).fill(null);
+let twNicoDisjoint = false;
 function getStepMask(task, lock) {
     const size = [undefined, 3, 5, 4, 3, 3];
     const name = [undefined, "jp", "gb", "tw", "jp", "sc"];
@@ -808,16 +810,20 @@ function getStepMask(task, lock) {
     let boxes = document.querySelectorAll(`input[name="step-${name[task]}-types"]`);
     boxes.forEach((i) => (mask[Number(i.value)] = i.checked));
     if (lock !== undefined) boxes.forEach((i) => (i.disabled = lock));
+    if (task === 3) {
+        const sw = document.getElementById("twNicoDupSwitch");
+        if (sw) sw.disabled = Boolean(lock) || !mask[1];
+    }
     return mask;
 }
-function restartInput(i) {
+function restartInput(i, force = false) {
     if (!worker_substeps[i]) return;
     const mask = getStepMask(i);
     function m() {
         for (let j = 0; j < mask.length; ++j) if (mask[j] !== lastmask[i][j] && worker_substeps[i][j] !== Infinity) return true;
         return false;
     }
-    if (!m()) return;
+    if (!force && !m()) return;
     lastmask[i] = mask;
     if (reworkers[i]) {
         reworkers[i].terminate();
@@ -835,7 +841,7 @@ function restartInput(i) {
         reworkers[i].terminate();
         reworkers[i] = null;
     };
-    reworkers[i].postMessage({ mask, task: i, aids, tiles, subtiles, steps: worker_substeps[i], dvds: worker_dvds[i], save: save_normal });
+    reworkers[i].postMessage({ mask, task: i, aids, tiles, subtiles, steps: worker_substeps[i], dvds: worker_dvds[i], save: save_normal, nicoDisjoint: twNicoDisjoint });
 }
 function updateInput(s, auto = true) {
     const e = document.getElementById("inputText");
@@ -912,7 +918,7 @@ function randomWinningKDragon() {
     submithand(generateWinningKDragon(n), isInputListening());
 }
 function randomWinningNiconico() {
-    submithand(generateWinningNiconico(), isInputListening());
+    submithand(generateWinningNiconico(twNicoDisjoint), isInputListening());
 }
 function randomWinningOrphanMeld() {
     submithand(generateWinningOrphanMeld(), isInputListening());
@@ -1088,8 +1094,9 @@ function getCardImage(id, t = "", onclick = "") {
             case 47: overlay = getOverlay([`./cards/${name}.png`, `./nncards/1z.png`, `./nncards/2z.png`, `./nncards/3z.png`, `./nncards/4z.png`], t, "card-img-overlay-nikki"); break;
             case 48: overlay = getOverlay([`./cards/${name}.png`, `./nncards/0j.png`, `./nncards/7z.png`, `./nncards/6z.png`, `./nncards/5z.png`], t, "card-img-overlay-nikki"); break;
         }
+    const isCatMermaid = cardskin === "ms-cat" || cardskin === "ms-mermaid";
     // prettier-ignore
-    if (cardskin === "jp")
+    if (cardskin === "jp" || isCatMermaid)
         switch (id.id) {
             case 42: name = id.sp ? "0j" : "ij"; break;
             case 43: overlay = getOverlay(`./mscards/im.png`, t); break;
@@ -1107,7 +1114,7 @@ function getCardImage(id, t = "", onclick = "") {
     const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki"].filter(Boolean).join(" ");
     const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
     if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
-    const skinDir = (cardskin === "ms-cat" || cardskin === "ms-mermaid") && hasJPCard(id) ? cardskin : "cards";
+    const skinDir = isCatMermaid && hasJPCard(id) ? cardskin : "cards";
     return `${mask}<img src="./${skinDir}/${t}${name}.png"${fixedAttr}>`;
 }
 function outputCardImage(tids, i, width, link) {
@@ -2227,6 +2234,9 @@ function loadStorage() {
     loadJPStorage();
     loadSCStorage();
     loadTWStorage();
+    twNicoDisjoint = localStorage.getItem("tw_nico_disjoint") === "1";
+    const nicoSw = document.getElementById("twNicoDupSwitch");
+    if (nicoSw) syncSwitchBtn(nicoSw, !twNicoDisjoint, nicoSw.dataset.on, nicoSw.dataset.off);
     syncMainPageControlsFromRuleJson();
 }
 const RULE_STORAGE_PREFIX = "rule-active-";
@@ -2280,7 +2290,7 @@ function deriveJPCapFromSetting(setting) {
 const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
-const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0];
+const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0];
 const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
 const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
 for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
@@ -2353,7 +2363,7 @@ const SC_PRESETS = [
 // prettier-ignore
 const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28];
 const TW_MJLUOHAN_NEG = [0, 2, 4, 5, 8, 9, 12, 15, 17, 23, 24];
-const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12 };
+const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8 };
 const TW_PRESETS = [
     [[1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22], [0, 2, 8, 9, 13, 14, 15, 17, 18, 23], [0]], // ATAWMJ (0)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], TW_MJLUOHAN_FANS], // MJ Luohan (1)
@@ -2750,7 +2760,7 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fans[12] <= 0, [6]],
         [(r) => r.fans[17] <= 0, [7, 8, 9, 10]],
         [(r) => r.fans[27] <= 0 || r.fans[4] <= 0, [12]],
-        [(r) => (r.fans[26] <= 0 && r.fans[21] <= 0) || r.fans[5] <= 0, [13]],
+        [(r) => (r.fans[26] <= 0 && r.fans[21] <= 0 && r.fans[38] <= 0) || r.fans[5] <= 0, [13]],
         [(r) => r.fans[35] <= 0 || r.fans[6] <= 0, [14]],
         [(r) => r.fans[27] <= 0 || r.fans[5] <= 0, [16]],
         [(r) => r.fans[33] <= 0 || r.fans[5] <= 0, [17]],
@@ -2927,7 +2937,8 @@ const MAIN_PAGE_CONTROL_RULES = {
         ["tw-rinshan", (r) => r.fans[14] > 0],
         ["tw-chankan", (r) => r.fans[10] > 0],
         ["tw-tianting", (r) => r.fans[26] > 0],
-        ["tw-diting", (r) => r.fans[21] > 0],
+        ["tw-diting", (r) => r.fans[21] > 0 || r.fans[38] > 0],
+        ["tw-ippatsu", (r) => r.fans[38] > 0 || (r.fans[26] > 0 && r.fans[34] > 0)],
     ],
 };
 function syncMainPageControlsFromRuleJson(targetMode) {
@@ -2995,17 +3006,28 @@ function toggleOutput(id) {
     if (o) o.style.display = v ? "none" : "block";
     if (b) setFoldBtn(b, !v);
 }
-function toggleSwitch(e, on, off, f = () => {}) {
-    const btn = e.currentTarget;
-    const isOn = btn.getAttribute("aria-pressed") === "true";
-    const newState = !isOn;
+function syncSwitchBtn(btn, newState, on, off) {
     btn.setAttribute("aria-pressed", String(newState));
     btn.classList.toggle("on", newState);
     const label = btn.querySelector(".label-text");
     const thumb = btn.querySelector(".thumb");
     if (label) label.textContent = newState ? on : off;
     if (label && thumb) btn.appendChild(newState ? thumb : label);
+}
+function toggleSwitch(e, on, off, f = () => {}) {
+    const btn = e.currentTarget;
+    const newState = btn.getAttribute("aria-pressed") !== "true";
+    syncSwitchBtn(btn, newState, on, off);
     f(newState);
+}
+function switchTWNicoDup(allowDup) {
+    twNicoDisjoint = !allowDup;
+    localStorage.setItem("tw_nico_disjoint", twNicoDisjoint ? "1" : "0");
+    if (worker_substeps[3]) {
+        worker_substeps[3][1] = Infinity;
+        if (worker_dvds[3]) worker_dvds[3][1] = undefined;
+        restartInput(3, true);
+    }
 }
 function switchJP34(newState) {
     const e4 = document.getElementById("output-group-jp");

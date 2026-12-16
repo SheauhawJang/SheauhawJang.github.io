@@ -2234,7 +2234,7 @@ function applySCFans(fans) {
     for (let i = 0; i < SCScoreArray.length; ++i) SCScoreArray[i] = fans[i] ?? 0;
 }
 // prettier-ignore
-const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0];
+const TWScoreArray = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0];
 function applyTWFans(fans) {
     for (let i = 0; i < TWScoreArray.length; ++i) TWScoreArray[i] = fans[i] ?? 0;
 }
@@ -2326,33 +2326,6 @@ function getJPSubsteps(tiles, tcnt, subcnt, guse = guseall) {
         s[2] = OrphanStep(tiles);
     }
     return s;
-}
-function getGBSubsteps(tiles, tcnt, subcnt) {
-    const s = [Step(tiles, tcnt, tcnt), Infinity, Infinity, Infinity, Infinity];
-    if (tcnt === 14 && subcnt === 0) {
-        s[1] = PairStep(tiles, false);
-        s[2] = OrphanStep(tiles, false);
-        s[3] = tcnt - 1 - Bukao16Count(tiles);
-    }
-    if (tcnt >= 9) s[4] = KnitDragonStep(tiles, tcnt);
-    return s;
-}
-function getSCSubsteps(aids, tiles, tcnt, subcnt) {
-    const sublimit = [true, true, true];
-    for (let i = 0; i < aids[1].length; ++i) {
-        for (let j = 0; j < aids[1][i].length; ++j) {
-            const id = aids[1][i][j].id;
-            const c = id < 27 ? ColorArray[id] : id >= 43 && id <= 45 ? id - 43 : -1;
-            if (c >= 0 && c < 3) sublimit[c] = false;
-        }
-    }
-    return [0, 1, 2].map((i) => (sublimit[i] ? SCStepArray(tiles, tcnt, subcnt, i) : [Infinity, Infinity]));
-}
-function getTWSubsteps(tiles, tcnt, subcnt) {
-    return [
-        Step(tiles, tcnt),
-        subcnt === 0 && (tcnt === 16 || tcnt === 17) ? NiconicoStep(tiles) : Infinity,
-    ];
 }
 function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opts = {}) {
     const { report = true, onProgress = null } = opts;
@@ -2450,7 +2423,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             listen_cnt = GBWaiting(
                 tiles,
                 0,
-                substeps.map((i) => Math.max(0, i)),
+                substeps.map((s, idx) => (setting[65 + idx] ? Math.max(0, s) : Infinity)),
                 aids[0].length,
             ).ans.length;
             ++tiles[wint];
@@ -2814,8 +2787,8 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
             if (!(cm & 1048575)) postDebugInfo();
         }
         function normalSearch(substeps, p, wint) {
-            if (substeps[1] === -1) updateAns(JP7Pairs(aids[0], infoans, tsumo, doras, uras, nukis, setting));
-            if (substeps[2] === -1 && !setting[58]) {
+            if (substeps[1] === -1 && JPFuArray[10] > 0) updateAns(JP7Pairs(aids[0], infoans, tsumo, doras, uras, nukis, setting));
+            if (substeps[2] === -1 && !setting[58] && JPFuArray[21] > 0) {
                 let tcp = getTileBuf(tiles, 0);
                 if (wint !== undefined) --tcp[wint];
                 let listen_13 = JPGetFanValue(37, true) !== 0;
@@ -2857,9 +2830,12 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
             }
         }
         function fixYakuSearch(fan, valfan, wint) {
-            if (substeps[1] !== -1 && (setting[58] || (substeps[0] !== -1 && substeps[2] !== -1))) return;
+            const allowNormal = substeps[0] === -1 && !setting[58];
+            const allowPair7 = substeps[1] === -1 && JPFuArray[10] > 0;
+            const allowKokushi = substeps[2] === -1 && !setting[58] && JPFuArray[21] > 0;
+            if (!allowNormal && !allowPair7 && !allowKokushi) return;
             const kfu = JPFuArray[21];
-            let [gf, gvf, grf] = substeps[2] === -1 && !setting[58] ? [[21], kfu, kfu] : [[], 0, 0];
+            let [gf, gvf, grf] = allowKokushi ? [[21], kfu, kfu] : [[], 0, 0];
             function calfu(ots, ota, subots, ck, ek) {
                 const mq = ots.length + subots.length >= 5 && subots.length === ck;
                 let { listen_type, bilisten, valfus, fus } = JPGetFusMain([...ots, ...subots], aids, ck, gw, mw, tsumo, tiles, ota, setting, mq, wint);
@@ -2867,11 +2843,11 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                 ({ valfus, fus, realfus } = JPGetFusRemain(1, undefined, tsumo, fus, valfus, listen_type, bilisten, setting, mq));
                 if (realfus > grf) ((gf = fus), (gvf = valfus), (grf = realfus));
             }
-            if (substeps[0] === -1 && !setting[58]) {
+            if (allowNormal) {
                 const { itots, itsubots, ck, ek } = p;
                 itots((ots, ota) => itsubots((subots) => calfu(ots, ota, subots, ck, ek)));
             }
-            if (substeps[1] === -1) {
+            if (allowPair7) {
                 const sf = JPFuArray[10];
                 if (grf === 0 || sf >= gvf) ((gvf = grf = sf), (gf = [10]));
             }
@@ -3159,9 +3135,9 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     const canNico = nicoOts.length > 0;
     if (!canNormal && !canNico) {
         if (flMask === 0xff && TWScoreArray[32] > 0) {
-            return { data: { kind: "tw-score", isPreview: false, total: fixed.val, rows: TWFanRows(fixed.fan) } };
+            return { data: { kind: "tw-score", isPreview: false, noHand: true, total: fixed.val, rows: TWFanRows(fixed.fan) } };
         }
-        return { data: { kind: "tw-score", isPreview: false, wrongWin: true, total: 0, rows: [] } };
+        return { data: { kind: "tw-score", isPreview: false, wrongWin: true, noHand: true, total: 0, rows: [] } };
     }
 
     const infoAns = { val: 0, fan: [] };
@@ -3178,9 +3154,14 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             if (!setting[18]) blockBuqiu = true;
         } else if (!wt && updateInfo(34)) blockMenqing = blockTenDiTing = true;
     }
-    if (!blockTenDiTing && ((info.includes(26) && updateInfo(26)) || (info.includes(21) && updateInfo(21)))) {
-        blockMenqing = true;
-        if (!setting[13]) blockBuqiu = true;
+    if (!blockTenDiTing) {
+        if (info.includes(26) && ((info.includes(38) && updateInfo(34)) || updateInfo(26))) {
+            blockMenqing = true;
+            if (!setting[13]) blockBuqiu = true;
+        } else if (info.includes(21) && ((info.includes(38) && updateInfo(38)) || updateInfo(21))) {
+            blockMenqing = true;
+            if (!setting[13]) blockBuqiu = true;
+        }
     }
     if (wt && info.includes(14) && updateInfo(14) && !setting[21]) blockZimo = true;
     if (info.includes(16)) {
@@ -3345,8 +3326,10 @@ function runListenScore(aids, tiles, scoreFn, stepFn, fake = true, mode = "jp", 
         const step = Math.min(...substeps.flat());
         if (step === -1) {
             const ans = scoreFn(substeps);
-            items.push({ tile: i, scoreData: ans.data });
-            if (onItem) onItem({ kind: "listen-score", mode, items: items.slice() });
+            if (!ans.data.noHand) {
+                items.push({ tile: i, scoreData: ans.data });
+                if (onItem) onItem({ kind: "listen-score", mode, items: items.slice() });
+            }
         }
         (aids[0].pop(), --tiles[i]);
     }

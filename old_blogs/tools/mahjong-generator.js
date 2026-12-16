@@ -72,7 +72,11 @@
         return hand;
     }
 
-    function generateWinningNiconico() {
+    function generateWinningNiconico(disjoint = false) {
+        if (disjoint) {
+            const picks = shuffle(ArraySeq(0, sizeUT)).slice(0, 8);
+            return [...Array(3).fill(picks[0]), ...picks.slice(1).flatMap((t) => [t, t])];
+        }
         let hand = [];
         for (let i = 0; i < 7; ++i) hand.push(...Array(2).fill(random(sizeUT)));
         hand.push(...Array(3).fill(random(sizeUT)));

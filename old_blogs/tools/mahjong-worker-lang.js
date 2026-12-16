@@ -617,6 +617,7 @@ const loc_all = {
     TW_FAN_NAME_35: { cn: "地和", hk: "地糊", tw: "地胡", ja: "地和", en: "Bless of Earth" },
     TW_FAN_NAME_36: { cn: "大四喜", hk: "大四喜", tw: "大四喜", ja: "大四喜", en: "Big 4 Winds" },
     TW_FAN_NAME_37: { cn: "呖咕呖咕", hk: "嚦咕嚦咕", tw: "嚦咕嚦咕", ja: "ニコニコ", en: "Nico Nico" },
+    TW_FAN_NAME_38: { cn: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", hk: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", tw: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", ja: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", en: "{TW_FAN_NAME_21} {JP_YAKUNAME_3}" },
 
     // --- Result Display & Status Texts ---
     res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },

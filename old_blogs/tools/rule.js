@@ -482,7 +482,6 @@
         30: "JP_YAKUDESC_31",
         31: "JP_YAKUDESC_39",
         33: "JP_YAKUDESC_32",
-        34: "GB_FANDESC_88",
         35: "JP_YAKUDESC_33",
         36: "JP_YAKUDESC_41"
     };

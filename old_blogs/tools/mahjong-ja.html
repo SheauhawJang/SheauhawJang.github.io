@@ -225,7 +225,7 @@
      </div>
      <div class="output-option-group">
       <label><input type="checkbox" name="step-tw-types" value="0" onchange="restartInput(3)" checked /><span data-i18n="normal"></span></label>
-      <span><label><input type="checkbox" name="step-tw-types" value="1" onchange="restartInput(3)" checked /><span data-i18n="niconico"></span></label><span class="text-link-btn" onclick="randomWinningNiconico()">(例)</span></span>
+      <span><label><input type="checkbox" name="step-tw-types" value="1" onchange="restartInput(3)" checked /><span data-i18n="niconico"></span></label><span class="text-link-btn" onclick="randomWinningNiconico()">(例)</span><button type="button" id="twNicoDupSwitch" class="switch on" aria-pressed="true" data-on="重複あり" data-off="重複なし" onclick="toggleSwitch(event, this.dataset.on, this.dataset.off, switchTWNicoDup)"><span class="label-text">重複あり</span><span class="thumb"></span></button></span>
       <span><label><input type="checkbox" name="step-tw-types" value="2" onchange="restartInput(3)" checked /><span data-i18n="orphan13"></span></label><span class="text-link-btn" onclick="randomWinningOrphanMeld()">(例)</span></span>
       <span><label><input type="checkbox" name="step-tw-types" value="3" onchange="restartInput(3)" checked /><span data-i18n="shiliubudaxing"></span></label><span class="text-link-btn" onclick="randomWinningBuda()">(例)</span></span>
      </div>
@@ -474,6 +474,7 @@
         <label id="tw-chankan"><input type="checkbox" name="score-tw-wininfo" value="10" /><span data-i18n="TW_FAN_NAME_10"></span></label>
         <label id="tw-tianting"><input type="checkbox" name="score-tw-wininfo" value="26" /><span data-i18n="TW_FAN_NAME_26"></span></label>
         <label id="tw-diting"><input type="checkbox" name="score-tw-wininfo" value="21" /><span data-i18n="TW_FAN_NAME_21"></span></label>
+        <label id="tw-ippatsu"><input type="checkbox" name="score-tw-wininfo" value="38" /><span data-i18n="JP_YAKUNAME_3"></span></label>
        </div>
        <button id="score-tw-button" onclick="processTWScore()" class="score-button">計算</button>
        <div class="output-option-group"><a href="rule.html?lang=ja&amp;rule=tw" class="link-to-rule" data-rule="tw">ルール設定</a></div>

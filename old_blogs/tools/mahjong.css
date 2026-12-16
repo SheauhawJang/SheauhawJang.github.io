@@ -1365,7 +1365,7 @@ details > .output-options .output-option-group,
   color: var(--text-strong);
 }
 
-.output-option-group button:not(.toggle-button),
+.output-option-group button:not(.toggle-button):not(.switch),
 .output-option-group a.link-to-rule,
 .output-title button:not(.switch),
 #voice-button-jp {
@@ -1388,7 +1388,7 @@ details > .output-options .output-option-group,
     box-shadow 0.15s;
 }
 
-.output-option-group button:not(.toggle-button):hover,
+.output-option-group button:not(.toggle-button):not(.switch):hover,
 .output-option-group a.link-to-rule:hover,
 .output-title button:not(.switch):hover,
 #voice-button-jp:hover:not(:disabled) {
@@ -2092,6 +2092,16 @@ details > summary:hover::after {
 }
 .switch.on .thumb {
   transform: translateX(calc(var(--w) - var(--h)));
+}
+.output-option-group .switch {
+  --h: 20px;
+  margin-left: 6px;
+  font-size: 11.5px;
+  vertical-align: middle;
+}
+.output-option-group .switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .cmp-word-long {

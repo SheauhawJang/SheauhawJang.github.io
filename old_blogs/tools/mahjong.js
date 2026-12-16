@@ -786,12 +786,13 @@ function OrphanMeldStep(tiles, noJoker = undefined) {
     ans = Math.min(ans, searchDp(tcp, 4, 1, 17) + miss + 1);
     return ans;
 }
+const guseNico = Array(sizeUT).fill(0);
 // Special Win Check for niconico in taiwan (fast path without wildcards)
-function WinNiconico(tiles) {
+function WinNiconico(tiles, disjoint = false) {
     for (let i = 0; i < sizeUT; ++i) {
-        if (tiles[i] >= 3) {
+        if (disjoint ? tiles[i] === 3 : tiles[i] >= 3) {
             tiles[i] -= 3;
-            const ok = PairStep(tiles, false) === -1;
+            const ok = PairStep(tiles, disjoint) === -1;
             tiles[i] += 3;
             if (ok) return true;
         }
@@ -799,9 +800,9 @@ function WinNiconico(tiles) {
     return false;
 }
 // Special Check for niconico in taiwan, only avaliable when tcnt is 16 or 17
-function NiconicoStep(tiles, noJoker = undefined) {
+function NiconicoStep(tiles, noJoker = undefined, disjoint = false) {
     if (noJoker === undefined) noJoker = isNoJoker(tiles);
-    if (noJoker && WinNiconico(tiles)) return -1;
+    if (noJoker && WinNiconico(tiles, disjoint)) return -1;
     let ans = Infinity;
     let t = getTileBuf(tiles, 0);
     for (let i = 0; i < sizeUT; ++i) {
@@ -812,10 +813,15 @@ function NiconicoStep(tiles, noJoker = undefined) {
         ((t[JokerA[i]] -= cnt1), (miss -= cnt1));
         const cnt2 = Math.min(t[JokerB[i]], miss);
         ((t[JokerB[i]] -= cnt2), (miss -= cnt2));
-        ans = Math.min(ans, PairStep(t, false) + miss);
+        const cnt3 = disjoint ? Math.min(t[JokerC], miss) : 0;
+        ((t[JokerC] -= cnt3), (miss -= cnt3));
+        if (disjoint) guseNico[i] = Infinity;
+        ans = Math.min(ans, PairStep(t, disjoint, disjoint ? guseNico : guseall) + miss);
+        if (disjoint) guseNico[i] = 0;
         t[i] += cnt0;
         t[JokerA[i]] += cnt1;
         t[JokerB[i]] += cnt2;
+        t[JokerC] += cnt3;
     }
     return ans;
 }
@@ -1062,7 +1068,7 @@ function GBWaiting(tiles, step, substep, tcnt, saveans, discheck, getchecks) {
     const { ans, gans } = makeAns(step, tiles, waiting, (i) => waiting(tiles, step, 0, getchecks?.[i], saveWaiting?.[i]));
     return { ans, gans, checked: discheck.some(Boolean) };
 }
-function TWPrecheck(tiles, step, substep, tcnt, savecheck, noJoker = undefined) {
+function TWPrecheck(tiles, step, substep, tcnt, savecheck, noJoker = undefined, nicoDisjoint = false) {
     if (noJoker === undefined) noJoker = isNoJoker(tiles);
     const dischecks = ArrayMap(sizeAT, () => Array(4).fill(false));
     const getchecks = ArrayMap(sizeAT, () => Array(4).fill(false));
@@ -1071,8 +1077,8 @@ function TWPrecheck(tiles, step, substep, tcnt, savecheck, noJoker = undefined) 
         for (let i = 0; i < sizeUT; ++i) getchecks[i][0] = savecheck ? savecheck.getchecks[i] : StepCheck(tiles, step, tcnt + 1, tcnt);
     }
     if (tcnt === 17 && step >= substep[1]) {
-        initDischecks(tiles, (i) => (dischecks[i][1] = NiconicoStep(tiles, noJoker) <= step));
-        initGetchecks(tiles, (i) => (getchecks[i][1] = NiconicoStep(tiles, noJoker) < step));
+        initDischecks(tiles, (i) => (dischecks[i][1] = NiconicoStep(tiles, noJoker, nicoDisjoint) <= step));
+        initGetchecks(tiles, (i) => (getchecks[i][1] = NiconicoStep(tiles, noJoker, nicoDisjoint) < step));
     }
     if (tcnt === 17 && step >= substep[2]) {
         initDischecks(tiles, (i) => (dischecks[i][2] = OrphanMeldStep(tiles, noJoker) <= step));
@@ -1084,10 +1090,10 @@ function TWPrecheck(tiles, step, substep, tcnt, savecheck, noJoker = undefined) 
     }
     return { dischecks, getchecks };
 }
-function TWWaiting(tiles, step, substep, tcnt, saveans, discheck, getchecks) {
+function TWWaiting(tiles, step, substep, tcnt, saveans, discheck, getchecks, nicoDisjoint = false) {
     discheck ??= [step >= substep[0], tcnt === 17 && step >= substep[1], tcnt === 17 && step >= substep[2], tcnt === 17 && step >= substep[3]];
     function waiting(tiles, step, d, g, s) {
-        if (discheck[1] && (!g || g[1]) && NiconicoStep(tiles) < step) return true;
+        if (discheck[1] && (!g || g[1]) && NiconicoStep(tiles, undefined, nicoDisjoint) < step) return true;
         else if (discheck[3] && (!g || g[3]) && Buda16Step(tiles) < step) return true;
         else if (discheck[0] && (!g || g[0]) && (s ?? StepCheck(tiles, step, tcnt - d, tcnt))) return true;
         else if (discheck[2] && (!g || g[2]) && OrphanMeldStep(tiles) < step) return true;
@@ -1360,7 +1366,7 @@ function KnitDragonOutput(tiles, full_tcnt, opt_size, dvds) {
     for (let i = 0; i < 6; ++i) for (let j = 0; j < select[i]; ++j) ans.push(ots[i][j]);
     return { cnt, ots: ans, save: dvds };
 }
-function NiconicoOutput(tiles) {
+function NiconicoOutput(tiles, disjoint = false) {
     let ots = [];
     let save = new Set();
     for (let i = 0; i < sizeUT; ++i) {
@@ -1373,7 +1379,10 @@ function NiconicoOutput(tiles) {
             head.push(rid);
         }
         if (head.length < 3) continue;
-        if (PairStep(t, false) !== -1) continue;
+        if (disjoint) guseNico[i] = Infinity;
+        const ok = PairStep(t, disjoint, disjoint ? guseNico : guseall) === -1;
+        if (disjoint) guseNico[i] = 0;
+        if (!ok) continue;
         const s = JSON.stringify(head);
         if (save.has(s)) continue;
         save.add(s);

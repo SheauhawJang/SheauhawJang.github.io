@@ -24,33 +24,33 @@
 
     const CHANGELOG_ENTRIES = [
         {
-            ver: "v5.1.4 Beta",
+            ver: "v5.1.4",
             date: "2026-12-16",
             items: {
                 cn: [
-                    "台湾麻将新增「{TW_FAN_NAME_37}」计台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台与重复对子 5 项规则开关及随机牌例），新增「{rule_name_tw_mjking}」与「{rule_name_tw_mjking_nico}」预设，并调整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合选项；台湾麻将算分入口与{ready}算分按牌理独立展示，未启用或违反规则时显示「{wrong_win}」。",
-                    "台湾、立直与国标麻将的{gb_prevalent_wind}／{jp_prevailing_wind}扩展支持三元牌（中、发、白），指令支持白板缩写 <b>O</b>、中英文单字符风位参数，以及立直{ui_honba}／台湾{TW_FAN_NAME_2}数指令 <b>@n</b>。",
-                    "优化台湾麻将与国标麻将算分代码结构并校对规则管理页多语系表述。"
+                    "台湾麻将新增「{TW_FAN_NAME_37}」（含 5 项规则开关、牌理可重复／不重复切换与例牌生成）与「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}选项）计台，新增「{rule_name_tw_mjking}」与「{rule_name_tw_mjking_nico}」预设，并调整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合选项；算分入口按牌理独立展示，违反规则时显示「{wrong_win}」。",
+                    "台湾、立直与国标麻将的{gb_prevalent_wind}／{jp_prevailing_wind}扩展支持三元牌（中、发、白），指令支持白板缩写 <b>O</b>、中英文单字符风位、<b>!I</b> 联动台湾{JP_YAKUNAME_3}及 <b>@n</b>；补充{skin_ms_cat}与{skin_ms_mermaid}的{joker}样式，并完善国标与立直停用特殊牌型时的算分联动。",
+                    "优化牌理与算分核心代码结构（统一特殊牌型向听入口）并校对规则管理页多语系表述。"
                 ],
                 tw: [
-                    "台灣麻將新增「{TW_FAN_NAME_37}」計台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台與重複對子 5 項規則開關及隨機牌例），新增「{rule_name_tw_mjking}」與「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合選項；台灣麻將算分入口與{ready}算分依牌理獨立顯示，未啟用或違反規則時顯示「{wrong_win}」。",
-                    "台灣、立直與國標麻將的{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位參數，以及立直{ui_honba}／台灣{TW_FAN_NAME_2}數指令 <b>@n</b>。",
-                    "優化台灣麻將與國標麻將算分程式碼結構並校對規則管理頁多語系表述。"
+                    "台灣麻將新增「{TW_FAN_NAME_37}」（含 5 項規則開關、牌理可重複／不重複切換與牌例生成）與「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}選項）計台，新增「{rule_name_tw_mjking}」與「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合選項；算分入口依牌理獨立顯示，違反規則時顯示「{wrong_win}」。",
+                    "台灣、立直與國標麻將的{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位、<b>!I</b> 聯動台灣{JP_YAKUNAME_3}及 <b>@n</b>；補充{skin_ms_cat}與{skin_ms_mermaid}的{joker}樣式，並完善國標與立直停用特殊牌型時的算分聯動。",
+                    "優化牌理與算分核心程式碼結構（統一特殊牌型向聽入口）並校對規則管理頁多語系表述。"
                 ],
                 hk: [
-                    "台灣麻雀新增「{TW_FAN_NAME_37}」計台（含{TW_FAN_NAME_4}、{TW_FAN_NAME_12}、{TW_FAN_NAME_5}、刻子台同重複對子 5 項規則開關同隨機牌例），新增「{rule_name_tw_mjking}」同「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合選項；台灣麻雀計分入口同{ready}計分按牌理獨立顯示，未啟用或者違反規則時顯示「{wrong_win}」。",
-                    "台灣、立直同國標麻雀嘅{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位參數，同埋立直{ui_honba}／台灣{TW_FAN_NAME_2}數指令 <b>@n</b>。",
-                    "優化台灣麻雀同國標麻雀計分程式碼結構並校對規則管理頁多語系表述。"
+                    "台灣麻雀新增「{TW_FAN_NAME_37}」（含 5 項規則開關、牌理可重複／不重複切換同牌例生成）同「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}選項）計台，新增「{rule_name_tw_mjking}」同「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合選項；計分入口按牌理獨立顯示，違反規則時顯示「{wrong_win}」。",
+                    "台灣、立直同國標麻雀嘅{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位、<b>!I</b> 聯動台灣{JP_YAKUNAME_3}同 <b>@n</b>；補充{skin_ms_cat}同{skin_ms_mermaid}嘅{joker}樣式，並完善國標同立直停用特殊牌型時嘅計分聯動。",
+                    "優化牌理同算分核心程式碼結構（統一特殊牌型向聽入口）並校對規則管理頁多語系表述。"
                 ],
                 ja: [
-                    "台湾麻雀に「{TW_FAN_NAME_37}」の計算（{TW_FAN_NAME_4}・{TW_FAN_NAME_12}・{TW_FAN_NAME_5}・刻子役・重複対子の 5 設定と牌例生成）および「{rule_name_tw_mjking}」「{rule_name_tw_mjking_nico}」プリセットを追加し、{TW_FAN_NAME_17}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定を整理。台湾麻雀の計算ボタンと{ready}計算はルール設定に依らず牌理条件で表示し、無効時は「{wrong_win}」を表示。",
-                    "台湾・立直・国標麻雀の{gb_prevalent_wind}・{jp_prevailing_wind}で三元牌（白・發・中）に対応し、白の省略記号 <b>O</b>・風位コマンドの単文字指定および{ui_honba}・{TW_FAN_NAME_2}数コマンド <b>@n</b> を追加。",
-                    "台湾麻雀・国標麻雀の点数計算ロジックを整理し、ルール管理ページの多言語表記を校閲。"
+                    "台湾麻雀に「{TW_FAN_NAME_37}」（5 設定・牌理の重複可／不可切替・牌例生成）と「{TW_FAN_NAME_38}」（{JP_YAKUNAME_3}入力欄）の計算を追加し、「{rule_name_tw_mjking}」「{rule_name_tw_mjking_nico}」プリセット追加および{TW_FAN_NAME_17}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定を整理。計算タブはルール設定に依らず牌理条件で表示し、無効時は「{wrong_win}」を表示。",
+                    "台湾・立直・国標麻雀の{gb_prevalent_wind}・{jp_prevailing_wind}で三元牌（白・發・中）に対応し、白の省略記号 <b>O</b>・単文字風位・台湾{JP_YAKUNAME_3}対応の <b>!I</b>・<b>@n</b> コマンドを追加。また{skin_ms_cat}・{skin_ms_mermaid}の{joker}表示を補完し、国標・立直で特殊役を無効化した際の計算連動を修正。",
+                    "牌理・点数計算の内部構造を整理（特殊形の向聴判定を共通化）し、ルール管理ページの多言語表記を校閲。"
                 ],
                 en: [
-                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_37}</span> scoring (with 5 rule switches for <span class='fan'>{TW_FAN_NAME_4}</span>, <span class='fan'>{TW_FAN_NAME_12}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, triplet bonuses, and duplicate pairs, plus random examples), added the \"{rule_name_tw_mjking}\" and \"{rule_name_tw_mjking_nico}\" presets, and refined <span class='fan'>{TW_FAN_NAME_17}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span> options; Taiwanese score tabs and {ready} breakdowns now display purely by tile theory, showing \"{wrong_win}\" when disallowed by active rules.",
-                    "Extended {gb_prevalent_wind} / {jp_prevailing_wind} across Taiwanese, Riichi, and MCR rules to support Dragon tiles (Red/Green/White), added the <b>O</b> shorthand for White Dragon, single-character wind flags, and the <b>@n</b> command for {ui_honba} / <span class='fan'>{TW_FAN_NAME_2}</span> count.",
-                    "Refactored Taiwanese and MCR scoring internals and refined multilingual Rules-page wording."
+                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_37}</span> (with 5 rule toggles, a duplicate/unique pair theory switch, and example generation) and <span class='fan'>{TW_FAN_NAME_38}</span> (with an <span class='fan'>{JP_YAKUNAME_3}</span> toggle), added the \"{rule_name_tw_mjking}\" and \"{rule_name_tw_mjking_nico}\" presets, and refined <span class='fan'>{TW_FAN_NAME_17}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span> options; Taiwanese score tabs now follow tile theory independently and show \"{wrong_win}\" when disallowed.",
+                    "Extended {gb_prevalent_wind} / {jp_prevailing_wind} across Taiwanese, Riichi, and MCR rules to support Dragon tiles, added the <b>O</b> White Dragon shorthand, single-character wind flags, <b>!I</b> for Taiwanese <span class='fan'>{JP_YAKUNAME_3}</span>, and <b>@n</b>; added {joker} overlays for {skin_ms_cat}/{skin_ms_mermaid} and respected disabled special-hand rules in MCR/Riichi scoring.",
+                    "Streamlined core theory and scoring internals and refined multilingual Rules-page wording."
                 ]
             }
         },

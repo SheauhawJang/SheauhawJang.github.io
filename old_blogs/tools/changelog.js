@@ -25,27 +25,32 @@
     const CHANGELOG_ENTRIES = [
         {
             ver: "v5.1.5",
-            date: "2026-12-16",
+            date: "2026-12-17",
             items: {
                 cn: [
-                    "台湾麻将新增「{TW_FAN_NAME_39}」计台与规则页例牌：手牌未成和而满 8 花时，{ui_claim}计「{TW_FAN_NAME_39}」、{ui_draw}计「{TW_FAN_NAME_32}」（多组满花仅最后一组计{TW_FAN_NAME_39}，其余计{TW_FAN_NAME_32}）；手牌成和时仍计「{TW_FAN_NAME_32}」，「{rule_name_tw_mjking}」预设启用该项。",
-                    "国标与台湾麻将花牌计算全面支持多重花组（如多组{TW_FAN_NAME_32}、{TW_FAN_NAME_19}、{TW_FAN_NAME_9}）与{flowers}{joker}（含通用{joker}），采用 O(1) 精确求解；台湾麻将在允许无台花{TW_FAN_NAME_17}时支持自动权衡{flowers}{joker}与{TW_FAN_NAME_17}总台数；补花区非花牌仅计{GB_FANNAME_81}或视作有花，不计{TW_FAN_NAME_9}与花组。"
+                    "台湾麻将新增「{TW_FAN_NAME_39}」计台与规则页例牌，并纳入「{rule_name_tw_mjking}」相关预设。",
+                    "国标与台湾麻将花牌算分支持多重花组与{flowers}{joker}（含通用{joker}与台湾{TW_FAN_NAME_17}权衡），并规范补花区非花牌计分。",
+                    "立直算点完善补花／{JP_YAKUNAME_99}区与{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}联合最优匹配（覆盖{normal}、{JP_YAKUNAME_17}与{kokushi}，并支持{player_3}缺门牌排除）。"
                 ],
                 tw: [
-                    "台灣麻將新增「{TW_FAN_NAME_39}」計台與規則頁牌例：手牌未成胡而滿 8 花時，{ui_claim}計「{TW_FAN_NAME_39}」、{ui_draw}計「{TW_FAN_NAME_32}」（多組滿花僅最後一組計{TW_FAN_NAME_39}，其餘計{TW_FAN_NAME_32}）；手牌成胡時仍計「{TW_FAN_NAME_32}」，「{rule_name_tw_mjking}」預設啟用該項。",
-                    "國標與台灣麻將花牌計算全面支援多重花組（如多組{TW_FAN_NAME_32}、{TW_FAN_NAME_19}、{TW_FAN_NAME_9}）與{flowers}{joker}（含通用{joker}），採用 O(1) 精確求解；台灣麻將在允許無台花{TW_FAN_NAME_17}時支援自動權衡{flowers}{joker}與{TW_FAN_NAME_17}總台數；補花區非花牌僅計{GB_FANNAME_81}或視作有花，不計{TW_FAN_NAME_9}與花組。"
+                    "台灣麻將新增「{TW_FAN_NAME_39}」計台與規則頁牌例，並納入「{rule_name_tw_mjking}」相關預設。",
+                    "國標與台灣麻將花牌算台支援多重花組與{flowers}{joker}（含通用{joker}與台灣{TW_FAN_NAME_17}權衡），並規範補花區非花牌計分。",
+                    "立直算點完善補花／{JP_YAKUNAME_99}區與{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}聯合最優配對（涵蓋{normal}、{JP_YAKUNAME_17}與{kokushi}，並支援{player_3}缺門牌排除）。"
                 ],
                 hk: [
-                    "台灣麻雀新增「{TW_FAN_NAME_39}」計台同規則頁牌例：手牌未食糊而滿 8 花時，{ui_claim}計「{TW_FAN_NAME_39}」、{ui_draw}計「{TW_FAN_NAME_32}」（多組滿花淨係最後一組計{TW_FAN_NAME_39}，其餘計{TW_FAN_NAME_32}）；手牌食糊時仍計「{TW_FAN_NAME_32}」，「{rule_name_tw_mjking}」預設啟用呢項。",
-                    "國標同台灣麻雀花牌計算全面支援多重花組（例如多組{TW_FAN_NAME_32}、{TW_FAN_NAME_19}、{TW_FAN_NAME_9}）同{flowers}{joker}（包括通用{joker}），採用 O(1) 精確求解；台灣麻雀喺容許無台花{TW_FAN_NAME_17}嗰陣支援自動權衡{flowers}{joker}同{TW_FAN_NAME_17}總台數；補花區非花牌只計{GB_FANNAME_81}或者當做有花，唔計{TW_FAN_NAME_9}同花組。"
+                    "台灣麻雀新增「{TW_FAN_NAME_39}」計台同規則頁牌例，並納入「{rule_name_tw_mjking}」相關預設。",
+                    "國標同台灣麻雀花牌計分支援多重花組同{flowers}{joker}（含通用{joker}同台灣{TW_FAN_NAME_17}權衡），並規範補花區非花牌計分。",
+                    "立直算點完善補花／{JP_YAKUNAME_99}區同{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌入面嘅{joker}同{flowers}聯合最優配對（涵蓋{normal}、{JP_YAKUNAME_17}同{kokushi}，並支援{player_3}缺門牌排除）。"
                 ],
                 ja: [
-                    "台湾麻雀に「{TW_FAN_NAME_39}」の計算とルール解説牌例を追加：手牌が未完成のまま花 8 枚が揃った場合、{ui_claim}は「{TW_FAN_NAME_39}」、{ui_draw}は「{TW_FAN_NAME_32}」を計上（複数組ある場合は最後の 1 組のみ{TW_FAN_NAME_39}、他は{TW_FAN_NAME_32}）。手牌が完成している場合は「{TW_FAN_NAME_32}」となり、「{rule_name_tw_mjking}」プリセットで標準有効。",
-                    "国標・台湾麻雀の花牌計算で複数組（{TW_FAN_NAME_32}・{TW_FAN_NAME_19}・{TW_FAN_NAME_9}の重複）および{flowers}{joker}（汎用{joker}を含む）の O(1) 最適配分に対応。台湾麻雀の無台花{TW_FAN_NAME_17}許可時は{flowers}{joker}と{TW_FAN_NAME_17}の合計最大化に対応し、補花欄の非花牌は{TW_FAN_NAME_9}や花組に含めず処理。"
+                    "台湾麻雀に「{TW_FAN_NAME_39}」の計算とルール解説牌例を追加し、「{rule_name_tw_mjking}」関連プリセットへ組み込み。",
+                    "国標・台湾麻雀の花牌計算で複数組および{flowers}{joker}（汎用{joker}・台湾{TW_FAN_NAME_17}との最適化含む）に対応し、補花欄の非花牌処理を整理。",
+                    "立直の点数計算で抜き／補花欄と{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示牌における{joker}・{flowers}の連動最適配分に対応（{normal}・{JP_YAKUNAME_17}・{kokushi}および{player_3}除外牌に対応）。"
                 ],
                 en: [
-                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_39}</span> scoring and Rules-page examples: with an incomplete hand and 8 flowers, {ui_claim:lower} scores <span class='fan'>{TW_FAN_NAME_39}</span> and {ui_draw:lower} scores <span class='fan'>{TW_FAN_NAME_32}</span> (only the robbed set scores <span class='fan'>{TW_FAN_NAME_39}</span> when multiple 8-flower sets exist); complete hands still score <span class='fan'>{TW_FAN_NAME_32}</span>, and \"{rule_name_tw_mjking}\" presets enable it by default.",
-                    "Extended MCR and Taiwanese flower scoring to support multiple flower sets and {flowers} {joker}s (including universal {joker}s) via an exact O(1) optimizer; Taiwanese rules automatically weigh {flowers} {joker}s against <span class='fan'>{TW_FAN_NAME_17}</span> when zero-tai flowers allow it, while non-flower bonus tiles count only toward <span class='fan'>{GB_FANNAME_81}</span> or flower presence."
+                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_39}</span> scoring and Rules-page examples, enabled in \"{rule_name_tw_mjking}\" presets.",
+                    "Extended MCR and Taiwanese flower scoring to support multiple flower sets and {flowers} {joker}s (including universal {joker}s and Taiwanese <span class='fan'>{TW_FAN_NAME_17}</span> trade-offs), and refined non-flower bonus tile handling.",
+                    "Enhanced Riichi scoring with joint optimal {joker} and {flowers} matching across bonus/{JP_YAKUNAME_99} tiles and {JP_YAKUNAME_96}/{JP_YAKUNAME_97} indicators (covering {normal}, <span class='fan'>{JP_YAKUNAME_17}</span>, {kokushi}, and {player_3:lower} banned-tile exclusions)."
                 ]
             }
         },

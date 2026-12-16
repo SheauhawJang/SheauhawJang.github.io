@@ -1676,17 +1676,95 @@ function JPUpdateFan(ans, setting, id, n = 1, mq = true) {
 function ansCopy(x) {
     return { ...x, fan: x.fan.slice() };
 }
-function getDoras(vaildora, doras, uras) {
-    let [d, u] = [0, 0];
-    for (let i = 0; i < sizeAT; ++i) if (vaildora[i]) ((d += vaildora[i] * doras[i]), (u += vaildora[i] * uras[i]));
+const DORA_LEAVES = [[43, 0, 9], [44, 9, 18], [45, 18, 27], [47, 27, 31], [48, 31, 34]];
+const isBetterDU = (d, u, bd, bu) => d + u > bd + bu || (d + u === bd + bu && d > bd);
+function getConcreteNukiJokerDoras(nuki, doras, uras) {
+    let d = 0, u = 0;
     for (let i = 42; i < 50; ++i) {
-        if (doras[i] === 0 && uras[i] == 0) continue;
+        if (!nuki[i]) continue;
         const [l, r] = JokerRange[i];
-        let cnt = 0;
-        for (let j = l; j < r; ++j) if (vaildora[j] > cnt) cnt = vaildora[j];
-        ((d += cnt * doras[i]), (u += cnt * uras[i]));
+        let bd = i === 42 ? doras[50] : -1, bu = i === 42 ? uras[50] : 0;
+        for (let t = l; t < r; ++t) if (doras[t] >= 0 && isBetterDU(doras[t], uras[t], bd, bu)) ((bd = doras[t]), (bu = uras[t]));
+        ((d += nuki[i] * bd), (u += nuki[i] * bu));
     }
     return [d, u];
+}
+function getDoras(vaildora, doras, uras) {
+    let baseD = 0, baseU = 0, hF = vaildora[50] || 0;
+    for (let i = 0; i < sizeUT; ++i) if (vaildora[i]) ((baseD += vaildora[i] * doras[i]), (baseU += vaildora[i] * uras[i]));
+    for (let i = 34; i < 42; ++i) if (vaildora[i]) hF += vaildora[i];
+    const [dF, uF] = [doras[50] || 0, uras[50] || 0];
+    if (hF) ((baseD += hF * dF), (baseU += hF * uF));
+
+    let hasN = false, hasI = false;
+    for (let i = 42; i < 50; ++i) ((hasN ||= vaildora[i] > 0), (hasI ||= doras[i] + uras[i] > 0));
+    if (!hasN) {
+        for (let i = 42; hasI && i < 50; ++i) {
+            if (!doras[i] && !uras[i]) continue;
+            const [l, r] = JokerRange[i];
+            let cnt = i === 42 ? hF : 0;
+            for (let j = l; j < r; ++j) if (vaildora[j] > cnt) cnt = vaildora[j];
+            ((baseD += cnt * doras[i]), (baseU += cnt * uras[i]));
+        }
+        return [baseD, baseU];
+    }
+    if (!hasI) {
+        const [jd, ju] = getConcreteNukiJokerDoras(vaildora, doras, uras);
+        return [baseD + jd, baseU + ju];
+    }
+
+    const [n42, d42, u42] = [vaildora[42], doras[42], uras[42]];
+    const leaf = DORA_LEAVES.map(([jid, l, r], g) => {
+        const pid = g < 3 ? 46 : 49, cache = Array(16);
+        let maxH = 0, maxWD = -1, maxWU = 0;
+        for (let t = l; t < r; ++t) {
+            if (doras[t] < 0) continue;
+            if (vaildora[t] > maxH) maxH = vaildora[t];
+            if (isBetterDU(doras[t], uras[t], maxWD, maxWU)) ((maxWD = doras[t]), (maxWU = uras[t]));
+        }
+        return (bx, by) => {
+            const k = bx * 4 + by;
+            if (cache[k]) return cache[k];
+            const X = vaildora[jid] + (bx & 1 ? vaildora[pid] : 0) + (bx & 2 ? n42 : 0);
+            const Yd = doras[jid] + (by & 1 ? doras[pid] : 0) + (by & 2 ? d42 : 0);
+            const Yu = uras[jid] + (by & 1 ? uras[pid] : 0) + (by & 2 ? u42 : 0);
+            let bd = X * maxWD + Yd * maxH, bu = X * maxWU + Yu * maxH;
+            if (X && Yd + Yu)
+                for (let t = l; t < r; ++t) {
+                    if (doras[t] < 0) continue;
+                    const ht = vaildora[t] + X, cd = X * doras[t] + Yd * ht, cu = X * uras[t] + Yu * ht;
+                    if (isBetterDU(cd, cu, bd, bu)) ((bd = cd), (bu = cu));
+                }
+            return (cache[k] = [bd, bu]);
+        };
+    });
+    const solveSub = (s, e, pid, gx, gy) => {
+        const [pxL, pxR] = vaildora[pid] ? [s, e] : [-1, 0];
+        const [pyL, pyR] = doras[pid] + uras[pid] ? [s, e] : [-1, 0];
+        let bd = -1, bu = 0;
+        for (let px = pxL; px < pxR; ++px)
+            for (let py = pyL; py < pyR; ++py) {
+                let cd = 0, cu = 0;
+                for (let g = s; g < e; ++g) {
+                    const [ld, lu] = leaf[g]((px === g ? 1 : 0) | (gx === g ? 2 : 0), (py === g ? 1 : 0) | (gy === g ? 2 : 0));
+                    ((cd += ld), (cu += lu));
+                }
+                if (isBetterDU(cd, cu, bd, bu)) ((bd = cd), (bu = cu));
+            }
+        return [bd, bu];
+    };
+    const [txL, txR] = n42 ? [0, 6] : [-1, 0];
+    const [tyL, tyR] = d42 + u42 ? [0, 6] : [-1, 0];
+    let bd = -1, bu = 0;
+    for (let tx = txL; tx < txR; ++tx)
+        for (let ty = tyL; ty < tyR; ++ty) {
+            const [sd, su] = solveSub(0, 3, 46, tx, ty);
+            const [hd, hu] = solveSub(3, 5, 49, tx, ty);
+            const [fx, fyd, fyu] = [tx === 5 ? n42 : 0, ty === 5 ? d42 : 0, ty === 5 ? u42 : 0];
+            const cd = sd + hd + fx * dF + fyd * (hF + fx), cu = su + hu + fx * uF + fyu * (hF + fx);
+            if (isBetterDU(cd, cu, bd, bu)) ((bd = cd), (bu = cu));
+        }
+    return [baseD + bd, baseU + bu];
 }
 const JP3PArray = guse3p.map((x) => (x === Infinity ? 0 : 1));
 function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles, ta, doras, uras, nuki, setting, wint = aids[0].at(-1)?.id ?? -1) {
@@ -2052,10 +2130,18 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
         { id: 49, range: [4, 6], joker: [27, 34], fid: (i) => selected[i], frange: (i) => i },
         { id: 42, range: [0, 2], fid: (i) => [selected[3], selected[6]][i], frange: (i) => [3, 6][i] },
     ];
+    let nukiFlower = nuki[50], hasNukiJoker = false;
+    for (let i = 34; i < 42; ++i) nukiFlower += nuki[i];
+    for (let i = 42; i < 50; ++i) if (nuki[i]) { hasNukiJoker = true; break; }
+    const useFlower42 = nukiFlower > 0 || doras[50] + uras[50] > 0;
     function dorakernel(depth = 0) {
         if (depth === 8) {
-            let [nd, nu] = [0, 0];
+            let [nd, nu] = [nukiFlower * doras[50], nukiFlower * uras[50]];
             for (let i = 0; i < sizeUT; ++i) if (nuki[i]) ((nd += nuki[i] * doras[i]), (nu += nuki[i] * uras[i]));
+            if (hasNukiJoker) {
+                const [jd, ju] = getConcreteNukiJokerDoras(nuki, doras, uras);
+                ((nd += jd), (nu += ju));
+            }
             let limit = setting[0];
             if (setting[11]) {
                 const cyHan = getCountedYakumanHan(setting);
@@ -2129,12 +2215,18 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
             for (let i = l; i < r; ++i) {
                 const fix = fid(i);
                 const [fl, fr] = fix === -1 ? doraf[frange(i)].joker : [fix, fix + 1];
-                for (let i = fl; i < fr; ++i) {
-                    selected[depth] = i;
-                    ((doras[i] += doras[id]), (uras[i] += uras[id]));
+                for (let j = fl; j < fr; ++j) {
+                    if (doras[j] < 0) continue;
+                    selected[depth] = j;
+                    ((doras[j] += doras[id]), (uras[j] += uras[id]));
                     dorakernel(depth + 1);
-                    ((doras[i] -= doras[id]), (uras[i] -= uras[id]));
+                    ((doras[j] -= doras[id]), (uras[j] -= uras[id]));
                 }
+            }
+            if (id === 42 && useFlower42) {
+                ((doras[50] += doras[42]), (uras[50] += uras[42]));
+                dorakernel(depth + 1);
+                ((doras[50] -= doras[42]), (uras[50] -= uras[42]));
             }
         }
     }
@@ -2840,7 +2932,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                         if (!isJokerEqual(head, Orphan13Array[i])) continue;
                         ++vaildora[Orphan13Array[i]];
                         let [d, u] = getDoras(vaildora, doras, uras);
-                        if (d + u > gd + gu) [gd, gu] = [d, u];
+                        if (isBetterDU(d, u, gd, gu)) [gd, gu] = [d, u];
                         --vaildora[Orphan13Array[i]];
                     }
                     kksans.valfan += gd + gu;

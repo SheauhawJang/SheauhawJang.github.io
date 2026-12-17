@@ -24,6 +24,32 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.1",
+            date: "2026-12-18",
+            items: {
+                cn: [
+                    "新增国标{GB_FANNAME_35}算分分支剪枝并收紧立直役种分数上界估计，同时将算分与{ready}试算的进度更新改为按时间节流，进一步提升复杂手牌响应速度。",
+                    "统一立直{yakuman}{base_value}设为 0 时的规则处理：将其视作禁用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），并在规则管理页{mangan}设置表中正确显示为 0 点。"
+                ],
+                tw: [
+                    "新增國標{GB_FANNAME_35}算分分支剪枝並收緊立直役種分數上界估計，同時將算分與{ready}試算的進度更新改為依時間節流，進一步提升複雜手牌回應速度。",
+                    "統一立直{yakuman}{base_value}設為 0 時的規則處理：將其視作停用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），並在規則管理頁{mangan}設定表中正確顯示為 0 分。"
+                ],
+                hk: [
+                    "新增國標{GB_FANNAME_35}計分分支剪枝並收緊立直役種分數上界估計，同時將計分同{ready}試算嘅進度更新改做按時間節流，進一步提升複雜手牌回應速度。",
+                    "統一立直{yakuman}{base_value}設做 0 嗰陣嘅規則處理：將佢當作停用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），並喺規則管理頁{mangan}設定表入面正確顯示做 0 分。"
+                ],
+                ja: [
+                    "国標の{GB_FANNAME_35}計算に枝刈りを追加して立直役の上界推定を強化し、点数計算・{ready}試算の進捗通知を時間ベースの間引きに変更。",
+                    "立直の{yakuman}{base_value}が 0 の場合の挙動を統一し、{yakuman}倍率無効として扱うよう調整（{JP_YAKUNAME_71}判定含む）し、ルール管理ページの{mangan}設定表でも 0 点と表示。"
+                ],
+                en: [
+                    "Added branch pruning for MCR <span class='fan'>{GB_FANNAME_35}</span>, tightened Riichi upper-bound estimation, and switched scoring and {ready:lower} progress updates to time-based throttling for smoother responsiveness.",
+                    "Unified Riichi handling when the {yakuman} {base_value:lower} is set to 0 so {yakuman:lower} multipliers are treated as disabled (including <span class='fan'>{JP_YAKUNAME_71}</span>), and displayed 0 in the Rules-page {mangan} settings table."
+                ]
+            }
+        },
+        {
             ver: "v5.2.0",
             date: "2026-12-17",
             items: {

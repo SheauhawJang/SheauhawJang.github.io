@@ -55,8 +55,17 @@ function kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em = 0, ep = 0, i = 0, u
         }
     return dvd[dpi].cnt;
 }
-const DVD_PROGRESS_CHUNK = 1048576;
-const crossedProgressChunk = (prev, next) => Math.floor(prev / DVD_PROGRESS_CHUNK) !== Math.floor(next / DVD_PROGRESS_CHUNK);
+const PROGRESS_MIN_MS = 50;
+function makeProgressTicker(emit) {
+    let lastMs = 0, ticks = 0;
+    return () => {
+        if (!emit || (++ticks & 63)) return;
+        const now = Date.now();
+        if (now - lastMs < PROGRESS_MIN_MS) return;
+        lastMs = now;
+        emit();
+    };
+}
 let DVD_PRUNE_THRESHOLD = 2048;
 const [DVD_F19, DVD_FTERM, DVD_F5, DVD_FDD, DVD_FALL] = [1, 2, 4, 8, 15];
 
@@ -2029,8 +2038,10 @@ function jpSameSeqMax(n, prof, comp) {
     if (n === 4) return Math.max(prof.ySeq4, y[52] + y[11], 2 * y[11]);
     return jpKnap43(n, y[53], y[52], true) + Math.max((n >> 2) * y[29] + ((n >> 1) & 1) * y[11], (n >> 1) * y[11]);
 }
-function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw) {
-    const t = prof.y, remM = pst.remM, remOpen = subInfo.remOpen;
+const JP_HONOR_UB = new Int32Array(32);
+const JP_SUIT_UB = new Int32Array(32);
+function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw, wintLo, wintHi) {
+    const t = prof.y, remM = pst.remM, remOpen = subInfo.remOpen, remTot = remM + remOpen;
     const fMustLo = subInfo.mustLo | pst.curLo | s.mustLo[dpi], fMustHi = subInfo.mustHi | pst.curHi | s.mustHi[dpi];
     const fMayLo = subInfo.mayLo | pst.curLo | s.mayLo[dpi], fMayHi = subInfo.mayHi | pst.curHi | s.mayHi[dpi];
     const mustCat = subInfo.mustCat | pst.curCat | s.mustCat[dpi];
@@ -2038,18 +2049,24 @@ function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, 
     const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
     const hasPairSlot = pst.remP > 0 || pst.curHead >= 0;
     const suitCnt = POP3[mustCat & 7];
+    const maySuitMask = ((fMayLo & SUIT0_LO) ? 1 : 0) | ((fMayLo & SUIT1_LO) ? 2 : 0) | ((fMayLo & SUIT2_LO) ? 4 : 0);
+    const canOneSuit = suitCnt <= 1, canMultiSuit = POP3[maySuitMask] >= 2;
+    const all3SuitsMay = maySuitMask === 7;
+    const anyFullSuitMay = (fMayLo & SUIT0_LO) === SUIT0_LO || (fMayLo & SUIT1_LO) === SUIT1_LO || (fMayLo & SUIT2_LO) === SUIT2_LO;
     const jointFlags = subInfo.flags & pst.curFlags & s.flags[dpi];
     const baseSeq = subInfo.chosenSeq + pst.curSeq, baseTri = subInfo.chosenTri + pst.curCp;
-    const all3SuitsMay = (fMayLo & SUIT0_LO) !== 0 && (fMayLo & SUIT1_LO) !== 0 && (fMayLo & SUIT2_LO) !== 0;
-    const anyFullSuitMay = (fMayLo & SUIT0_LO) === SUIT0_LO || (fMayLo & SUIT1_LO) === SUIT1_LO || (fMayLo & SUIT2_LO) === SUIT2_LO;
+    const bS = subInfo.chosenSuitTri + pst.curSuitTri;
+    const bW = subInfo.chosenWindTri + pst.curWindTri, bD = subInfo.chosenDragTri + pst.curDragTri;
     const kMax = jpKnap43(kongs, t[43], t[23], comp);
     const t69 = setting[49] && setting[52] ? t[69] : 0;
     const v2 = mq && tsumo ? t[2] : 0;
     const v68 = aids[0].length === 2 && aids[1].length >= 4 && ck === 0 ? t[68] : 0;
+    const vConst = comp ? kMax + v2 + v68 : Math.max(kMax, v2, v68);
+    const hasHonorWind = gw >= 27 && mw >= 27;
 
     let deadSeq = -1;
-    function getSeqStage(maxSeqCnt) {
-        if (maxSeqCnt < 2 || !prof.hasSeqY) return 0;
+    function getSeqVal(seqCnt, v21, v19, v48) {
+        if (seqCnt < 2 || !prof.hasSeqY) return 0;
         if (deadSeq < 0) {
             deadSeq = 0;
             const melds = pst.melds, msze = pst.msze, oSeq = subInfo.openSeqCounts;
@@ -2058,16 +2075,13 @@ function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, 
                 if (m.length === 3 && !oSeq[m[0]] && (q === 0 || melds[q - 1] !== m) && (q + 1 >= msze || melds[q + 1] !== m)) ++deadSeq;
             }
         }
-        const samePool = maxSeqCnt - deadSeq;
-        const v21 = maxSeqCnt >= 3 && anyFullSuitMay ? t[21] : 0;
-        const v19 = maxSeqCnt >= 3 && all3SuitsMay ? t[19] : 0;
-        const v48 = maxSeqCnt >= 3 && all3SuitsMay ? t[48] : 0;
+        const samePool = seqCnt - deadSeq;
         const distMax = Math.max(v21, v19, v48);
         const sameVal = jpSameSeqMax(samePool, prof, comp);
         if (!comp) return Math.max(distMax, sameVal);
-        if (maxSeqCnt <= 3) return Math.max(sameVal, distMax);
-        if (maxSeqCnt === 4) return Math.max(sameVal, distMax + (samePool >= 2 ? t[11] : 0));
-        return sameVal + Math.floor(maxSeqCnt / 3) * (v21 + v19 + v48);
+        if (seqCnt <= 3) return Math.max(sameVal, distMax);
+        if (seqCnt === 4) return Math.max(sameVal, distMax + (samePool >= 2 ? t[11] : 0));
+        return sameVal + Math.floor(seqCnt / 3) * (v21 + v19 + v48);
     }
 
     const oSeqCap = subInfo.remMaxSeq, oSTCap = subInfo.remMaxSuitTri, oTriCap = subInfo.remMaxTri;
@@ -2077,115 +2091,200 @@ function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, 
 
     function evalBucket(withHonor, withSeq) {
         if (!withHonor) {
-            if ((mustCat & 8) !== 0 || (hasPairSlot && pLo === 0) || cSeqCap + cSTCap < remM) return -1;
+            if ((mustCat & 8) !== 0 || (hasPairSlot && pLo === 0) || cSeqCap + cSTCap < remM || oSeqCap + oSTCap < remOpen) return -1;
         } else if (fMayHi === 0) return -1;
 
         const capOTri = withHonor ? oTriCap : oSTCap, capCTri = withHonor ? cTriCap : cSTCap;
-        let openTriLeft = 0, closedTriLeft = 0, totTriLeft = 0, maxSeqCnt = 0;
+        const sCapAll = Math.min(oSTCap, capOTri) + Math.min(cSTCap, capCTri);
+        const wCapAll = withHonor ? Math.min(oWTCap, capOTri) + Math.min(cWTCap, capCTri) : 0;
+        const dCapAll = withHonor ? Math.min(oDTCap, capOTri) + Math.min(cDTCap, capCTri) : 0;
+        const hCapAll = withHonor ? Math.min(Math.min(oHTCap, capOTri) + Math.min(cHTCap, capCTri), wCapAll + dCapAll) : 0;
+
+        let minTriLeft = 0, maxTriLeft = 0;
         if (!withSeq) {
-            if (baseSeq > 0 || capOTri < remOpen || capCTri < remM) return -1;
-            openTriLeft = remOpen;
-            closedTriLeft = remM;
-            totTriLeft = remOpen + remM;
+            if (baseSeq > 0 || capOTri < remOpen || capCTri < remM || sCapAll + hCapAll < remTot) return -1;
+            minTriLeft = maxTriLeft = remTot;
         } else {
             if (baseSeq + oSeqCap + cSeqCap < 1) return -1;
-            openTriLeft = Math.min(capOTri, remOpen - (baseSeq === 0 && cSeqCap === 0 ? 1 : 0));
-            closedTriLeft = Math.min(capCTri, remM - (baseSeq === 0 && oSeqCap === 0 ? 1 : 0));
-            totTriLeft = Math.min(openTriLeft + closedTriLeft, remOpen + remM - (baseSeq > 0 ? 0 : 1));
-            maxSeqCnt = baseSeq + oSeqCap + cSeqCap;
+            minTriLeft = Math.max(0, remM - cSeqCap) + Math.max(0, remOpen - oSeqCap);
+            maxTriLeft = Math.min(capCTri + capOTri, sCapAll + hCapAll, remTot - (baseSeq > 0 ? 0 : 1));
+            if (minTriLeft > maxTriLeft) return -1;
         }
 
         const effPHi = withHonor ? pHi : 0;
-        const stLeft = Math.min(totTriLeft, Math.min(openTriLeft, oSTCap) + Math.min(closedTriLeft, cSTCap));
-        const totST = subInfo.chosenSuitTri + pst.curSuitTri + stLeft;
-        const maxTriCnt = baseTri + totTriLeft;
-        const maxC = ck + pst.curCp + closedTriLeft;
-        const t34 = maxC >= 4 ? ((pLo | effPHi) !== 0 ? Math.max(t[34], t[35]) : t[34]) : 0;
-        const tMax = jpKnap43(totST, t[51], t[50], comp);
-        const v20 = totST >= 3 && all3SuitsMay ? (comp ? Math.floor(totST / 3) * t[20] : t[20]) : 0;
+        const minHReq = withHonor && (mustCat & 8) === 0 && (!hasPairSlot || effPHi === 0) ? 1 : 0;
+        const maxH = Math.min(maxTriLeft, hCapAll);
+        if (minHReq > maxH) return -1;
+        if (minTriLeft < minHReq) minTriLeft = minHReq;
+        if (minTriLeft > maxTriLeft) return -1;
 
-        let wdMax = 0, v70 = 0, yakuhaiBound = 0;
+        const honorVal = JP_HONOR_UB;
         if (withHonor) {
-            const wLeft = Math.min(totTriLeft, Math.min(openTriLeft, oWTCap) + Math.min(closedTriLeft, cWTCap));
-            const dLeft = Math.min(totTriLeft, Math.min(openTriLeft, oDTCap) + Math.min(closedTriLeft, cDTCap));
-            const remH = Math.min(totTriLeft, Math.min(openTriLeft, oHTCap) + Math.min(closedTriLeft, cHTCap), wLeft + dLeft);
-            const totW = subInfo.chosenWindTri + pst.curWindTri + wLeft, totD = subInfo.chosenDragTri + pst.curDragTri + dLeft;
-            const can41 = totW >= 4 && (fMayHi & WIND_HI) === WIND_HI;
-            const can42 = totW >= 3 && (effPHi & WIND_HI) !== 0 && (fMayHi & WIND_HI) === WIND_HI;
-            const wMax = Math.max(can41 ? (comp ? (totW >> 2) * t[41] : t[41]) : 0, can42 ? t[42] + (comp && can41 ? ((totW - 3) >> 2) * t[41] : 0) : 0);
-            const can38 = totD >= 3 && (fMayHi & DRAG_HI) === DRAG_HI;
-            const can26 = totD >= 2 && (effPHi & DRAG_HI) !== 0 && (fMayHi & DRAG_HI) === DRAG_HI;
-            const dMax = Math.max(can38 ? (comp ? Math.floor(totD / 3) * t[38] : t[38]) : 0, can26 ? t[26] + (comp && can38 ? Math.floor((totD - 2) / 3) * t[38] : 0) : 0);
-            const jointHonorTri = subInfo.chosenWindTri + subInfo.chosenDragTri + pst.curWindTri + pst.curDragTri + remH;
-            wdMax = comp && jointHonorTri >= 6 ? wMax + dMax : Math.max(wMax, dMax);
-            v70 = totW >= 3 ? (comp ? Math.floor(totW / 3) * t[70] : t[70]) : 0;
-            if (gw >= 27 && mw >= 27) {
-                let lockedYh = 0, maxRemYh = 0;
+            const allWMay = (fMayHi & WIND_HI) === WIND_HI, allDMay = (fMayHi & DRAG_HI) === DRAG_HI;
+            const hasWP = (effPHi & WIND_HI) !== 0, hasDP = (effPHi & DRAG_HI) !== 0;
+            const evalW0 = (tw) => (allWMay && tw >= 4 ? (comp ? (tw >> 2) * t[41] : t[41]) : 0);
+            const evalW1 = (tw, w0) => (allWMay && hasWP && tw >= 3 ? Math.max(w0, t[42] + (comp && tw >= 7 ? ((tw - 3) >> 2) * t[41] : 0)) : w0);
+            const evalD0 = (td) => (allDMay && td >= 3 ? (comp ? Math.floor(td / 3) * t[38] : t[38]) : 0);
+            const evalD1 = (td, d0) => (allDMay && hasDP && td >= 2 ? Math.max(d0, t[26] + (comp && td >= 5 ? Math.floor((td - 2) / 3) * t[38] : 0)) : d0);
+            let lockedYh = 0, maxWindYh = 0, maxDragYh = 0;
+            if (hasHonorWind) {
                 const oTri = subInfo.triCounts, cTri = pst.curTri, mayHi = s.mayHi[dpi], rTriHi = subInfo.remTriMayHi;
-                for (let h = 27; h < sizeUT; ++h) {
-                    const tv = (h === gw ? t[5] : 0) + (h === mw ? t[6] : 0) + (h >= 31 ? t[h - 24] : 0) + (h === 30 ? t69 : 0);
+                for (let hi = 27; hi < sizeUT; ++hi) {
+                    const tv = (hi === gw ? t[5] : 0) + (hi === mw ? t[6] : 0) + (hi >= 31 ? t[hi - 24] : 0) + (hi === 30 ? t69 : 0);
                     if (!tv) continue;
-                    const cnt = oTri[h] + cTri[h];
-                    if (cnt) lockedYh += comp ? cnt * tv : tv > lockedYh ? tv : 0;
-                    const bit = 1 << (h - 27);
-                    if ((((rTriHi & bit) && openTriLeft > 0) || (h >= pst.i && (mayHi & bit) && closedTriLeft > 0)) && tv > maxRemYh) maxRemYh = tv;
-                }
-                yakuhaiBound = comp ? lockedYh + remH * maxRemYh : Math.max(lockedYh, remH > 0 ? maxRemYh : 0);
-            }
-        }
-        if (!(gw >= 27 && mw >= 27)) {
-            yakuhaiBound = comp ? maxTriCnt * (prof.yYakuhai + t69) : maxTriCnt ? Math.max(prof.yYakuhaiMax, t69) : 0;
-        }
-
-        let rem = comp
-            ? Math.max((maxC >> 2) * t34, Math.floor(maxC / 3) * t[22]) + kMax + wdMax + tMax + v20 + v70 + yakuhaiBound
-            : Math.max(t34, kMax, wdMax, tMax, v20, v70, maxC >= 3 ? t[22] : 0, yakuhaiBound);
-
-        if (withSeq) {
-            const s2 = getSeqStage(maxSeqCnt);
-            rem = comp ? rem + s2 : Math.max(rem, s2);
-        }
-
-        let v72 = 0;
-        if (M5 && t[72]) {
-            const needPure = Boolean(setting[64]), needHalf = Boolean(setting[63]);
-            if (!(needPure && withHonor) && (!(needPure || needHalf) || suitCnt <= 1)) {
-                for (let c = 0; c < 3; ++c) {
-                    if (!setting[60 + c] || !(fMayLo & SUIT_LO_MASKS[c])) continue;
-                    if ((needPure || needHalf) && suitCnt === 1 && !(mustCat & (1 << c))) continue;
-                    v72 = t[72];
-                    break;
+                    const cnt = oTri[hi] + cTri[hi];
+                    if (cnt) lockedYh = comp ? lockedYh + cnt * tv : tv > lockedYh ? tv : lockedYh;
+                    const bit = 1 << (hi - 27);
+                    if (((rTriHi & bit) && capOTri > 0) || (hi >= pst.i && (mayHi & bit) && capCTri > 0)) {
+                        if (hi < 31) {
+                            if (tv > maxWindYh) maxWindYh = tv;
+                        } else if (tv > maxDragYh) maxDragYh = tv;
+                    }
                 }
             }
+            for (let h = 0; h <= maxH; ++h) {
+                const dwLo = Math.max(0, h - dCapAll), dwHi = Math.min(h, wCapAll);
+                let bestH = 0;
+                for (let dw = dwLo; dw <= dwHi; ++dw) {
+                    const dd = h - dw, tw = bW + dw, td = bD + dd;
+                    const w0 = evalW0(tw), w1 = evalW1(tw, w0), d0 = evalD0(td), d1 = evalD1(td, d0);
+                    const v70 = tw >= 3 ? (comp ? Math.floor(tw / 3) * t[70] : t[70]) : 0;
+                    let v;
+                    if (comp) {
+                        const wd = w1 + d0 > w0 + d1 ? w1 + d0 : w0 + d1;
+                        v = wd + v70 + (hasHonorWind ? lockedYh + dw * maxWindYh + dd * maxDragYh : 0);
+                    } else {
+                        const yh = hasHonorWind ? Math.max(lockedYh, dw > 0 ? maxWindYh : 0, dd > 0 ? maxDragYh : 0) : 0;
+                        v = Math.max(w1, d1, v70, yh);
+                    }
+                    if (v > bestH) bestH = v;
+                }
+                honorVal[h] = bestH;
+            }
         }
-        let v44 = 0;
-        if (M5 && (fMustLo & ~GREEN_LO) === 0 && (!withHonor || (fMustHi & ~GREEN_HI) === 0)) {
-            if (!withHonor) v44 = setting[18] !== 1 ? Math.max(t[44], t[49]) : 0;
-            else if ((fMayHi & 32) !== 0) v44 = t[44];
-        }
-        const v46 = !withHonor && withSeq && maxSeqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && suitCnt <= 1 && anyFullSuitMay ? Math.max(t[46], t[47]) : 0;
+
+        const hasWintPair = ((pLo & wintLo) | (effPHi & wintHi)) !== 0;
+        const t34Val = hasWintPair ? Math.max(t[34], t[35]) : t[34];
+        const canPinfu = withSeq && (setting[6] || !tsumo) && baseTri === 0 && minTriLeft === 0 && cSeqCap >= remM ? t[10] : 0;
+        const maxS = Math.min(maxTriLeft, sCapAll);
+        const needPure72 = Boolean(setting[64]), needHalf72 = Boolean(setting[63]);
+        const can44Base = M5 && (fMustLo & ~GREEN_LO) === 0 && (!withHonor || (fMustHi & ~GREEN_HI) === 0)
+            ? (!withHonor ? (setting[18] !== 1 ? Math.max(t[44], t[49]) : 0) : (fMayHi & 32) !== 0 ? t[44] : 0)
+            : 0;
+        const v46Base = !withHonor && withSeq && aids[0].length === 14 && aids[1].length === 0 && anyFullSuitMay ? Math.max(t[46], t[47]) : 0;
         const v45 = !withHonor && !withSeq && M5 && (fMustLo & ~TERMINAL_LO) === 0 ? t[45] : 0;
         const v39 = withHonor && !withSeq && M5 && (mustCat & 7) === 0 ? t[39] : 0;
         const headCanMw = mw < 27 ? (pLo & TILE_LO[mw]) !== 0 : (effPHi & TILE_HI[mw]) !== 0;
-        const v67 = withHonor && M5 && t[67] && (!setting[42] || !withSeq) && (!setting[43] || headCanMw) && all3SuitsMay && (fMayHi & WIND_HI) !== 0 && (fMayHi & DRAG_HI) !== 0 ? t[67] : 0;
-        const s3 = withSeq
-            ? (comp ? Math.max(v46, v44, v67) + v72 : Math.max(v46, v72, v44, v67))
-            : M5
-              ? (comp ? Math.max(v45, v39 + v44, v67) + v72 + t[18] : Math.max(v45, v72, v39, v44, v67, t[18]))
-              : 0;
-        rem = comp ? rem + s3 : Math.max(rem, s3);
-
+        const v67Base = withHonor && M5 && t[67] && (!setting[42] || !withSeq) && (!setting[43] || headCanMw) && all3SuitsMay && (fMayHi & WIND_HI) !== 0 && (fMayHi & DRAG_HI) !== 0 ? t[67] : 0;
+        let vTerm = 0;
         if (prof.hasStage4) {
-            const vSuit = M5 && suitCnt <= 1 ? (!withHonor ? Math.max(t[31], t[28]) : t[28]) : 0;
             const v25 = !withSeq && M5 && (fMustLo & ~ORPHAN_LO) === 0 ? t[25] : 0;
             const v27 = !withHonor && M5 && (jointFlags & DVD_FTERM) !== 0 ? t[27] : 0;
             const v24 = M5 && (jointFlags & DVD_F19) !== 0 ? t[24] : 0;
             const v4 = !withHonor && M5 && (fMustLo & ORPHAN_LO) === 0 ? t[4] : 0;
-            const vTerm = Math.max(comp ? v25 + v27 : Math.max(v25, v27), v24, v4);
-            const v10 = withSeq && (setting[6] || !tsumo) && subInfo.minTri === 0 && pst.curCp === 0 && cSeqCap >= remM ? t[10] : 0;
-            rem = comp ? rem + vSuit + vTerm + v2 + v68 + v10 : Math.max(rem, vSuit, vTerm, v2, v68, v10);
+            vTerm = Math.max(comp ? v25 + v27 : Math.max(v25, v27), v24, v4);
         }
-        return rem;
+
+        function evalSuitMode(oneSuit) {
+            const allow3Suits = !oneSuit && all3SuitsMay;
+            let v72 = 0;
+            if (M5 && t[72] && !(needPure72 && withHonor) && (!(needPure72 || needHalf72) || oneSuit)) {
+                for (let c = 0; c < 3; ++c) {
+                    if (!setting[60 + c] || !(fMayLo & SUIT_LO_MASKS[c])) continue;
+                    if (oneSuit && suitCnt === 1 && !(mustCat & (1 << c))) continue;
+                    v72 = t[72];
+                    break;
+                }
+            }
+            const v44 = oneSuit ? can44Base : 0;
+            const v67 = oneSuit ? 0 : v67Base;
+            const v39Mode = oneSuit ? v39 : 0;
+            const vSuit = prof.hasStage4 && M5 && oneSuit ? (!withHonor ? Math.max(t[31], t[28]) : t[28]) : 0;
+
+            const hasSTriY = !!(t[51] || t[50] || (allow3Suits && t[20]));
+            const sTriVal = JP_SUIT_UB;
+            if (hasSTriY) {
+                for (let u = 0; u <= maxS; ++u) {
+                    const totST = bS + u;
+                    if (totST < 3) {
+                        sTriVal[u] = 0;
+                        continue;
+                    }
+                    const tMax = jpKnap43(totST, t[51], t[50], comp);
+                    const v20 = allow3Suits ? (comp ? Math.floor(totST / 3) * t[20] : t[20]) : 0;
+                    sTriVal[u] = comp ? tMax + v20 : Math.max(tMax, v20);
+                }
+            }
+
+            let bestMode = -1;
+            for (let totTriLeft = minTriLeft; totTriLeft <= maxTriLeft; ++totTriLeft) {
+                const hLo = Math.max(minHReq, totTriLeft - sCapAll), hHi = Math.min(totTriLeft, maxH);
+                if (hLo > hHi) continue;
+                let bestTri = 0;
+                if (!withHonor) {
+                    bestTri = hasSTriY ? sTriVal[totTriLeft] : 0;
+                } else if (!hasSTriY) {
+                    for (let h = hLo; h <= hHi; ++h) if (honorVal[h] > bestTri) bestTri = honorVal[h];
+                } else {
+                    for (let h = hLo; h <= hHi; ++h) {
+                        const sv = sTriVal[totTriLeft - h], hv = honorVal[h];
+                        const tv = comp ? sv + hv : sv > hv ? sv : hv;
+                        if (tv > bestTri) bestTri = tv;
+                    }
+                }
+                const cTriMax = Math.min(capCTri, totTriLeft);
+                const maxC = ck + pst.curCp + cTriMax;
+                const ankoVal = comp
+                    ? Math.max((maxC >> 2) * (maxC >= 4 ? t34Val : 0), Math.floor(maxC / 3) * t[22])
+                    : Math.max(maxC >= 4 ? t34Val : 0, maxC >= 3 ? t[22] : 0);
+                const extraYh = hasHonorWind
+                    ? 0
+                    : comp
+                      ? (baseTri + totTriLeft) * (prof.yYakuhai + t69)
+                      : baseTri + totTriLeft
+                        ? Math.max(prof.yYakuhaiMax, t69)
+                        : 0;
+
+                let tot;
+                if (!withSeq) {
+                    const s3 = M5 ? (comp ? Math.max(v45, v39Mode + v44, v67) + v72 + t[18] : Math.max(v45, v72, v39Mode, v44, v67, t[18])) : 0;
+                    tot = comp
+                        ? vConst + ankoVal + bestTri + extraYh + s3 + vSuit + vTerm
+                        : Math.max(vConst, ankoVal, bestTri, extraYh, s3, vSuit, vTerm);
+                } else {
+                    const seqCnt = baseSeq + remTot - totTriLeft;
+                    const v21 = seqCnt >= 3 && anyFullSuitMay ? t[21] : 0;
+                    const v19 = allow3Suits && seqCnt >= 3 ? t[19] : 0;
+                    const v48 = allow3Suits && seqCnt >= 3 ? t[48] : 0;
+                    const v46 = oneSuit && seqCnt >= 2 ? v46Base : 0;
+                    const v10 = totTriLeft === 0 ? canPinfu : 0;
+                    if (comp) {
+                        const s3A = Math.max(v46, v44, v67) + v72;
+                        const s3B = Math.max(v46, v67) + v72;
+                        const seqA = getSeqVal(seqCnt, 0, v19, 0) + s3A + vTerm;
+                        const seqPart = v21 || v48 ? Math.max(seqA, getSeqVal(seqCnt, v21, v19, v48) + s3B) : seqA;
+                        tot = vConst + ankoVal + bestTri + extraYh + seqPart + vSuit + v10;
+                    } else {
+                        const seqVal = getSeqVal(seqCnt, v21, v19, v48);
+                        const s3 = Math.max(v46, v72, v44, v67);
+                        tot = Math.max(vConst, ankoVal, bestTri, extraYh, seqVal, s3, vSuit, vTerm, v10);
+                    }
+                }
+                if (tot > bestMode) bestMode = tot;
+            }
+            return bestMode;
+        }
+
+        let bestB = -1;
+        if (canOneSuit) {
+            const v = evalSuitMode(true);
+            if (v > bestB) bestB = v;
+        }
+        if (canMultiSuit) {
+            const v = evalSuitMode(false);
+            if (v > bestB) bestB = v;
+        }
+        return bestB;
     }
 
     let best = 0;
@@ -2896,8 +2995,7 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
     const baseHan = JPCap ? JPCap.baseHan : 2;
     if (yakuman > 0) {
         const yakumanBase = JPCap ? JPCap.yakumanBase : 8000;
-        const val = yakumanBase > 0 ? yakumanBase * yakuman : valfus * Math.pow(2, baseHan + 13 * yakuman);
-        return { val, ...ans, dora: 0, ura: 0 };
+        return { val: yakumanBase * yakuman, ...ans, dora: 0, ura: 0 };
     }
     const pt = valfus * Math.pow(2, baseHan + valfan);
     const tiers = getJPCapTiers(setting);
@@ -2956,8 +3054,9 @@ function applyJPScores(fan0, fan1, fus, setting, cap = null) {
     if (fan1) for (let i = 0; i < JPScoreArray1.length; ++i) JPScoreArray1[i] = fan1[i] ?? 0;
     if (fus) for (let i = 0; i < JPFuArray.length; ++i) JPFuArray[i] = fus[i] ?? (i === 21 ? 20 : 0);
     JPCap = cap ?? null;
-    if (!setting[46]) for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(0, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(0, JPScoreArray1[i])));
-    if (JPCap && JPCap.yakumanHan > 0) {
+    if (!setting[46] || (JPCap && !(JPCap.yakumanHan > 0) && !(JPCap.yakumanBase > 0))) {
+        for (let i = 0; i < JPScoreArray0.length; ++i) ((JPScoreArray0[i] = Math.max(0, JPScoreArray0[i])), (JPScoreArray1[i] = Math.max(0, JPScoreArray1[i])));
+    } else if (JPCap && JPCap.yakumanHan > 0) {
         for (let i = 0; i < JPScoreArray0.length; ++i) {
             if (JPScoreArray0[i] < 0) JPScoreArray0[i] = -JPScoreArray0[i] * JPCap.yakumanHan;
             if (JPScoreArray1[i] < 0) JPScoreArray1[i] = -JPScoreArray1[i] * JPCap.yakumanHan;
@@ -3172,6 +3271,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             const previewRows = GBFanRows([...gans.fan, ...Array(aids[2].length).fill(81)]);
             onProgress(st, m, cm, { kind: "gb-score", isPreview: true, capped: false, wrongWin: false, total: previewTotal, rows: previewRows, settle: null });
         };
+        const tickProgress = makeProgressTicker(onProgress ? () => postDebugInfo(true) : null);
         function inMelds(melds, ta, tb, x) {
             for (let i = 0; i < melds.length; ++i) for (let j = 0; j < melds[i].length; ++j) if (canBeListen(tiles, ta, tb, melds[i][j], x)) return true;
             return false;
@@ -3192,7 +3292,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             let ans = f([...ots, ...subots, ...others], gans.val, aids, ck, ek, cp, gw, mw, wt, info, tiles, setting, wint);
             if (ans.val > gans.val) gans = ans;
             ++cm;
-            if (!(cm & 1048575)) postDebugInfo(true);
+            tickProgress();
         }
         if (substeps[1] === -1 && setting[66]) {
             let pans = GB7Pairs(aids[0], setting);
@@ -3261,6 +3361,52 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             ++cm;
             postDebugInfo();
         }
+        const gbW = (id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0);
+        const smd = Math.max(0, seq_max_density), tmd = Math.max(0, tri_max_density), w73 = gbW(73), w64 = gbW(64);
+        const buildKpcMax = (ck, ek, nmClosed, fourteenType) => {
+            const arr = new Float64Array(nmClosed + 1), kpcInfo = { fan: infof };
+            for (let c = 0; c <= nmClosed; ++c) {
+                const kv = GBKPC(ck, ek, c, setting, fourteenType, kpcInfo).val;
+                arr[c] = c > 0 && arr[c - 1] > kv ? arr[c - 1] : kv;
+            }
+            return arr;
+        };
+        const evalGBBestBind = (subInfo, pst, s, dpi, pHi) => {
+            const remM = pst.remM, totRemM = subInfo.remOpen + remM;
+            const bSq = subInfo.chosenSeq + pst.curSeq, bNt = subInfo.chosenSuitTri + pst.curSuitTri;
+            const bWt = subInfo.chosenWindTri + pst.curWindTri, bDt = subInfo.chosenDragTri + pst.curDragTri;
+            const capSq = subInfo.remMaxSeq + Math.min(remM, s.maxSeq[dpi]);
+            const capNt = subInfo.remMaxSuitTri + Math.min(remM, s.maxSuitTri[dpi]);
+            const capWt = subInfo.remMaxWindTri + Math.min(remM, s.maxWindTri[dpi]);
+            const capDt = subInfo.remMaxDragTri + Math.min(remM, s.maxDragTri[dpi]);
+            const capHt = subInfo.remMaxHonorTri + Math.min(remM, s.maxWindTri[dpi] + s.maxDragTri[dpi]);
+            const wp = (pHi & WIND_HI) !== 0 ? 1 : 0, dp = (pHi & DRAG_HI) !== 0 ? 1 : 0;
+            let bestBind = 0;
+            for (let dw = 0; dw <= capWt; ++dw) {
+                const w0 = getWindPredict(bWt + dw), w1 = wp ? getWindPredict(bWt + dw + 1) : w0;
+                const limD = Math.min(totRemM - dw, capHt - dw, capDt);
+                for (let dd = 0; dd <= limD; ++dd) {
+                    const remL = totRemM - dw - dd;
+                    if (remL > capSq + capNt) continue;
+                    const d0 = getDragonPredict(bDt + dd), d1 = dp ? getDragonPredict(bDt + dd + 1) : d0;
+                    const hdVal = Math.max(w1 + d0, w0 + d1);
+                    const loSq = remL > capNt ? remL - capNt : 0, hiSq = remL < capSq ? remL : capSq;
+                    const sq0 = bSq + loSq, nt0 = bNt + remL - loSq;
+                    let v = hdVal + (sq0 > 1 ? (sq0 - 1) * smd : 0) + (nt0 > 1 ? (nt0 - 1) * tmd : 0) + nt0 * w73;
+                    if (v > bestBind) bestBind = v;
+                    if (hiSq !== loSq) {
+                        const sq1 = bSq + hiSq, nt1 = bNt + remL - hiSq;
+                        v = hdVal + (sq1 > 1 ? (sq1 - 1) * smd : 0) + (nt1 > 1 ? (nt1 - 1) * tmd : 0) + nt1 * w73;
+                        if (v > bestBind) bestBind = v;
+                    }
+                }
+            }
+            return bestBind;
+        };
+        const skipCm = (skipped) => {
+            cm += skipped;
+            tickProgress();
+        };
         if (substeps[0] === -1 && setting[65]) {
             const nmp = Math.ceil(aids[0].length / 3) + aids[1].length;
             const perm = p[6];
@@ -3269,7 +3415,6 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             for (let i = 0; i < aids[1].length; ++i) if (getUnifiedType(aids[1][i]) > 4) addk = true;
             if (aids[0].length === 2 && ck === 0 && !wt && nmp >= 5 && !(setting[36] && addk) && GBScoreArray[52] > 0) ((must_single_listen = true), (infov += GBScoreArray[52]), infof.push(52));
             if (aids[0].length === 2 && aids[1].length === 4 && ck + ek === 4 && GBScoreArray[5] > 0) must_single_listen = true;
-            const gbW = (id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0);
             const M = perm.nmp + aids[1].length, M5 = M >= 5, fourteen_type = M === 5 && aids[0].length % 3 !== 0;
             const menqing = M5 && aids[1].length === ck;
             const maxWaitFan = allowWaitFan && !must_single_listen && (listen_cnt < 2 || setting[26]) ? Math.max(gbW(77), gbW(78), gbW(79)) : 0;
@@ -3277,14 +3422,8 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                 GBZimo(setting[19], wt, { val: 0, fan: [] }, bless, menqing, false).val,
                 GBZimo(setting[19], wt, { val: 0, fan: [] }, bless, menqing, true).val,
             );
-            const nmClosed = Math.floor(aids[0].length / 3);
-            const kpcMax = new Float64Array(nmClosed + 1), kpcInfo = { fan: infof };
-            for (let c = 0; c <= nmClosed; ++c) {
-                const kv = GBKPC(ck, ek, c, setting, fourteen_type, kpcInfo).val;
-                kpcMax[c] = c > 0 && kpcMax[c - 1] > kv ? kpcMax[c - 1] : kv;
-            }
+            const kpcMax = buildKpcMax(ck, ek, Math.floor(aids[0].length / 3), fourteen_type);
             const baseConst = infov + maxWaitFan + maxZimoVal;
-            const smd = Math.max(0, seq_max_density), tmd = Math.max(0, tri_max_density), w73 = gbW(73), w64 = gbW(64);
             perm.search(
                 (subInfo, s) => (pst, dpi) => {
                     const remM = pst.remM, maxRemTri = Math.min(remM, s.maxTri[dpi]);
@@ -3345,56 +3484,51 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                     }
                     if ((fMayLo & SUIT0_LO) && (fMayLo & SUIT1_LO) && (fMayLo & SUIT2_LO) && (fMayHi & WIND_HI) && (fMayHi & DRAG_HI)) alive |= 64;
 
-                    const totRemM = subInfo.remOpen + remM;
-                    const bSq = subInfo.chosenSeq + pst.curSeq, bNt = subInfo.chosenSuitTri + pst.curSuitTri;
-                    const bWt = subInfo.chosenWindTri + pst.curWindTri, bDt = subInfo.chosenDragTri + pst.curDragTri;
-                    const capSq = subInfo.remMaxSeq + Math.min(remM, s.maxSeq[dpi]);
-                    const capNt = subInfo.remMaxSuitTri + Math.min(remM, s.maxSuitTri[dpi]);
-                    const capWt = subInfo.remMaxWindTri + Math.min(remM, s.maxWindTri[dpi]);
-                    const capDt = subInfo.remMaxDragTri + Math.min(remM, s.maxDragTri[dpi]);
-                    const capHt = subInfo.remMaxHonorTri + Math.min(remM, s.maxWindTri[dpi] + s.maxDragTri[dpi]);
-                    const wp = (pHi & WIND_HI) !== 0 ? 1 : 0, dp = (pHi & DRAG_HI) !== 0 ? 1 : 0;
-                    let bestBind = 0;
-                    for (let dw = 0; dw <= capWt; ++dw) {
-                        const w0 = getWindPredict(bWt + dw), w1 = wp ? getWindPredict(bWt + dw + 1) : w0;
-                        const limD = Math.min(totRemM - dw, capHt - dw, capDt);
-                        for (let dd = 0; dd <= limD; ++dd) {
-                            const remL = totRemM - dw - dd;
-                            if (remL > capSq + capNt) continue;
-                            const d0 = getDragonPredict(bDt + dd), d1 = dp ? getDragonPredict(bDt + dd + 1) : d0;
-                            const hdVal = Math.max(w1 + d0, w0 + d1);
-                            const loSq = remL > capNt ? remL - capNt : 0, hiSq = remL < capSq ? remL : capSq;
-                            const sq0 = bSq + loSq, nt0 = bNt + remL - loSq;
-                            let v = hdVal + (sq0 > 1 ? (sq0 - 1) * smd : 0) + (nt0 > 1 ? (nt0 - 1) * tmd : 0) + nt0 * w73;
-                            if (v > bestBind) bestBind = v;
-                            if (hiSq !== loSq) {
-                                const sq1 = bSq + hiSq, nt1 = bNt + remL - hiSq;
-                                v = hdVal + (sq1 > 1 ? (sq1 - 1) * smd : 0) + (nt1 > 1 ? (nt1 - 1) * tmd : 0) + nt1 * w73;
-                                if (v > bestBind) bestBind = v;
-                            }
-                        }
-                    }
+                    const bestBind = evalGBBestBind(subInfo, pst, s, dpi, pHi);
                     const ubDD = fourteen_type && (jointFlags & DVD_FDD) ? Math.max(noHonor && suitCnt <= 1 ? gbW(13) : 0, gbW(29)) : 0;
                     return ubTop + HUCHI_SUBSET_MAX[alive] + Math.max(pst.maxHog * w64 + bestBind, ubDD) <= gans.val;
                 },
                 (ots, ota, subots) => cal(ots, ota, subots, ck, ek, GBKernel),
-                (skipped) => {
-                    const prev = cm;
-                    cm += skipped;
-                    if (crossedProgressChunk(prev, cm)) postDebugInfo(true);
-                },
+                skipCm,
             );
             if (gans.val === 0 && nmp >= 5 && GBScoreArray[43] > 0) ((gans.val = GBScoreArray[43]), (gans.fan = [43]));
             postDebugInfo();
         }
-        if (substeps[4] === -1 && setting[69])
+        if (substeps[4] === -1 && setting[69]) {
+            const maxWaitFanKD = allowWaitFan && !must_single_listen && (listen_cnt < 2 || setting[26]) ? Math.max(gbW(77), gbW(78), gbW(79)) : 0;
+            const nmClosedKD = Math.floor((aids[0].length - 9) / 3);
+            const w35 = gbW(35), w51 = gbW(51), w63 = gbW(63), w76 = gbW(76), w85 = gbW(85), w99 = gbW(99);
+            let kpcMaxKD = null, baseConstKD = 0, M5KD = false;
             for (let i = 0; i < 6; ++i) {
-                if (!p[i]) continue;
-                const { itots, itsubots, ek, ck } = p[i];
+                const perm = p[i];
+                if (!perm) continue;
+                const { ek, ck } = perm;
+                if (!kpcMaxKD) {
+                    M5KD = perm.nmp + aids[1].length + 3 >= 5;
+                    const zimoKD = GBZimo(undefined, wt, { val: 0, fan: [] }, bless, M5KD && aids[1].length === ck, false).val;
+                    baseConstKD = infov + maxWaitFanKD + w35 + zimoKD;
+                    kpcMaxKD = buildKpcMax(ck, ek, nmClosedKD, false);
+                }
                 const other = [KnitDragonSave[i].slice(0, 3), KnitDragonSave[i].slice(3, 6), KnitDragonSave[i].slice(6, 9)];
-                itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek, GBKnitDragon, other)));
+                perm.search(
+                    (subInfo, s) => (pst, dpi) => {
+                        const remM = pst.remM, maxRemTri = Math.min(remM, s.maxTri[dpi]);
+                        const fMayHi = subInfo.mayHi | pst.curHi | s.mayHi[dpi];
+                        const noHonor = ((subInfo.mustCat | pst.curCat | s.mustCat[dpi]) & 8) === 0;
+                        const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+                        const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+                        const ubPair = Math.max((pLo & GENERAL_LO) ? w85 : 0, (pLo & TERMINAL_LO) ? w99 : 0);
+                        const can51 = (fMayHi & WIND_HI) !== 0 && (fMayHi & DRAG_HI) !== 0;
+                        const can63 = M5KD && noHonor && subInfo.minTri === 0 && pst.curCp === 0 && s.maxSeq[dpi] >= remM && ((pst.remP === 0 && pst.curHead === -1) || pLo !== 0);
+                        const ubHuchi = Math.max(can51 ? w51 : 0, can63 ? w63 : 0, M5KD && noHonor ? w76 : 0);
+                        return baseConstKD + kpcMaxKD[pst.curCp + maxRemTri] + ubPair + ubHuchi + pst.maxHog * w64 + evalGBBestBind(subInfo, pst, s, dpi, pHi) <= gans.val;
+                    },
+                    (ots, ota, subots) => cal(ots, ota, subots, ck, ek, GBKnitDragon, other),
+                    skipCm,
+                );
                 postDebugInfo();
             }
+        }
         return gans;
     }
     let gans = null;
@@ -3562,17 +3696,24 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
     const has66 = Boolean(JPGetFanValue(66, init_mq) && info.includes(16) && info.includes(13) && infoupdate(66));
     if (has66) riichi = true;
     const openRiichi = JPScoreArray0[71];
-    if (openRiichi && info.includes(71) && info.includes(-71) && !tsumo) {
-        JPScoreArray0[71] = JPScoreArray1[71] = JPCap && JPCap.yakumanHan > 0 ? JPCap.yakumanHan : Math.min(-1, openRiichi);
-        infoupdate(71);
+    let has71 = false;
+    if (setting[46] && openRiichi && info.includes(71) && info.includes(-71) && !tsumo) {
+        if (JPCap && JPCap.yakumanHan > 0) {
+            JPScoreArray0[71] = JPScoreArray1[71] = JPCap.yakumanHan;
+            has71 = Boolean(infoupdate(71));
+        } else if (!JPCap || JPCap.yakumanBase > 0) {
+            JPScoreArray0[71] = JPScoreArray1[71] = Math.min(-1, openRiichi);
+            has71 = Boolean(infoupdate(71));
+        }
     }
+    if (has71) riichi = true;
     function canBeFixWin(t, wint) {
         if (wint === undefined) return false;
         return [t, JokerA[t], JokerB[t], JokerC].includes(wint);
     }
     if (!base_infoans.yakuman) {
-        if (info.includes(16)) ((!has66 && infoupdate(16)), (riichi = true), openRiichi > 0 && (JPScoreArray0[71] = JPScoreArray1[71] = setting[59] === 2 ? openRiichi : Math.max(0, openRiichi - Math.max(0, JPGetFanValue(1, init_mq)))));
-        if (openRiichi && info.includes(71)) (infoupdate(71), (riichi = true));
+        if (info.includes(16)) ((!has66 && infoupdate(16)), (riichi = true), !has71 && openRiichi > 0 && (JPScoreArray0[71] = JPScoreArray1[71] = setting[59] === 2 ? openRiichi : Math.max(0, openRiichi - Math.max(0, JPGetFanValue(1, init_mq)))));
+        if (!has71 && openRiichi && info.includes(71)) (infoupdate(71), (riichi = true));
         if (!riichi && info.includes(1)) (infoupdate(1), (riichi = true));
         if (riichi && info.includes(3)) {
             const v3 = JPGetFanValue(3, init_mq);
@@ -3769,10 +3910,11 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         function updateAns(ans) {
             if (compareJPAns(ans, gans, 1)) gans = ans;
         }
+        const tickProgress = makeProgressTicker(onProgress ? () => postDebugInfo(gans, true) : null);
         function cal(ots, ota, subots, ck, ek) {
             updateAns(JPKernel([...ots, ...subots], infoans, gans, aids, ck, ek, gw, mw, tsumo, tiles, ota, doras, uras, nukis, setting, wint));
             ++cm;
-            if (!(cm & 1048575)) postDebugInfo(gans, true);
+            tickProgress();
         }
 
         function normalSearch(substeps, p, wint) {
@@ -3823,6 +3965,12 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                 const kongs = ck + ek, M = p.nmp + aids[1].length, M5 = M >= 5;
                 mq = M5 && ck === aids[1].length;
                 const ymProf = JPMaxYakuman[mq ? 1 : 0], hanProf = JPMaxHan[mq ? 1 : 0];
+                let wintLo = 0, wintHi = 0;
+                if (wint >= 0 && wint < sizeUT) ((wintLo = TILE_LO[wint]), (wintHi = TILE_HI[wint]));
+                else if (wint >= 42 && wint <= 49) {
+                    const [wl, wr] = JokerRange[wint];
+                    for (let x = wl; x < wr; ++x) ((wintLo |= TILE_LO[x]), (wintHi |= TILE_HI[x]));
+                }
                 let maxRemDora = null;
                 p.search(
                     (subInfo, s) => {
@@ -3846,12 +3994,12 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                             const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
                             let ubFuPair = null;
 
-                            if (setting[46]) {
-                                const remSumYm = predictJPTreeYaku(ymProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw);
+                            if (setting[46] && capYmBase > 0) {
+                                const remSumYm = predictJPTreeYaku(ymProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw, wintLo, wintHi);
                                 const ubRealYm = infoans.realyakuman + remSumYm;
                                 const ubYm = setting[2]
                                     ? infoans.yakuman + remSumYm
-                                    : Math.max(infoans.yakuman, predictJPTreeYaku(ymProf, false, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw));
+                                    : Math.max(infoans.yakuman, predictJPTreeYaku(ymProf, false, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw, wintLo, wintHi));
                                 if (ubYm > 0) {
                                     ubFuPair = boundFu(pst, dpi, noHonor, suitCnt, pLo, pHi);
                                     ubAns.yakuman = ubYm;
@@ -3860,7 +4008,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                                     ubAns.dora = 0;
                                     ubAns.valfus = ubFuPair[0];
                                     ubAns.realfus = ubFuPair[1];
-                                    ubAns.val = capYmBase > 0 ? capYmBase * ubYm : ubFuPair[0] * Math.pow(2, capBaseHan + 13 * ubYm);
+                                    ubAns.val = capYmBase * ubYm;
                                     if (compareJPAns(ubAns, gans, 1)) return false;
                                 }
                             }
@@ -3873,7 +4021,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                                     for (let i = k; i < S; ++i) openDora += sufDora[i][minQs[i]];
                                     ubFixedDora = constDoraBase + openDora;
                                 }
-                                const ubYakuHan = predictJPTreeYaku(hanProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw);
+                                const ubYakuHan = predictJPTreeYaku(hanProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw, wintLo, wintHi);
                                 let curClosedDora = 0;
                                 for (let q = 0; q < pst.msze; ++q) curClosedDora += jpMeldDora(pst.melds[q], duConcrete);
                                 const ubDora = ubFixedDora + curClosedDora + maxRemDora[dpi];
@@ -3893,9 +4041,8 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                     },
                     (ots, ota, subots) => cal(ots, ota, subots, ck, ek),
                     (skipped) => {
-                        const prev = cm;
                         cm += skipped;
-                        if (crossedProgressChunk(prev, cm)) postDebugInfo(gans, true);
+                        tickProgress();
                     },
                 );
                 postDebugInfo(gans);
@@ -4015,7 +4162,7 @@ function getJPAnsExactBase(gans) {
     const baseHan = JPCap ? JPCap.baseHan : 2;
     if (gans.yakuman > 0) {
         const yakumanBase = JPCap ? JPCap.yakumanBase : 8000;
-        return yakumanBase > 0 ? BigInt(yakumanBase) * BigInt(gans.yakuman) : BigInt(gans.valfus) << BigInt(baseHan + 13 * gans.yakuman);
+        return BigInt(yakumanBase) * BigInt(gans.yakuman);
     }
     return BigInt(gans.valfus) << BigInt(baseHan + gans.valfan);
 }
@@ -4095,16 +4242,16 @@ function SCScore(aids, tiles, substeps, tsumo, info, setting, opts = {}) {
         }
         if (substeps[i][1] === -1) ++m;
     }
+    const tickProgress = makeProgressTicker(onProgress ? postDebugInfo : null);
     function update(f) {
         const ans = f();
         if (ans.val > gans.val) gans = ans;
         ++cm;
-        if (!(cm & 1048575)) postDebugInfo();
+        tickProgress();
     }
     function skipCm(skipped) {
-        const prev = cm;
         cm += skipped;
-        if (crossedProgressChunk(prev, cm)) postDebugInfo();
+        tickProgress();
     }
     const isDealer = info.includes(-1);
     const scInfo = info.filter((x) => x >= 8 && x <= 11);
@@ -4520,6 +4667,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             const reportProgress = () => {
                 if (onProgress) onProgress(st, m, cm, report ? { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) } : null);
             };
+            const tickProgress = makeProgressTicker(onProgress ? reportProgress : null);
             p.search(
                 (subInfo, s) => {
                     const oTri = subInfo.triCounts;
@@ -4589,14 +4737,14 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                         }
                     }
                     ++cm;
-                    if (!(cm & 1048575)) reportProgress();
+                    tickProgress();
                 },
                 (skipped) => {
-                    const prev = cm;
                     cm += skipped;
-                    if (crossedProgressChunk(prev, cm)) reportProgress();
+                    tickProgress();
                 },
             );
+            reportProgress();
             if (!normalHasTwoSided && canNico && setting[25] && setting[6] === 2) {
                 normalHasTwoSided = hasDvdTwoSided(p, tiles, wint, null, localExcl);
             }

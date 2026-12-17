@@ -838,8 +838,8 @@
         const ymRow = container.querySelector('tr[data-cap-row="5"]');
         const ymOff = cap.yakumanBase === 0;
         ymRow.classList.toggle("is-off", ymOff);
-        ymRow.querySelector('[data-cap-ko="5"]').textContent = ymOff ? "—" : String(cap.yakumanBase * 4);
-        ymRow.querySelector('[data-cap-oya="5"]').textContent = ymOff ? "—" : String(cap.yakumanBase * 6);
+        ymRow.querySelector('[data-cap-ko="5"]').textContent = String(cap.yakumanBase * 4);
+        ymRow.querySelector('[data-cap-oya="5"]').textContent = String(cap.yakumanBase * 6);
     }
 
     function updateJPCapFromInput(target, normalize) {

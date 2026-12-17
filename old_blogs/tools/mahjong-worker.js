@@ -1,5 +1,5 @@
-importScripts("mahjong.js?v=202612171912");
-importScripts("mahjong-score.js?v=202612171912");
+importScripts("mahjong.js?v=202612180037");
+importScripts("mahjong-score.js?v=202612180037");
 const MAX_OUTPUT_LENGTH = 12;
 let aids = undefined;
 let tiles, subtiles;
@@ -405,8 +405,12 @@ function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
     }
     return { data: { ...baseDone, swap3 }, substep: rsubstep, dvds };
 }
+let lastProgressPost = 0;
 function postDebugInfoGlobal(st, m, cm, data = null, done = null) {
-    const t = new Date() - st;
+    const now = Date.now();
+    if (!(data && data.kind === "listen-score") && now - lastProgressPost < PROGRESS_MIN_MS) return;
+    lastProgressPost = now;
+    const t = now - st;
     const predict_t = cm > 0 ? Math.round((t * m) / cm) : 0;
     const rate = m > 0 ? (cm / m) * 100 : 0;
     const debug = { rate: rate.toFixed(2), used: t, est: predict_t, rem: Math.max(0, predict_t - t) };
@@ -419,6 +423,7 @@ function listenScore(run, stepFn, mode, fake = true, onProgress = postDebugInfoG
 }
 self.onmessage = function (e) {
     const st = new Date();
+    lastProgressPost = 0;
     let task = e.data.task;
     let result;
     if (e.data.aids !== undefined) {

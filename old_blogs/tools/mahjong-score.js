@@ -55,21 +55,121 @@ function kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em = 0, ep = 0, i = 0, u
         }
     return dvd[dpi].cnt;
 }
-function cartesianProduct(g, arrays, prefix = Array(arrays.length).fill(null), i = 0) {
-    if (arrays.length === i) {
-        g(prefix);
-        return;
-    }
-    const currect = arrays[i];
-    for (let j = 0; j < currect.length; ++j) {
-        prefix[i] = currect[j];
-        cartesianProduct(g, arrays, prefix, i + 1);
-    }
+const DVD_PROGRESS_CHUNK = 1048576;
+const crossedProgressChunk = (prev, next) => Math.floor(prev / DVD_PROGRESS_CHUNK) !== Math.floor(next / DVD_PROGRESS_CHUNK);
+let DVD_PRUNE_THRESHOLD = 2048;
+const [DVD_F19, DVD_FTERM, DVD_F5, DVD_FDD, DVD_FALL] = [1, 2, 4, 8, 15];
+
+function dvdEdgeFlags(i, p, s, k) {
+    if (!(p + s + k)) return DVD_FALL;
+    if (i >= 27) return DVD_F19;
+    const pk = p + k > 0, num = NumberArray[i];
+    const ok19 = (!pk || OrphanArray[i]) && (!s || num === 0 || num === 6);
+    const ok5 = (!pk || num === 4) && (!s || (num >= 2 && num <= 4));
+    const okDD = !k && (!p || num === 4) && (!s || num === 0 || num === 6);
+    return (ok19 ? 3 : 0) | (ok5 ? 4 : 0) | (okDD ? 8 : 0);
 }
+
+function buildDvdSummary(dvd) {
+    const len = dvd.length;
+    const vis = new Uint8Array(len);
+    const mayLo = new Int32Array(len), mayHi = new Int32Array(len);
+    const mustLo = new Int32Array(len), mustHi = new Int32Array(len);
+    const pairLo = new Int32Array(len), pairHi = new Int32Array(len);
+    const maxSeq = new Uint8Array(len), maxTri = new Uint8Array(len);
+    const maxSuitTri = new Uint8Array(len), maxWindTri = new Uint8Array(len), maxDragTri = new Uint8Array(len);
+    const flags = new Uint8Array(len), mustCat = new Uint8Array(len);
+
+    function rec(i, dpi) {
+        vis[dpi] = 1;
+        const node = dvd[dpi];
+        if (!node || !node.nxt.length) return;
+        let uMayLo = 0, uMayHi = 0, iMustLo = 0x7fffffff, iMustHi = 0x7fffffff, uPairLo = 0, uPairHi = 0;
+        let mSeq = 0, mTri = 0, mSTri = 0, mWTri = 0, mDTri = 0, flg = 0, iMustCat = 0x0f;
+        const nxt = node.nxt;
+        for (let j = 0; j < nxt.length; ++j) {
+            const n = nxt[j], cdpi = n.dpi, leaf = n.nxti >= sizeUT;
+            if (!leaf && !vis[cdpi]) rec(n.nxti, cdpi);
+            const pk = n.p + n.k > 0;
+            const eLo = (n.s ? SEQ_LO[i] : 0) | (pk ? TILE_LO[i] : 0);
+            const eHi = pk ? TILE_HI[i] : 0;
+            const eCat = catFromLoHi(eLo, eHi);
+            const eFlg = dvdEdgeFlags(i, n.p, n.s, n.k);
+            uMayLo |= leaf ? eLo : eLo | mayLo[cdpi];
+            uMayHi |= leaf ? eHi : eHi | mayHi[cdpi];
+            iMustLo &= leaf ? eLo : eLo | mustLo[cdpi];
+            iMustHi &= leaf ? eHi : eHi | mustHi[cdpi];
+            iMustCat &= leaf ? eCat : eCat | mustCat[cdpi];
+            uPairLo |= (n.p ? TILE_LO[i] : 0) | (leaf ? 0 : pairLo[cdpi]);
+            uPairHi |= (n.p ? TILE_HI[i] : 0) | (leaf ? 0 : pairHi[cdpi]);
+            const sq = n.s + (leaf ? 0 : maxSeq[cdpi]), tr = n.k + (leaf ? 0 : maxTri[cdpi]);
+            const st = (i < 27 ? n.k : 0) + (leaf ? 0 : maxSuitTri[cdpi]);
+            const wt = (i >= 27 && i <= 30 ? n.k : 0) + (leaf ? 0 : maxWindTri[cdpi]);
+            const dt = (i >= 31 ? n.k : 0) + (leaf ? 0 : maxDragTri[cdpi]);
+            if (sq > mSeq) mSeq = sq;
+            if (tr > mTri) mTri = tr;
+            if (st > mSTri) mSTri = st;
+            if (wt > mWTri) mWTri = wt;
+            if (dt > mDTri) mDTri = dt;
+            flg |= leaf ? eFlg : eFlg & flags[cdpi];
+        }
+        ((mayLo[dpi] = uMayLo), (mayHi[dpi] = uMayHi), (mustLo[dpi] = iMustLo), (mustHi[dpi] = iMustHi));
+        ((pairLo[dpi] = uPairLo), (pairHi[dpi] = uPairHi));
+        ((maxSeq[dpi] = mSeq), (maxTri[dpi] = mTri), (maxSuitTri[dpi] = mSTri), (maxWindTri[dpi] = mWTri), (maxDragTri[dpi] = mDTri));
+        ((flags[dpi] = flg), (mustCat[dpi] = iMustCat));
+    }
+    if (dvd[0]) rec(0, 0);
+    return { dvd, mayLo, mayHi, mustLo, mustHi, pairLo, pairHi, maxSeq, maxTri, maxSuitTri, maxWindTri, maxDragTri, flags, mustCat };
+}
+
+function sameSubCandidates(a, b) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; ++i) if (a[i].length !== b[i].length || a[i][0] !== b[i][0]) return false;
+    return true;
+}
+
+function multisetCount(choices, slots) {
+    if (slots <= 0) return 1;
+    if (choices <= 0) return 0;
+    let res = 1;
+    for (let q = 1; q <= slots; ++q) res = (res * (choices + q - 1)) / q;
+    return res;
+}
+
+function buildSubSlotSuffixes(submeld) {
+    return submeld.map((alts) => {
+        const K = alts.length;
+        const mayLo = new Int32Array(K), mayHi = new Int32Array(K), mustLo = new Int32Array(K), mustHi = new Int32Array(K);
+        const mustCat = new Uint8Array(K), triMayHi = new Uint8Array(K), flags = new Uint8Array(K);
+        const maxSeq = new Uint8Array(K), maxTri = new Uint8Array(K);
+        const hasST = new Uint8Array(K), hasWT = new Uint8Array(K), hasDT = new Uint8Array(K), maxNq = new Uint8Array(K);
+        for (let q = K - 1; q >= 0; --q) {
+            const m = alts[q], t = m[0], seqM = m.length === 3;
+            const cLo = seqM ? SEQ_LO[t] : TILE_LO[t], cHi = seqM ? 0 : TILE_HI[t];
+            const cCat = catFromLoHi(cLo, cHi), cFlg = seqM ? dvdEdgeFlags(t, 0, 1, 0) : dvdEdgeFlags(t, 0, 0, 1);
+            const isSeq = seqM ? 1 : 0, isTri = 1 - isSeq;
+            const isST = isTri && t < 27 ? 1 : 0, isWT = isTri && t >= 27 && t <= 30 ? 1 : 0, isDT = isTri && t >= 31 ? 1 : 0;
+            const cTriHi = isTri ? cHi : 0, cNq = m.length === 4 ? 0 : 3;
+            if (q === K - 1) {
+                ((mayLo[q] = mustLo[q] = cLo), (mayHi[q] = mustHi[q] = cHi), (mustCat[q] = cCat), (triMayHi[q] = cTriHi), (flags[q] = cFlg));
+                ((maxSeq[q] = isSeq), (maxTri[q] = isTri), (hasST[q] = isST), (hasWT[q] = isWT), (hasDT[q] = isDT), (maxNq[q] = cNq));
+            } else {
+                ((mayLo[q] = cLo | mayLo[q + 1]), (mayHi[q] = cHi | mayHi[q + 1]));
+                ((mustLo[q] = cLo & mustLo[q + 1]), (mustHi[q] = cHi & mustHi[q + 1]));
+                ((mustCat[q] = cCat & mustCat[q + 1]), (triMayHi[q] = cTriHi | triMayHi[q + 1]), (flags[q] = cFlg | flags[q + 1]));
+                ((maxSeq[q] = isSeq | maxSeq[q + 1]), (maxTri[q] = isTri | maxTri[q + 1]));
+                ((hasST[q] = isST | hasST[q + 1]), (hasWT[q] = isWT | hasWT[q + 1]), (hasDT[q] = isDT | hasDT[q + 1]));
+                maxNq[q] = cNq > maxNq[q + 1] ? cNq : maxNq[q + 1];
+            }
+        }
+        return { mayLo, mayHi, mustLo, mustHi, mustCat, triMayHi, flags, maxSeq, maxTri, hasST, hasWT, hasDT, maxNq };
+    });
+}
+
 function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].length, ota = Array(sizeUT).fill(0), guse = guseall, openseq = true) {
     let submeld = ArrayMap(aids[1].length, () => []);
     let [ek, ck] = [0, 0];
-    let nsubots = 1;
+    let hasEmptySub = false;
     for (let i = 0; i < aids[1].length; ++i) {
         let wfc = aids[1][i].map((x) => x.id);
         if (wfc.length === 3) wfc = wfc.sort((a, b) => a - b);
@@ -103,12 +203,54 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
             if (!skip) reduce.push(submeld[i][j]);
         }
         submeld[i] = reduce;
-        nsubots *= submeld[i].length;
+        if (!reduce.length) hasEmptySub = true;
     }
+    const S = submeld.length;
+    const prevSame = new Int32Array(S).fill(-1), slotGroup = new Int32Array(S);
+    const grpKinds = [], grpAlts = [], grpLen = [], grpCnt = [], grpLast = [];
+    for (let i = 0; i < S; ++i) {
+        const kind = aids[1][i].length === 4 ? (aids[1][i].type % 4 === 0 ? 1 : 0) : -1;
+        let g = 0;
+        while (g < grpKinds.length && !(grpKinds[g] === kind && sameSubCandidates(grpAlts[g], submeld[i]))) ++g;
+        if (g === grpKinds.length) {
+            grpKinds.push(kind);
+            grpAlts.push(submeld[i]);
+            grpLen.push(submeld[i].length);
+            grpCnt.push(1);
+            grpLast.push(i);
+        } else {
+            prevSame[i] = grpLast[g];
+            grpLast[g] = i;
+            ++grpCnt[g];
+        }
+        slotGroup[i] = g;
+    }
+    const G = grpKinds.length;
+    let nsubots = hasEmptySub ? 0 : 1;
+    for (let g = 0; !hasEmptySub && g < G; ++g) nsubots *= multisetCount(grpLen[g], grpCnt[g]);
+
+    function itsubots(cb) {
+        if (!nsubots) return;
+        if (!S) return cb([]);
+        const subots = Array(S), chosenIdx = new Int32Array(S);
+        function rec(k) {
+            if (k === S) return cb(subots);
+            const alts = submeld[k], start = prevSame[k] >= 0 ? chosenIdx[prevSame[k]] : 0;
+            for (let q = start; q < alts.length; ++q) {
+                subots[k] = alts[q];
+                chosenIdx[k] = q;
+                rec(k + 1);
+            }
+        }
+        rec(0);
+    }
+
     const { cnt, dvd } = realdvd(tiles, full_tcnt, guse);
-    const nmp = Math.floor(full_tcnt / 3) + (full_tcnt % 3 ? 1 : 0);
+    const nm = Math.floor(full_tcnt / 3), np = full_tcnt % 3 ? 1 : 0;
+    const nmp = nm + np;
     let melds = Array(nmp).fill(null);
     let msze = 0;
+    let summary = null, subSuffixes = null, remGrpCnt = null, prevGrpSlot = null;
     function dfs(f, i = 0, dpi = 0) {
         if (msze === nmp) {
             f(melds, ota);
@@ -128,7 +270,233 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
             if (n.s) ((ota[i + 1] -= n.s), (ota[i + 2] -= n.s));
         }
     }
-    return { itsubots: (g) => cartesianProduct(g, submeld), itots: dfs, nsubots, nots: cnt, ck, ek, submeld };
+    function search(makePruner, onLeaf, onSkip) {
+        if (!cnt || !nsubots) return;
+        if (cnt * nsubots < DVD_PRUNE_THRESHOLD) {
+            dfs((ots, ta) => itsubots((subots) => onLeaf(ots, ta, subots)));
+            return;
+        }
+        if (nmp > 0 && !dvd[0]) return;
+        const s = (summary ??= buildDvdSummary(dvd));
+        const subSuf = (subSuffixes ??= buildSubSlotSuffixes(submeld));
+        if (!remGrpCnt) {
+            remGrpCnt = new Uint8Array((S + 1) * G);
+            for (let k = S - 1; k >= 0; --k) {
+                for (let g = 0; g < G; ++g) remGrpCnt[k * G + g] = remGrpCnt[(k + 1) * G + g];
+                ++remGrpCnt[k * G + slotGroup[k]];
+            }
+            prevGrpSlot = new Int32Array((S + 1) * G).fill(-1);
+            for (let k = 0; k < S; ++k) {
+                for (let g = 0; g < G; ++g) prevGrpSlot[(k + 1) * G + g] = prevGrpSlot[k * G + g];
+                prevGrpSlot[(k + 1) * G + slotGroup[k]] = k;
+            }
+        }
+        let initOtaSum = 0;
+        for (let t = 0; t < sizeUT; ++t) initOtaSum += ota[t];
+        const subots = Array(S), chosenIdx = new Int32Array(S), minQs = new Int32Array(S);
+        const nqCounts = new Int32Array(sizeUT), triCounts = new Int32Array(sizeUT), openSeqCounts = new Uint8Array(25);
+        const curTri = new Int32Array(sizeUT);
+        const subInfo = {
+            k: 0, ver: 0, remOpen: S, subots, minQs,
+            mustLo: 0, mustHi: 0, mayLo: 0, mayHi: 0, mustCat: 0, flags: DVD_FALL,
+            chosenSeq: 0, chosenSuitTri: 0, chosenWindTri: 0, chosenDragTri: 0, chosenTri: 0,
+            minSeq: 0, minTri: 0,
+            remMaxSeq: 0, remMaxTri: 0, remMaxSuitTri: 0, remMaxWindTri: 0, remMaxDragTri: 0, remMaxHonorTri: 0,
+            remTriMayHi: 0, maxNqTotal: 0,
+            nqCounts, triCounts, openSeqCounts,
+        };
+        const st = {
+            i: 0, msze: 0, melds, remM: nm, remP: np, curLo: 0, curHi: 0, curCat: 0, curHead: -1,
+            curSeq: 0, curSuitTri: 0, curWindTri: 0, curDragTri: 0, curCp: 0,
+            curFlags: DVD_FALL, maxHog: 0, curTri,
+        };
+        const canPrune = makePruner(subInfo, s);
+        let totalNQTiles = 0;
+
+        function syncSubInfo(k, cLo, cHi, cCat, cFlags, cSeq, cST, cWT, cDT, cNq) {
+            let rMayLo = 0, rMayHi = 0, rMustLo = 0, rMustHi = 0, rMustCat = 0, rTriHi = 0, rFlags = DVD_FALL;
+            let rMinSeq = 0, rMaxSeq = 0, rMinTri = 0, rMaxTri = 0, rST = 0, rWT = 0, rDT = 0, rHT = 0, rNq = 0;
+            const base = k * G;
+            for (let r = k; r < S; ++r) {
+                const ps = prevGrpSlot[base + slotGroup[r]];
+                const mq = ps >= 0 ? chosenIdx[ps] : 0;
+                minQs[r] = mq;
+                const sf = subSuf[r];
+                rMayLo |= sf.mayLo[mq];
+                rMayHi |= sf.mayHi[mq];
+                rMustLo |= sf.mustLo[mq];
+                rMustHi |= sf.mustHi[mq];
+                rMustCat |= sf.mustCat[mq];
+                rTriHi |= sf.triMayHi[mq];
+                rFlags &= sf.flags[mq];
+                const mSq = sf.maxSeq[mq], mTr = sf.maxTri[mq], mW = sf.hasWT[mq], mD = sf.hasDT[mq];
+                rMaxSeq += mSq;
+                rMinTri += 1 - mSq;
+                rMaxTri += mTr;
+                rMinSeq += 1 - mTr;
+                rST += sf.hasST[mq];
+                rWT += mW;
+                rDT += mD;
+                rHT += mW | mD;
+                rNq += sf.maxNq[mq];
+            }
+            const cTri = cST + cWT + cDT;
+            subInfo.k = k;
+            ++subInfo.ver;
+            subInfo.remOpen = S - k;
+            subInfo.mustLo = cLo | rMustLo;
+            subInfo.mustHi = cHi | rMustHi;
+            subInfo.mayLo = cLo | rMayLo;
+            subInfo.mayHi = cHi | rMayHi;
+            subInfo.mustCat = cCat | rMustCat;
+            subInfo.flags = cFlags & rFlags;
+            subInfo.chosenSeq = cSeq;
+            subInfo.chosenSuitTri = cST;
+            subInfo.chosenWindTri = cWT;
+            subInfo.chosenDragTri = cDT;
+            subInfo.chosenTri = cTri;
+            subInfo.minSeq = cSeq + rMinSeq;
+            subInfo.minTri = cTri + rMinTri;
+            subInfo.remMaxSeq = rMaxSeq;
+            subInfo.remMaxTri = rMaxTri;
+            subInfo.remMaxSuitTri = rST;
+            subInfo.remMaxWindTri = rWT;
+            subInfo.remMaxDragTri = rDT;
+            subInfo.remMaxHonorTri = rHT;
+            subInfo.remTriMayHi = rTriHi;
+            subInfo.maxNqTotal = cNq + rNq;
+            totalNQTiles = initOtaSum + subInfo.maxNqTotal + 3 * nm + 2 * np;
+        }
+
+        function stepPruned(i, dpi, hogDone, usedBeforeI) {
+            if (msze === nmp) {
+                onLeaf(melds, ota, subots);
+                return;
+            }
+            st.i = i;
+            st.msze = msze;
+            st.maxHog = hogDone + ((totalNQTiles - usedBeforeI) >> 2);
+            if (canPrune(st, dpi)) {
+                if (onSkip) onSkip(dvd[dpi].cnt);
+                return;
+            }
+            const nxt = dvd[dpi].nxt;
+            const prevLo = st.curLo, prevHi = st.curHi, prevCat = st.curCat, prevHead = st.curHead, prevFlags = st.curFlags;
+            for (let j = 0; j < nxt.length; ++j) {
+                const n = nxt[j], pk = n.p + n.k > 0;
+                for (let p = 0; p < n.p; ++p) melds[msze++] = pair[i];
+                for (let sq = 0; sq < n.s; ++sq) melds[msze++] = seq[i];
+                for (let k = 0; k < n.k; ++k) melds[msze++] = tri[i];
+                ota[i] += n.p * 2 + n.s + n.k * 3;
+                if (n.s) ((ota[i + 1] += n.s), (ota[i + 2] += n.s));
+
+                const eLo = (n.s ? SEQ_LO[i] : 0) | (pk ? TILE_LO[i] : 0), eHi = pk ? TILE_HI[i] : 0;
+                st.remM -= n.s + n.k;
+                st.remP -= n.p;
+                st.curLo = prevLo | eLo;
+                st.curHi = prevHi | eHi;
+                st.curCat = prevCat | catFromLoHi(eLo, eHi);
+                st.curHead = n.p ? i : prevHead;
+                st.curSeq += n.s;
+                if (n.k) {
+                    st.curCp += n.k;
+                    curTri[i] = n.k;
+                    if (i < 27) st.curSuitTri += n.k;
+                    else if (i <= 30) st.curWindTri += n.k;
+                    else st.curDragTri += n.k;
+                }
+                st.curFlags = prevFlags & dvdEdgeFlags(i, n.p, n.s, n.k);
+
+                let nextHog = hogDone, nextUsed = usedBeforeI;
+                const lim = n.nxti < sizeUT ? n.nxti : sizeUT;
+                for (let t = i; t < lim; ++t) {
+                    const c = ota[t] + nqCounts[t];
+                    nextUsed += c;
+                    nextHog += c >> 2;
+                }
+                stepPruned(n.nxti, n.dpi, nextHog, nextUsed);
+
+                if (n.k) {
+                    st.curCp -= n.k;
+                    curTri[i] = 0;
+                    if (i < 27) st.curSuitTri -= n.k;
+                    else if (i <= 30) st.curWindTri -= n.k;
+                    else st.curDragTri -= n.k;
+                }
+                st.curSeq -= n.s;
+                st.remM += n.s + n.k;
+                st.remP += n.p;
+                msze -= n.p + n.s + n.k;
+                ota[i] -= n.p * 2 + n.s + n.k * 3;
+                if (n.s) ((ota[i + 1] -= n.s), (ota[i + 2] -= n.s));
+            }
+            ((st.curLo = prevLo), (st.curHi = prevHi), (st.curCat = prevCat), (st.curHead = prevHead), (st.curFlags = prevFlags));
+        }
+
+        function stepSub(k, cLo, cHi, cCat, cFlags, cSeq, cST, cWT, cDT, cNq) {
+            syncSubInfo(k, cLo, cHi, cCat, cFlags, cSeq, cST, cWT, cDT, cNq);
+            if (k === S) {
+                stepPruned(0, 0, 0, 0);
+                return;
+            }
+            st.i = 0;
+            st.msze = 0;
+            st.maxHog = totalNQTiles >> 2;
+            if (canPrune(st, 0)) {
+                if (onSkip) {
+                    let subWays = 1;
+                    const base = k * G;
+                    for (let g = 0; g < G; ++g) {
+                        const r = remGrpCnt[base + g];
+                        if (!r) continue;
+                        const ps = prevGrpSlot[base + g];
+                        subWays *= multisetCount(grpLen[g] - (ps >= 0 ? chosenIdx[ps] : 0), r);
+                    }
+                    onSkip(subWays * cnt);
+                }
+                return;
+            }
+            const alts = submeld[k], start = prevSame[k] >= 0 ? chosenIdx[prevSame[k]] : 0;
+            for (let q = start; q < alts.length; ++q) {
+                const m = alts[q], t = m[0];
+                subots[k] = m;
+                chosenIdx[k] = q;
+                if (m.length === 3) {
+                    const eLo = SEQ_LO[t];
+                    ++openSeqCounts[t];
+                    ++nqCounts[t];
+                    ++nqCounts[t + 1];
+                    ++nqCounts[t + 2];
+                    stepSub(k + 1, cLo | eLo, cHi, cCat | catFromLoHi(eLo, 0), cFlags & dvdEdgeFlags(t, 0, 1, 0), cSeq + 1, cST, cWT, cDT, cNq + 3);
+                    --openSeqCounts[t];
+                    --nqCounts[t];
+                    --nqCounts[t + 1];
+                    --nqCounts[t + 2];
+                } else {
+                    const eLo = TILE_LO[t], eHi = TILE_HI[t], addNq = m.length === 1 ? 3 : 0;
+                    ++triCounts[t];
+                    if (addNq) nqCounts[t] += 3;
+                    stepSub(
+                        k + 1,
+                        cLo | eLo,
+                        cHi | eHi,
+                        cCat | catFromLoHi(eLo, eHi),
+                        cFlags & dvdEdgeFlags(t, 0, 0, 1),
+                        cSeq,
+                        cST + (t < 27 ? 1 : 0),
+                        cWT + (t >= 27 && t <= 30 ? 1 : 0),
+                        cDT + (t >= 31 ? 1 : 0),
+                        cNq + addNq,
+                    );
+                    --triCounts[t];
+                    if (addNq) nqCounts[t] -= 3;
+                }
+            }
+        }
+
+        stepSub(0, 0, 0, 0, DVD_FALL, 0, 0, 0, 0, 0);
+    }
+    return { itsubots, itots: dfs, search, dvd, nmp, nsubots, nots: cnt, ck, ek, submeld, getSummary: () => (summary ??= buildDvdSummary(dvd)) };
 }
 // ============================================================================
 // Guobiao Fan Score Definitions & Helpers
@@ -801,6 +1169,35 @@ const L5Array = [1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 
 const EvenArray = [0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0];
 const HonorArray = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1];
 const NoHonorArray = HonorArray.map((x) => 1 - x);
+const GeneralArray = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
+const [SUIT0_LO, SUIT1_LO, SUIT2_LO, WIND_HI, DRAG_HI] = [0x1ff, 0x1ff << 9, 0x1ff << 18, 0x0f, 0x70];
+const SUIT_LO_MASKS = [SUIT0_LO, SUIT1_LO, SUIT2_LO];
+const TILE_LO = Int32Array.from({ length: sizeUT }, (_, t) => (t < 27 ? 1 << t : 0));
+const TILE_HI = Int32Array.from({ length: sizeUT }, (_, t) => (t >= 27 ? 1 << (t - 27) : 0));
+const SEQ_LO = Int32Array.from({ length: 25 }, (_, t) => (1 << t) | (1 << (t + 1)) | (1 << (t + 2)));
+function tileArrayToMask(arr) {
+    let lo = 0, hi = 0;
+    for (let t = 0; t < 27; ++t) if (arr[t]) lo |= 1 << t;
+    for (let t = 27; t < sizeUT; ++t) if (arr[t]) hi |= 1 << (t - 27);
+    return [lo, hi];
+}
+const POP3 = [0, 1, 1, 2, 1, 2, 2, 3];
+function catFromLoHi(lo, hi) {
+    return ((lo & SUIT0_LO) ? 1 : 0) | ((lo & SUIT1_LO) ? 2 : 0) | ((lo & SUIT2_LO) ? 4 : 0) | (hi ? 8 : 0);
+}
+const [GREEN_LO, GREEN_HI] = tileArrayToMask(GreenArray);
+const [SYMME_LO, SYMME_HI] = tileArrayToMask(SymmeArray);
+const [WALLET_LO, WALLET_HI] = tileArrayToMask(WalletArray);
+const [PURPLE_LO, PURPLE_HI] = tileArrayToMask(PurpleArray);
+const [ORPHAN_LO] = tileArrayToMask(OrphanArray);
+const [TERMINAL_LO] = tileArrayToMask(TerminalArray);
+const [BIG_LO] = tileArrayToMask(BigArray);
+const [MID_LO] = tileArrayToMask(MidArray);
+const [LOW_LO] = tileArrayToMask(LowArray);
+const [G5_LO] = tileArrayToMask(G5Array);
+const [L5_LO] = tileArrayToMask(L5Array);
+const [EVEN_LO] = tileArrayToMask(EvenArray);
+const [GENERAL_LO] = tileArrayToMask(GeneralArray);
 function flattenMelds(melds) {
     let ans = [];
     for (let i = 0; i < melds.length; ++i)
@@ -1031,6 +1428,8 @@ const HUCHI_BIT_75 = 1 << HUCHI_IDX[75];
 const HUCHI_NO_HONOR_MASK = [76, 63, 68, 31, 21].reduce((m, id) => m | (1 << HUCHI_IDX[id]), 0);
 const HUCHI_SUITED_MASK = HUCHI_NO_HONOR_MASK | (1 << HUCHI_IDX[22]);
 
+const HUCHI_SUBSET_MAX = new Int32Array(1 << HUCHI_ALL_IDS.length);
+
 function calcMaxHuchiScore() {
     const conflict = HUCHI_PHYS_MASK.slice();
     for (const [ctrl, pairs] of HUCHI_RULE_CONFLICTS) {
@@ -1043,11 +1442,11 @@ function calcMaxHuchiScore() {
     const w = HUCHI_ALL_IDS.map((id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0));
     const lackVal = w[HUCHI_IDX[75]];
     const [has49, has22, has11] = [GBScoreArray[49] > 0, GBScoreArray[22] > 0, GBScoreArray[11] > 0];
-    const size = 1 << HUCHI_ALL_IDS.length;
+    const nBits = HUCHI_ALL_IDS.length, size = 1 << nBits;
     const ok = new Uint8Array(size);
     const sum = new Int32Array(size);
+    HUCHI_SUBSET_MAX.fill(0);
     ok[0] = 1;
-    let max = 0;
     for (let mask = 1; mask < size; ++mask) {
         const lsb = mask & -mask;
         const bit = 31 - Math.clz32(lsb);
@@ -1060,9 +1459,17 @@ function calcMaxHuchiScore() {
             const lackMult = has49 || (has22 && (mask & HUCHI_NO_HONOR_MASK)) ? 1 : has11 || (mask & HUCHI_SUITED_MASK) ? 2 : 3;
             total += (lackMult - 1) * lackVal;
         }
-        if (total > max) max = total;
+        HUCHI_SUBSET_MAX[mask] = total;
     }
-    return max;
+    for (let b = 0; b < nBits; ++b) {
+        const bit = 1 << b;
+        for (let mask = bit; mask < size; ++mask) {
+            if ((mask & bit) && HUCHI_SUBSET_MAX[mask ^ bit] > HUCHI_SUBSET_MAX[mask]) {
+                HUCHI_SUBSET_MAX[mask] = HUCHI_SUBSET_MAX[mask ^ bit];
+            }
+        }
+    }
+    return HUCHI_SUBSET_MAX[size - 1];
 }
 let PREDICT_HUCHI_MAX = 0;
 
@@ -1529,6 +1936,23 @@ function GB7Pairs(tids, setting) {
 }
 const eans_jp = { val: 0, valfan: 0, fan: [], valfus: 0, fus: [], yakuman: 0, realyakuman: 0, realfus: 0, dora: 0, ura: 0 };
 let use_time = 0;
+function jpOpenMeldFuIdx(m, isCk) {
+    if (m.length === 3) return -1;
+    return (OrphanArray[m[0]] ? 1 : 0) | (m.length === 4 ? 4 | (isCk ? 2 : 0) : 0);
+}
+function jpHeadFu(head, wind5, wind6, setting, fus = null) {
+    let f = 0;
+    if (setting[5] && head === wind5 && head === wind6) ((f += 2), fus && fus.push(20));
+    else {
+        if (head === wind5 && !(setting[5] && head >= 31)) ((f += 2), fus && fus.push(12));
+        if (head === wind6) ((f += 2), fus && fus.push(13));
+    }
+    if (head >= 31) ((f += 2), fus && fus.push(head - 17));
+    return f;
+}
+function jpMeldDora(m, du) {
+    return m.length === 3 ? du[m[0]] + du[m[1]] + du[m[2]] : (m.length === 1 ? 3 : m.length) * du[m[0]];
+}
 function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, mq = melds.length >= 5 && aids[1].length === ck, wint = aids[0].at(-1)?.id ?? -1, tb = buildHand(tiles, ta, wint)) {
     const hcnt = Math.ceil(aids[0].length / 3);
     let [valfus, fus] = mq && !tsumo && JPFuArray[9] > 0 ? [JPFuArray[9], [9]] : [JPFuArray[8], [8]];
@@ -1539,19 +1963,13 @@ function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, 
     for (let i = 0; i < hcnt; ++i) if (melds[i].length === 1) koutsufu.push(OrphanArray[melds[i][0]] ? 3 : 2);
     const ep = scan.triMid !== -1 ? scan.triMid : scan.tri19;
     if (!tsumo && !listen_type && !bilisten && ep !== -1) ((koutsufu[ep] ^= 2), --cp);
-    for (let i = hcnt; i < melds.length; ++i)
-        if (melds[i].length === 1) koutsufu.push(OrphanArray[melds[i][0]] ? 1 : 0);
-        else if (melds[i].length === 4) koutsufu.push((OrphanArray[melds[i][0]] ? 1 : 0) | 4 | (aids[1][i - hcnt].type % 4 === 0 ? 2 : 0));
+    for (let i = hcnt; i < melds.length; ++i) {
+        const fi = jpOpenMeldFuIdx(melds[i], aids[1][i - hcnt].type % 4 === 0);
+        if (fi >= 0) koutsufu.push(fi);
+    }
     for (let i = 0; i < koutsufu.length; ++i) valfus += JPFuArray[koutsufu[i]];
     fus.push(...koutsufu);
-    if (setting[5] && head === wind5 && head === wind6) ((valfus += 2), fus.push(20));
-    else {
-        if (head === wind5 && !(setting[5] && head >= 31)) ((valfus += 2), fus.push(12));
-        if (head === wind6) ((valfus += 2), fus.push(13));
-    }
-    if (head === 31) ((valfus += 2), fus.push(14));
-    if (head === 32) ((valfus += 2), fus.push(15));
-    if (head === 33) ((valfus += 2), fus.push(16));
+    valfus += jpHeadFu(head, wind5, wind6, setting, fus);
     return { head, listen_type, cp, bilisten, valfus, fus };
 }
 function JPGetFusRemain(yakuman, infoans, tsumo, fus, valfus, listen_type, bilisten, setting, mq) {
@@ -1575,18 +1993,23 @@ function JPGetActiveFan(id, yakuman, setting, mq = true) {
     return nv;
 }
 const JPMaxYakuman = [null, null];
+const JPMaxHan = [null, null];
+function makeJPYakuProfile(y) {
+    return {
+        y,
+        yYakuhai: y[5] + Math.max(y[6], y[7], y[8], y[9]),
+        yYakuhaiMax: Math.max(y[5], y[6], y[7], y[8], y[9]),
+        ySeq4: Math.max(y[53], y[29]),
+        ySeq3: Math.max(y[52], y[21], y[19], y[48]),
+        hasSeqY: !!(y[53] || y[29] || y[52] || y[21] || y[19] || y[48] || y[11]),
+        hasStage4: !!(y[31] || y[28] || y[25] || y[27] || y[24] || y[4] || y[2] || y[68] || y[10]),
+    };
+}
 function rebuildJPMaxYakuman() {
     for (let mq = 0; mq <= 1; ++mq) {
-        const y = (mq ? JPScoreArray0 : JPScoreArray1).map((v) => (v < 0 ? -v : 0));
-        JPMaxYakuman[mq] = {
-            y,
-            yYakuhai: y[5] + Math.max(y[6], y[7], y[8], y[9]),
-            yYakuhaiMax: Math.max(y[5], y[6], y[7], y[8], y[9]),
-            ySeq4: Math.max(y[53], y[29]),
-            ySeq3: Math.max(y[52], y[21], y[19], y[48]),
-            hasSeqY: !!(y[53] || y[29] || y[52] || y[21] || y[19] || y[48] || y[11]),
-            hasStage4: !!(y[31] || y[28] || y[25] || y[27] || y[24] || y[4] || y[2] || y[68] || y[10]),
-        };
+        const src = mq ? JPScoreArray0 : JPScoreArray1;
+        JPMaxYakuman[mq] = makeJPYakuProfile(src.map((v) => (v < 0 ? -v : 0)));
+        JPMaxHan[mq] = makeJPYakuProfile(src.map((v) => (v > 0 ? v : 0)));
     }
 }
 function jpKnap43(n, v4, v3, comp) {
@@ -1596,6 +2019,204 @@ function jpKnap43(n, v4, v3, comp) {
     let best = 0;
     for (let j4 = 0; j4 * 4 <= n; ++j4) best = Math.max(best, j4 * v4 + Math.floor((n - 4 * j4) / 3) * v3);
     return best;
+}
+function jpSameSeqMax(n, prof, comp) {
+    if (n < 2) return 0;
+    const y = prof.y;
+    if (!comp) return Math.max(n >= 4 ? prof.ySeq4 : 0, n >= 3 ? y[52] : 0, y[11]);
+    if (n === 2) return y[11];
+    if (n === 3) return Math.max(y[52], y[11]);
+    if (n === 4) return Math.max(prof.ySeq4, y[52] + y[11], 2 * y[11]);
+    return jpKnap43(n, y[53], y[52], true) + Math.max((n >> 2) * y[29] + ((n >> 1) & 1) * y[11], (n >> 1) * y[11]);
+}
+function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw) {
+    const t = prof.y, remM = pst.remM, remOpen = subInfo.remOpen;
+    const fMustLo = subInfo.mustLo | pst.curLo | s.mustLo[dpi], fMustHi = subInfo.mustHi | pst.curHi | s.mustHi[dpi];
+    const fMayLo = subInfo.mayLo | pst.curLo | s.mayLo[dpi], fMayHi = subInfo.mayHi | pst.curHi | s.mayHi[dpi];
+    const mustCat = subInfo.mustCat | pst.curCat | s.mustCat[dpi];
+    const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+    const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+    const hasPairSlot = pst.remP > 0 || pst.curHead >= 0;
+    const suitCnt = POP3[mustCat & 7];
+    const jointFlags = subInfo.flags & pst.curFlags & s.flags[dpi];
+    const baseSeq = subInfo.chosenSeq + pst.curSeq, baseTri = subInfo.chosenTri + pst.curCp;
+    const all3SuitsMay = (fMayLo & SUIT0_LO) !== 0 && (fMayLo & SUIT1_LO) !== 0 && (fMayLo & SUIT2_LO) !== 0;
+    const anyFullSuitMay = (fMayLo & SUIT0_LO) === SUIT0_LO || (fMayLo & SUIT1_LO) === SUIT1_LO || (fMayLo & SUIT2_LO) === SUIT2_LO;
+    const kMax = jpKnap43(kongs, t[43], t[23], comp);
+    const t69 = setting[49] && setting[52] ? t[69] : 0;
+    const v2 = mq && tsumo ? t[2] : 0;
+    const v68 = aids[0].length === 2 && aids[1].length >= 4 && ck === 0 ? t[68] : 0;
+
+    let deadSeq = -1;
+    function getSeqStage(maxSeqCnt) {
+        if (maxSeqCnt < 2 || !prof.hasSeqY) return 0;
+        if (deadSeq < 0) {
+            deadSeq = 0;
+            const melds = pst.melds, msze = pst.msze, oSeq = subInfo.openSeqCounts;
+            for (let q = 0; q < msze; ++q) {
+                const m = melds[q];
+                if (m.length === 3 && !oSeq[m[0]] && (q === 0 || melds[q - 1] !== m) && (q + 1 >= msze || melds[q + 1] !== m)) ++deadSeq;
+            }
+        }
+        const samePool = maxSeqCnt - deadSeq;
+        const v21 = maxSeqCnt >= 3 && anyFullSuitMay ? t[21] : 0;
+        const v19 = maxSeqCnt >= 3 && all3SuitsMay ? t[19] : 0;
+        const v48 = maxSeqCnt >= 3 && all3SuitsMay ? t[48] : 0;
+        const distMax = Math.max(v21, v19, v48);
+        const sameVal = jpSameSeqMax(samePool, prof, comp);
+        if (!comp) return Math.max(distMax, sameVal);
+        if (maxSeqCnt <= 3) return Math.max(sameVal, distMax);
+        if (maxSeqCnt === 4) return Math.max(sameVal, distMax + (samePool >= 2 ? t[11] : 0));
+        return sameVal + Math.floor(maxSeqCnt / 3) * (v21 + v19 + v48);
+    }
+
+    const oSeqCap = subInfo.remMaxSeq, oSTCap = subInfo.remMaxSuitTri, oTriCap = subInfo.remMaxTri;
+    const oWTCap = subInfo.remMaxWindTri, oDTCap = subInfo.remMaxDragTri, oHTCap = subInfo.remMaxHonorTri;
+    const cSeqCap = Math.min(remM, s.maxSeq[dpi]), cSTCap = Math.min(remM, s.maxSuitTri[dpi]), cTriCap = Math.min(remM, s.maxTri[dpi]);
+    const cWTCap = Math.min(remM, s.maxWindTri[dpi]), cDTCap = Math.min(remM, s.maxDragTri[dpi]), cHTCap = Math.min(remM, s.maxWindTri[dpi] + s.maxDragTri[dpi]);
+
+    function evalBucket(withHonor, withSeq) {
+        if (!withHonor) {
+            if ((mustCat & 8) !== 0 || (hasPairSlot && pLo === 0) || cSeqCap + cSTCap < remM) return -1;
+        } else if (fMayHi === 0) return -1;
+
+        const capOTri = withHonor ? oTriCap : oSTCap, capCTri = withHonor ? cTriCap : cSTCap;
+        let openTriLeft = 0, closedTriLeft = 0, totTriLeft = 0, maxSeqCnt = 0;
+        if (!withSeq) {
+            if (baseSeq > 0 || capOTri < remOpen || capCTri < remM) return -1;
+            openTriLeft = remOpen;
+            closedTriLeft = remM;
+            totTriLeft = remOpen + remM;
+        } else {
+            if (baseSeq + oSeqCap + cSeqCap < 1) return -1;
+            openTriLeft = Math.min(capOTri, remOpen - (baseSeq === 0 && cSeqCap === 0 ? 1 : 0));
+            closedTriLeft = Math.min(capCTri, remM - (baseSeq === 0 && oSeqCap === 0 ? 1 : 0));
+            totTriLeft = Math.min(openTriLeft + closedTriLeft, remOpen + remM - (baseSeq > 0 ? 0 : 1));
+            maxSeqCnt = baseSeq + oSeqCap + cSeqCap;
+        }
+
+        const effPHi = withHonor ? pHi : 0;
+        const stLeft = Math.min(totTriLeft, Math.min(openTriLeft, oSTCap) + Math.min(closedTriLeft, cSTCap));
+        const totST = subInfo.chosenSuitTri + pst.curSuitTri + stLeft;
+        const maxTriCnt = baseTri + totTriLeft;
+        const maxC = ck + pst.curCp + closedTriLeft;
+        const t34 = maxC >= 4 ? ((pLo | effPHi) !== 0 ? Math.max(t[34], t[35]) : t[34]) : 0;
+        const tMax = jpKnap43(totST, t[51], t[50], comp);
+        const v20 = totST >= 3 && all3SuitsMay ? (comp ? Math.floor(totST / 3) * t[20] : t[20]) : 0;
+
+        let wdMax = 0, v70 = 0, yakuhaiBound = 0;
+        if (withHonor) {
+            const wLeft = Math.min(totTriLeft, Math.min(openTriLeft, oWTCap) + Math.min(closedTriLeft, cWTCap));
+            const dLeft = Math.min(totTriLeft, Math.min(openTriLeft, oDTCap) + Math.min(closedTriLeft, cDTCap));
+            const remH = Math.min(totTriLeft, Math.min(openTriLeft, oHTCap) + Math.min(closedTriLeft, cHTCap), wLeft + dLeft);
+            const totW = subInfo.chosenWindTri + pst.curWindTri + wLeft, totD = subInfo.chosenDragTri + pst.curDragTri + dLeft;
+            const can41 = totW >= 4 && (fMayHi & WIND_HI) === WIND_HI;
+            const can42 = totW >= 3 && (effPHi & WIND_HI) !== 0 && (fMayHi & WIND_HI) === WIND_HI;
+            const wMax = Math.max(can41 ? (comp ? (totW >> 2) * t[41] : t[41]) : 0, can42 ? t[42] + (comp && can41 ? ((totW - 3) >> 2) * t[41] : 0) : 0);
+            const can38 = totD >= 3 && (fMayHi & DRAG_HI) === DRAG_HI;
+            const can26 = totD >= 2 && (effPHi & DRAG_HI) !== 0 && (fMayHi & DRAG_HI) === DRAG_HI;
+            const dMax = Math.max(can38 ? (comp ? Math.floor(totD / 3) * t[38] : t[38]) : 0, can26 ? t[26] + (comp && can38 ? Math.floor((totD - 2) / 3) * t[38] : 0) : 0);
+            const jointHonorTri = subInfo.chosenWindTri + subInfo.chosenDragTri + pst.curWindTri + pst.curDragTri + remH;
+            wdMax = comp && jointHonorTri >= 6 ? wMax + dMax : Math.max(wMax, dMax);
+            v70 = totW >= 3 ? (comp ? Math.floor(totW / 3) * t[70] : t[70]) : 0;
+            if (gw >= 27 && mw >= 27) {
+                let lockedYh = 0, maxRemYh = 0;
+                const oTri = subInfo.triCounts, cTri = pst.curTri, mayHi = s.mayHi[dpi], rTriHi = subInfo.remTriMayHi;
+                for (let h = 27; h < sizeUT; ++h) {
+                    const tv = (h === gw ? t[5] : 0) + (h === mw ? t[6] : 0) + (h >= 31 ? t[h - 24] : 0) + (h === 30 ? t69 : 0);
+                    if (!tv) continue;
+                    const cnt = oTri[h] + cTri[h];
+                    if (cnt) lockedYh += comp ? cnt * tv : tv > lockedYh ? tv : 0;
+                    const bit = 1 << (h - 27);
+                    if ((((rTriHi & bit) && openTriLeft > 0) || (h >= pst.i && (mayHi & bit) && closedTriLeft > 0)) && tv > maxRemYh) maxRemYh = tv;
+                }
+                yakuhaiBound = comp ? lockedYh + remH * maxRemYh : Math.max(lockedYh, remH > 0 ? maxRemYh : 0);
+            }
+        }
+        if (!(gw >= 27 && mw >= 27)) {
+            yakuhaiBound = comp ? maxTriCnt * (prof.yYakuhai + t69) : maxTriCnt ? Math.max(prof.yYakuhaiMax, t69) : 0;
+        }
+
+        let rem = comp
+            ? Math.max((maxC >> 2) * t34, Math.floor(maxC / 3) * t[22]) + kMax + wdMax + tMax + v20 + v70 + yakuhaiBound
+            : Math.max(t34, kMax, wdMax, tMax, v20, v70, maxC >= 3 ? t[22] : 0, yakuhaiBound);
+
+        if (withSeq) {
+            const s2 = getSeqStage(maxSeqCnt);
+            rem = comp ? rem + s2 : Math.max(rem, s2);
+        }
+
+        let v72 = 0;
+        if (M5 && t[72]) {
+            const needPure = Boolean(setting[64]), needHalf = Boolean(setting[63]);
+            if (!(needPure && withHonor) && (!(needPure || needHalf) || suitCnt <= 1)) {
+                for (let c = 0; c < 3; ++c) {
+                    if (!setting[60 + c] || !(fMayLo & SUIT_LO_MASKS[c])) continue;
+                    if ((needPure || needHalf) && suitCnt === 1 && !(mustCat & (1 << c))) continue;
+                    v72 = t[72];
+                    break;
+                }
+            }
+        }
+        let v44 = 0;
+        if (M5 && (fMustLo & ~GREEN_LO) === 0 && (!withHonor || (fMustHi & ~GREEN_HI) === 0)) {
+            if (!withHonor) v44 = setting[18] !== 1 ? Math.max(t[44], t[49]) : 0;
+            else if ((fMayHi & 32) !== 0) v44 = t[44];
+        }
+        const v46 = !withHonor && withSeq && maxSeqCnt >= 2 && aids[0].length === 14 && aids[1].length === 0 && suitCnt <= 1 && anyFullSuitMay ? Math.max(t[46], t[47]) : 0;
+        const v45 = !withHonor && !withSeq && M5 && (fMustLo & ~TERMINAL_LO) === 0 ? t[45] : 0;
+        const v39 = withHonor && !withSeq && M5 && (mustCat & 7) === 0 ? t[39] : 0;
+        const headCanMw = mw < 27 ? (pLo & TILE_LO[mw]) !== 0 : (effPHi & TILE_HI[mw]) !== 0;
+        const v67 = withHonor && M5 && t[67] && (!setting[42] || !withSeq) && (!setting[43] || headCanMw) && all3SuitsMay && (fMayHi & WIND_HI) !== 0 && (fMayHi & DRAG_HI) !== 0 ? t[67] : 0;
+        const s3 = withSeq
+            ? (comp ? Math.max(v46, v44, v67) + v72 : Math.max(v46, v72, v44, v67))
+            : M5
+              ? (comp ? Math.max(v45, v39 + v44, v67) + v72 + t[18] : Math.max(v45, v72, v39, v44, v67, t[18]))
+              : 0;
+        rem = comp ? rem + s3 : Math.max(rem, s3);
+
+        if (prof.hasStage4) {
+            const vSuit = M5 && suitCnt <= 1 ? (!withHonor ? Math.max(t[31], t[28]) : t[28]) : 0;
+            const v25 = !withSeq && M5 && (fMustLo & ~ORPHAN_LO) === 0 ? t[25] : 0;
+            const v27 = !withHonor && M5 && (jointFlags & DVD_FTERM) !== 0 ? t[27] : 0;
+            const v24 = M5 && (jointFlags & DVD_F19) !== 0 ? t[24] : 0;
+            const v4 = !withHonor && M5 && (fMustLo & ORPHAN_LO) === 0 ? t[4] : 0;
+            const vTerm = Math.max(comp ? v25 + v27 : Math.max(v25, v27), v24, v4);
+            const v10 = withSeq && (setting[6] || !tsumo) && subInfo.minTri === 0 && pst.curCp === 0 && cSeqCap >= remM ? t[10] : 0;
+            rem = comp ? rem + vSuit + vTerm + v2 + v68 + v10 : Math.max(rem, vSuit, vTerm, v2, v68, v10);
+        }
+        return rem;
+    }
+
+    let best = 0;
+    const b0 = evalBucket(false, false);
+    if (b0 > best) best = b0;
+    const b1 = evalBucket(false, true);
+    if (b1 > best) best = b1;
+    const b2 = evalBucket(true, false);
+    if (b2 > best) best = b2;
+    const b3 = evalBucket(true, true);
+    if (b3 > best) best = b3;
+    return best;
+}
+function buildDvdDoraUB(dvd, du) {
+    const len = dvd.length, vis = new Uint8Array(len), maxD = new Int32Array(len);
+    function rec(i, dpi) {
+        vis[dpi] = 1;
+        const node = dvd[dpi];
+        if (!node || !node.nxt.length) return;
+        let best = 0;
+        const nxt = node.nxt;
+        for (let j = 0; j < nxt.length; ++j) {
+            const n = nxt[j], leaf = n.nxti >= sizeUT;
+            if (!leaf && !vis[n.dpi]) rec(n.nxti, n.dpi);
+            const v = (n.p * 2 + n.k * 3) * du[i] + (n.s ? n.s * (du[i] + du[i + 1] + du[i + 2]) : 0) + (leaf ? 0 : maxD[n.dpi]);
+            if (v > best) best = v;
+        }
+        maxD[dpi] = best;
+    }
+    if (dvd[0]) rec(0, 0);
+    return maxD;
 }
 function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kongs, seqCnt, triCnt, C, head, has46 = false, has45 = false, has44 = false, has39 = false) {
     if (!setting[46]) return 0;
@@ -1614,13 +2235,16 @@ function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kong
             : Math.max(y34, kMax, wdMax, tMax, triCnt >= 3 ? Math.max(y[20], y[70]) : 0, C >= 3 ? y[22] : 0, triCnt ? Math.max(M.yYakuhaiMax, y69) : 0);
     }
     if (stage < 2 && seqCnt >= 2 && M.hasSeqY) {
-        let s = y[11];
-        if (seqCnt === 3) s = Math.max(M.ySeq3, y[11]);
-        else if (seqCnt === 4) s = comp ? Math.max(M.ySeq4, M.ySeq3 + y[11], 2 * y[11]) : Math.max(M.ySeq4, M.ySeq3, y[11]);
-        else if (seqCnt >= 5)
-            s = comp
-                ? jpKnap43(seqCnt, y[53], y[52], true) + Math.max((seqCnt >> 2) * y[29] + ((seqCnt >> 1) & 1) * y[11], (seqCnt >> 1) * y[11]) + Math.floor(seqCnt / 3) * (y[21] + y[19] + y[48])
-                : Math.max(M.ySeq4, M.ySeq3, y[11]);
+        const same = jpSameSeqMax(seqCnt, M, comp);
+        const s = !comp
+            ? Math.max(same, seqCnt >= 3 ? M.ySeq3 : 0)
+            : seqCnt === 3
+              ? Math.max(same, M.ySeq3)
+              : seqCnt === 4
+                ? Math.max(same, M.ySeq3 + y[11])
+                : seqCnt >= 5
+                  ? same + Math.floor(seqCnt / 3) * (y[21] + y[19] + y[48])
+                  : same;
         rem = comp ? rem + s : Math.max(rem, s);
     }
     if (stage < 3) {
@@ -2244,6 +2868,29 @@ function getCountedYakumanHan(setting) {
     }
     return setting[3] ? 13 : 0;
 }
+function getJPCapTiers(setting) {
+    return JPCap
+        ? JPCap.tiers
+        : [[5, setting[7] ? 1920 : 2000, 2000], [6, 0, 3000], [8, 0, 4000], [11, 0, 6000], setting[3] ? [13, 0, 8000] : [0, 0, 0]];
+}
+function maxJPCapVal(tiers, baseHan, ubHan, ubValfus) {
+    const ptMax = ubValfus * Math.pow(2, baseHan + ubHan);
+    let bestVal = 0, uncapHan = ubHan, uncapPt = ptMax;
+    for (let i = 4; i >= 0; --i) {
+        const [han, ptCond, outBase] = tiers[i];
+        if ((han <= 0 && ptCond <= 0) || outBase <= 0) continue;
+        if ((han > 0 && ubHan >= han) || (ptCond > 0 && ptMax >= ptCond)) {
+            if (outBase > bestVal) bestVal = outBase;
+        }
+        if (han > 0 && han - 1 < uncapHan) uncapHan = han - 1;
+        if (ptCond > 0 && ptCond < uncapPt) uncapPt = ptCond;
+    }
+    if (uncapHan >= 0 && ubValfus > 0) {
+        const u = Math.min(uncapPt, ubValfus * Math.pow(2, baseHan + uncapHan));
+        if (u > bestVal) bestVal = u;
+    }
+    return bestVal;
+}
 function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman = 0, realyakuman = 0) {
     let ans = { yakuman, realyakuman, valfan, fan, dora, ura, valfus, realfus, fus };
     const baseHan = JPCap ? JPCap.baseHan : 2;
@@ -2253,9 +2900,7 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
         return { val, ...ans, dora: 0, ura: 0 };
     }
     const pt = valfus * Math.pow(2, baseHan + valfan);
-    const tiers = JPCap
-        ? JPCap.tiers
-        : [[5, setting[7] ? 1920 : 2000, 2000], [6, 0, 3000], [8, 0, 4000], [11, 0, 6000], setting[3] ? [13, 0, 8000] : [0, 0, 0]];
+    const tiers = getJPCapTiers(setting);
     for (let i = 4; i >= 0; --i) {
         const [han, ptCond, outBase] = tiers[i];
         if ((han <= 0 && ptCond <= 0) || outBase <= 0) continue;
@@ -2272,7 +2917,6 @@ const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 
 const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
 const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
 rebuildJPMaxYakuman();
-const GeneralArray = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
 function SichuanZeroAns() {
     return { val: 0, fan: Array(18).fill(0) };
 }
@@ -2619,12 +3263,127 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         }
         if (substeps[0] === -1 && setting[65]) {
             const nmp = Math.ceil(aids[0].length / 3) + aids[1].length;
-            const { itots, itsubots, ek, ck } = p[6];
+            const perm = p[6];
+            const { ek, ck } = perm;
             let addk = false;
             for (let i = 0; i < aids[1].length; ++i) if (getUnifiedType(aids[1][i]) > 4) addk = true;
             if (aids[0].length === 2 && ck === 0 && !wt && nmp >= 5 && !(setting[36] && addk) && GBScoreArray[52] > 0) ((must_single_listen = true), (infov += GBScoreArray[52]), infof.push(52));
             if (aids[0].length === 2 && aids[1].length === 4 && ck + ek === 4 && GBScoreArray[5] > 0) must_single_listen = true;
-            itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek, GBKernel)));
+            const gbW = (id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0);
+            const M = perm.nmp + aids[1].length, M5 = M >= 5, fourteen_type = M === 5 && aids[0].length % 3 !== 0;
+            const menqing = M5 && aids[1].length === ck;
+            const maxWaitFan = allowWaitFan && !must_single_listen && (listen_cnt < 2 || setting[26]) ? Math.max(gbW(77), gbW(78), gbW(79)) : 0;
+            const maxZimoVal = Math.max(
+                GBZimo(setting[19], wt, { val: 0, fan: [] }, bless, menqing, false).val,
+                GBZimo(setting[19], wt, { val: 0, fan: [] }, bless, menqing, true).val,
+            );
+            const nmClosed = Math.floor(aids[0].length / 3);
+            const kpcMax = new Float64Array(nmClosed + 1), kpcInfo = { fan: infof };
+            for (let c = 0; c <= nmClosed; ++c) {
+                const kv = GBKPC(ck, ek, c, setting, fourteen_type, kpcInfo).val;
+                kpcMax[c] = c > 0 && kpcMax[c - 1] > kv ? kpcMax[c - 1] : kv;
+            }
+            const baseConst = infov + maxWaitFan + maxZimoVal;
+            const smd = Math.max(0, seq_max_density), tmd = Math.max(0, tri_max_density), w73 = gbW(73), w64 = gbW(64);
+            perm.search(
+                (subInfo, s) => (pst, dpi) => {
+                    const remM = pst.remM, maxRemTri = Math.min(remM, s.maxTri[dpi]);
+                    const fMustLo = subInfo.mustLo | pst.curLo | s.mustLo[dpi], fMustHi = subInfo.mustHi | pst.curHi | s.mustHi[dpi];
+                    const fMayLo = subInfo.mayLo | pst.curLo | s.mayLo[dpi], fMayHi = subInfo.mayHi | pst.curHi | s.mayHi[dpi];
+                    const mustCat = subInfo.mustCat | pst.curCat | s.mustCat[dpi];
+                    const noHonor = (mustCat & 8) === 0, suitCnt = POP3[mustCat & 7];
+                    const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+                    const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+                    const jointFlags = subInfo.flags & pst.curFlags & s.flags[dpi];
+
+                    let ubTop = baseConst + kpcMax[pst.curCp + maxRemTri];
+                    if (M5) {
+                        if ((fMustLo & ~GREEN_LO) === 0 && (fMustHi & ~GREEN_HI) === 0) ubTop += gbW(3);
+                        if ((fMustLo & ~WALLET_LO) === 0 && (fMustHi & ~WALLET_HI) === 0) ubTop += gbW(90);
+                        if ((fMustLo & ~PURPLE_LO) === 0 && (fMustHi & ~PURPLE_HI) === 0) ubTop += gbW(91);
+                        if (
+                            aids[0].length === 14 &&
+                            aids[1].length === 0 &&
+                            noHonor &&
+                            suitCnt <= 1 &&
+                            ((fMayLo & SUIT0_LO) === SUIT0_LO || (fMayLo & SUIT1_LO) === SUIT1_LO || (fMayLo & SUIT2_LO) === SUIT2_LO)
+                        )
+                            ubTop += gbW(4);
+                        const can92 =
+                            fourteen_type &&
+                            subInfo.minSeq === 0 &&
+                            pst.curSeq === 0 &&
+                            (pHi & 32) !== 0 &&
+                            (fMayHi & WIND_HI) === WIND_HI &&
+                            subInfo.chosenWindTri + subInfo.remMaxWindTri + pst.curWindTri + Math.min(remM, s.maxWindTri[dpi]) >= 4;
+                        ubTop += Math.max(can92 ? gbW(92) : 0, (mustCat & 7) === 0 ? gbW(11) : 0);
+                        if (noHonor) {
+                            if ((fMustLo & ~TERMINAL_LO) === 0) ubTop += gbW(8);
+                            ubTop += Math.max((fMustLo & ~BIG_LO) === 0 ? gbW(25) : 0, (fMustLo & ~G5_LO) === 0 ? gbW(36) : 0);
+                            if ((fMustLo & ~MID_LO) === 0) ubTop += gbW(26);
+                            ubTop += Math.max((fMustLo & ~LOW_LO) === 0 ? gbW(27) : 0, (fMustLo & ~L5_LO) === 0 ? gbW(37) : 0);
+                        }
+                    }
+                    ubTop += Math.max((pLo & GENERAL_LO) ? gbW(85) : 0, (pLo & TERMINAL_LO) ? gbW(99) : 0);
+
+                    let alive = 0;
+                    if (M5) {
+                        if (noHonor) {
+                            alive |= 1;
+                            if ((fMustLo & ORPHAN_LO) === 0) alive |= 4;
+                            if (suitCnt <= 1) alive |= 1024;
+                            if ((fMustLo & ~EVEN_LO) === 0) alive |= 2048;
+                        }
+                        if (subInfo.minTri === 0 && pst.curCp === 0 && s.maxSeq[dpi] >= remM && ((pst.remP === 0 && pst.curHead === -1) || pLo !== 0)) alive |= 2;
+                        if (jointFlags & DVD_F19) alive |= 8;
+                        if (subInfo.minSeq === 0 && pst.curSeq === 0 && maxRemTri >= remM) alive |= 16;
+                        if (suitCnt < 3) alive |= 32;
+                        if (suitCnt <= 1) alive |= 128;
+                        if ((fMustLo & ~SYMME_LO) === 0 && (fMustHi & ~SYMME_HI) === 0) alive |= 256;
+                        if (jointFlags & DVD_F5) alive |= 512;
+                        if ((fMustLo & ~ORPHAN_LO) === 0) alive |= 4096;
+                    }
+                    if ((fMayLo & SUIT0_LO) && (fMayLo & SUIT1_LO) && (fMayLo & SUIT2_LO) && (fMayHi & WIND_HI) && (fMayHi & DRAG_HI)) alive |= 64;
+
+                    const totRemM = subInfo.remOpen + remM;
+                    const bSq = subInfo.chosenSeq + pst.curSeq, bNt = subInfo.chosenSuitTri + pst.curSuitTri;
+                    const bWt = subInfo.chosenWindTri + pst.curWindTri, bDt = subInfo.chosenDragTri + pst.curDragTri;
+                    const capSq = subInfo.remMaxSeq + Math.min(remM, s.maxSeq[dpi]);
+                    const capNt = subInfo.remMaxSuitTri + Math.min(remM, s.maxSuitTri[dpi]);
+                    const capWt = subInfo.remMaxWindTri + Math.min(remM, s.maxWindTri[dpi]);
+                    const capDt = subInfo.remMaxDragTri + Math.min(remM, s.maxDragTri[dpi]);
+                    const capHt = subInfo.remMaxHonorTri + Math.min(remM, s.maxWindTri[dpi] + s.maxDragTri[dpi]);
+                    const wp = (pHi & WIND_HI) !== 0 ? 1 : 0, dp = (pHi & DRAG_HI) !== 0 ? 1 : 0;
+                    let bestBind = 0;
+                    for (let dw = 0; dw <= capWt; ++dw) {
+                        const w0 = getWindPredict(bWt + dw), w1 = wp ? getWindPredict(bWt + dw + 1) : w0;
+                        const limD = Math.min(totRemM - dw, capHt - dw, capDt);
+                        for (let dd = 0; dd <= limD; ++dd) {
+                            const remL = totRemM - dw - dd;
+                            if (remL > capSq + capNt) continue;
+                            const d0 = getDragonPredict(bDt + dd), d1 = dp ? getDragonPredict(bDt + dd + 1) : d0;
+                            const hdVal = Math.max(w1 + d0, w0 + d1);
+                            const loSq = remL > capNt ? remL - capNt : 0, hiSq = remL < capSq ? remL : capSq;
+                            const sq0 = bSq + loSq, nt0 = bNt + remL - loSq;
+                            let v = hdVal + (sq0 > 1 ? (sq0 - 1) * smd : 0) + (nt0 > 1 ? (nt0 - 1) * tmd : 0) + nt0 * w73;
+                            if (v > bestBind) bestBind = v;
+                            if (hiSq !== loSq) {
+                                const sq1 = bSq + hiSq, nt1 = bNt + remL - hiSq;
+                                v = hdVal + (sq1 > 1 ? (sq1 - 1) * smd : 0) + (nt1 > 1 ? (nt1 - 1) * tmd : 0) + nt1 * w73;
+                                if (v > bestBind) bestBind = v;
+                            }
+                        }
+                    }
+                    const ubDD = fourteen_type && (jointFlags & DVD_FDD) ? Math.max(noHonor && suitCnt <= 1 ? gbW(13) : 0, gbW(29)) : 0;
+                    return ubTop + HUCHI_SUBSET_MAX[alive] + Math.max(pst.maxHog * w64 + bestBind, ubDD) <= gans.val;
+                },
+                (ots, ota, subots) => cal(ots, ota, subots, ck, ek, GBKernel),
+                (skipped) => {
+                    const prev = cm;
+                    cm += skipped;
+                    if (crossedProgressChunk(prev, cm)) postDebugInfo(true);
+                },
+            );
             if (gans.val === 0 && nmp >= 5 && GBScoreArray[43] > 0) ((gans.val = GBScoreArray[43]), (gans.fan = [43]));
             postDebugInfo();
         }
@@ -2921,6 +3680,89 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
             return false;
         }
     }
+    const duConcrete = Int32Array.from({ length: sizeUT }, (_, t) => (doras[t] > 0 ? doras[t] : 0) + (uras[t] > 0 ? uras[t] : 0));
+    let nukiDoraConst = 0, nukiFlowers = nukis[50] || 0, indJokers = 0;
+    for (let t = 0; t < sizeUT; ++t) if (nukis[t]) nukiDoraConst += nukis[t] * duConcrete[t];
+    for (let t = 34; t < 42; ++t) nukiFlowers += nukis[t];
+    if (nukiFlowers) nukiDoraConst += nukiFlowers * ((doras[50] > 0 ? doras[50] : 0) + (uras[50] > 0 ? uras[50] : 0));
+    for (let k = 42; k < 50; ++k) {
+        if (nukis[k]) {
+            const [jd, ju] = getConcreteNukiJokerDoras(nukis, doras, uras);
+            nukiDoraConst += Math.max(0, jd + ju);
+            break;
+        }
+    }
+    for (let k = 42; k < 50; ++k) indJokers += (doras[k] > 0 ? doras[k] : 0) + (uras[k] > 0 ? uras[k] : 0);
+    const headFuTable = Int32Array.from({ length: sizeUT }, (_, h) => jpHeadFu(h, gw, mw, setting));
+    const headFuCandidates = [...new Set([gw, mw, 31, 32, 33])].filter((t) => t >= 0 && t < sizeUT && headFuTable[t] > 0);
+    const closedTriFu0 = !tsumo ? Math.max(0, JPFuArray[0], JPFuArray[2]) : Math.max(0, JPFuArray[2]);
+    const closedTriFu1 = !tsumo ? Math.max(0, JPFuArray[1], JPFuArray[3]) : Math.max(0, JPFuArray[3]);
+    const closedTriFuMaxAll = Math.max(closedTriFu0, closedTriFu1);
+    const doraUBMap = new WeakMap(), jpSubUBMap = new WeakMap();
+    const capTiers = getJPCapTiers(setting), capBaseHan = JPCap ? JPCap.baseHan : 2, capYmBase = JPCap ? JPCap.yakumanBase : 8000;
+    let totalSubCards = 0;
+    for (let i = 0; i < aids[1].length; ++i) totalSubCards += aids[1][i].length === 4 ? 4 : 3;
+
+    function getJPSubSlotUB(perm) {
+        let res = jpSubUBMap.get(perm.submeld);
+        if (res) return res;
+        const S = perm.submeld.length, sufFu = Array(S), sufDora = Array(S);
+        for (let i = 0; i < S; ++i) {
+            const alts = perm.submeld[i], K = alts.length, isCk = aids[1][i].type % 4 === 0;
+            const sf = (sufFu[i] = new Int32Array(K)), sd = (sufDora[i] = new Int32Array(K));
+            for (let q = K - 1; q >= 0; --q) {
+                const m = alts[q], fi = jpOpenMeldFuIdx(m, isCk);
+                const fu = fi >= 0 ? JPFuArray[fi] : 0, dr = jpMeldDora(m, duConcrete);
+                sf[q] = q + 1 < K && sf[q + 1] > fu ? sf[q + 1] : fu;
+                sd[q] = q + 1 < K && sd[q + 1] > dr ? sd[q + 1] : dr;
+            }
+        }
+        res = { sufFu, sufDora };
+        jpSubUBMap.set(perm.submeld, res);
+        return res;
+    }
+
+    function makeJPFuBounder(perm, subInfo, s, mqLocal, M5Local) {
+        const baseFu = mqLocal && !tsumo && JPFuArray[9] > 0 ? JPFuArray[9] : JPFuArray[8];
+        const { sufFu } = getJPSubSlotUB(perm), S = perm.submeld.length;
+        const hasChinitsuFu = JPFuArray[22] > 0 && M5Local && JPGetFanValue(31, mqLocal) !== 0;
+        let cachedVer = -1, ubOpenFu = 0;
+        return (pst, dpi, noHonor, suitCnt, pLo, pHi) => {
+            if (subInfo.ver !== cachedVer) {
+                cachedVer = subInfo.ver;
+                ubOpenFu = 0;
+                const k = subInfo.k, subots = subInfo.subots, minQs = subInfo.minQs;
+                for (let i = 0; i < k; ++i) {
+                    const fi = jpOpenMeldFuIdx(subots[i], aids[1][i].type % 4 === 0);
+                    if (fi >= 0) ubOpenFu += JPFuArray[fi];
+                }
+                for (let i = k; i < S; ++i) ubOpenFu += sufFu[i][minQs[i]];
+            }
+            const remM = pst.remM, maxTriLeft = Math.min(remM, s.maxTri[dpi]), maxSeqLeft = Math.min(remM, s.maxSeq[dpi]);
+            let curClosedFu = 0;
+            for (let q = 0; q < pst.msze; ++q) {
+                const m = pst.melds[q];
+                if (m.length === 1) curClosedFu += OrphanArray[m[0]] ? closedTriFu1 : closedTriFu0;
+            }
+            const hasYaoMay = (s.mayLo[dpi] & ORPHAN_LO) !== 0 || s.mayHi[dpi] !== 0;
+            const remClosedFu = maxTriLeft * (hasYaoMay ? closedTriFuMaxAll : closedTriFu0);
+            let headFu = 0;
+            if (pst.curHead >= 0) headFu = headFuTable[pst.curHead];
+            else {
+                for (let q = 0; q < headFuCandidates.length; ++q) {
+                    const h = headFuCandidates[q];
+                    if ((h < 27 ? pLo & TILE_LO[h] : pHi & TILE_HI[h]) && headFuTable[h] > headFu) headFu = headFuTable[h];
+                }
+            }
+            const waitTsumoFu = ((pLo | pHi) !== 0 || pst.curSeq + maxSeqLeft > 0 ? 2 : 0) + (tsumo ? 2 : 0);
+            let rawFu = baseFu + ubOpenFu + curClosedFu + remClosedFu + headFu + waitTsumoFu;
+            if (!setting[25] && !mqLocal) rawFu = rawFu <= JPFuArray[8] ? rawFu + 2 : Math.max(rawFu, JPFuArray[8] + 2);
+            let valfus = setting[14] ? Math.ceil(rawFu / 10) * 10 : rawFu, realfus = rawFu;
+            if (hasChinitsuFu && noHonor && suitCnt <= 1) ((valfus += JPFuArray[22]), (realfus += JPFuArray[22]));
+            return [valfus, realfus];
+        };
+    }
+
     function JPScoreByWint(wint) {
         let gans = eans_jp;
         let infoans = ansCopy(base_infoans);
@@ -2932,6 +3774,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
             ++cm;
             if (!(cm & 1048575)) postDebugInfo(gans, true);
         }
+
         function normalSearch(substeps, p, wint) {
             if (substeps[1] === -1 && JPFuArray[10] > 0) {
                 updateAns(JP7Pairs(aids[0], infoans, tsumo, doras, uras, nukis, setting));
@@ -2976,9 +3819,85 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                 postDebugInfo(gans);
             }
             if (substeps[0] === -1 && allowNormalForm) {
-                const { itots, itsubots, ek, ck } = p;
-                mq = nmp >= 5 && ck === aids[1].length;
-                itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek)));
+                const { ek, ck } = p;
+                const kongs = ck + ek, M = p.nmp + aids[1].length, M5 = M >= 5;
+                mq = M5 && ck === aids[1].length;
+                const ymProf = JPMaxYakuman[mq ? 1 : 0], hanProf = JPMaxHan[mq ? 1 : 0];
+                let maxRemDora = null;
+                p.search(
+                    (subInfo, s) => {
+                        if (!maxRemDora) {
+                            maxRemDora = doraUBMap.get(p.dvd);
+                            if (!maxRemDora) {
+                                maxRemDora = buildDvdDoraUB(p.dvd, duConcrete);
+                                doraUBMap.set(p.dvd, maxRemDora);
+                            }
+                        }
+                        const { sufDora } = getJPSubSlotUB(p), S = p.submeld.length;
+                        const constDoraBase = nukiDoraConst + indJokers * (aids[0].length + totalSubCards + nukicnt);
+                        const boundFu = makeJPFuBounder(p, subInfo, s, mq, M5);
+                        const ubAns = { val: 0, yakuman: 0, realyakuman: 0, valfan: 0, dora: 0, ura: 0, valfus: 0, realfus: 0, fix: false };
+                        let cachedDoraVer = -1, ubFixedDora = constDoraBase;
+                        return (pst, dpi) => {
+                            if (gans === eans_jp) return false;
+                            const mustCat = subInfo.mustCat | pst.curCat | s.mustCat[dpi];
+                            const noHonor = (mustCat & 8) === 0, suitCnt = POP3[mustCat & 7];
+                            const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+                            const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+                            let ubFuPair = null;
+
+                            if (setting[46]) {
+                                const remSumYm = predictJPTreeYaku(ymProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw);
+                                const ubRealYm = infoans.realyakuman + remSumYm;
+                                const ubYm = setting[2]
+                                    ? infoans.yakuman + remSumYm
+                                    : Math.max(infoans.yakuman, predictJPTreeYaku(ymProf, false, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw));
+                                if (ubYm > 0) {
+                                    ubFuPair = boundFu(pst, dpi, noHonor, suitCnt, pLo, pHi);
+                                    ubAns.yakuman = ubYm;
+                                    ubAns.realyakuman = ubRealYm;
+                                    ubAns.valfan = 0;
+                                    ubAns.dora = 0;
+                                    ubAns.valfus = ubFuPair[0];
+                                    ubAns.realfus = ubFuPair[1];
+                                    ubAns.val = capYmBase > 0 ? capYmBase * ubYm : ubFuPair[0] * Math.pow(2, capBaseHan + 13 * ubYm);
+                                    if (compareJPAns(ubAns, gans, 1)) return false;
+                                }
+                            }
+                            if (infoans.yakuman === 0) {
+                                if (subInfo.ver !== cachedDoraVer) {
+                                    cachedDoraVer = subInfo.ver;
+                                    let openDora = 0;
+                                    const k = subInfo.k, subots = subInfo.subots, minQs = subInfo.minQs;
+                                    for (let i = 0; i < k; ++i) openDora += jpMeldDora(subots[i], duConcrete);
+                                    for (let i = k; i < S; ++i) openDora += sufDora[i][minQs[i]];
+                                    ubFixedDora = constDoraBase + openDora;
+                                }
+                                const ubYakuHan = predictJPTreeYaku(hanProf, true, setting, M5, mq, tsumo, aids, ck, kongs, subInfo, pst, s, dpi, gw, mw);
+                                let curClosedDora = 0;
+                                for (let q = 0; q < pst.msze; ++q) curClosedDora += jpMeldDora(pst.melds[q], duConcrete);
+                                const ubDora = ubFixedDora + curClosedDora + maxRemDora[dpi];
+                                const ubTotalHan = infoans.valfan + ubYakuHan + ubDora;
+                                if (!ubFuPair) ubFuPair = boundFu(pst, dpi, noHonor, suitCnt, pLo, pHi);
+                                ubAns.yakuman = 0;
+                                ubAns.realyakuman = 0;
+                                ubAns.valfan = ubTotalHan;
+                                ubAns.dora = ubDora;
+                                ubAns.valfus = ubFuPair[0];
+                                ubAns.realfus = ubFuPair[1];
+                                ubAns.val = maxJPCapVal(capTiers, capBaseHan, ubTotalHan, ubFuPair[0]);
+                                if (compareJPAns(ubAns, gans, 1)) return false;
+                            }
+                            return true;
+                        };
+                    },
+                    (ots, ota, subots) => cal(ots, ota, subots, ck, ek),
+                    (skipped) => {
+                        const prev = cm;
+                        cm += skipped;
+                        if (crossedProgressChunk(prev, cm)) postDebugInfo(gans, true);
+                    },
+                );
                 postDebugInfo(gans);
             }
         }
@@ -2997,8 +3916,21 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                 if (realfus > grf) ((gf = fus), (gvf = valfus), (grf = realfus));
             }
             if (allowNormal) {
-                const { itots, itsubots, ck, ek } = p;
-                itots((ots, ota) => itsubots((subots) => calfu(ots, ota, subots, ck, ek)));
+                const { ck, ek } = p;
+                const M = p.nmp + aids[1].length, M5 = M >= 5, mqFix = M5 && aids[1].length === ck;
+                p.search(
+                    (subInfo, s) => {
+                        const boundFu = makeJPFuBounder(p, subInfo, s, mqFix, false);
+                        return (pst, dpi) => {
+                            if (grf === 0) return false;
+                            const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+                            const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+                            const [, ubRealfus] = boundFu(pst, dpi, false, 3, pLo, pHi);
+                            return ubRealfus <= grf;
+                        };
+                    },
+                    (ots, ota, subots) => calfu(ots, ota, subots, ck, ek),
+                );
             }
             if (allowPair7) {
                 const sf = JPFuArray[10];
@@ -3169,16 +4101,43 @@ function SCScore(aids, tiles, substeps, tsumo, info, setting, opts = {}) {
         ++cm;
         if (!(cm & 1048575)) postDebugInfo();
     }
+    function skipCm(skipped) {
+        const prev = cm;
+        cm += skipped;
+        if (crossedProgressChunk(prev, cm)) postDebugInfo();
+    }
     const isDealer = info.includes(-1);
     const scInfo = info.filter((x) => x >= 8 && x <= 11);
     if (info.includes(12)) scInfo.push(isDealer && tsumo > 0 ? 12 : 13);
     else if (info.includes(13)) scInfo.push(13);
+    const scW = (id) => (SCScoreArray[id] > 0 ? SCScoreArray[id] : 0);
+    let scFixedInfo = 0;
+    for (let i = 0; i < scInfo.length; ++i) if (scInfo[i] >= 8 && scInfo[i] <= 13) scFixedInfo += scW(scInfo[i]);
     const sp = PairOutput(tiles).map((x) => x[0]);
     const rsp = (x) => [x, x];
     for (let i = 0; i < 3; ++i) {
         if (substeps[i][0] === -1) {
-            const { itots, itsubots, ek, ck } = ps[i];
-            itots((ots) => itsubots((subots) => update(() => SichuanKernel([...ots, ...subots], false, aids, scInfo, ck, ek, setting))));
+            const p = ps[i];
+            const { ek, ck } = p;
+            const baseFixed = scFixedInfo + (aids[0].length <= 2 ? scW(6) : 0) + (aids[1].length === ck ? scW(14) : 0) + (ck + ek) * scW(7);
+            p.search(
+                (subInfo, s) => (st, dpi) => {
+                    const fMustLo = subInfo.mustLo | st.curLo | s.mustLo[dpi];
+                    const mustCat = subInfo.mustCat | st.curCat | s.mustCat[dpi];
+                    const remM = st.remM, noSeq = subInfo.minSeq === 0 && st.curSeq === 0 && s.maxTri[dpi] >= remM;
+                    let ub = baseFixed + st.maxHog * scW(7);
+                    if (POP3[mustCat & 7] <= 1) ub += scW(1);
+                    if (noSeq) {
+                        ub += scW(5);
+                        if (setting[1] && (fMustLo & ~GENERAL_LO) === 0) ub += scW(2);
+                    }
+                    if (subInfo.flags & st.curFlags & s.flags[dpi] & DVD_FTERM) ub += scW(3);
+                    if ((fMustLo & ORPHAN_LO) === 0) ub += scW(15);
+                    return ub <= gans.val;
+                },
+                (ots, _ta, subots) => update(() => SichuanKernel([...ots, ...subots], false, aids, scInfo, ck, ek, setting)),
+                skipCm,
+            );
         }
         if (substeps[i][1] === -1) pairLeastProduct(sp, (sot) => update(() => SichuanKernel(sot.map(rsp), true, aids, scInfo, 0, 0, setting)), guseque[i]);
     }
@@ -3364,22 +4323,52 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         !setting[10] &&
         !wt &&
         TWScoreArray[17] > 0 &&
-        (setting[9] ? !hasScoringFlower : aids[2].length === 0) &&
+        (setting[9] ? flVariants.some((v) => !v.hasScoringFlower) : aids[2].length === 0) &&
         p.submeld.every((alts) => alts.some((m) => m.length === 3));
+
+    function hasDvdTwoSided(perm, tArr, targetWint, onlyAllSeqPairFn, localExcl) {
+        if (targetWint === undefined || (targetWint < sizeUT && targetWint >= 27)) return false;
+        const { dvd, nmp } = perm;
+        if (!perm.nots || (nmp > 0 && !dvd[0])) return false;
+        const melds = Array(nmp), ta = new Int32Array(sizeUT);
+        let msze = 0, curSeq = 0, found = false;
+        function walk(i, dpi) {
+            if (found) return;
+            if (msze === nmp) {
+                if (curSeq > 0 && scanClosedWait(melds, msze, tArr, ta, targetWint, undefined, localExcl).canTwoSided) found = true;
+                return;
+            }
+            const nxt = dvd[dpi].nxt;
+            for (let j = nxt.length - 1; j >= 0 && !found; --j) {
+                const n = nxt[j];
+                if (onlyAllSeqPairFn && (n.k > 0 || (n.p > 0 && !onlyAllSeqPairFn(i)))) continue;
+                for (let q = 0; q < n.p; ++q) melds[msze++] = pair[i];
+                for (let q = 0; q < n.s; ++q) melds[msze++] = seq[i];
+                for (let q = 0; q < n.k; ++q) melds[msze++] = tri[i];
+                ta[i] += n.p * 2 + n.s + n.k * 3;
+                if (n.s) ((ta[i + 1] += n.s), (ta[i + 2] += n.s));
+                curSeq += n.s;
+                walk(n.nxti, n.dpi);
+                curSeq -= n.s;
+                msze -= n.p + n.s + n.k;
+                ta[i] -= n.p * 2 + n.s + n.k * 3;
+                if (n.s) ((ta[i + 1] -= n.s), (ta[i + 2] -= n.s));
+            }
+        }
+        walk(0, 0);
+        return found;
+    }
 
     function checkStrictAllTwoSided(wint, listenList) {
         if (!needStrictPinfu || listenList.length < 2) return true;
+        for (let idx = 0; idx < listenList.length; ++idx) if (listenList[idx] >= 27) return false;
         --tiles[wint];
         let okAll = true;
         for (let idx = 0; idx < listenList.length; ++idx) {
             const cand = listenList[idx];
             ++tiles[cand];
             const pc = MeldsPermutation([aids[0], []], tiles);
-            let candOk = false;
-            pc.itots((ots, ota) => {
-                if (candOk) return;
-                if (isAllSeq(ots, allowPair) && scanClosedWait(ots, ots.length, tiles, ota, cand).canTwoSided) candOk = true;
-            });
+            const candOk = hasDvdTwoSided(pc, tiles, cand, allowPair, false);
             --tiles[cand];
             if (!candOk) {
                 okAll = false;
@@ -3453,17 +4442,144 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         let normalHasTwoSided = false;
         if (canNormal) {
             const strictAllTwoSided = checkStrictAllTwoSided(wint, waitList);
-            const { itots, itsubots, ck } = p;
-            itots((ots, ota) => {
-                const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, setting[6] === 2 && listen_cnt >= 2);
-                if (scan.canTwoSided) normalHasTwoSided = true;
-                let cp = scan.cp;
-                if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
-                const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);
-                const singleWaitModes = setting[6]
-                    ? (hasSingleShape && scan.canTwoSided ? [false, true] : [hasSingleShape])
-                    : [hasSingleShape && listen_cnt === 1];
-                itsubots((subots) => {
+            const { ck } = p;
+            const twW = (id) => (TWScoreArray[id] > 0 ? TWScoreArray[id] : 0);
+            const M = p.nmp + aids[1].length, M6 = M >= 6, isMenqing = M6 && aids[1].length === ck;
+            const zimoUB = wt
+                ? Math.max(
+                      isMenqing && !blockBuqiu && twW(5) > 0 ? twW(5) + (!blockZimo && setting[19] ? twW(6) : 0) : 0,
+                      !blockZimo ? twW(6) : 0,
+                  )
+                : 0;
+            const baseFixed =
+                ctx.infov +
+                flVariants[0].val +
+                (aids[0].length === 2 && ck === 0 && aids[1].length >= 5 ? (!wt ? twW(18) : twW(13)) : 0) +
+                (isMenqing && !blockMenqing ? twW(4) : 0) +
+                zimoUB;
+            const canAnySingle = !isTenhou && (Boolean(setting[6]) || listen_cnt === 1) && twW(12) > 0;
+            let allowPairLo = 0, allowPairHi = 0;
+            for (let t = 0; t < sizeUT; ++t) if (allowPair(t)) ((allowPairLo |= TILE_LO[t]), (allowPairHi |= TILE_HI[t]));
+            const canPinfuPre =
+                M6 &&
+                !wt &&
+                twW(17) > 0 &&
+                (Boolean(setting[10]) || strictAllTwoSided) &&
+                (Boolean(setting[7]) || !isMenqing) &&
+                (setting[9] ? flVariants.some((v) => !v.hasScoringFlower) : !ctx.hasAnyFlower);
+            const vwArr = [0, 1, 2, 3].map((u) => (27 + u === mw ? twW(7) : 0) + (27 + u === gw ? twW(8) : 0));
+            const vwSum4 = vwArr[0] + vwArr[1] + vwArr[2] + vwArr[3];
+            const w36 = twW(36), w29 = twW(29), w28 = twW(28), w23 = twW(23), w11 = twW(11), w8Drag = gw >= 31 && gw <= 33 ? twW(8) : 0;
+            const vdArr = [w11, w11, w11], vdSum3 = 3 * w11;
+            function evalTWHonorGroup(rem, n, cArr, aArr, wArr, wSum, maxAddW, baseW, wBig, wSmall, pHi, pShift, keepBigW, keepSmallW) {
+                const mv = rem > 0 ? maxAddW : 0;
+                let best = baseW + rem * mv, totC = rem;
+                for (let u = 0; u < n; ++u) totC += cArr[u];
+                const maxB = wBig > 0 || wSmall > 0 ? Math.floor(totC / n) : 0;
+                const pMask = ((1 << n) - 1) << pShift;
+                for (let b = 0; b <= maxB; ++b) {
+                    if (b > 0) {
+                        let needB = 0, addWB = 0, okB = true;
+                        for (let u = 0; u < n; ++u) {
+                            if (cArr[u] < b) {
+                                if (!aArr[u]) { okB = false; break; }
+                                const d = b - cArr[u];
+                                ((needB += d), (addWB += d * wArr[u]));
+                            }
+                        }
+                        if (!okB || needB > rem) break;
+                        if (wBig > 0) {
+                            const ded = !keepBigW ? b * wSum : 0;
+                            const v = b * wBig + baseW + addWB + (rem - needB) * mv - ded;
+                            if (v > best) best = v;
+                        }
+                    }
+                    if (wSmall > 0 && (pHi & pMask)) {
+                        for (let h = 0; h < n; ++h) {
+                            if (!(pHi & (1 << (h + pShift))) || (cArr[h] < b && !aArr[h])) continue;
+                            let needS = cArr[h] < b ? b - cArr[h] : 0;
+                            let addWS = needS * wArr[h], okS = true;
+                            for (let u = 0; u < n; ++u) {
+                                if (u === h) continue;
+                                if (cArr[u] < b + 1) {
+                                    if (!aArr[u]) { okS = false; break; }
+                                    const d = b + 1 - cArr[u];
+                                    ((needS += d), (addWS += d * wArr[u]));
+                                }
+                            }
+                            if (!okS || needS > rem) continue;
+                            const ded = (b > 0 && wBig > 0 && !keepBigW ? b * wSum : 0) + (!keepSmallW ? wSum - wArr[h] : 0);
+                            const v = (wBig > 0 ? b * wBig : 0) + wSmall + baseW + addWS + (rem - needS) * mv - ded;
+                            if (v > best) best = v;
+                        }
+                    }
+                }
+                return best;
+            }
+            const localExcl = setting[6] === 2 && listen_cnt >= 2;
+            const reportProgress = () => {
+                if (onProgress) onProgress(st, m, cm, report ? { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) } : null);
+            };
+            p.search(
+                (subInfo, s) => {
+                    const oTri = subInfo.triCounts;
+                    return (pst, dpi) => {
+                        if (gans.val < 0) return false;
+                        const remM = pst.remM, curTri = pst.curTri;
+                        const mustCat = subInfo.mustCat | pst.curCat | s.mustCat[dpi];
+                        const noHonor = (mustCat & 8) === 0, suitCnt = POP3[mustCat & 7];
+                        const ubSuit = M6 ? Math.max((mustCat & 7) === 0 ? twW(31) : 0, noHonor && suitCnt <= 1 ? twW(30) : 0, suitCnt <= 1 ? twW(24) : 0) : 0;
+                        const maxRemTri = Math.min(remM, s.maxTri[dpi]);
+                        const maxCT = ck + pst.curCp + maxRemTri;
+                        const ubAnko = Math.max(maxCT >= 5 ? twW(27) : 0, maxCT >= 4 ? twW(25) : 0, maxCT >= 3 ? twW(20) : 0);
+                        const ubPeng = M6 && subInfo.minSeq === 0 && pst.curSeq === 0 && maxRemTri >= remM ? twW(22) : 0;
+                        const pLo = pst.curHead >= 0 ? TILE_LO[pst.curHead] : s.pairLo[dpi];
+                        const pHi = pst.curHead >= 0 ? TILE_HI[pst.curHead] : s.pairHi[dpi];
+                        const can17 = canPinfuPre && subInfo.minTri === 0 && pst.curCp === 0 && s.maxSeq[dpi] >= remM && ((pst.remP === 0 && pst.curHead === -1) || (((pLo & allowPairLo) | (pHi & allowPairHi)) !== 0));
+                        const ubWait = Math.max(canAnySingle ? twW(12) : 0, can17 ? twW(17) : 0);
+
+                        const remWMax = subInfo.remMaxWindTri + Math.min(remM, s.maxWindTri[dpi]);
+                        const remDMax = subInfo.remMaxDragTri + Math.min(remM, s.maxDragTri[dpi]);
+                        const remHMax = subInfo.remMaxHonorTri + Math.min(remM, s.maxWindTri[dpi] + s.maxDragTri[dpi]);
+                        const mayHi = s.mayHi[dpi], rTriHi = subInfo.remTriMayHi;
+                        const cW0 = oTri[27] + curTri[27], cW1 = oTri[28] + curTri[28], cW2 = oTri[29] + curTri[29], cW3 = oTri[30] + curTri[30];
+                        const baseVw = cW0 * vwArr[0] + cW1 * vwArr[1] + cW2 * vwArr[2] + cW3 * vwArr[3];
+                        const aW0 = (rTriHi & 1) !== 0 || (27 >= pst.i && (mayHi & 1) !== 0), aW1 = (rTriHi & 2) !== 0 || (28 >= pst.i && (mayHi & 2) !== 0);
+                        const aW2 = (rTriHi & 4) !== 0 || (29 >= pst.i && (mayHi & 4) !== 0), aW3 = (rTriHi & 8) !== 0 || (30 >= pst.i && (mayHi & 8) !== 0);
+                        let maxAddVw = 0;
+                        if (aW0 && vwArr[0] > maxAddVw) maxAddVw = vwArr[0];
+                        if (aW1 && vwArr[1] > maxAddVw) maxAddVw = vwArr[1];
+                        if (aW2 && vwArr[2] > maxAddVw) maxAddVw = vwArr[2];
+                        if (aW3 && vwArr[3] > maxAddVw) maxAddVw = vwArr[3];
+
+                        const cD0 = oTri[31] + curTri[31], cD1 = oTri[32] + curTri[32], cD2 = oTri[33] + curTri[33];
+                        const baseVd = (cD0 + cD1 + cD2) * w11;
+                        const aD0 = (rTriHi & 16) !== 0 || (31 >= pst.i && (mayHi & 16) !== 0), aD1 = (rTriHi & 32) !== 0 || (32 >= pst.i && (mayHi & 32) !== 0), aD2 = (rTriHi & 64) !== 0 || (33 >= pst.i && (mayHi & 64) !== 0);
+                        const cW = [cW0, cW1, cW2, cW3], aW = [aW0, aW1, aW2, aW3];
+                        const cD = [cD0, cD1, cD2], aD = [aD0, aD1, aD2];
+
+                        let ubHonor = 0;
+                        const giDrag = gw - 31;
+                        for (let dw = 0; dw <= remWMax; ++dw) {
+                            const dd = Math.min(remHMax - dw, remDMax);
+                            let v =
+                                evalTWHonorGroup(dw, 4, cW, aW, vwArr, vwSum4, maxAddVw, baseVw, w36, w29, pHi, 0, setting[15], setting[1]) +
+                                evalTWHonorGroup(dd, 3, cD, aD, vdArr, vdSum3, w11, baseVd, w28, w23, pHi, 4, setting[0], setting[0]);
+                            if (w8Drag > 0) v += (cD[giDrag] + (dd > 0 && aD[giDrag] ? dd : 0)) * w8Drag;
+                            if (v > ubHonor) ubHonor = v;
+                        }
+                        return baseFixed + ubSuit + ubAnko + ubPeng + ubWait + ubHonor <= gans.val;
+                    };
+                },
+                (ots, ota, subots) => {
+                    const scan = scanClosedWait(ots, ots.length, tiles, ota, wint, undefined, localExcl);
+                    if (scan.canTwoSided) normalHasTwoSided = true;
+                    let cp = scan.cp;
+                    if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
+                    const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);
+                    const singleWaitModes = setting[6]
+                        ? (hasSingleShape && scan.canTwoSided ? [false, true] : [hasSingleShape])
+                        : [hasSingleShape && listen_cnt === 1];
                     const melds = [...ots, ...subots];
                     for (const isSingleWait of singleWaitModes) {
                         for (const fv of flVariants) {
@@ -3473,11 +4589,17 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                         }
                     }
                     ++cm;
-                    if (!(cm & 1048575) && onProgress) {
-                        onProgress(st, m, cm, report ? { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) } : null);
-                    }
-                });
-            });
+                    if (!(cm & 1048575)) reportProgress();
+                },
+                (skipped) => {
+                    const prev = cm;
+                    cm += skipped;
+                    if (crossedProgressChunk(prev, cm)) reportProgress();
+                },
+            );
+            if (!normalHasTwoSided && canNico && setting[25] && setting[6] === 2) {
+                normalHasTwoSided = hasDvdTwoSided(p, tiles, wint, null, localExcl);
+            }
         }
         if (canNico) {
             const nicoAns = evalTWNiconico(wint, listen_cnt, normalHasTwoSided);

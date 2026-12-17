@@ -24,6 +24,48 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.0",
+            date: "2026-12-17",
+            items: {
+                cn: [
+                    "重构国标、立直、台湾与{mode_sc_name}四大算分引擎，引入牌型拆解分支剪枝、分数上界估计与副露组合合并等优化，在不改变算分结果的前提下大幅缩短多面子、多{joker}及多杠等复杂手牌的计算耗时。"
+                ],
+                tw: [
+                    "重構國標、立直、台灣與{mode_sc_name}四大算分引擎，引入牌型拆解分支剪枝、分數上界估計與副露組合合併等優化，在不改變算分結果的前提下大幅縮短多面子、多{joker}及多槓等複雜手牌的計算耗時。"
+                ],
+                hk: [
+                    "重構國標、立直、台灣同{mode_sc_name}四大計分引擎，引入牌型拆解分支剪枝、分數上界估計同副露組合合併等優化，喺唔改變計分結果嘅前提下大幅縮短多面子、多{joker}同多槓等複雜手牌嘅計算耗時。"
+                ],
+                ja: [
+                    "国標・立直・台湾・{mode_sc_name}の4ルールの点数計算エンジンを刷新し、面子分解の枝刈り・スコア上界推定・副露組み合わせ統合を導入。計算結果を変えずに多面子・多{joker}・多槓など複雑手牌の計算時間を大幅に短縮。"
+                ],
+                en: [
+                    "Overhauled all four scoring engines (MCR, Riichi, Taiwanese, and {mode_sc_name}) with decomposition branch-and-bound pruning, score upper-bound estimation, and meld-group deduplication, dramatically speeding up complex hands with many melds, {joker:lower}s, or kongs while preserving exact results."
+                ]
+            }
+        },
+        {
+            ver: "v5.1.7",
+            date: "2026-12-17",
+            items: {
+                cn: [
+                    "各算分分页的{ready}试算新增实时进度条、已完成{wait}牌数与预计剩余时间显示，并可在计算过程中逐张输出已完成的{win}结果。"
+                ],
+                tw: [
+                    "各算分分頁的{ready}試算新增即時進度條、已完成{wait}牌數與預計剩餘時間顯示，並可在計算過程中逐張輸出已完成的{win}結果。"
+                ],
+                hk: [
+                    "各計分分頁嘅{ready}試算新增即時進度條、已完成{wait}牌數同預計剩餘時間顯示，並可以喺計算過程中逐張輸出已完成嘅{win}結果。"
+                ],
+                ja: [
+                    "各点数計算タブの{ready}試算にリアルタイム進捗バー・完了済み{wait}ち牌数・残り時間予測を追加し、計算完了した牌から順次{win}結果を表示。"
+                ],
+                en: [
+                    "Added a live progress bar, completed {wait:lower} count, and estimated remaining time to {ready:lower} scoring across all score tabs, streaming finished {win:lower} results incrementally."
+                ]
+            }
+        },
+        {
             ver: "v5.1.6",
             date: "2026-12-17",
             items: {

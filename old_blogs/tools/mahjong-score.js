@@ -1531,8 +1531,7 @@ const eans_jp = { val: 0, valfan: 0, fan: [], valfus: 0, fus: [], yakuman: 0, re
 let use_time = 0;
 function JPGetFusMain(melds, aids, ck, wind5, wind6, tsumo, tiles, ta, setting, mq = melds.length >= 5 && aids[1].length === ck, wint = aids[0].at(-1)?.id ?? -1, tb = buildHand(tiles, ta, wint)) {
     const hcnt = Math.ceil(aids[0].length / 3);
-    let [valfus, fus] = [20, [8]];
-    if (mq && !tsumo) ((valfus += 10), (fus = [9]));
+    let [valfus, fus] = mq && !tsumo && JPFuArray[9] > 0 ? [JPFuArray[9], [9]] : [JPFuArray[8], [8]];
     const scan = scanClosedWait(melds, hcnt, tiles, ta, wint, tb);
     let { head, cp, canTwoSided: bilisten } = scan;
     const listen_type = scan.canPair ? 19 : scan.canEdge ? 17 : scan.canMid ? 18 : 0;
@@ -1562,7 +1561,7 @@ function JPGetFusRemain(yakuman, infoans, tsumo, fus, valfus, listen_type, bilis
         if (listen_type) ((valfus += 2), fus.push(listen_type));
         if (tsumo && !(setting[16] && yakuman === 0 && (infoans.fan.includes(12) || infoans.fan.includes(64)))) ((valfus += 2), fus.push(11));
     }
-    if (!setting[25] && !mq && valfus <= 20) valfus += 2;
+    if (!setting[25] && !mq && valfus <= JPFuArray[8]) valfus += 2;
     const realfus = valfus;
     if (setting[14]) valfus = Math.ceil(valfus / 10) * 10;
     return { fus, valfus, realfus, pinfu };
@@ -2457,7 +2456,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     if (info.includes(47) && !wt && updateInfo(47)) ;
     else if (info.includes(58)) updateInfo(58);
     if (!(info.includes(93) && updateInfo(93)) && info.includes(84)) updateInfo(84);
-    if (aids[1].some((m) => m.length === 4 && m.every((t) => t.id >= 42 && t.id < 50))) updateInfo(105);
+    for (const m of aids[1]) if (m.length === 4 && m.every((t) => t.id >= 42 && t.id < 50)) updateInfo(105);
     if (wt) {
         if (mw === 27 && GBScoreArray[86] > 0 && (info.includes(86) || (setting[62] && GBScoreArray[87] > 0 && info.includes(87)))) {
             updateInfo(86);
@@ -2724,14 +2723,16 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                 { labelKey: "loser", parts: [{ amt: `-${basept * 2 + setting[37]}` }], cls: "minus" },
                 { labelKey: "observer", parts: [{ amt: `-${setting[37]}` }], cls: "minus" },
             ];
-    const wrongWin = m === 0 || gans.val < setting[0] + flNonMin;
+    const pureFlWin = m === 0 && bestGBFl.k >= 1;
+    const hasWin = m > 0 || pureFlWin;
+    const wrongWin = !hasWin || gans.val < setting[0] + flNonMin;
     const rows = GBFanRows(gans.fan);
     const data = {
         kind: "gb-score",
         isPreview: false,
-        capped: m > 0 && capped,
+        capped: hasWin && capped,
         wrongWin,
-        noHand: m === 0,
+        noHand: !hasWin,
         total: gans.val,
         rows,
         settle: wrongWin ? null : settleItems,
@@ -2832,8 +2833,12 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
     // 和牌張候選：0 = 取最右側(最後一張)，3 = 取最左側(第一張)，1 = 遍歷取最大值，2 = 遍歷取最小值(防止選手迷惑和牌張犯規)
     // 僅自摸(tsumo)且非聽牌試算(report)時才考慮 wint mode，點和時和牌張明確來自點炮張，不考慮迷惑情況
     const { mode: wint_mode, wints } = resolveWinTiles(aids, report, tsumo, wintMode);
+    const allowNormalForm = !setting[58] && JPFuArray[8] > 0;
     let [cm, m] = [0, 0];
-    if (substeps[0] === -1 && !setting[58]) m = p.nots * p.nsubots * wints.length;
+    if (substeps[0] === -1 && allowNormalForm) m += p.nots * p.nsubots;
+    if (substeps[1] === -1 && JPFuArray[10] > 0) ++m;
+    if (substeps[2] === -1 && !setting[58] && JPFuArray[21] > 0) ++m;
+    m *= wints.length;
     let mq = nmp >= 5 && aids[1].length === 0;
     const nukis = getTiles(aids[2]);
     let [doras, uras] = [getTiles(aids[3]), getTiles(riichi ? aids[4] : [])];
@@ -2848,8 +2853,32 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         for (let i = 1; i < 8; ++i) (([doras[i], uras[i]] = [-Infinity, -Infinity]), (nukis[i] = 0));
     }
     const st = new Date();
-    const postDebugInfo = () => {
-        if (report && onProgress) onProgress(st, m, cm);
+    function buildJPData(ans, isPreview = false) {
+        const [a, no, nk] = ans.yakuman || ans.fix ? [0, 0, 0] : [aka, north, nukicnt];
+        const [score, exParts] = JPScoreCal(getJPAnsExactBase(ans), setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined, honba);
+        const yakuAri = ansYakuAri(ans);
+        const { yakuRows, fuRows } = JPFanFuData(ans.fan, ans.fus, init_mq, ans.dora ?? 0, ans.ura ?? 0, a, nk, no);
+        return {
+            kind: "jp-score",
+            isPreview,
+            wrongWin: ans === eans_jp,
+            noYaku: ans !== eans_jp && !yakuAri,
+            yakuman: ans.yakuman,
+            titleKey: ans.yakuman ? "" : (ans.print || ""),
+            valfan: ans.valfan,
+            valfus: ans.valfus,
+            yakuRows,
+            fuRows,
+            score: String(score),
+            exParts: tsumo ? exParts : null,
+        };
+    }
+    let outerGans = null;
+    const postDebugInfo = (curAns) => {
+        if (!report || !onProgress || m <= 0 || cm <= 0) return;
+        if (wint_mode === 2 && wints.length > 1) return onProgress(st, m, cm);
+        const best = outerGans && compareJPAns(outerGans, curAns, 1) ? outerGans : curAns;
+        onProgress(st, m, cm, best && best !== eans_jp ? buildJPData(best, true) : null);
     };
     function ansYakuAri(ans) {
         let limit = setting[0];
@@ -2900,10 +2929,14 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         function cal(ots, ota, subots, ck, ek) {
             updateAns(JPKernel([...ots, ...subots], infoans, gans, aids, ck, ek, gw, mw, tsumo, tiles, ota, doras, uras, nukis, setting, wint));
             ++cm;
-            if (!(cm & 1048575)) postDebugInfo();
+            if (!(cm & 1048575)) postDebugInfo(gans);
         }
         function normalSearch(substeps, p, wint) {
-            if (substeps[1] === -1 && JPFuArray[10] > 0) updateAns(JP7Pairs(aids[0], infoans, tsumo, doras, uras, nukis, setting));
+            if (substeps[1] === -1 && JPFuArray[10] > 0) {
+                updateAns(JP7Pairs(aids[0], infoans, tsumo, doras, uras, nukis, setting));
+                ++cm;
+                postDebugInfo(gans);
+            }
             if (substeps[2] === -1 && !setting[58] && JPFuArray[21] > 0) {
                 let tcp = getTileBuf(tiles, 0);
                 if (wint !== undefined) --tcp[wint];
@@ -2938,15 +2971,18 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                     kksans.valfan += gd + gu;
                     updateAns(getJPAnsUnion(setting, kksans, [21], kfu, kfu, gd, gu));
                 }
+                ++cm;
+                postDebugInfo(gans);
             }
-            if (substeps[0] === -1 && !setting[58]) {
+            if (substeps[0] === -1 && allowNormalForm) {
                 const { itots, itsubots, ek, ck } = p;
                 mq = nmp >= 5 && ck === aids[1].length;
                 itots((ots, ota) => itsubots((subots) => cal(ots, ota, subots, ck, ek)));
+                postDebugInfo(gans);
             }
         }
         function fixYakuSearch(fan, valfan, wint) {
-            const allowNormal = substeps[0] === -1 && !setting[58];
+            const allowNormal = substeps[0] === -1 && allowNormalForm;
             const allowPair7 = substeps[1] === -1 && JPFuArray[10] > 0;
             const allowKokushi = substeps[2] === -1 && !setting[58] && JPFuArray[21] > 0;
             if (!allowNormal && !allowPair7 && !allowKokushi) return;
@@ -2997,29 +3033,13 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         searchList.forEach((f) => f());
         return gans;
     }
-    let gans = null;
     for (const w of wints) {
         const ans = JPScoreByWint(w);
-        if (compareJPAns(ans, gans, wint_mode)) gans = ans;
+        if (compareJPAns(ans, outerGans, wint_mode)) outerGans = ans;
     }
-    if (!gans) gans = eans_jp;
+    const gans = outerGans ?? eans_jp;
     if (gans.yakuman || gans.fix) aka = north = nukicnt = 0;
-    const [score, exParts] = JPScoreCal(getJPAnsExactBase(gans), setting[45], setting[15], tsumo, mw === 27, setting[49] ? [setting[50], setting[51]] : undefined, honba);
-    const yakuAri = ansYakuAri(gans);
-    const { yakuRows, fuRows } = JPFanFuData(gans.fan, gans.fus, mq, gans.dora ?? 0, gans.ura ?? 0, aka, nukicnt, north);
-    const data = {
-        kind: "jp-score",
-        wrongWin: gans === eans_jp,
-        noYaku: gans !== eans_jp && !yakuAri,
-        yakuman: gans.yakuman,
-        titleKey: gans.yakuman ? "" : (gans.print || ""),
-        valfan: gans.valfan,
-        valfus: gans.valfus,
-        yakuRows,
-        fuRows,
-        score: String(score),
-        exParts: tsumo ? exParts : null,
-    };
+    const data = buildJPData(gans, false);
     let audio = [];
     const vf = JPFanArray(gans.fan);
     for (let i = 0; i < JPPrintSeq.length; ++i)
@@ -3148,14 +3168,18 @@ function SCScore(aids, tiles, substeps, tsumo, info, setting, opts = {}) {
         ++cm;
         if (!(cm & 1048575)) postDebugInfo();
     }
+    const isDealer = info.includes(-1);
+    const scInfo = info.filter((x) => x >= 8 && x <= 11);
+    if (info.includes(12)) scInfo.push(isDealer && tsumo > 0 ? 12 : 13);
+    else if (info.includes(13)) scInfo.push(13);
     const sp = PairOutput(tiles).map((x) => x[0]);
     const rsp = (x) => [x, x];
     for (let i = 0; i < 3; ++i) {
         if (substeps[i][0] === -1) {
             const { itots, itsubots, ek, ck } = ps[i];
-            itots((ots) => itsubots((subots) => update(() => SichuanKernel([...ots, ...subots], false, aids, info, ck, ek, setting))));
+            itots((ots) => itsubots((subots) => update(() => SichuanKernel([...ots, ...subots], false, aids, scInfo, ck, ek, setting))));
         }
-        if (substeps[i][1] === -1) pairLeastProduct(sp, (sot) => update(() => SichuanKernel(sot.map(rsp), true, aids, info, 0, 0, setting)), guseque[i]);
+        if (substeps[i][1] === -1) pairLeastProduct(sp, (sot) => update(() => SichuanKernel(sot.map(rsp), true, aids, scInfo, 0, 0, setting)), guseque[i]);
     }
     let [adjKeys, mfs] = [[], {}];
     const updateMainFan = (...args) => args.forEach((x) => ((mfs[x] = (mfs[x] ?? 0) + 1), --gans.fan[x]));

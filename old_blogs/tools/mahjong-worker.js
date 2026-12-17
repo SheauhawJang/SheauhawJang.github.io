@@ -1,5 +1,5 @@
-importScripts("mahjong.js?v=202612170058");
-importScripts("mahjong-score.js?v=202612170058");
+importScripts("mahjong.js?v=202612171426");
+importScripts("mahjong-score.js?v=202612171426");
 const MAX_OUTPUT_LENGTH = 12;
 let aids = undefined;
 let tiles, subtiles;
@@ -460,14 +460,22 @@ self.onmessage = function (e) {
             const { substeps, gw, mw, wt, info, setting, fans, wintMode } = e.data;
             if (fans) applyGBFans(fans);
             const run = (s, o) => GBScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, o);
-            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => maskMultiply(GBStep(), setting.slice(65, 70)), "gb");
+            const activeMin = Math.min(...maskMultiply(substeps, setting.slice(65, 70)));
+            if (full_tcnt === tcnt || activeMin !== 0) {
+                result = run(substeps, { onProgress: postDebugInfoGlobal });
+            } else {
+                const fw = GBScoreArray[100] > 0 && hasFull8Flowers(aids[2]) ? run(substeps, { report: false }).data : null;
+                const flowerWin = fw && !fw.wrongWin ? fw : null;
+                result = listenScore(run, () => maskMultiply(GBStep(), setting.slice(65, 70)), "gb", true, (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d));
+                if (flowerWin) result.data.flowerWin = flowerWin;
+            }
             break;
         }
         case "jp-score": {
             const { substeps, gw, mw, wt, info, setting, fan0, fan1, fus, cap, wintMode, honba = 0 } = e.data;
             applyJPScores(fan0, fan1, fus, setting, cap);
             const run = (s, o) => JPScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { ...o, honba });
-            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => maskMultiply((setting[49] ? JP3pStep : JPStep)(), [!setting[58], JPFuArray[10] > 0, !setting[58] && JPFuArray[21] > 0]), "jp");
+            result = full_tcnt === tcnt ? run(substeps, { onProgress: postDebugInfoGlobal }) : listenScore(run, () => maskMultiply((setting[49] ? JP3pStep : JPStep)(), [!setting[58] && JPFuArray[8] > 0, JPFuArray[10] > 0, !setting[58] && JPFuArray[21] > 0]), "jp");
             break;
         }
         case "sc-score": {
@@ -481,7 +489,8 @@ self.onmessage = function (e) {
             const { substeps, gw, mw, wt, info, setting, fans, wintMode, renchan = 0 } = e.data;
             if (fans) applyTWFans(fans);
             const run = (s, o) => TWScore(aids, tiles, s, gw, mw, wt, info, setting, wintMode, { ...o, renchan });
-            if (full_tcnt === tcnt || Math.min(substeps[0], substeps[1]) !== 0) {
+            const twMin = Math.min(substeps[0], TWScoreArray[37] > 0 ? substeps[1] : Infinity);
+            if (full_tcnt === tcnt || twMin !== 0) {
                 result = run(substeps, { onProgress: postDebugInfoGlobal });
             } else {
                 const fw = hasFull8Flowers(aids[2]) ? run(substeps, { report: false }).data : null;

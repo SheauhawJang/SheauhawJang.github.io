@@ -13,7 +13,7 @@
 	<link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
 	<link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
 	<link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-	<link rel="stylesheet" href="mahjong.css?v=202612170058" />
+	<link rel="stylesheet" href="mahjong.css?v=202612171426" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -143,9 +143,9 @@
 						<li><span data-i18n="gb_prevalent_wind">圈风</span>与<span data-i18n="jp_prevailing_wind">场风</span>使用半角加号<b>+</b>表示：支持后接任意能解析为风牌或三元牌的单个字母、汉字或 Unicode 字符（如<b>+E/+S/+W/+N/+P/+F/+C</b>、<b>+O/+G/+R</b>、<b>+东/+中</b>等），<b>+0</b>表示无圈风。</li>
 						<li><span data-i18n="gb_seat_wind">门风</span>与<span data-i18n="jp_seat_wind">自风</span>使用半角减号<b>-</b>表示：支持后接任意能解析为风牌的单个字母、汉字或 Unicode 字符（如<b>-E/-S/-W/-N</b>、<b>-东/-南/-西/-北</b>等）。</li>
 						<li><span data-i18n="JP_YAKUNAME_1">立直</span>与<span data-i18n="ready">听牌</span>使用半角感叹号<b>!</b>表示（大写勾选、小写强制不勾选）：<b>!R/!r</b>表示<span data-i18n="JP_YAKUNAME_1">立直</span>与<span data-i18n="GB_FANNAME_84">报听</span>（<b>!r</b>为不立直），<b>!W/!w</b>表示<span data-i18n="JP_YAKUNAME_16">两立直</span>与台麻<span data-i18n="TW_FAN_NAME_21">地听</span>，<b>!O/!o</b>表示<span data-i18n="JP_YAKUNAME_71">开立直</span>，<b>!I/!i</b>表示<span data-i18n="JP_YAKUNAME_3">一发</span>，<b>!H/!h</b>表示<span data-i18n="GB_FANNAME_93">天听</span>。</li>
-						<li><span data-i18n="ui_win_way">和牌方式</span>与<span data-i18n="ui_dealer_claim">东家点和</span>使用半角等号<b>=</b>表示：<b>=0/=R</b>表示<span data-i18n="ui_claim">点和</span>与<span data-i18n="ui_ron">荣和</span>，<b>=1/=2/=3</b>依次表示<span data-i18n="ui_draw">自摸</span>（自摸一家、两家与三家），<b>=E/=e</b>表示<span data-i18n="ui_dealer_claim">东家点和</span>与台麻<span data-i18n="TW_FAN_NAME_1">庄家</span>（大写勾选、小写强制不勾选，可与和牌方式连写如<b>=E=0</b>）。</li>
+						<li><span data-i18n="ui_win_way">和牌方式</span>与<span data-i18n="ui_dealer_claim">东家点和</span>使用半角等号<b>=</b>表示：<b>=0/=R</b>表示<span data-i18n="ui_claim">点和</span>与<span data-i18n="ui_ron">荣和</span>，<b>=1/=2/=3</b>依次表示<span data-i18n="ui_draw">自摸</span>（自摸一家、两家与三家），<b>=E/=e</b>表示<span data-i18n="ui_dealer_claim">东家点和</span>与川麻、台麻<span data-i18n="dealer">庄家</span>（大写勾选、小写强制不勾选，可与和牌方式连写如<b>=E=0</b>）。</li>
 						<li><span data-i18n="ui_win_tile_judge">和牌张判定</span>使用半角脱字符<b>^</b>表示：<b>^R</b>表示<span data-i18n="ui_rightmost">最右侧</span>，<b>^L</b>表示<span data-i18n="ui_leftmost">最左侧</span>，<b>^X</b>表示<span data-i18n="ui_maximum">最大值</span>，<b>^N</b>表示<span data-i18n="ui_minimum">最小值</span>。</li>
-						<li><span data-i18n="ui_win_status">和牌状态</span>使用半角波浪号<b>~</b>表示（大写勾选、小写强制不勾选）：<b>~F/~f</b>表示<span data-i18n="ui_first_turn">第一巡目</span>，<b>~A/~a</b>表示川麻<span data-i18n="SC_FAN_NAME_12">天和</span>，<b>~B/~b</b>表示川麻<span data-i18n="SC_FAN_NAME_13">地和</span>，<b>~L/~l</b>表示<span data-i18n="ui_last_tile">最后一张</span>（<span data-i18n="JP_YAKUNAME_13">海底摸月</span>与<span data-i18n="JP_YAKUNAME_14">河底捞鱼</span>），<b>~K/~k</b>表示<span data-i18n="GB_FANNAME_46">杠上开花</span>与<span data-i18n="JP_YAKUNAME_12">岭上开花</span>（青雀开杠相关亦绑定此项），<b>~R/~r</b>表示<span data-i18n="JP_YAKUNAME_15">抢杠</span>，<b>~S/~s</b>表示<span data-i18n="SC_FAN_NAME_9">杠上炮</span>与<span data-i18n="JP_YAKUNAME_61">杠振</span>，<b>~Q/~q</b>表示<span data-i18n="GB_FANNAME_58">和绝张</span>，<b>~E/~e</b>表示<span data-i18n="ui_earth_win">地牌和</span>，<b>~C/~c</b>表示<span data-i18n="JP_YAKUNAME_60">燕返</span>。</li>
+						<li><span data-i18n="ui_win_status">和牌状态</span>使用半角波浪号<b>~</b>表示（大写勾选、小写强制不勾选）：<b>~F/~f</b>表示<span data-i18n="ui_first_turn">第一巡目</span>，<b>~L/~l</b>表示<span data-i18n="ui_last_tile">最后一张</span>（<span data-i18n="JP_YAKUNAME_13">海底摸月</span>与<span data-i18n="JP_YAKUNAME_14">河底捞鱼</span>），<b>~K/~k</b>表示<span data-i18n="GB_FANNAME_46">杠上开花</span>与<span data-i18n="JP_YAKUNAME_12">岭上开花</span>（青雀开杠相关亦绑定此项），<b>~R/~r</b>表示<span data-i18n="JP_YAKUNAME_15">抢杠</span>，<b>~S/~s</b>表示<span data-i18n="SC_FAN_NAME_9">杠上炮</span>与<span data-i18n="JP_YAKUNAME_61">杠振</span>，<b>~Q/~q</b>表示<span data-i18n="GB_FANNAME_58">和绝张</span>，<b>~E/~e</b>表示<span data-i18n="ui_earth_win">地牌和</span>，<b>~C/~c</b>表示<span data-i18n="JP_YAKUNAME_60">燕返</span>。</li>
 						<li><span data-i18n="ui_honba">本场</span>与台麻<span data-i18n="TW_FAN_NAME_2">连庄</span>使用半角 <b>@</b> 加数字表示（贪心匹配后续连续数字）：如 <b>@3</b> 表示 3 <span data-i18n="ui_honba">本场</span>／3 <span data-i18n="TW_FAN_NAME_2">连庄</span>，<b>@0</b> 归零；后接手牌时请用空格分隔（如 <b>@3 123m</b>）。</li>
 					</ul>
 				</div>
@@ -200,7 +200,7 @@
 				</div>
 				<div class="tab-panel" id="steps-jp">
 					<div class="title-button-container">
-						<div class="output-title">立直麻将标准型牌理<button id="mySwitch" class="switch on" aria-pressed="true" onclick="toggleSwitch(event, '四人', '三人', switchJP34)"><span class="label-text">四人</span><span class="thumb"></span></button></div>
+						<div class="output-title">立直麻将标准型牌理<button id="mySwitch" class="switch on" aria-pressed="true" data-on="四人" data-off="三人" onclick="toggleSwitch(event, this.dataset.on, this.dataset.off, switchJP34)"><span class="label-text">四人</span><span class="thumb"></span></button></div>
 						<button type="button" class="toggle-button toggle-button--icon" id="toggle-output-jp" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="折叠" aria-label="折叠" onclick="toggleOutput('output-jp'); toggleOutput('output-jp3p');"></button>
 						<button type="button" class="toggle-button toggle-button--icon" id="toggle-output-jp3p" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="折叠" aria-label="折叠" style="display: none"></button>
 					</div>
@@ -314,7 +314,7 @@
 							<label id="gb-tianting" style="display: none;"><input type="checkbox" name="score-gb-wininfo" value="93"><span data-i18n="GB_FANNAME_93"></span></label>
 						</div>
 						<button id="score-gb-button" onclick="processGBScore()" class="score-button">计算</button>
-						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=gb" class="link-to-rule" data-rule="gb">规则设置</a></div>
+						<div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">重置</button><a href="rule.html?lang=cn&amp;rule=gb" class="link-to-rule" data-rule="gb">规则设置</a></div>
 					</div>
 					<div class="output-options" data-quick-start="gb">
 						<div></div>
@@ -380,7 +380,7 @@
 							<label id="jp-open-riichi-yakuman" style="display: none;"><span id="jp-open-riichi-sub" style="display: none;"><input type="checkbox" name="score-jp-wininfo" value="-71" /><span data-i18n="yakuman"></span><span data-i18n="JP_YAKUNAME_71"></span></span></label>
 						</div>
 						<button id="score-jp-button" onclick="processJPScore()" class="score-button">计算</button>
-						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=jp" class="link-to-rule" data-rule="jp">规则设置</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />三人麻将</label></div>
+						<div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">重置</button><a href="rule.html?lang=cn&amp;rule=jp" class="link-to-rule" data-rule="jp">规则设置</a><label><input type="checkbox" id="score-jp-3p" onchange="toggleMainJP3p(this.checked)" />三人麻将</label></div>
 					</div>
 					<div class="output-options jp-quick-start" data-quick-start="jp">
 						<div class="output-time" data-i18n="rule_quick_start_disclaimer">使用快速设置时，配置项和计算结果仅供参考，请以官方结算结果为准。若结果不一致请联系作者。</div>
@@ -433,6 +433,7 @@
 							<label><input type="checkbox" name="score-qingque-wininfo" value="*" />天地和</label>
 						</div>
 						<button id="score-qingque-button" onclick="convertQingque()" class="score-button">代理查询</button>
+						<div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">重置</button></div>
 					</div>
 				</div>
 				<div class="output-context" id="output-score-qingque"></div>
@@ -453,18 +454,18 @@
 							<label><input type="radio" name="score-sc-wintype" value="1" />自摸一家</label>
 							<label><input type="radio" name="score-sc-wintype" value="2" />自摸两家</label>
 							<label><input type="radio" name="score-sc-wintype" value="3" />自摸三家</label>
+							<label id="sc-dealer" style="display: none;"><input type="checkbox" name="score-sc-dealer" value="1" /><span data-i18n="dealer">庄家</span></label>
 						</div>
 						<span>和牌状态</span>
 						<div class="output-option-group">
-							<label id="sc_heaven" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="12" /><span data-i18n="SC_FAN_NAME_12"></span></label>
-							<label id="sc_earth" style="display: none;"><input type="checkbox" name="score-sc-wininfo" value="13" /><span data-i18n="SC_FAN_NAME_13"></span></label>
+							<label id="sc-first-round" style="display: none;" data-i18n-title="sc_first_turn_note" title="同时勾选「庄家」、「自摸」与「第一巡目」时算作天和，其余勾选「第一巡目」的情况均算作地和。由于各地规则对地和的定义有差异，是否符合「第一巡目」请自行根据规则判断。"><input type="checkbox" name="score-sc-wininfo" value="12" /><span data-i18n="ui_first_turn">第一巡目</span></label>
 							<label><input type="checkbox" name="score-sc-wininfo" value="8" /><span data-i18n="SC_FAN_NAME_8"></span></label>
 							<label><input type="checkbox" name="score-sc-wininfo" value="9" /><span data-i18n="SC_FAN_NAME_9"></span></label>
 							<label><input type="checkbox" name="score-sc-wininfo" value="10" /><span data-i18n="SC_FAN_NAME_10"></span></label>
 							<label><input type="checkbox" name="score-sc-wininfo" value="11" /><span data-i18n="SC_FAN_NAME_11"></span></label>
 						</div>
 						<button id="score-sc-button" onclick="processSCScore()" class="score-button">计算</button>
-						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=sc" class="link-to-rule" data-rule="sc">规则设置</a></div>
+						<div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">重置</button><a href="rule.html?lang=cn&amp;rule=sc" class="link-to-rule" data-rule="sc">规则设置</a></div>
 					</div>
 					<div class="output-options" data-quick-start="sc">
 						<div></div>
@@ -524,7 +525,7 @@
 							<label id="tw-ippatsu"><input type="checkbox" name="score-tw-wininfo" value="38" /><span data-i18n="JP_YAKUNAME_3"></span></label>
 						</div>
 						<button id="score-tw-button" onclick="processTWScore()" class="score-button">计算</button>
-						<div class="output-option-group"><a href="rule.html?lang=cn&amp;rule=tw" class="link-to-rule" data-rule="tw">规则设置</a></div>
+						<div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">重置</button><a href="rule.html?lang=cn&amp;rule=tw" class="link-to-rule" data-rule="tw">规则设置</a></div>
 					</div>
 					<div class="output-options" data-quick-start="tw">
 						<div></div>
@@ -551,14 +552,14 @@
 		</div>
 	</div>
 		<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.5 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.1.6 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 	<script>var lang = "cn";</script>
-	<script src="mahjong.js?v=202612170058"></script>
-	<script src="mahjong-generator.js?v=202612170058"></script>
-	<script src="mahjong-document.js?v=202612170058"></script>
-	<script src="mahjong-worker-lang.js?v=202612170058"></script>
+	<script src="mahjong.js?v=202612171426"></script>
+	<script src="mahjong-generator.js?v=202612171426"></script>
+	<script src="mahjong-document.js?v=202612171426"></script>
+	<script src="mahjong-worker-lang.js?v=202612171426"></script>
 	<script>
 		window.onload = function () {
 			loadStorage();

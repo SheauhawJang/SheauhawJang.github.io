@@ -1560,12 +1560,12 @@
         const zimo = opts.zimo !== undefined ? opts.zimo : (cmd.wintype === 1 || cmd.wintype === 3 || cmd.wintype === undefined);
         let byFlag = opts.byFlag;
         if (byFlag === undefined) {
-            if (cmd.flags?.[4]) byFlag = TENCENT_FLAG.GANG_KAI;
-            else if (cmd.flags?.[5]) byFlag = TENCENT_FLAG.QIANG_GANG;
+            if (cmd.flags?.[2]) byFlag = TENCENT_FLAG.GANG_KAI;
+            else if (cmd.flags?.[3]) byFlag = TENCENT_FLAG.QIANG_GANG;
             else byFlag = zimo ? TENCENT_FLAG.ZIMO : TENCENT_FLAG.RON;
         }
-        const byTilesLeft = opts.byTilesLeft !== undefined ? opts.byTilesLeft : (cmd.flags?.[3] ? 0 : 20);
-        if (cmd.flags?.[7] && !zimo && gives[1].length === 0) {
+        const byTilesLeft = opts.byTilesLeft !== undefined ? opts.byTilesLeft : (cmd.flags?.[1] ? 0 : 20);
+        if (cmd.flags?.[5] && !zimo && gives[1].length === 0) {
             // Convenience for "+last tile" calc strings when using ~Q without explicit kawa
             const tLastId = opts.tLast !== undefined ? opts.tLast : hand[hand.length - 1];
             const visibleInSets = sets.reduce((acc, [tp, tid]) => acc + (tp === 1 && (tLastId >= tid && tLastId <= tid + 2) ? 1 : tp === 7 && tid === tLastId ? 3 : 0), 0);

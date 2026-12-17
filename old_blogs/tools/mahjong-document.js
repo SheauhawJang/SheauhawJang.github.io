@@ -213,12 +213,13 @@ function renderScoreData(d) {
     if (d.kind === "jp-score") {
         if (d.wrongWin) return rWrongTray();
         const titleHtml = d.yakuman > 0 ? rJPYakumanTitle(d.yakuman) : `${d.valfan}<small>${loc.JP_FAN_unit}</small>${d.valfus}<small>${formatUnit("JP_FU_unit", d.valfus)}</small>`;
+        const previewBadge = d.isPreview ? `<span class="r-pill">${loc.at_least}</span>` : "";
         const badge = d.titleKey ? `<span class="r-pill gold">${loc[d.titleKey]}</span>` : "";
         const ptsHtml = d.noYaku
             ? `<span class="r-pill bad">${loc.wrong_win}</span>`
             : `+${d.score}${d.exParts ? `<small>${rJPExInfo(d.exParts)}</small>` : ""}`;
         const stampHtml = d.noYaku ? rWrongStamp() : "";
-        return `<div class="r-tray"><div class="r-jp-sum"><span class="t">${titleHtml}</span>${badge}<span class="arrow">→</span><span class="p">${ptsHtml}</span></div>${renderJPReceipts(d)}${stampHtml}</div>`;
+        return `<div class="r-tray"><div class="r-jp-sum">${previewBadge}<span class="t">${titleHtml}</span>${badge}<span class="arrow">→</span><span class="p">${ptsHtml}</span></div>${renderJPReceipts(d)}${stampHtml}</div>`;
     }
     if (d.kind === "listen-score") {
         if (d.mode === "jp") {
@@ -467,16 +468,14 @@ const RIICHI_UI_TARGETS = [
     { gb: "93", tw: "26" } // H: 天聽
 ];
 const FLAG_UI_TARGETS = [
-    { jp: "32", gb: "86", tw: "33", qingque: "*" }, // F: 第一巡目
-    { sc: "12" },                         // A: 川麻天和
-    { sc: "13" },                         // B: 川麻地和
+    { jp: "32", gb: "86", sc: "12", tw: "33", qingque: "*" }, // F: 第一巡目
     { jp: "13", gb: "44", sc: "11", tw: "16", qingque: "&" }, // L: 最後一張
     { jp: "12", gb: "46", sc: "8", tw: "14", qingque: "^" },  // K: 槓上開花
-    { jp: "15", gb: "47", sc: "10", tw: "10" },     // R: 搶槓
-    { jp: "61", sc: "9" },                // S: 槓上炮 / 槓振
-    { gb: "58" },                         // Q: 和絕張
-    { gb: "87" },                         // E: 地牌和
-    { jp: "60" }                          // C: 燕返
+    { jp: "15", gb: "47", sc: "10", tw: "10" },               // R: 搶槓
+    { jp: "61", sc: "9" },                                    // S: 槓上炮 / 槓振
+    { gb: "58" },                                             // Q: 和絕張
+    { gb: "87" },                                             // E: 地牌和
+    { jp: "60" }                                              // C: 燕返
 ];
 const QINGQUE_WINDS = { 27: "!", 28: "@", 29: "#", 30: "$" };
 const QINGQUE_REV = { "!": 27, "@": 28, "#": 29, "$": 30 };
@@ -561,6 +560,7 @@ function syncCmdToUI(cmd) {
         for (const k of ["gw", "mw", "wintype", "winpos"]) syncGroup(k, cmd[k], cmd[k] !== undefined);
         setCheckbox("score-gb-dealer", "-1", cmd.dealer, cmd.dealer !== undefined);
         setCheckbox("score-tw-dealer", "1", cmd.dealer, cmd.dealer !== undefined);
+        setCheckbox("score-sc-dealer", "1", cmd.dealer, cmd.dealer !== undefined);
         for (const id of HONBA_INPUTS) setNumberInput(id, cmd.honba, cmd.honba !== undefined);
         for (const [arr, targets] of [[cmd.riichi, RIICHI_UI_TARGETS], [cmd.flags, FLAG_UI_TARGETS]]) {
             for (let i = 0; i < targets.length; ++i) setEquiv(targets[i], arr?.[i], arr?.[i] !== undefined);
@@ -589,9 +589,10 @@ function syncUIEquivalent(el) {
             syncGroup("wintype", !isTsumo ? 0 : name === "score-sc-wintype" ? Number(el.value) : 1);
         } else if (wp) {
             syncGroup("winpos", wp[1] && el.value !== "0" ? Number(el.value.split(",")[1]) : Number(el.value));
-        } else if (name === "score-gb-dealer" || name === "score-tw-dealer") {
+        } else if (name === "score-gb-dealer" || name === "score-tw-dealer" || name === "score-sc-dealer") {
             setCheckbox("score-gb-dealer", "-1", el.checked);
             setCheckbox("score-tw-dealer", "1", el.checked);
+            setCheckbox("score-sc-dealer", "1", el.checked);
         } else if (HONBA_INPUTS.includes(el.id)) {
             const normVal = String(Math.max(0, parseInt(el.value, 10) || 0));
             if (el.value !== normVal) el.value = normVal;
@@ -607,7 +608,7 @@ function bindCrossRuleSyncListener() {
         ...["gb", "jp", "tw"].map((m) => `score-${m}-global-wind`),
         ...["gb", "jp", "tw", "qingque"].map((m) => `score-${m}-local-wind`),
         ...["gb", "jp", "sc", "tw", "qingque"].map((m) => `score-${m}-wintype`),
-        "score-gb-dealer", "score-tw-dealer",
+        "score-gb-dealer", "score-tw-dealer", "score-sc-dealer",
         ...WINPOS_CONTROLS.map(([n]) => n)
     ];
     for (const name of names) {
@@ -622,6 +623,25 @@ function bindCrossRuleSyncListener() {
         if (!el || el._crossRuleBound) continue;
         el._crossRuleBound = true;
         el.addEventListener("change", () => syncUIEquivalent(el));
+    }
+}
+function resetScoreState() {
+    isSyncingEquivalentUI = true;
+    try {
+        setRadio("score-gb-global-wind", 0);
+        for (const m of ["jp", "tw"]) setRadio(`score-${m}-global-wind`, 27);
+        syncGroup("mw", 27);
+        syncGroup("wintype", 0);
+        for (const [name, val] of [["score-gb-dealer", "-1"], ["score-tw-dealer", "1"], ["score-sc-dealer", "1"]]) setCheckbox(name, val, false);
+        for (const id of HONBA_INPUTS) setNumberInput(id, 0);
+        document.querySelectorAll('#score-global input[name$="-wininfo"]').forEach((el) => {
+            if (!el.disabled && el.checked) {
+                el.checked = false;
+                el.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+        });
+    } finally {
+        isSyncingEquivalentUI = false;
     }
 }
 function tilesInfo(tcnt) {
@@ -700,7 +720,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612170058");
+    worker = new Worker("mahjong-worker.js?v=202612171426");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -715,18 +735,28 @@ function startWorkerCalculation() {
             worker_dvds[task] = result.dvds;
             worker_substeps[task] = result.substep;
         }
+        const needStep = -1 + full_tcnt - tcnt;
+        const tryShowJP = (is3p) => {
+            const jpRule = loadActiveRule("jp");
+            if (Boolean(jpRule.setting[49]) !== is3p) return;
+            const newstepjp = getJPScoreSubsteps(is3p);
+            const jpMask = [!jpRule.setting[58] && jpRule.fus[8] > 0, jpRule.fus[10] > 0, !jpRule.setting[58] && jpRule.fus[21] > 0];
+            const jpMin = Math.min(...newstepjp.map((v, i) => (jpMask[i] ? v : Infinity)));
+            if (jpMin <= needStep && opencheck(aids[1])) {
+                resetScoreWorkerUI("jp", "ready");
+                updateScoreVisiable(1, "block");
+                scoreWorkerInfos.jp = newstepjp;
+            }
+        };
         switch (task) {
             case 1:
-                const newstepjp = worker_substeps[task].slice();
-                if (worker_substeps[0] === -1) newstepjp[0] = -1;
-                if (Math.min(...newstepjp) <= -1 + full_tcnt - tcnt && opencheck(aids[1])) {
-                    resetScoreWorkerUI("jp", "ready");
-                    updateScoreVisiable(1, "block");
-                    scoreWorkerInfos.jp = newstepjp;
-                }
+                tryShowJP(false);
                 break;
-            case 2:
-                if (Math.min(...worker_substeps[task]) <= -1 + full_tcnt - tcnt && opencheck(aids[1])) {
+            case 2: {
+                const gbRule = loadActiveRule("gb");
+                const gbMin = Math.min(...worker_substeps[task].map((v, i) => (gbRule.setting[65 + i] ? v : Infinity)));
+                const gbFull8 = gbRule.fans[100] > 0 && hasFull8Flowers(aids[2]);
+                if ((gbMin <= needStep || gbFull8) && opencheck(aids[1])) {
                     resetScoreWorkerUI("gb", "ready");
                     updateScoreVisiable(0, "block");
                     scoreWorkerInfos.gb = worker_substeps[task];
@@ -749,17 +779,23 @@ function startWorkerCalculation() {
                     }
                 }
                 break;
+            }
             case 3: {
-                const twNicoStep = aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles) : Infinity;
-                if ((Math.min(worker_substeps[3][0], twNicoStep) <= -1 + full_tcnt - tcnt || hasFull8Flowers(aids[2])) && opencheck(aids[1])) {
+                const twRule = loadActiveRule("tw");
+                const twNicoStep = twRule.fans[37] > 0 && aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles, undefined, !twRule.setting[28]) : Infinity;
+                const twFull8 = (twRule.fans[32] > 0 || twRule.fans[39] > 0) && hasFull8Flowers(aids[2]);
+                if ((Math.min(worker_substeps[3][0], twNicoStep) <= needStep || twFull8) && opencheck(aids[1])) {
                     resetScoreWorkerUI("tw", "ready");
                     updateScoreVisiable(4, "block");
-                    scoreWorkerInfos.tw = [worker_substeps[3][0], twNicoStep];
+                    scoreWorkerInfos.tw = [worker_substeps[3][0], aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles) : Infinity];
                 }
                 break;
             }
+            case 4:
+                tryShowJP(true);
+                break;
             case 5:
-                if (Math.min(...worker_substeps[5].flat()) <= -1 + full_tcnt - tcnt && opencheck(aids[1], false)) {
+                if (Math.min(...worker_substeps[5].flat()) <= needStep && opencheck(aids[1], false)) {
                     resetScoreWorkerUI("sc", "ready");
                     updateScoreVisiable(3, "block");
                     scoreWorkerInfos.sc = worker_substeps[task];
@@ -817,8 +853,8 @@ function getStepMask(task, lock) {
     return mask;
 }
 function restartInput(i, force = false) {
-    if (!worker_substeps[i]) return;
     const mask = getStepMask(i);
+    if (!worker_substeps[i]) return;
     function m() {
         for (let j = 0; j < mask.length; ++j) if (mask[j] !== lastmask[i][j] && worker_substeps[i][j] !== Infinity) return true;
         return false;
@@ -832,7 +868,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612170058");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612171426");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1629,7 +1665,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612170058"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612171426"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1648,6 +1684,13 @@ function processGBScore() {
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-gb-setting-16"]:checked')?.value ?? "0", 75);
     runScoreWorker("gb", 0, { gw, mw, wt, info, setting: rule.setting, fans: rule.fans, wintMode });
 }
+function getJPScoreSubsteps(is3p) {
+    const src = worker_substeps[is3p ? 4 : 1];
+    if (!src) return scoreWorkerInfos.jp;
+    const s = src.slice();
+    if (worker_substeps[0] === -1 && (!is3p || (tiles.slice(1, 8).every((c) => c === 0) && aids[1].every((m) => m.every((t) => t.id < 1 || t.id > 7))))) s[0] = -1;
+    return s;
+}
 function processJPScore() {
     const gw = Number(document.querySelector('input[name="score-jp-global-wind"]:checked').value);
     const mw = Number(document.querySelector('input[name="score-jp-local-wind"]:checked').value);
@@ -1656,6 +1699,7 @@ function processJPScore() {
     const rule = loadActiveRule("jp");
     const wintMode = parseRuleRadioVal(document.querySelector('input[name="score-jp-setting-25"]:checked')?.value ?? "0", 61);
     const honba = Math.max(0, parseInt(document.getElementById("score-jp-honba").value, 10) || 0);
+    scoreWorkerInfos.jp = getJPScoreSubsteps(Boolean(rule.setting[49]));
     runScoreWorker(
         "jp",
         1,
@@ -1669,6 +1713,7 @@ function processJPScore() {
 function processSCScore() {
     const wt = Number(document.querySelector('input[name="score-sc-wintype"]:checked').value);
     const info = Array.from(document.querySelectorAll('input[name="score-sc-wininfo"]:checked')).map((x) => Number(x.value));
+    if (document.querySelector('input[name="score-sc-dealer"]:checked')) info.push(-1);
     const rule = loadActiveRule("sc");
     runScoreWorker("sc", 3, { wt, info, setting: rule.setting, fans: rule.fans });
 }
@@ -1914,7 +1959,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612170058`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612171426`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2148,6 +2193,7 @@ function loadJPStorage() {
 }
 function loadSCStorage() {
     loadRadio("score-sc-wintype", sessionStorage);
+    loadCheckbox("score-sc-dealer", sessionStorage);
     loadCheckbox("score-sc-wininfo", sessionStorage);
 }
 function loadTWStorage() {
@@ -2234,9 +2280,19 @@ function loadStorage() {
     loadJPStorage();
     loadSCStorage();
     loadTWStorage();
+    for (const name of ["step-gb-types", "step-jp-types", "step-tw-types", "step-sc-types"]) loadCheckbox(name);
+    const jpSw = document.getElementById("mySwitch");
+    if (jpSw) {
+        const is4P = localStorage.getItem("step_jp_3p") !== "1";
+        syncSwitchBtn(jpSw, is4P, jpSw.dataset.on, jpSw.dataset.off);
+        switchJP34(is4P);
+    }
     twNicoDisjoint = localStorage.getItem("tw_nico_disjoint") === "1";
     const nicoSw = document.getElementById("twNicoDupSwitch");
-    if (nicoSw) syncSwitchBtn(nicoSw, !twNicoDisjoint, nicoSw.dataset.on, nicoSw.dataset.off);
+    if (nicoSw) {
+        syncSwitchBtn(nicoSw, !twNicoDisjoint, nicoSw.dataset.on, nicoSw.dataset.off);
+        getStepMask(3);
+    }
     syncMainPageControlsFromRuleJson();
 }
 const RULE_STORAGE_PREFIX = "rule-active-";
@@ -2926,8 +2982,8 @@ const MAIN_PAGE_CONTROL_RULES = {
         ["jp-open-riichi-sub", (r) => r.fan0[71] !== 0],
     ],
     sc: [
-        ["sc_heaven", (r) => r.fans[12] > 0],
-        ["sc_earth", (r) => r.fans[13] > 0],
+        ["sc-dealer", (r) => r.fans[12] > 0 || r.fans[13] > 0],
+        ["sc-first-round", (r) => r.fans[12] > 0 || r.fans[13] > 0],
     ],
     tw: [
         ["tw-dealer", (r) => r.fans[1] > 0 || r.fans[2] > 0 || r.fans[3] > 0 || r.fans[33] > 0 || r.fans[35] > 0],
@@ -3034,6 +3090,7 @@ function switchJP34(newState) {
     const e3 = document.getElementById("output-group-jp3p");
     e4.style.display = newState ? "block" : "none";
     e3.style.display = newState ? "none" : "block";
+    localStorage.setItem("step_jp_3p", newState ? "0" : "1");
 }
 let optionMap = new Map();
 function SwitchOption(es, id, rge = [true, false], reverse = false, group = 0) {

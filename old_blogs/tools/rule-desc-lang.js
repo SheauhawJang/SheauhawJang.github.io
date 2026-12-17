@@ -1307,6 +1307,13 @@ const rule_desc_loc_all = {
         ja: "{ui_draw}の際、{ui_draw}牌が海底牌であるか、または{ui_claim}の際、{ui_claim}牌が河底牌である。",
         en: "Winning by self-draw on the final wall tile, or by {ui_claim:lower} on the final discard."
     },
+    SC_FANDESC_13: {
+        cn: "除{SC_FAN_NAME_12}外，在{ui_first_turn}内{win}。",
+        tw: "除{SC_FAN_NAME_12}外，在{ui_first_turn}內{win}。",
+        hk: "除咗{SC_FAN_NAME_12}之外，喺{ui_first_turn}內{win}。",
+        ja: "{SC_FAN_NAME_12}を除き、{ui_first_turn}内に{win}する。",
+        en: "Winning within the {ui_first_turn:lower} other than <span class='fan'>{SC_FAN_NAME_12}</span>."
+    },
 
     // --- TW Fan Descriptions ---
     TW_FANDESC_1: {

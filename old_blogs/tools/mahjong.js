@@ -156,7 +156,7 @@ function splitKernel(s, withRot = false) {
     return valid_ids;
 }
 const RIICHI_CODES = "RWOIH";       // R: 0, W: 1, O: 2, I: 3, H: 4
-const FLAG_CODES   = "FABLKRSQEC";  // F: 0, A: 1, B: 2, L: 3, K: 4, R: 5, S: 6, Q: 7, E: 8, C: 9
+const FLAG_CODES   = "FLKRSQEC";    // F: 0, L: 1, K: 2, R: 3, S: 4, Q: 5, E: 6, C: 7
 
 const WIND_REV   = { 27: "E", 28: "S", 29: "W", 30: "N", 31: "O", 32: "G", 33: "R", 0: "0" };
 const WINTYPE_MAP = { "0": 0, R: 0, "1": 1, "2": 2, "3": 3 };

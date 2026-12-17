@@ -24,6 +24,37 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.1.6",
+            date: "2026-12-17",
+            items: {
+                cn: [
+                    "{mode_sc_name}改以「{dealer}」与「{ui_first_turn}」组合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令统一为 <b>~F</b> 与 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），并补充对应规则说明。",
+                    "各算分分页新增「{ui_reset}」按钮，支持记忆各牌理分页牌型开关与立直{player_4}／{player_3}切换状态，并新增立直算点过程即时预览。",
+                    "规则管理页开放立直底{JP_FU_unit}自订并重排台湾麻将台种表；同时完善国标{GB_FANNAME_100}、立直{player_4}／{player_3}与停用牌型时的算分及界面联动。"
+                ],
+                tw: [
+                    "{mode_sc_name}改以「{dealer}」與「{ui_first_turn}」組合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令統一為 <b>~F</b> 與 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），並補充對應規則說明。",
+                    "各算分分頁新增「{ui_reset}」按鈕，支援記憶各牌理分頁牌型開關與立直{player_4}／{player_3}切換狀態，並新增立直算點過程即時預覽。",
+                    "規則管理頁開放立直底{JP_FU_unit}自訂並重排台灣麻將台種表；同時完善國標{GB_FANNAME_100}、立直{player_4}／{player_3}與停用牌型時的算分及介面聯動。"
+                ],
+                hk: [
+                    "{mode_sc_name}改用「{dealer}」同「{ui_first_turn}」組合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令統一做 <b>~F</b> 同 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），並補充對應規則說明。",
+                    "各計分分頁新增「{ui_reset}」掣，支援記憶各牌理分頁牌型開關同立直{player_4}／{player_3}切換狀態，並新增立直算點過程即時預覽。",
+                    "規則管理頁開放立直底{JP_FU_unit}自訂同重排台灣麻雀台種表；同時完善國標{GB_FANNAME_100}、立直{player_4}／{player_3}同停用牌型時嘅計分及介面聯動。"
+                ],
+                ja: [
+                    "{mode_sc_name}の{SC_FAN_NAME_12}・{SC_FAN_NAME_13}判定を「{dealer}」と「{ui_first_turn}」の併用に変更（コマンドを <b>~F</b>・<b>=E</b> に統一し <b>~A</b>・<b>~B</b> を廃止）し、解説文を追加。",
+                    "各点数計算タブに「{ui_reset}」ボタンを追加し、牌理タブの役形チェックや立直の{player_4}・{player_3}切替状態を保持。また立直計算中の暫定プレビュー表示に対応。",
+                    "ルール管理ページで立直の基本{JP_FU_unit}編集に対応し、台湾麻雀の役一覧を再配列。あわせて国標の{GB_FANNAME_100}・立直の{player_4}／{player_3}や無効化設定に応じた計算・UI連動を修正。"
+                ],
+                en: [
+                    "Refactored {mode_sc_name} <span class='fan'>{SC_FAN_NAME_12}</span>/<span class='fan'>{SC_FAN_NAME_13}</span> to use <i>{dealer}</i> and <i>{ui_first_turn}</i> toggles (unifying commands to <b>~F</b>/<b>=E</b> and removing <b>~A</b>/<b>~B</b>), and added rule descriptions.",
+                    "Added a \"{ui_reset}\" button to all score tabs, persisted tile-theory type toggles and 4P/3P switches, and added live interim previews during Riichi scoring.",
+                    "Enabled editing Riichi base {JP_FU_unit:lower} and reordered the Taiwanese table in the Rules page; refined scoring and UI guards for MCR <span class='fan'>{GB_FANNAME_100}</span>, 4P/3P Riichi, and disabled hand types."
+                ]
+            }
+        },
+        {
             ver: "v5.1.5",
             date: "2026-12-17",
             items: {

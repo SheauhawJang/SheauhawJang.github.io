@@ -348,7 +348,7 @@
             const flowerStr = flowersArr.map(id => cardName(id)).join("");
             res += `(${flowerStr})`;
         }
-        res += "-E~F~A=3^X";
+        res += "-E=E~F=3^X";
         return res;
     }
 
@@ -694,7 +694,7 @@
 
         try {
             if (worker) worker.terminate();
-            worker = new Worker("tenhou-worker.js?v=202612170058");
+            worker = new Worker("tenhou-worker.js?v=202612171426");
             worker.onmessage = function (e) {
                 const data = e.data;
                 if (data.type === "progress") {

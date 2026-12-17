@@ -1738,12 +1738,12 @@
         if (flags === undefined) {
             flags = 0;
             if (zimo) flags |= OURGAME_FLAG.ZIMO;
-            if (cmd.flags?.[3]) flags |= OURGAME_FLAG.LAST_TILE;
-            if (cmd.flags?.[4]) flags |= OURGAME_FLAG.KONG_DRAW;
-            if (cmd.flags?.[5]) flags |= OURGAME_FLAG.ROB_KONG;
-            if (cmd.flags?.[7]) flags |= OURGAME_FLAG.JUE_ZHANG;
+            if (cmd.flags?.[1]) flags |= OURGAME_FLAG.LAST_TILE;
+            if (cmd.flags?.[2]) flags |= OURGAME_FLAG.KONG_DRAW;
+            if (cmd.flags?.[3]) flags |= OURGAME_FLAG.ROB_KONG;
+            if (cmd.flags?.[5]) flags |= OURGAME_FLAG.JUE_ZHANG;
             if (cmd.flags?.[0]) flags |= zimo ? OURGAME_FLAG.TIAN_HU : OURGAME_FLAG.DI_HU;
-            if (cmd.flags?.[8]) flags |= OURGAME_FLAG.REN_HU;
+            if (cmd.flags?.[6]) flags |= OURGAME_FLAG.REN_HU;
             if (cmd.riichi?.[0]) flags |= OURGAME_FLAG.LI_ZHI;
             if (cmd.riichi?.[1]) flags |= OURGAME_FLAG.TIAN_TING;
             if (opts.qiQiangYi) flags |= OURGAME_FLAG.QI_QIANG_YI;

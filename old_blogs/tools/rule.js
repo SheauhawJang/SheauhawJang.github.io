@@ -290,7 +290,7 @@
         }
     };
 
-    function createFanRowElement({ rule, index, displayIndex = index, nameKey, sepKey, noteKey, descKey, defHtml, ruleSig, titleRef, fields, scoreHtml }) {
+    function createFanRowElement({ rule, index, displayIndex = index, nameKey, sepKey, noteKey, descKey, defHtml, ruleSig, titleRef, titleKey, fields, scoreHtml }) {
         const row = document.createElement("div");
         row.className = "fan-row";
         row.dataset.fanRule = rule;
@@ -300,7 +300,7 @@
         const fieldsHtml = scoreHtml !== undefined
             ? scoreHtml
             : fields.map((f) => createScoreFieldHtml({ ...f, rule, index, nameKey })).join("");
-        const titleRefAttr = titleRef ? ` data-title-ref="${titleRef}"` : "";
+        const titleRefAttr = (titleRef ? ` data-title-ref="${titleRef}"` : "") + (titleKey ? ` data-i18n-title="${titleKey}"` : "");
         const defTextHtml = defHtml !== undefined
             ? `<div class="fan-row-def-text"${titleRefAttr}>${defHtml}</div>`
             : noteKey
@@ -355,13 +355,14 @@
     }
 
     function renderSingleFieldTable(containerId, { rule, unitKey, readonly = false, items }) {
-        renderFanTable(containerId, items.map(({ index, displayIndex, nameKey, noteKey, ruleSig, descKey, defHtml, value, readonly: itemReadonly }) => ({
+        renderFanTable(containerId, items.map(({ index, displayIndex, nameKey, noteKey, ruleSig, descKey, defHtml, titleKey, value, readonly: itemReadonly }) => ({
             rule,
             index,
             ...(displayIndex !== undefined ? { displayIndex } : {}),
             nameKey,
             ...(noteKey ? { noteKey } : {}),
             ...(ruleSig !== undefined ? { ruleSig } : {}),
+            ...(titleKey ? { titleKey } : {}),
             ...(defHtml !== undefined ? { defHtml } : { descKey }),
             fields: [{ value, min: 0, unitKey, readonly: itemReadonly ?? readonly }]
         })), { single: true });
@@ -426,7 +427,7 @@
                 : "JP_FUNAME_" + i,
             descKey: i === 21 ? "JP_YAKUDESC_36" : i === 22 ? "JP_YAKUDESC_31" : "JP_FUDESC_" + i,
             value: activeRules.jp.fus[i],
-            readonly: i !== 10 && i !== 21 && i !== 22
+            readonly: i !== 8 && i !== 9 && i !== 10 && i !== 21 && i !== 22
         }));
         renderSingleFieldTable("fan-table-jp-fu", { rule: "jp-fu", unitKey: "JP_FU_unit", items });
     }
@@ -439,8 +440,7 @@
         8: "JP_YAKUDESC_12",
         9: "SC_FANDESC_9",
         10: "GB_FANDESC_47",
-        12: "",
-        13: "",
+        12: "JP_YAKUDESC_32",
         14: "GB_FANDESC_62",
         15: "JP_YAKUDESC_4"
     };
@@ -452,6 +452,7 @@
             items.push({
                 index: i,
                 nameKey: "SC_FAN_NAME_" + i,
+                ...(i === 12 || i === 13 ? { titleKey: "sc_first_turn_note" } : {}),
                 ...(descKey === "" ? { defHtml: "" } : { descKey }),
                 value: activeRules.sc.fans[i]
             });
@@ -493,17 +494,18 @@
 
     function renderTWFanTable() {
         const setting = activeRules.tw.setting;
-        const items = [];
-        for (let i = 1; i < DEFAULT_TW_FANS.length; i++) {
+        const order = [1, 2, 3, 6, 4, 5, 13, 18, 12, 9, 7, 8, 11, 10, 14, 16, 15, 17, 22, 20, 25, 27, 24, 30, 31, 23, 28, 29, 36, 19, 32, 39, 26, 21, 33, 35, 34, 38, 37];
+        const items = order.map((i, idx) => {
             const spec = TW_DYNAMIC_ROW_SPECS[i];
-            items.push({
+            return {
                 index: i,
+                displayIndex: idx + 1,
                 nameKey: "TW_FAN_NAME_" + i,
                 descKey: TW_REF_DESC_KEYS[i] ?? ("TW_FANDESC_" + i),
                 ...(spec ? { ruleSig: spec.sig(setting) } : {}),
                 value: activeRules.tw.fans[i]
-            });
-        }
+            };
+        });
         renderSingleFieldTable("fan-table-tw", { rule: "tw", unitKey: "TW_FAN_unit", items });
     }
 
@@ -1164,7 +1166,7 @@
         if (ruleKey === "jp" && target.dataset.fanVariant === "open" && JP_CONCEALED_ONLY_SET.has(id)) val = 0;
         if (normalize) target.value = val;
         store.set(id, val, target.dataset.fanVariant);
-        syncRowOff(target.closest(".fan-row"), getInactiveRuleSlots(store.mode, activeRules[store.mode]).fans);
+        syncRowOff(target.closest(".fan-row"), ruleKey === "jp-fu" ? null : getInactiveRuleSlots(store.mode, activeRules[store.mode]).fans);
         activeRules[store.mode].id = "custom";
         saveActiveRule(store.mode, activeRules[store.mode]);
         syncFieldReadoutCount(target);
@@ -1212,10 +1214,8 @@
         else return;
         renderedFanTables.add(rule);
         tabHelperState.set(rule, useHelper());
-        if (rule !== "sc") {
-            syncFanTableInputs(rule);
-            if (rule === "jp") addReferenceMark();
-        }
+        if (rule !== "sc") syncFanTableInputs(rule);
+        if (rule === "jp" || rule === "sc") addReferenceMark();
     }
 
     function syncRuleLocaleUi(norm) {

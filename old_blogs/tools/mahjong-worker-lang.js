@@ -395,6 +395,14 @@ const loc_all = {
     ui_first_turn: { cn: "第一巡目", hk: "第一巡目", tw: "第一輪", ja: "第一巡目", en: "First Turn" },
     ui_last_tile: { cn: "最后一张", hk: "最後一章", tw: "最後一張", ja: "最後の牌", en: "Last Tile" },
     ui_earth_win: { cn: "地牌和", hk: "地牌糊", tw: "地牌胡", ja: "地牌和", en: "Claim of Earth Tile" },
+    ui_reset: { cn: "重置", hk: "重設", tw: "重設", ja: "リセット", en: "Reset" },
+    sc_first_turn_note: {
+        cn: "同时勾选「{dealer}」、「{ui_draw}」与「{ui_first_turn}」时算作{SC_FAN_NAME_12}，其余勾选「{ui_first_turn}」的情况均算作{SC_FAN_NAME_13}。由于各地规则对{SC_FAN_NAME_13}的定义有差异，是否符合「{ui_first_turn}」请自行根据规则判断。",
+        tw: "同時勾選「{dealer}」、「{ui_draw}」與「{ui_first_turn}」時算作{SC_FAN_NAME_12}，其餘勾選「{ui_first_turn}」的情況均算作{SC_FAN_NAME_13}。由於各地規則對{SC_FAN_NAME_13}的定義有差異，是否符合「{ui_first_turn}」請自行根據規則判斷。",
+        hk: "同時揀「{dealer}」、「{ui_draw}」同「{ui_first_turn}」嗰陣算做{SC_FAN_NAME_12}，其餘揀「{ui_first_turn}」嘅情況全部算做{SC_FAN_NAME_13}。由於各地規則對{SC_FAN_NAME_13}嘅定義有差異，係咪符合「{ui_first_turn}」請自行根據規則判斷。",
+        ja: "「{dealer}」「{ui_draw}」「{ui_first_turn}」をすべて選択している場合に{SC_FAN_NAME_12}、それ以外で「{ui_first_turn}」が選択されている場合に{SC_FAN_NAME_13}として計算します。{SC_FAN_NAME_13}の定義には地域やルールによる差異があるため、「{ui_first_turn}」に該当するかは採用ルールに応じて利用者ご自身で判断してください。",
+        en: "<span class='fan'>{SC_FAN_NAME_12}</span> is counted when <i>{dealer}</i>, <i>{ui_draw}</i>, and <i>{ui_first_turn}</i> are all selected; any other win with <i>{ui_first_turn}</i> selected counts as <span class='fan'>{SC_FAN_NAME_13}</span>. Since the definition of <span class='fan'>{SC_FAN_NAME_13}</span> varies across rulesets, whether it qualifies as <i>{ui_first_turn}</i> should be determined by the user according to the rules being applied."
+    },
 
     // --- Tile Skins & UI Themes ---
     skin_jp: { cn: "雀魂牌画", tw: "雀魂牌畫", hk: "雀魂牌畫", ja: "雀魂牌画", en: "Mahjong Soul Skin" },
@@ -422,7 +430,7 @@ const loc_all = {
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
 
-    app_version: "v5.1.5",
+    app_version: "v5.1.6",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",

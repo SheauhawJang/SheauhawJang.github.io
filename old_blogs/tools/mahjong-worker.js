@@ -405,16 +405,17 @@ function SCStep(mask, rsubstep = Array(3).fill(Infinity), dvds = Array(2)) {
     }
     return { data: { ...baseDone, swap3 }, substep: rsubstep, dvds };
 }
-function postDebugInfoGlobal(st, m, cm, data = null) {
+function postDebugInfoGlobal(st, m, cm, data = null, done = null) {
     const t = new Date() - st;
-    const predict_t = Math.round((t * m) / cm);
-    const rate = (cm / m) * 100;
-    postMessage({ debug: { rate: rate.toFixed(2), used: t, est: predict_t, rem: predict_t - t }, data });
+    const predict_t = cm > 0 ? Math.round((t * m) / cm) : 0;
+    const rate = m > 0 ? (cm / m) * 100 : 0;
+    const debug = { rate: rate.toFixed(2), used: t, est: predict_t, rem: Math.max(0, predict_t - t) };
+    if (done !== null) ((debug.done = done), (debug.total = m));
+    postMessage({ debug, data });
 }
-const postListenProgress = (data) => postMessage({ data, debug: { calculating: true } });
-function listenScore(run, stepFn, mode, fake = true, onItem = postListenProgress) {
+function listenScore(run, stepFn, mode, fake = true, onProgress = postDebugInfoGlobal) {
     tcnt = full_tcnt;
-    return runListenScore(aids, tiles, (s) => run(s, { report: false }), stepFn, fake, mode, onItem);
+    return runListenScore(aids, tiles, (s, onSub) => run(s, { report: false, onProgress: onSub }), stepFn, fake, mode, onProgress);
 }
 self.onmessage = function (e) {
     const st = new Date();
@@ -466,7 +467,8 @@ self.onmessage = function (e) {
             } else {
                 const fw = GBScoreArray[100] > 0 && hasFull8Flowers(aids[2]) ? run(substeps, { report: false }).data : null;
                 const flowerWin = fw && !fw.wrongWin ? fw : null;
-                result = listenScore(run, () => maskMultiply(GBStep(), setting.slice(65, 70)), "gb", true, (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d));
+                const onProg = flowerWin ? (st, m, cm, d, done) => postDebugInfoGlobal(st, m, cm, d ? { ...d, flowerWin } : null, done) : postDebugInfoGlobal;
+                result = listenScore(run, () => maskMultiply(GBStep(), setting.slice(65, 70)), "gb", true, onProg);
                 if (flowerWin) result.data.flowerWin = flowerWin;
             }
             break;
@@ -495,7 +497,8 @@ self.onmessage = function (e) {
             } else {
                 const fw = hasFull8Flowers(aids[2]) ? run(substeps, { report: false }).data : null;
                 const flowerWin = fw && !fw.wrongWin ? fw : null;
-                result = listenScore(run, () => maskMultiply(TWStep(), [true, TWScoreArray[37] > 0, false, false]), "tw", true, (d) => postListenProgress(flowerWin ? { ...d, flowerWin } : d));
+                const onProg = flowerWin ? (st, m, cm, d, done) => postDebugInfoGlobal(st, m, cm, d ? { ...d, flowerWin } : null, done) : postDebugInfoGlobal;
+                result = listenScore(run, () => maskMultiply(TWStep(), [true, TWScoreArray[37] > 0, false, false]), "tw", true, onProg);
                 if (flowerWin) result.data.flowerWin = flowerWin;
             }
             break;

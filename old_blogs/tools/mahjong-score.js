@@ -2521,8 +2521,9 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
         }
         let must_single_listen = listen_cnt === 999;
         let gans = { val: 0, fan: [] };
-        const postDebugInfo = () => {
-            if (!report || !onProgress) return;
+        const postDebugInfo = (always = false) => {
+            if (!onProgress || (!report && !always)) return;
+            if (!report) return onProgress(st, m, cm, null);
             const previewTotal = gans.val + aids[2].length;
             const previewRows = GBFanRows([...gans.fan, ...Array(aids[2].length).fill(81)]);
             onProgress(st, m, cm, { kind: "gb-score", isPreview: true, capped: false, wrongWin: false, total: previewTotal, rows: previewRows, settle: null });
@@ -2547,7 +2548,7 @@ function GBScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             let ans = f([...ots, ...subots, ...others], gans.val, aids, ck, ek, cp, gw, mw, wt, info, tiles, setting, wint);
             if (ans.val > gans.val) gans = ans;
             ++cm;
-            if (!(cm & 1048575)) postDebugInfo();
+            if (!(cm & 1048575)) postDebugInfo(true);
         }
         if (substeps[1] === -1 && setting[66]) {
             let pans = GB7Pairs(aids[0], setting);
@@ -2874,9 +2875,9 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         };
     }
     let outerGans = null;
-    const postDebugInfo = (curAns) => {
-        if (!report || !onProgress || m <= 0 || cm <= 0) return;
-        if (wint_mode === 2 && wints.length > 1) return onProgress(st, m, cm);
+    const postDebugInfo = (curAns, always = false) => {
+        if (!onProgress || m <= 0 || cm <= 0 || (!report && !always)) return;
+        if (!report || (wint_mode === 2 && wints.length > 1)) return onProgress(st, m, cm, null);
         const best = outerGans && compareJPAns(outerGans, curAns, 1) ? outerGans : curAns;
         onProgress(st, m, cm, best && best !== eans_jp ? buildJPData(best, true) : null);
     };
@@ -2929,7 +2930,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         function cal(ots, ota, subots, ck, ek) {
             updateAns(JPKernel([...ots, ...subots], infoans, gans, aids, ck, ek, gw, mw, tsumo, tiles, ota, doras, uras, nukis, setting, wint));
             ++cm;
-            if (!(cm & 1048575)) postDebugInfo(gans);
+            if (!(cm & 1048575)) postDebugInfo(gans, true);
         }
         function normalSearch(substeps, p, wint) {
             if (substeps[1] === -1 && JPFuArray[10] > 0) {
@@ -3472,8 +3473,8 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                         }
                     }
                     ++cm;
-                    if (!(cm & 1048575) && report && onProgress) {
-                        onProgress(st, m, cm, { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) });
+                    if (!(cm & 1048575) && onProgress) {
+                        onProgress(st, m, cm, report ? { kind: "tw-score", isPreview: true, total: gans.val, rows: TWFanRows(gans.fan) } : null);
                     }
                 });
             });
@@ -3492,21 +3493,30 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     }
     return { data: { kind: "tw-score", isPreview: false, total: gans.val, rows: TWFanRows(gans.fan) } };
 }
-function runListenScore(aids, tiles, scoreFn, stepFn, fake = true, mode = "jp", onItem = null) {
-    const items = [];
+function runListenScore(aids, tiles, scoreFn, stepFn, fake = true, mode = "jp", onProgress = null) {
+    const waits = [];
     for (let i = 0; i < sizeUT; ++i) {
         if (!fake && tiles[i] >= 4) continue;
         (aids[0].push({ id: i }), ++tiles[i]);
         const substeps = stepFn(aids, tiles);
-        const step = Math.min(...substeps.flat());
-        if (step === -1) {
-            const ans = scoreFn(substeps);
-            if (!ans.data.noHand) {
-                items.push({ tile: i, scoreData: ans.data });
-                if (onItem) onItem({ kind: "listen-score", mode, items: items.slice() });
-            }
-        }
+        if (Math.min(...substeps.flat()) === -1) waits.push({ tile: i, substeps });
         (aids[0].pop(), --tiles[i]);
+    }
+    const items = [];
+    const total = waits.length;
+    const st = new Date();
+    if (onProgress && total > 0) onProgress(st, total, 0, null, 0);
+    for (let idx = 0; idx < total; ++idx) {
+        const { tile, substeps } = waits[idx];
+        (aids[0].push({ id: tile }), ++tiles[tile]);
+        const subProgress = onProgress
+            ? (_st, m, cm) => onProgress(st, total, idx + (m > 0 ? Math.min(cm / m, 1) : 0), null, idx)
+            : null;
+        const ans = scoreFn(substeps, subProgress);
+        const added = !ans.data.noHand;
+        if (added) items.push({ tile, scoreData: ans.data });
+        (aids[0].pop(), --tiles[tile]);
+        if (onProgress) onProgress(st, total, idx + 1, added ? { kind: "listen-score", mode, items: items.slice() } : null, idx + 1);
     }
     return { data: { kind: "listen-score", mode, items } };
 }

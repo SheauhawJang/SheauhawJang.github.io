@@ -373,7 +373,9 @@ function setTimeOutputState(id, state) {
     }
     timeStateCache[id] = state;
     if (state.type === "progress") {
-        const text = `Calculating...... / Calculated ${state.rate}% / Used ${state.used} ms / Estimated ${state.est} ms / Remaining ${state.rem} ms`;
+        const countPart = state.done !== undefined ? ` (${state.done}/${state.total})` : "";
+        const estPart = state.est > 0 ? ` / Estimated ${state.est} ms / Remaining ${state.rem} ms` : "";
+        const text = `Calculating...... / Calculated ${state.rate}%${countPart} / Used ${state.used} ms${estPart}`;
         el.innerHTML = `<div class="r-status"><span>${text}</span><div class="r-progress"><i style="width:${Math.min(100, Math.max(2, Number(state.rate) || 0))}%"></i></div></div>`;
         return;
     }

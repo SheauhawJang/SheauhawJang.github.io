@@ -24,6 +24,27 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.2",
+            date: "2026-12-18",
+            items: {
+                cn: [
+                    "完善国标{suit_z}组合分数上界估计，修正多面子手牌与特定自订番值设置下的算分剪枝判断，确保最优结果准确。"
+                ],
+                tw: [
+                    "完善國標{suit_z}組合分數上界估計，修正多面子手牌與特定自訂番值設定下的算分剪枝判斷，確保最優結果準確。"
+                ],
+                hk: [
+                    "完善國標{suit_z}組合分數上界估計，修正多面子手牌同特定自訂番值設定下嘅計分剪枝判斷，確保最優結果準確。"
+                ],
+                ja: [
+                    "国標の{suit_z}組み合わせにおけるスコア上界推定を改善し、多面子手牌やカスタム点数設定での枝刈り判定を修正。"
+                ],
+                en: [
+                    "Refined MCR {suit_z} upper-bound estimation to ensure exact optimal results under multi-meld hands and custom weight settings."
+                ]
+            }
+        },
+        {
             ver: "v5.2.1",
             date: "2026-12-18",
             items: {

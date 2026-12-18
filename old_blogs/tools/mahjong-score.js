@@ -1482,25 +1482,59 @@ function calcMaxHuchiScore() {
 }
 let PREDICT_HUCHI_MAX = 0;
 
-function calcDynamicHonorMax() {
-    const qfk = GBScoreArray[60];
-    const [lfk, stk, t3k, sfk, dsx, xsx] = [Math.max(qfk + GBScoreArray[61], GBScoreArray[73]), GBScoreArray[65], GBScoreArray[32], GBScoreArray[38], GBScoreArray[1], GBScoreArray[9]];
-    const [jk, sjk, dsy, xsy] = [GBScoreArray[59] > 0 ? GBScoreArray[59] + qfk : Math.max(qfk, GBScoreArray[73]), GBScoreArray[54], GBScoreArray[2], GBScoreArray[10]];
-    const windmax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk, t3k) + lfk * 3, Math.max(dsx, xsx + lfk * 3, Math.max(sfk, t3k) + stk + lfk * 4, stk * 2 + lfk * 4)];
-    const dragonmax = [0, jk, Math.max(sjk + qfk * 2, stk + jk * 2), Math.max(dsy + qfk * 3, xsy + qfk * 2, sjk + qfk * 2 + stk + jk, Math.max(stk, t3k) + jk * 3)];
-    const [wind_slope, dragon_slope] = [
-        Math.ceil(Math.max(...TRI_WIND_CATALOG.map((p) => p.baseVal / p.rank + (p.baseFan[0] === 1 ? 0 : lfk)))),
-        Math.ceil(Math.max(...TRI_DRAGON_CATALOG.map((p) => p.baseVal / p.rank + ([2, 10, 54].includes(p.baseFan[0]) ? qfk : jk)))),
-    ];
-    return [windmax, dragonmax, wind_slope, dragon_slope];
-}
 let [windmax, dragonmax, wind_slope, dragon_slope] = [[], [], 0, 0];
+let [windPredictFn, dragonPredictFn] = [null, null];
+
+function calcHonorLP(base, orph, pairV, pairK, bigRaw, bigDed, subV, subK, t3k, stk) {
+    const pairR = pairK - 1, bigNet = Math.max(0, bigRaw - bigDed);
+    const classes = [[bigNet, pairK, pairR], [subV, subK, subK - 1], [t3k, 3, 2], [stk, 2, 1]]
+        .filter((c) => c[0] > 0)
+        .sort((a, b) => b[0] / b[2] - a[0] / a[2]);
+    let rem12 = 12, slope72 = 72 * orph;
+    for (const [v, k, r] of classes) {
+        const take12 = Math.min(rem12, (12 * r) / k);
+        slope72 += take12 * v * (6 / r);
+        rem12 -= take12;
+    }
+    const cache = base.slice();
+    const predict = (x) => {
+        for (let i = cache.length; i <= x; ++i) {
+            let best = cache[i - 1];
+            for (let cp = 0; cp <= (pairV > 0 && i >= pairK ? 1 : 0); ++cp) {
+                const nTri = i - cp;
+                let remR = i - 1 - cp * pairR, val6 = 6 * (nTri * orph + cp * pairV);
+                for (const [v, k, r] of classes) {
+                    const takeR = Math.min(remR, Math.floor(nTri / k) * r);
+                    if (takeR > 0) ((val6 += takeR * v * (6 / r)), (remR -= takeR));
+                }
+                const iv = Math.ceil(val6 / 6);
+                if (iv > best) best = iv;
+            }
+            cache[i] = best;
+        }
+        return cache[x];
+    };
+    return [Math.ceil(slope72 / 72), predict];
+}
+
+function calcDynamicHonorMax() {
+    const g = (id) => (GBScoreArray[id] > 0 ? GBScoreArray[id] : 0);
+    const qfk = g(60), mfk = g(61), w73 = g(73), w59 = g(59);
+    const [lfk, stk, t3k, sfk, dsx, xsx] = [Math.max(qfk + mfk, w73), g(65), g(32), g(38), g(1), g(9)];
+    const [jk, sjk, dsy, xsy] = [w59 > 0 ? w59 + qfk : Math.max(qfk, w73), g(54), g(2), g(10)];
+    const wMax = [0, lfk, lfk * 2 + stk, Math.max(sfk, stk, t3k) + lfk * 3, Math.max(dsx, xsx + lfk * 3, Math.max(sfk, t3k) + stk + lfk * 4, stk * 2 + lfk * 4)];
+    const dMax = [0, jk, Math.max(sjk + qfk * 2, stk + jk * 2), Math.max(dsy + qfk * 3, xsy + qfk * 2, sjk + qfk * 2 + stk + jk, Math.max(stk, t3k) + jk * 3)];
+    const [wSlope, wPred] = calcHonorLP(wMax, lfk, xsx, 4, dsx, 4 * lfk, sfk, 3, t3k, stk);
+    const [dSlope, dPred] = calcHonorLP(dMax, jk, xsy, 3, dsy, 3 * (jk - qfk), sjk, 2, t3k, stk);
+    ((windPredictFn = wPred), (dragonPredictFn = dPred));
+    return [wMax, dMax, wSlope, dSlope];
+}
 
 function getWindPredict(x) {
-    return x <= 4 ? windmax[x] : windmax[4] + (x - 4) * wind_slope;
+    return windPredictFn(x);
 }
 function getDragonPredict(x) {
-    return x <= 3 ? dragonmax[x] : dragonmax[3] + (x - 3) * dragon_slope;
+    return dragonPredictFn(x);
 }
 function calcSuitedMaxDensity() {
     return [

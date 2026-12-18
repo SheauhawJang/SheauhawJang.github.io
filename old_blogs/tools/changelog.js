@@ -28,19 +28,19 @@
             date: "2026-12-18",
             items: {
                 cn: [
-                    "完善国标{suit_z}组合分数上界估计，修正多面子手牌与特定自订番值设置下的算分剪枝判断，确保最优结果准确。"
+                    "完善国标多面子及自订番值下的{suit_z}算{GB_FAN_unit}准确性。"
                 ],
                 tw: [
-                    "完善國標{suit_z}組合分數上界估計，修正多面子手牌與特定自訂番值設定下的算分剪枝判斷，確保最優結果準確。"
+                    "完善國標多面子及自訂番值下的{suit_z}算分準確性。"
                 ],
                 hk: [
-                    "完善國標{suit_z}組合分數上界估計，修正多面子手牌同特定自訂番值設定下嘅計分剪枝判斷，確保最優結果準確。"
+                    "完善國標多面子同自訂番值下嘅{suit_z}計{GB_FAN_unit}準確性。"
                 ],
                 ja: [
-                    "国標の{suit_z}組み合わせにおけるスコア上界推定を改善し、多面子手牌やカスタム点数設定での枝刈り判定を修正。"
+                    "国標の多面子・カスタム点数設定における{suit_z}の計算精度を改善。"
                 ],
                 en: [
-                    "Refined MCR {suit_z} upper-bound estimation to ensure exact optimal results under multi-meld hands and custom weight settings."
+                    "Improved MCR {suit_z} scoring accuracy for multi-meld hands and custom weights."
                 ]
             }
         },
@@ -49,24 +49,24 @@
             date: "2026-12-18",
             items: {
                 cn: [
-                    "新增国标{GB_FANNAME_35}算分分支剪枝并收紧立直役种分数上界估计，同时将算分与{ready}试算的进度更新改为按时间节流，进一步提升复杂手牌响应速度。",
-                    "统一立直{yakuman}{base_value}设为 0 时的规则处理：将其视作禁用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），并在规则管理页{mangan}设置表中正确显示为 0 点。"
+                    "扩展国标{GB_FANNAME_35}与立直算分提速优化，并使算分进度反馈更平滑。",
+                    "规范立直{yakuman}{base_value}设为 0 时的规则判定及{mangan}设置表显示。"
                 ],
                 tw: [
-                    "新增國標{GB_FANNAME_35}算分分支剪枝並收緊立直役種分數上界估計，同時將算分與{ready}試算的進度更新改為依時間節流，進一步提升複雜手牌回應速度。",
-                    "統一立直{yakuman}{base_value}設為 0 時的規則處理：將其視作停用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），並在規則管理頁{mangan}設定表中正確顯示為 0 分。"
+                    "擴展國標{GB_FANNAME_35}與立直算分提速優化，並使算分進度回饋更平滑。",
+                    "規範立直{yakuman}{base_value}設為 0 時的規則判定及{mangan}設定表顯示。"
                 ],
                 hk: [
-                    "新增國標{GB_FANNAME_35}計分分支剪枝並收緊立直役種分數上界估計，同時將計分同{ready}試算嘅進度更新改做按時間節流，進一步提升複雜手牌回應速度。",
-                    "統一立直{yakuman}{base_value}設做 0 嗰陣嘅規則處理：將佢當作停用{yakuman}倍率（同步修正{JP_YAKUNAME_71}判定），並喺規則管理頁{mangan}設定表入面正確顯示做 0 分。"
+                    "擴展國標{GB_FANNAME_35}同立直計分提速優化，並令計分進度回饋更流暢。",
+                    "規範立直{yakuman}{base_value}設做 0 時嘅規則判定同{mangan}設定表顯示。"
                 ],
                 ja: [
-                    "国標の{GB_FANNAME_35}計算に枝刈りを追加して立直役の上界推定を強化し、点数計算・{ready}試算の進捗通知を時間ベースの間引きに変更。",
-                    "立直の{yakuman}{base_value}が 0 の場合の挙動を統一し、{yakuman}倍率無効として扱うよう調整（{JP_YAKUNAME_71}判定含む）し、ルール管理ページの{mangan}設定表でも 0 点と表示。"
+                    "国標{GB_FANNAME_35}と立直の点数計算をさらに高速化し、進捗表示の更新を滑らかに調整。",
+                    "立直の{yakuman}{base_value}が 0 の場合の判定および{mangan}設定表の表示を整理。"
                 ],
                 en: [
-                    "Added branch pruning for MCR <span class='fan'>{GB_FANNAME_35}</span>, tightened Riichi upper-bound estimation, and switched scoring and {ready:lower} progress updates to time-based throttling for smoother responsiveness.",
-                    "Unified Riichi handling when the {yakuman} {base_value:lower} is set to 0 so {yakuman:lower} multipliers are treated as disabled (including <span class='fan'>{JP_YAKUNAME_71}</span>), and displayed 0 in the Rules-page {mangan} settings table."
+                    "Extended scoring speedups to MCR <span class='fan'>{GB_FANNAME_35}</span> and Riichi with smoother progress updates.",
+                    "Standardized Riichi behavior and {mangan} table display when {yakuman} {base_value:lower} is 0."
                 ]
             }
         },
@@ -75,19 +75,19 @@
             date: "2026-12-17",
             items: {
                 cn: [
-                    "重构国标、立直、台湾与{mode_sc_name}四大算分引擎，引入牌型拆解分支剪枝、分数上界估计与副露组合合并等优化，在不改变算分结果的前提下大幅缩短多面子、多{joker}及多杠等复杂手牌的计算耗时。"
+                    "全面优化国标、立直、台湾与{mode_sc_name}四大算分引擎，大幅提升复杂手牌计算速度。"
                 ],
                 tw: [
-                    "重構國標、立直、台灣與{mode_sc_name}四大算分引擎，引入牌型拆解分支剪枝、分數上界估計與副露組合合併等優化，在不改變算分結果的前提下大幅縮短多面子、多{joker}及多槓等複雜手牌的計算耗時。"
+                    "全面優化國標、立直、台灣與{mode_sc_name}四大算分引擎，大幅提升複雜手牌計算速度。"
                 ],
                 hk: [
-                    "重構國標、立直、台灣同{mode_sc_name}四大計分引擎，引入牌型拆解分支剪枝、分數上界估計同副露組合合併等優化，喺唔改變計分結果嘅前提下大幅縮短多面子、多{joker}同多槓等複雜手牌嘅計算耗時。"
+                    "全面優化國標、立直、台灣同{mode_sc_name}四大計分引擎，大幅提升複雜手牌計算速度。"
                 ],
                 ja: [
-                    "国標・立直・台湾・{mode_sc_name}の4ルールの点数計算エンジンを刷新し、面子分解の枝刈り・スコア上界推定・副露組み合わせ統合を導入。計算結果を変えずに多面子・多{joker}・多槓など複雑手牌の計算時間を大幅に短縮。"
+                    "国標・立直・台湾・{mode_sc_name}の4ルールの計算エンジンを刷新し、複雑な手牌の計算速度を大幅に向上。"
                 ],
                 en: [
-                    "Overhauled all four scoring engines (MCR, Riichi, Taiwanese, and {mode_sc_name}) with decomposition branch-and-bound pruning, score upper-bound estimation, and meld-group deduplication, dramatically speeding up complex hands with many melds, {joker:lower}s, or kongs while preserving exact results."
+                    "Overhauled all four scoring engines (MCR, Riichi, Taiwanese, and {mode_sc_name}), dramatically speeding up complex hands."
                 ]
             }
         },
@@ -96,19 +96,19 @@
             date: "2026-12-17",
             items: {
                 cn: [
-                    "各算分分页的{ready}试算新增实时进度条、已完成{wait}牌数与预计剩余时间显示，并可在计算过程中逐张输出已完成的{win}结果。"
+                    "{ready}试算新增实时进度条与预计剩余时间，并支持逐张展示{win}结果。"
                 ],
                 tw: [
-                    "各算分分頁的{ready}試算新增即時進度條、已完成{wait}牌數與預計剩餘時間顯示，並可在計算過程中逐張輸出已完成的{win}結果。"
+                    "{ready}試算新增即時進度條與預計剩餘時間，並支援逐張展示{win}結果。"
                 ],
                 hk: [
-                    "各計分分頁嘅{ready}試算新增即時進度條、已完成{wait}牌數同預計剩餘時間顯示，並可以喺計算過程中逐張輸出已完成嘅{win}結果。"
+                    "{ready}試算新增即時進度條同預計剩餘時間，並支援逐張展示{win}結果。"
                 ],
                 ja: [
-                    "各点数計算タブの{ready}試算にリアルタイム進捗バー・完了済み{wait}ち牌数・残り時間予測を追加し、計算完了した牌から順次{win}結果を表示。"
+                    "{ready}試算に進捗バーと残り時間予測を追加し、完了分から順次{win}結果を表示。"
                 ],
                 en: [
-                    "Added a live progress bar, completed {wait:lower} count, and estimated remaining time to {ready:lower} scoring across all score tabs, streaming finished {win:lower} results incrementally."
+                    "Added a live progress bar, ETA, and incremental results to {ready:lower} scoring."
                 ]
             }
         },
@@ -117,29 +117,29 @@
             date: "2026-12-17",
             items: {
                 cn: [
-                    "{mode_sc_name}改以「{dealer}」与「{ui_first_turn}」组合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令统一为 <b>~F</b> 与 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），并补充对应规则说明。",
-                    "各算分分页新增「{ui_reset}」按钮，支持记忆各牌理分页牌型开关与立直{player_4}／{player_3}切换状态，并新增立直算点过程即时预览。",
-                    "规则管理页开放立直底{JP_FU_unit}自订并重排台湾麻将台种表；同时完善国标{GB_FANNAME_100}、立直{player_4}／{player_3}与停用牌型时的算分及界面联动。"
+                    "{mode_sc_name}改以「{dealer}」与「{ui_first_turn}」判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}，并补充对应说明。",
+                    "各算分分页新增「{ui_reset}」按钮与配置记忆，并支持立直算点过程即时预览。",
+                    "规则管理页开放立直底{JP_FU_unit}编辑并重排台湾麻将列表，完善国标{GB_FANNAME_100}与立直停用牌型联动。"
                 ],
                 tw: [
-                    "{mode_sc_name}改以「{dealer}」與「{ui_first_turn}」組合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令統一為 <b>~F</b> 與 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），並補充對應規則說明。",
-                    "各算分分頁新增「{ui_reset}」按鈕，支援記憶各牌理分頁牌型開關與立直{player_4}／{player_3}切換狀態，並新增立直算點過程即時預覽。",
-                    "規則管理頁開放立直底{JP_FU_unit}自訂並重排台灣麻將台種表；同時完善國標{GB_FANNAME_100}、立直{player_4}／{player_3}與停用牌型時的算分及介面聯動。"
+                    "{mode_sc_name}改以「{dealer}」與「{ui_first_turn}」判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}，並補充對應說明。",
+                    "各算分分頁新增「{ui_reset}」按鈕與設定記憶，並支援立直算點過程即時預覽。",
+                    "規則管理頁開放立直底{JP_FU_unit}編輯並重排台灣麻將列表，完善國標{GB_FANNAME_100}與立直停用牌型聯動。"
                 ],
                 hk: [
-                    "{mode_sc_name}改用「{dealer}」同「{ui_first_turn}」組合判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}（指令統一做 <b>~F</b> 同 <b>=E</b>，移除 <b>~A</b>／<b>~B</b>），並補充對應規則說明。",
-                    "各計分分頁新增「{ui_reset}」掣，支援記憶各牌理分頁牌型開關同立直{player_4}／{player_3}切換狀態，並新增立直算點過程即時預覽。",
-                    "規則管理頁開放立直底{JP_FU_unit}自訂同重排台灣麻雀台種表；同時完善國標{GB_FANNAME_100}、立直{player_4}／{player_3}同停用牌型時嘅計分及介面聯動。"
+                    "{mode_sc_name}改用「{dealer}」同「{ui_first_turn}」判定{SC_FAN_NAME_12}／{SC_FAN_NAME_13}，並補充對應說明。",
+                    "各計分分頁新增「{ui_reset}」掣同設定記憶，並支援立直算點過程即時預覽。",
+                    "規則管理頁開放立直底{JP_FU_unit}編輯同重排台灣麻雀列表，完善國標{GB_FANNAME_100}同立直停用牌型聯動。"
                 ],
                 ja: [
-                    "{mode_sc_name}の{SC_FAN_NAME_12}・{SC_FAN_NAME_13}判定を「{dealer}」と「{ui_first_turn}」の併用に変更（コマンドを <b>~F</b>・<b>=E</b> に統一し <b>~A</b>・<b>~B</b> を廃止）し、解説文を追加。",
-                    "各点数計算タブに「{ui_reset}」ボタンを追加し、牌理タブの役形チェックや立直の{player_4}・{player_3}切替状態を保持。また立直計算中の暫定プレビュー表示に対応。",
-                    "ルール管理ページで立直の基本{JP_FU_unit}編集に対応し、台湾麻雀の役一覧を再配列。あわせて国標の{GB_FANNAME_100}・立直の{player_4}／{player_3}や無効化設定に応じた計算・UI連動を修正。"
+                    "{mode_sc_name}の{SC_FAN_NAME_12}・{SC_FAN_NAME_13}判定を「{dealer}」と「{ui_first_turn}」の併用に改め、解説を追加。",
+                    "各点数計算タブに「{ui_reset}」ボタンと設定保持機能、立直計算中の暫定プレビューを追加。",
+                    "ルール管理ページで基本{JP_FU_unit}編集と台湾麻雀一覧の再配列に対応し、無効化設定との連動を修正。"
                 ],
                 en: [
-                    "Refactored {mode_sc_name} <span class='fan'>{SC_FAN_NAME_12}</span>/<span class='fan'>{SC_FAN_NAME_13}</span> to use <i>{dealer}</i> and <i>{ui_first_turn}</i> toggles (unifying commands to <b>~F</b>/<b>=E</b> and removing <b>~A</b>/<b>~B</b>), and added rule descriptions.",
-                    "Added a \"{ui_reset}\" button to all score tabs, persisted tile-theory type toggles and 4P/3P switches, and added live interim previews during Riichi scoring.",
-                    "Enabled editing Riichi base {JP_FU_unit:lower} and reordered the Taiwanese table in the Rules page; refined scoring and UI guards for MCR <span class='fan'>{GB_FANNAME_100}</span>, 4P/3P Riichi, and disabled hand types."
+                    "Updated {mode_sc_name} <span class='fan'>{SC_FAN_NAME_12}</span>/<span class='fan'>{SC_FAN_NAME_13}</span> to use <i>{dealer}</i> and <i>{ui_first_turn}</i> with rule descriptions.",
+                    "Added \"{ui_reset}\" buttons, persisted tab preferences, and live Riichi scoring previews.",
+                    "Enabled editing Riichi base {JP_FU_unit:lower}, reordered the Taiwanese table, and refined MCR/Riichi scoring guards."
                 ]
             }
         },
@@ -148,29 +148,29 @@
             date: "2026-12-17",
             items: {
                 cn: [
-                    "台湾麻将新增「{TW_FAN_NAME_39}」计台与规则页例牌，并纳入「{rule_name_tw_mjking}」相关预设。",
-                    "国标与台湾麻将花牌算分支持多重花组与{flowers}{joker}（含通用{joker}与台湾{TW_FAN_NAME_17}权衡），并规范补花区非花牌计分。",
-                    "立直算点完善补花／{JP_YAKUNAME_99}区与{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}联合最优匹配（覆盖{normal}、{JP_YAKUNAME_17}与{kokushi}，并支持{player_3}缺门牌排除）。"
+                    "台湾麻将新增「{TW_FAN_NAME_39}」计台与牌例，并纳入「{rule_name_tw_mjking}」预设。",
+                    "国标与台湾麻将{flowers}算分支持多重花组及{flowers}{joker}最优匹配。",
+                    "完善立直{JP_YAKUNAME_99}与{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}计算，支持{player_3}缺门排除。"
                 ],
                 tw: [
-                    "台灣麻將新增「{TW_FAN_NAME_39}」計台與規則頁牌例，並納入「{rule_name_tw_mjking}」相關預設。",
-                    "國標與台灣麻將花牌算台支援多重花組與{flowers}{joker}（含通用{joker}與台灣{TW_FAN_NAME_17}權衡），並規範補花區非花牌計分。",
-                    "立直算點完善補花／{JP_YAKUNAME_99}區與{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}聯合最優配對（涵蓋{normal}、{JP_YAKUNAME_17}與{kokushi}，並支援{player_3}缺門牌排除）。"
+                    "台灣麻將新增「{TW_FAN_NAME_39}」計台與牌例，並納入「{rule_name_tw_mjking}」預設。",
+                    "國標與台灣麻將{flowers}算台支援多重花組及{flowers}{joker}最優配對。",
+                    "完善立直{JP_YAKUNAME_99}與{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌中的{joker}及{flowers}計算，支援{player_3}缺門排除。"
                 ],
                 hk: [
-                    "台灣麻雀新增「{TW_FAN_NAME_39}」計台同規則頁牌例，並納入「{rule_name_tw_mjking}」相關預設。",
-                    "國標同台灣麻雀花牌計分支援多重花組同{flowers}{joker}（含通用{joker}同台灣{TW_FAN_NAME_17}權衡），並規範補花區非花牌計分。",
-                    "立直算點完善補花／{JP_YAKUNAME_99}區同{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌入面嘅{joker}同{flowers}聯合最優配對（涵蓋{normal}、{JP_YAKUNAME_17}同{kokushi}，並支援{player_3}缺門牌排除）。"
+                    "台灣麻雀新增「{TW_FAN_NAME_39}」計台同牌例，並納入「{rule_name_tw_mjking}」預設。",
+                    "國標同台灣麻雀{flowers}計分支援多重花組同{flowers}{joker}最優配對。",
+                    "完善立直{JP_YAKUNAME_99}同{JP_YAKUNAME_96}／{JP_YAKUNAME_97}指示牌入面嘅{joker}同{flowers}計算，支援{player_3}缺門排除。"
                 ],
                 ja: [
-                    "台湾麻雀に「{TW_FAN_NAME_39}」の計算とルール解説牌例を追加し、「{rule_name_tw_mjking}」関連プリセットへ組み込み。",
-                    "国標・台湾麻雀の花牌計算で複数組および{flowers}{joker}（汎用{joker}・台湾{TW_FAN_NAME_17}との最適化含む）に対応し、補花欄の非花牌処理を整理。",
-                    "立直の点数計算で抜き／補花欄と{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示牌における{joker}・{flowers}の連動最適配分に対応（{normal}・{JP_YAKUNAME_17}・{kokushi}および{player_3}除外牌に対応）。"
+                    "台湾麻雀に「{TW_FAN_NAME_39}」と牌例を追加し、「{rule_name_tw_mjking}」プリセットへ組み込み。",
+                    "国標・台湾麻雀の{flowers}計算で複数組および{flowers}{joker}の最適配分に対応。",
+                    "立直の{JP_YAKUNAME_99}や{JP_YAKUNAME_96}・{JP_YAKUNAME_97}表示牌における{joker}・{flowers}計算および{player_3}除外牌に対応。"
                 ],
                 en: [
-                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_39}</span> scoring and Rules-page examples, enabled in \"{rule_name_tw_mjking}\" presets.",
-                    "Extended MCR and Taiwanese flower scoring to support multiple flower sets and {flowers} {joker}s (including universal {joker}s and Taiwanese <span class='fan'>{TW_FAN_NAME_17}</span> trade-offs), and refined non-flower bonus tile handling.",
-                    "Enhanced Riichi scoring with joint optimal {joker} and {flowers} matching across bonus/{JP_YAKUNAME_99} tiles and {JP_YAKUNAME_96}/{JP_YAKUNAME_97} indicators (covering {normal}, <span class='fan'>{JP_YAKUNAME_17}</span>, {kokushi}, and {player_3:lower} banned-tile exclusions)."
+                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_39}</span> scoring and examples to \"{rule_name_tw_mjking}\" presets.",
+                    "Extended MCR and Taiwanese {flowers:lower} scoring with multi-set and {flowers:lower} {joker:lower} optimization.",
+                    "Improved Riichi {joker:lower} and {flowers:lower} matching across {JP_YAKUNAME_99} and {JP_YAKUNAME_96}/{JP_YAKUNAME_97} indicators, plus {player_3:lower} tile exclusions."
                 ]
             }
         },
@@ -179,29 +179,29 @@
             date: "2026-12-16",
             items: {
                 cn: [
-                    "台湾麻将新增「{TW_FAN_NAME_37}」（含 5 项规则开关、牌理可重复／不重复切换与例牌生成）与「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}选项）计台，新增「{rule_name_tw_mjking}」与「{rule_name_tw_mjking_nico}」预设，并调整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}与{TW_FAN_NAME_6}复合选项；算分入口按牌理独立展示，违反规则时显示「{wrong_win}」。",
-                    "台湾、立直与国标麻将的{gb_prevalent_wind}／{jp_prevailing_wind}扩展支持三元牌（中、发、白），指令支持白板缩写 <b>O</b>、中英文单字符风位、<b>!I</b> 联动台湾{JP_YAKUNAME_3}及 <b>@n</b>；补充{skin_ms_cat}与{skin_ms_mermaid}的{joker}样式，并完善国标与立直停用特殊牌型时的算分联动。",
-                    "优化牌理与算分核心代码结构（统一特殊牌型向听入口）并校对规则管理页多语系表述。"
+                    "台湾麻将新增「{TW_FAN_NAME_37}」与「{TW_FAN_NAME_38}」计台及「{rule_name_tw_mjking}」等预设，违反规则时显示「{wrong_win}」。",
+                    "各规则{gb_prevalent_wind}／{jp_prevailing_wind}扩展支持三元牌并新增白板缩写 <b>O</b> 等指令，补全多款皮肤的{joker}样式。",
+                    "精简牌理与算分内部结构，并校对规则管理页多语系表述。"
                 ],
                 tw: [
-                    "台灣麻將新增「{TW_FAN_NAME_37}」（含 5 項規則開關、牌理可重複／不重複切換與牌例生成）與「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}選項）計台，新增「{rule_name_tw_mjking}」與「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}與{TW_FAN_NAME_6}複合選項；算分入口依牌理獨立顯示，違反規則時顯示「{wrong_win}」。",
-                    "台灣、立直與國標麻將的{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位、<b>!I</b> 聯動台灣{JP_YAKUNAME_3}及 <b>@n</b>；補充{skin_ms_cat}與{skin_ms_mermaid}的{joker}樣式，並完善國標與立直停用特殊牌型時的算分聯動。",
-                    "優化牌理與算分核心程式碼結構（統一特殊牌型向聽入口）並校對規則管理頁多語系表述。"
+                    "台灣麻將新增「{TW_FAN_NAME_37}」與「{TW_FAN_NAME_38}」計台及「{rule_name_tw_mjking}」等預設，違反規則時顯示「{wrong_win}」。",
+                    "各規則{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌並新增白板縮寫 <b>O</b> 等指令，補全多款皮膚的{joker}樣式。",
+                    "精簡牌理與算分內部結構，並校對規則管理頁多語系表述。"
                 ],
                 hk: [
-                    "台灣麻雀新增「{TW_FAN_NAME_37}」（含 5 項規則開關、牌理可重複／不重複切換同牌例生成）同「{TW_FAN_NAME_38}」（含{JP_YAKUNAME_3}選項）計台，新增「{rule_name_tw_mjking}」同「{rule_name_tw_mjking_nico}」預設，並調整{TW_FAN_NAME_17}、{TW_FAN_NAME_5}同{TW_FAN_NAME_6}複合選項；計分入口按牌理獨立顯示，違反規則時顯示「{wrong_win}」。",
-                    "台灣、立直同國標麻雀嘅{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌（中、發、白），指令支援白板縮寫 <b>O</b>、中英文單字元風位、<b>!I</b> 聯動台灣{JP_YAKUNAME_3}同 <b>@n</b>；補充{skin_ms_cat}同{skin_ms_mermaid}嘅{joker}樣式，並完善國標同立直停用特殊牌型時嘅計分聯動。",
-                    "優化牌理同算分核心程式碼結構（統一特殊牌型向聽入口）並校對規則管理頁多語系表述。"
+                    "台灣麻雀新增「{TW_FAN_NAME_37}」同「{TW_FAN_NAME_38}」計台同「{rule_name_tw_mjking}」等預設，違反規則時顯示「{wrong_win}」。",
+                    "各規則{gb_prevalent_wind}／{jp_prevailing_wind}擴充支援三元牌同新增白板縮寫 <b>O</b> 等指令，補全多款皮膚嘅{joker}樣式。",
+                    "精簡牌理同算分內部結構，並校對規則管理頁多語系表述。"
                 ],
                 ja: [
-                    "台湾麻雀に「{TW_FAN_NAME_37}」（5 設定・牌理の重複可／不可切替・牌例生成）と「{TW_FAN_NAME_38}」（{JP_YAKUNAME_3}入力欄）の計算を追加し、「{rule_name_tw_mjking}」「{rule_name_tw_mjking_nico}」プリセット追加および{TW_FAN_NAME_17}・{TW_FAN_NAME_5}・{TW_FAN_NAME_6}の複合設定を整理。計算タブはルール設定に依らず牌理条件で表示し、無効時は「{wrong_win}」を表示。",
-                    "台湾・立直・国標麻雀の{gb_prevalent_wind}・{jp_prevailing_wind}で三元牌（白・發・中）に対応し、白の省略記号 <b>O</b>・単文字風位・台湾{JP_YAKUNAME_3}対応の <b>!I</b>・<b>@n</b> コマンドを追加。また{skin_ms_cat}・{skin_ms_mermaid}の{joker}表示を補完し、国標・立直で特殊役を無効化した際の計算連動を修正。",
-                    "牌理・点数計算の内部構造を整理（特殊形の向聴判定を共通化）し、ルール管理ページの多言語表記を校閲。"
+                    "台湾麻雀に「{TW_FAN_NAME_37}」「{TW_FAN_NAME_38}」と「{rule_name_tw_mjking}」プリセットを追加し、無効時に「{wrong_win}」を表示。",
+                    "各ルールの{gb_prevalent_wind}・{jp_prevailing_wind}で三元牌や <b>O</b> 等の略記に対応し、複数スキンの{joker}表示を補完。",
+                    "牌理・点数計算の内部構造を整理し、ルール管理ページの表記を校閲。"
                 ],
                 en: [
-                    "Added Taiwanese Mahjong <span class='fan'>{TW_FAN_NAME_37}</span> (with 5 rule toggles, a duplicate/unique pair theory switch, and example generation) and <span class='fan'>{TW_FAN_NAME_38}</span> (with an <span class='fan'>{JP_YAKUNAME_3}</span> toggle), added the \"{rule_name_tw_mjking}\" and \"{rule_name_tw_mjking_nico}\" presets, and refined <span class='fan'>{TW_FAN_NAME_17}</span>, <span class='fan'>{TW_FAN_NAME_5}</span>, and <span class='fan'>{TW_FAN_NAME_6}</span> options; Taiwanese score tabs now follow tile theory independently and show \"{wrong_win}\" when disallowed.",
-                    "Extended {gb_prevalent_wind} / {jp_prevailing_wind} across Taiwanese, Riichi, and MCR rules to support Dragon tiles, added the <b>O</b> White Dragon shorthand, single-character wind flags, <b>!I</b> for Taiwanese <span class='fan'>{JP_YAKUNAME_3}</span>, and <b>@n</b>; added {joker} overlays for {skin_ms_cat}/{skin_ms_mermaid} and respected disabled special-hand rules in MCR/Riichi scoring.",
-                    "Streamlined core theory and scoring internals and refined multilingual Rules-page wording."
+                    "Added Taiwanese <span class='fan'>{TW_FAN_NAME_37}</span>, <span class='fan'>{TW_FAN_NAME_38}</span>, \"{rule_name_tw_mjking}\" presets, and \"{wrong_win}\" indicators.",
+                    "Extended {gb_prevalent_wind}/{jp_prevailing_wind} to support Dragons, added <b>O</b> and wind shorthands, and completed {joker:lower} overlays.",
+                    "Streamlined core theory and scoring internals and refined rule descriptions."
                 ]
             }
         },
@@ -210,29 +210,29 @@
             date: "2026-12-16",
             items: {
                 cn: [
-                    "统一全站折叠交互与旋转箭头图标（结果区与选项卡片改用纯图标按钮并优化首列排版）；置顶手牌区新增卡片样式与滚动紧凑吸顶动效，并按立牌与副露实际占位统一缩放手牌。",
-                    "优化主计算器移动端布局与体验：页首说明默认折叠可点按展开、计算后自动收起键盘并定位至结果区、分标签改为横向滑动，并使算分选项、{res_discard_choices}与结果牌面更紧凑对齐。",
-                    "规则管理页移动端默认收合各番／台／役种说明与牌例（点击行或展开箭头按需加载显示），并精简{GB_FANNAME_35}选项文案。"
+                    "统一全站折叠按钮样式；置顶手牌区新增卡片外观与吸顶动效，并自动适配手牌及副露宽度。",
+                    "优化移动端布局与操作体验：支持说明收合、计算后自动定位结果区与分标签横向滑动。",
+                    "规则管理页移动端默认收合说明与牌例（点击按需展开），并精简{GB_FANNAME_35}文案。"
                 ],
                 tw: [
-                    "統一全站摺疊互動與旋轉箭頭圖示（結果區與選項卡片改用純圖示按鈕並優化首列排版）；置頂手牌區新增卡片樣式與捲動精簡吸頂動效，並依立牌與副露實際佔寬統一縮放手牌。",
-                    "優化主計算機行動端佈局與體驗：頁首說明預設摺疊可點按展開、計算後自動收起鍵盤並定位至結果區、分頁籤改為橫向滑動，並使算分選項、{res_discard_choices}與結果牌面更緊湊對齊。",
-                    "規則管理頁行動端預設收合各台／役種說明與牌例（點擊列或展開箭頭按需載入顯示），並精簡{GB_FANNAME_35}選項文案。"
+                    "統一全站摺疊按鈕樣式；置頂手牌區新增卡片外觀與吸頂動效，並自動適配手牌及副露寬度。",
+                    "優化行動端佈局與操作體驗：支援說明收合、計算後自動定位結果區與分頁籤橫向滑動。",
+                    "規則管理頁行動端預設收合說明與牌例（點擊按需展開），並精簡{GB_FANNAME_35}文案。"
                 ],
                 hk: [
-                    "統一全站收埋互動同旋轉箭頭圖示（結果區同選項卡片改用純圖示掣並優化首列排版）；置頂手牌區新增卡片樣式同捲動精簡吸頂動效，並按立牌同副露實際佔寬統一縮放手牌。",
-                    "優化主計算機手機端佈局同體驗：頁首說明預設收埋可撳掣展開、計算後自動收起鍵盤並捲去結果區、分頁籤改做橫向滑動，並令算分選項、{res_discard_choices}同結果牌面更緊湊對齊。",
-                    "規則管理頁手機端預設收埋各番／役種說明同牌例（撳嗰行或者展開箭頭按需載入顯示），並精簡{GB_FANNAME_35}選項文案。"
+                    "統一全站收埋掣樣式；置頂手牌區新增卡片外觀同吸頂動效，並自動適配手牌同副露寬度。",
+                    "優化手機端佈局同操作體驗：支援說明收埋、計算後自動捲去結果區同分頁籤橫向滑動。",
+                    "規則管理頁手機端預設收埋說明同牌例（撳掣按需展開），並精簡{GB_FANNAME_35}文案。"
                 ],
                 ja: [
-                    "サイト全体の折りたたみ操作と回転矢印アイコンを統一（結果欄・設定カードはアイコンボタン化）；固定手牌バーにカードデザインとスクロール連動の縮小アニメを追加し、手牌と副露の実幅に応じて牌サイズを最適化。",
-                    "計算機のモバイル表示と操作性を改善：冒頭の概要を折りたたみ式にし、計算後に自動でキーボードを閉じて結果へスクロール、タブを横スクロール化して選択肢・{res_discard_choices}・結果牌をより見やすく調整。",
-                    "ルール管理ページのモバイル表示で各役の解説と牌例を初期折りたたみ化し（行または矢印のタップで展開・生成）、{GB_FANNAME_35}設定の選択肢表記を簡潔化。"
+                    "サイト全体の折りたたみボタンを統一し、固定手牌バーにカードデザインと自動サイズ調整を導入。",
+                    "モバイル表示と操作性を改善し、概要の折りたたみ、結果への自動スクロール、横スクロールタブに対応。",
+                    "ルール管理ページのモバイル版で解説と牌例を初期折りたたみ化し、{GB_FANNAME_35}表記を簡潔化。"
                 ],
                 en: [
-                    "Unified site-wide disclosure controls and rotating chevron icons (switching result-section and option-card toggles to icon buttons); upgraded the sticky hand bar with card styling, scroll-compact transitions, and unified hand/meld width scaling.",
-                    "Overhauled calculator mobile layout and usability: made the intro collapsible, auto-dismissed the keyboard and scrolled to results on calculation, enabled horizontal tab scrolling, and tightened option cards, discard rows, and result tile sizing.",
-                    "Made Rules-page entry descriptions and example tiles collapsible on mobile (expanding and generating on demand), and streamlined <span class='fan'>{GB_FANNAME_35}</span> option labels."
+                    "Unified disclosure buttons and upgraded the sticky hand bar with card styling and adaptive tile sizing.",
+                    "Improved mobile UX with collapsible intro text, auto-scroll to results, and horizontally scrollable tabs.",
+                    "Collapsed Rules-page details by default on mobile (expanding on tap) and streamlined <span class='fan'>{GB_FANNAME_35}</span> labels."
                 ]
             }
         },

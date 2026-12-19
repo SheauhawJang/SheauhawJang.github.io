@@ -948,8 +948,9 @@ html[data-theme="dark"][data-cardskin="dark"] {
 }
 
 .kb-panes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px 16px;
 }
 
@@ -957,9 +958,7 @@ html[data-theme="dark"][data-cardskin="dark"] {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  width: 100%;
-  max-width: 470px;
-  margin-inline: auto;
+  flex: 0 1 400px;
   min-width: 0;
 }
 
@@ -969,7 +968,7 @@ html[data-theme="dark"][data-cardskin="dark"] {
 }
 
 .input-card-button {
-  width: 7.8%;
+  width: 7.5%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -988,7 +987,7 @@ html[data-theme="dark"][data-cardskin="dark"] {
 .kb-extra-slots {
   margin-top: auto;
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   gap: 6px;
 }
 
@@ -1007,7 +1006,7 @@ html[data-theme="dark"][data-cardskin="dark"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
-  max-width: 470px;
+  max-width: 400px;
   margin-inline: auto;
 }
 
@@ -2594,6 +2593,7 @@ details > summary:hover::after {
   }
 
   .kb-panes {
+    display: grid;
     grid-template-columns: 1fr;
     gap: 0;
   }

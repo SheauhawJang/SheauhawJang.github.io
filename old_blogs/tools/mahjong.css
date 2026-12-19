@@ -55,10 +55,6 @@
 
   /* 麻將手牌/背紋 mask 濾鏡轉換 (原色 #f49829 -> 各主題色) */
   --tile-mask-filter: hue-rotate(103deg) saturate(0.76) brightness(0.8);
-  --tile-filter: none;
-  --tile-hover-filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
-  --tile-btn-hover-filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25)) brightness(1.05);
-  --tile-active-filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 html[data-theme="pink"] {
@@ -718,13 +714,13 @@ details[open] > summary::after {
   .meld-group.closed-meld:hover .card-div,
   .meld-group.open-meld:has(.rotated-tile:hover) .card-div {
     transform: translateY(-6px);
-    filter: var(--tile-hover-filter);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
     z-index: 10;
   }
 
   .input-card-button:hover {
     transform: translateY(-5px);
-    filter: var(--tile-btn-hover-filter);
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25)) brightness(1.05);
   }
 
   .card-div:has(.card-overlay):active,
@@ -732,7 +728,7 @@ details[open] > summary::after {
   .meld-group.open-meld:has(.rotated-tile:active) .card-div,
   .input-card-button:active {
     transform: translateY(-1px);
-    filter: var(--tile-active-filter);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
     transition:
       transform 0.05s ease,
       filter 0.05s ease;
@@ -853,21 +849,8 @@ details[open] > summary::after {
     1px 1px 0 white;
 }
 
-html[data-theme="dark"][data-cardskin="dark"] {
-  --tile-filter: drop-shadow(0 0 3px rgba(185, 205, 245, 0.32));
-  --tile-hover-filter: drop-shadow(0 2px 10px rgba(185, 205, 245, 0.48));
-  --tile-btn-hover-filter: drop-shadow(0 2px 10px rgba(185, 205, 245, 0.42)) brightness(1.08);
-  --tile-active-filter: drop-shadow(0 0 5px rgba(185, 205, 245, 0.36));
-}
-
-:where(html[data-theme="dark"][data-cardskin="dark"]) .card-div:not(:empty) {
-  filter: var(--tile-filter);
-}
-
-.card-helper.card-helper-dark,
-.card-helper-r.card-helper-dark {
-  color: #ff6b5e;
-  text-shadow: 0 0 1px #000;
+html[data-theme="dark"] .card-dark {
+  filter: drop-shadow(0 0 3px rgba(185, 205, 245, 0.32));
 }
 
 .card-helper {
@@ -2616,7 +2599,7 @@ details > summary:hover::after {
 
   .input-card-button:active {
     transform: translateY(2px) scale(0.93);
-    filter: var(--tile-active-filter) brightness(0.92);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)) brightness(0.92);
     transition:
       transform 0.05s ease,
       filter 0.05s ease;

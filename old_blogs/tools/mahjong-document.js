@@ -1076,10 +1076,6 @@ function useRightHelper(id) {
                 return false;
         }
 }
-function useDarkHelper(tile) {
-    if (cardskin !== "dark") return false;
-    return hasJPCard(typeof tile === "object" ? tile : { id: tile });
-}
 function getCardHelperDiv(tile, width, unit = "%", t = "") {
     if (!useHelper()) return "";
     const id = typeof tile === "number" ? tile : (tile && tile.id);
@@ -1087,10 +1083,9 @@ function getCardHelperDiv(tile, width, unit = "%", t = "") {
     const helper = (HelperArray[id] !== undefined) ? HelperArray[id] : "";
     const fontSize = (width !== undefined && !isNaN(width)) ? getCardHelperFontSize(width, unit) : null;
     const rh = useRightHelper(id) ? " card-helper-right" : "";
-    const dk = useDarkHelper(tile) ? " card-helper-dark" : "";
     const styleAttr = fontSize ? ` style="font-size: ${fontSize}px"` : "";
-    if (t === "r") return `<span class="card-helper-r${rh}${dk}"${styleAttr}>${helper}</span>`;
-    return `<span class="card-helper${rh}${dk}"${styleAttr}>${helper}</span>`;
+    if (t === "r") return `<span class="card-helper-r${rh}"${styleAttr}>${helper}</span>`;
+    return `<span class="card-helper${rh}"${styleAttr}>${helper}</span>`;
 }
 let cardskin = "jp";
 function hasGBCard(id) {
@@ -1165,7 +1160,7 @@ function getCardImage(id, t = "", onclick = "") {
     const isDark = cardskin === "dark" && hasJPCard(id);
     const mask = isDark ? "" : `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
     const isNikki = overlay?.includes("card-img-overlay-nikki");
-    const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki"].filter(Boolean).join(" ");
+    const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki", isDark && "card-dark"].filter(Boolean).join(" ");
     const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
     if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : isDark ? `./darkcards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
     const skinDir = isCatMermaid && hasJPCard(id) ? cardskin : "cards";
@@ -1197,7 +1192,7 @@ function getBackCardHtml(onclick = "") {
     const isDark = cardskin === "dark";
     const mask = isDark ? "" : `<img src="./cards/fb.png" class="card-tile-mask">`;
     const src = isDark ? "./darkcards/back.png" : "./cards/b.png";
-    const cls = onclick ? "card-fixed-image clickable" : "card-fixed-image";
+    const cls = ["card-fixed-image", onclick && "clickable", isDark && "card-dark"].filter(Boolean).join(" ");
     const clickAttr = onclick ? ` onclick="${onclick}"` : "";
     return `${mask}<img src="${src}"${clickAttr} class="${cls}">`;
 }
@@ -1773,13 +1768,11 @@ function getImageId(img, withtype = false) {
     if (!withtype) return id(filename).id;
     return { idx: id(filename.slice(-2)), type: filename.at(-3) ?? "" }
 }
-function createCardHelperSpan(tile, type = "") {
-    const idx = typeof tile === "object" ? tile.id : tile;
+function createCardHelperSpan(idx, type = "") {
     const displayNumber = HelperArray[idx];
     const numberSpan = document.createElement("span");
     numberSpan.className = type === "r" ? "card-helper-r" : "card-helper";
     if (useRightHelper(idx)) numberSpan.className += " card-helper-right";
-    if (useDarkHelper(tile)) numberSpan.className += " card-helper-dark";
     numberSpan.textContent = displayNumber ?? "";
     return numberSpan;
 }
@@ -1795,7 +1788,7 @@ function syncCardHelpers(root = document) {
         const { idx } = getImageId(img, true);
         if (idx.id === undefined) return;
         const type = div.classList.contains("rotated-tile") ? "r" : "";
-        div.prepend(createCardHelperSpan(idx, type));
+        div.prepend(createCardHelperSpan(idx.id, type));
     });
 }
 function adjustButtonsFontSize() {
@@ -2161,7 +2154,6 @@ function syncCardSkinSelect(skin = cardskin) {
 }
 function updateCardSkin(skin) {
     if (skin) localStorage.setItem("cardskin", (cardskin = skin));
-    document.documentElement.dataset.cardskin = cardskin;
     syncCardSkinSelect(skin);
     const divs = document.querySelectorAll(".card-div");
     divs.forEach((div) => {
@@ -2184,7 +2176,6 @@ function updateCardSkin(skin) {
         if (!isBack) {
             div.querySelectorAll("[class*='card-helper']").forEach((span) => {
                 span.classList.toggle("card-helper-right", useRightHelper(idx.id));
-                span.classList.toggle("card-helper-dark", useDarkHelper(idx));
             });
         }
     });

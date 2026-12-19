@@ -374,6 +374,9 @@ const loc_all = {
     kb_extend_kong: { cn: "加杠", hk: "加槓", tw: "加槓", ja: "加槓", en: "Extend Kong" },
     kb_conceal_kong: { cn: "暗杠", hk: "暗槓", tw: "暗槓", ja: "暗槓", en: "Conceal Kong" },
     kb_bonus: { cn: "补花", hk: "補花", tw: "補花", ja: "抜き", en: "+Bonus" },
+    kb_calc: { cn: "计算", tw: "計算", hk: "計算", ja: "計算", en: "Calculate" },
+    kb_tab_basic: { cn: "序数牌·{suit_z}", hk: "序數牌·{suit_z}", tw: "序數牌·{suit_z}", ja: "数牌・{suit_z}", en: "Suits & Honors" },
+    kb_tab_extra: { cn: "更多功能", hk: "更多功能", tw: "更多功能", ja: "その他の機能", en: "More Features" },
 
     ui_control_commands: { cn: "控制命令", hk: "控制命令", tw: "控制命令", ja: "制御コマンド", en: "Control Commands" },
     gb_prevalent_wind: { cn: "圈风", hk: "圈風", tw: "圈風", ja: "圏風", en: "Prevalent Wind" },
@@ -419,6 +422,7 @@ const loc_all = {
     skin_dm: { cn: "最终幻想XIV牌画", tw: "最終幻想XIV牌畫", hk: "最終幻想XIV牌畫", ja: "FF14牌画", en: "Final Fantasy XIV Skin" },
     skin_ms_cat: { cn: "猫咪雀圣牌画", tw: "貓咪雀聖牌畫", hk: "貓咪雀聖牌畫", ja: "にゃんこ雀聖牌画", en: "Cat Saint Skin" },
     skin_ms_mermaid: { cn: "飞鸟与鱼牌画", tw: "飛鳥與魚牌畫", hk: "飛鳥與魚牌畫", ja: "にゃんこマーメイド牌画", en: "Birdie and Fishie Skin" },
+    skin_dark: { cn: "暗色牌画", tw: "暗色牌畫", hk: "暗色牌畫", ja: "ダーク牌画", en: "Dark Skin" },
 
     theme_green: { cn: "绿色", tw: "綠色", hk: "綠色", ja: "緑", en: "Green" },
     theme_pink: { cn: "粉色", tw: "粉色", hk: "粉色", ja: "ピンク", en: "Pink" },
@@ -429,8 +433,18 @@ const loc_all = {
     nav_sim: { cn: "{GB_FANNAME_86}", tw: "{GB_FANNAME_86}", hk: "{GB_FANNAME_86}", ja: "{GB_FANNAME_86}", en: "Heaven" },
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
+    result_view_switch: { cn: "结果显示", tw: "結果顯示", hk: "結果顯示", ja: "結果表示", en: "Result View" },
+    result_view_step: { cn: "牌理计算", tw: "牌理計算", hk: "牌理計算", ja: "牌理計算", en: "Theory" },
+    result_view_score: { cn: "分数计算", tw: "分數計算", hk: "分數計算", ja: "点数計算", en: "Score" },
+    mobile_empty_hint: {
+        cn: "点击「{kb_calc}」查看结果",
+        tw: "點擊「{kb_calc}」查看結果",
+        hk: "點擊「{kb_calc}」查看結果",
+        ja: "「{kb_calc}」を押して結果を表示",
+        en: "Tap \"{kb_calc}\" to view results"
+    },
 
-    app_version: "v5.2.2",
+    app_version: "v5.2.5",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -542,9 +556,9 @@ const loc_all = {
     rule_jp_group_online: { cn: "线上对战", tw: "線上對戰", hk: "網上對戰", ja: "ネット麻雀", en: "Online Games" },
     rule_jp_group_jmf: { cn: "日麻联", tw: "日麻聯", hk: "日麻聯", ja: "日麻連", en: "JMF" },
     rule_jp_classical_note: {
-        cn: "本计算器除现代立直麻将外，也支持同体系的古典麻将计分。",
-        tw: "本計算機除現代立直麻將外，亦支援同體系的古典麻將計分。",
-        hk: "本計算機除咗現代立直麻雀之外，亦支援同體系嘅古典麻雀計分。",
+        cn: "本计算器除现代立直麻将外，也支持同体系的古典麻将分数计算。",
+        tw: "本計算機除現代立直麻將外，亦支援同體系的古典麻將分數計算。",
+        hk: "本計算機除咗現代立直麻雀之外，亦支援同體系嘅古典麻雀分數計算。",
         ja: "本ツールは現代の立直麻雀に加え、同系統の古典麻雀の点数計算にも対応しています。",
         en: "In addition to modern Riichi Mahjong, this calculator also supports scoring for Traditional Mahjong of the same lineage."
     },

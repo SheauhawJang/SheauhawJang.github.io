@@ -1,55 +1,72 @@
-﻿function realdvd(tiles, full_tcnt, guse) {
+﻿function prepareRevDvd(nm, np, tiles) {
+    const revLd = Array(sizeUT * 7);
+    let sizeDvd = 0;
+    for (let i = sizeUT - 1; i >= 0; --i) {
+        const ldi = i * 7;
+        revLd[ldi] = sizeDvd;
+        revLd[ldi + 1] = tiles[JokerC] + 1;
+        revLd[ldi + 2] = revLd[ldi + 1] * (tiles[JokerB[i]] + 1);
+        revLd[ldi + 3] = revLd[ldi + 2] * (tiles[JokerA[i]] + 1);
+        let mui = 0, muj = 0;
+        if (SeqCheck(i - 1)) ((mui = tiles[i]), (muj = tiles[i - 1]));
+        if (SeqCheck(i)) mui = tiles[i];
+        revLd[ldi + 4] = revLd[ldi + 3] * (muj + 1);
+        revLd[ldi + 5] = revLd[ldi + 4] * (mui + 1);
+        revLd[ldi + 6] = revLd[ldi + 5] * (np + 1);
+        sizeDvd += revLd[ldi + 6] * (nm + 1);
+    }
+    return { dvd: Array(sizeDvd).fill(null), ldDvd: revLd };
+}
+function realdvd(tiles, full_tcnt, guse) {
     const nm = Math.floor(full_tcnt / 3);
     const np = full_tcnt % 3 ? 1 : 0;
-    const { dvd, ldDvd } = prepareDvd(nm, np, tiles);
+    const { dvd, ldDvd } = prepareRevDvd(nm, np, tiles);
     const cnt = kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse);
     return { cnt, dvd, ldDvd };
 }
-function kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em = 0, ep = 0, i = 0, ui = 0, uj = 0, aj = 0, bj = 0, cj = 0) {
-    if (i >= sizeUT)
-        if (em === nm && ep === np) return 1;
-        else return 0;
+function kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em = 0, ep = 0, i = sizeUT - 1, ui = 0, uj = 0, aj = 0, bj = 0, cj = 0) {
+    if (i < 0) return em === nm && ep === np ? 1 : 0;
     const dpi = indexDvd(ldDvd, em, ep, i, ui, uj, aj, bj, cj);
     if (dvd[dpi] !== null) return dvd[dpi].cnt;
     let nxti;
-    for (nxti = i + 1; nxti < sizeUT; ++nxti) if (guse[nxti] !== Infinity) break;
+    for (nxti = i - 1; nxti >= 0; --nxti) if (guse[nxti] !== Infinity) break;
     if (guse[i] === Infinity) {
-        // only when i === 0, which means all usage should be 0
         const ans = kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em, ep, nxti, 0, 0, 0, 0, 0);
-        if (ans) dvd[dpi] = { cnt: ans, nxt: [{ p: 0, s: 0, k: 0, nxti, dpi: indexDvd(ldDvd, em, ep, nxti, 0, 0, 0, 0, 0) }] };
+        if (ans) dvd[dpi] = { cnt: ans, nxt: [{ p: 0, s: 0, k: 0, nxti, dpi: nxti >= 0 ? indexDvd(ldDvd, em, ep, nxti, 0, 0, 0, 0, 0) : -1 }] };
         return ans;
     }
     dvd[dpi] = { cnt: 0, nxt: [] };
     let [ra, rb, rc] = [tiles[JokerA[i]] - aj, tiles[JokerB[i]] - bj, tiles[JokerC] - cj];
     let ei = tiles[i];
-    if (JokerA[i] !== JokerA[nxti]) ((ei += ra), (ra = aj = 0));
-    if (JokerB[i] !== JokerB[nxti]) ((ei += rb), (rb = bj = 0));
-    if (i >= sizeUT) ((ei += rc), (rc = cj = 0));
+    const nextA = nxti >= 0 ? JokerA[nxti] : -1, nextB = nxti >= 0 ? JokerB[nxti] : -1;
+    if (JokerA[i] !== nextA) ((ei += ra), (ra = aj = 0));
+    if (JokerB[i] !== nextB) ((ei += rb), (rb = bj = 0));
     const rsum = ra + rb + rc;
     const mp = np - ep;
-    const ms = SeqCheck(i) && guse[i + 1] !== Infinity && guse[i + 2] !== Infinity;
-    for (let p = 0; p <= mp; ++p)
+    const ms = i >= 2 && SeqCheck(i - 2) && guse[i - 1] !== Infinity && guse[i - 2] !== Infinity;
+    for (let p = mp; p >= 0; --p)
         for (let s = 0; !s || ms; ++s) {
             let [ti, tj, tk] = [s + ui + p * 2, s + uj, s];
             let es = 0;
             if (s) {
-                ((es += Math.max(tj - tiles[i + 1], 0)), (tj = Math.min(tj, tiles[i + 1])));
-                ((es += Math.max(tk - tiles[i + 2], 0)), (tk = Math.min(tk, tiles[i + 2])));
+                ((es += Math.max(tj - tiles[i - 1], 0)), (tj = Math.min(tj, tiles[i - 1])));
+                ((es += Math.max(tk - tiles[i - 2], 0)), (tk = Math.min(tk, tiles[i - 2])));
             }
             const jk = rsum - es - Math.max(ti - ei, 0); // jokers can used in Kezi
             if (jk < 0) break; // joker used exceed by seq and pair
             const rk = Math.max(ei - ti, 0); // cnt of remain real tiles
             const mmk = Math.ceil(rk / 3); // all remain real tiles show be used in Kezi
             const rmk = Math.floor((rk + jk) / 3);
-            for (let k = mmk; k <= rmk; ++k) {
+            for (let k = rmk; k >= mmk; --k) {
                 let e = Math.max(ti + k * 3 - ei, 0) + es;
                 const uaj = Math.min(ra, e);
                 const ubj = Math.min(rb, e - uaj);
                 const ucj = Math.min(rc, e - uaj - ubj);
+                const nextDpi = nxti >= 0 ? indexDvd(ldDvd, em + s + k, ep + p, nxti, tj, tk, aj + uaj, bj + ubj, cj + ucj) : -1;
                 const ans = kernelRealDvd(tiles, nm, np, dvd, ldDvd, guse, em + s + k, ep + p, nxti, tj, tk, aj + uaj, bj + ubj, cj + ucj);
                 if (ans) {
                     dvd[dpi].cnt += ans;
-                    dvd[dpi].nxt.push({ p, s, k, nxti, dpi: indexDvd(ldDvd, em + s + k, ep + p, nxti, tj, tk, aj + uaj, bj + ubj, cj + ucj) });
+                    dvd[dpi].nxt.push({ p, s, k, nxti, dpi: nextDpi });
                 }
             }
         }
@@ -69,13 +86,13 @@ function makeProgressTicker(emit) {
 let DVD_PRUNE_THRESHOLD = 2048;
 const [DVD_F19, DVD_FTERM, DVD_F5, DVD_FDD, DVD_FALL] = [1, 2, 4, 8, 15];
 
-function dvdEdgeFlags(i, p, s, k) {
+function dvdEdgeFlags(i, p, s, k, si = i) {
     if (!(p + s + k)) return DVD_FALL;
     if (i >= 27) return DVD_F19;
-    const pk = p + k > 0, num = NumberArray[i];
-    const ok19 = (!pk || OrphanArray[i]) && (!s || num === 0 || num === 6);
-    const ok5 = (!pk || num === 4) && (!s || (num >= 2 && num <= 4));
-    const okDD = !k && (!p || num === 4) && (!s || num === 0 || num === 6);
+    const pk = p + k > 0, num = NumberArray[i], numS = NumberArray[si];
+    const ok19 = (!pk || OrphanArray[i]) && (!s || numS === 0 || numS === 6);
+    const ok5 = (!pk || num === 4) && (!s || (numS >= 2 && numS <= 4));
+    const okDD = !k && (!p || num === 4) && (!s || numS === 0 || numS === 6);
     return (ok19 ? 3 : 0) | (ok5 ? 4 : 0) | (okDD ? 8 : 0);
 }
 
@@ -97,13 +114,13 @@ function buildDvdSummary(dvd) {
         let mSeq = 0, mTri = 0, mSTri = 0, mWTri = 0, mDTri = 0, flg = 0, iMustCat = 0x0f;
         const nxt = node.nxt;
         for (let j = 0; j < nxt.length; ++j) {
-            const n = nxt[j], cdpi = n.dpi, leaf = n.nxti >= sizeUT;
+            const n = nxt[j], cdpi = n.dpi, leaf = n.nxti < 0;
             if (!leaf && !vis[cdpi]) rec(n.nxti, cdpi);
             const pk = n.p + n.k > 0;
-            const eLo = (n.s ? SEQ_LO[i] : 0) | (pk ? TILE_LO[i] : 0);
+            const eLo = (n.s ? SEQ_LO[i - 2] : 0) | (pk ? TILE_LO[i] : 0);
             const eHi = pk ? TILE_HI[i] : 0;
             const eCat = catFromLoHi(eLo, eHi);
-            const eFlg = dvdEdgeFlags(i, n.p, n.s, n.k);
+            const eFlg = dvdEdgeFlags(i, n.p, n.s, n.k, n.s ? i - 2 : i);
             uMayLo |= leaf ? eLo : eLo | mayLo[cdpi];
             uMayHi |= leaf ? eHi : eHi | mayHi[cdpi];
             iMustLo &= leaf ? eLo : eLo | mustLo[cdpi];
@@ -127,7 +144,7 @@ function buildDvdSummary(dvd) {
         ((maxSeq[dpi] = mSeq), (maxTri[dpi] = mTri), (maxSuitTri[dpi] = mSTri), (maxWindTri[dpi] = mWTri), (maxDragTri[dpi] = mDTri));
         ((flags[dpi] = flg), (mustCat[dpi] = iMustCat));
     }
-    if (dvd[0]) rec(0, 0);
+    if (dvd[0]) rec(sizeUT - 1, 0);
     return { dvd, mayLo, mayHi, mustLo, mustHi, pairLo, pairHi, maxSeq, maxTri, maxSuitTri, maxWindTri, maxDragTri, flags, mustCat };
 }
 
@@ -191,7 +208,7 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
                 if (isSeq([a, a + 1, b])) submeld[i].push([a, a + 1, b]);
             }
         else {
-            for (let j = 0; j < sizeUT; ++j)
+            for (let j = sizeUT - 1; j >= 0; --j)
                 if (canBeReal(j, wfc)) {
                     submeld[i].push(wfc.length === 3 ? tri[j] : quad[j]);
                     if (wfc.length === 3 && wfc[1] >= sizeUT && SeqCheck(j)) submeld[i].push(seq[j]);
@@ -260,7 +277,7 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
     let melds = Array(nmp).fill(null);
     let msze = 0;
     let summary = null, subSuffixes = null, remGrpCnt = null, prevGrpSlot = null;
-    function dfs(f, i = 0, dpi = 0) {
+    function dfs(f, i = sizeUT - 1, dpi = 0) {
         if (msze === nmp) {
             f(melds, ota);
             return;
@@ -269,14 +286,14 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
         for (let j = 0; j < ans.nxt.length; ++j) {
             const n = ans.nxt[j];
             for (let p = 0; p < n.p; ++p) melds[msze++] = pair[i];
-            for (let s = 0; s < n.s; ++s) melds[msze++] = seq[i];
+            for (let s = 0; s < n.s; ++s) melds[msze++] = seq[i - 2];
             for (let k = 0; k < n.k; ++k) melds[msze++] = tri[i];
             ota[i] += n.p * 2 + n.s + n.k * 3;
-            if (n.s) ((ota[i + 1] += n.s), (ota[i + 2] += n.s));
+            if (n.s) ((ota[i - 1] += n.s), (ota[i - 2] += n.s));
             dfs(f, n.nxti, n.dpi);
             msze -= n.p + n.s + n.k;
             ota[i] -= n.p * 2 + n.s + n.k * 3;
-            if (n.s) ((ota[i + 1] -= n.s), (ota[i + 2] -= n.s));
+            if (n.s) ((ota[i - 1] -= n.s), (ota[i - 2] -= n.s));
         }
     }
     function search(makePruner, onLeaf, onSkip) {
@@ -394,12 +411,12 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
             for (let j = 0; j < nxt.length; ++j) {
                 const n = nxt[j], pk = n.p + n.k > 0;
                 for (let p = 0; p < n.p; ++p) melds[msze++] = pair[i];
-                for (let sq = 0; sq < n.s; ++sq) melds[msze++] = seq[i];
+                for (let sq = 0; sq < n.s; ++sq) melds[msze++] = seq[i - 2];
                 for (let k = 0; k < n.k; ++k) melds[msze++] = tri[i];
                 ota[i] += n.p * 2 + n.s + n.k * 3;
-                if (n.s) ((ota[i + 1] += n.s), (ota[i + 2] += n.s));
+                if (n.s) ((ota[i - 1] += n.s), (ota[i - 2] += n.s));
 
-                const eLo = (n.s ? SEQ_LO[i] : 0) | (pk ? TILE_LO[i] : 0), eHi = pk ? TILE_HI[i] : 0;
+                const eLo = (n.s ? SEQ_LO[i - 2] : 0) | (pk ? TILE_LO[i] : 0), eHi = pk ? TILE_HI[i] : 0;
                 st.remM -= n.s + n.k;
                 st.remP -= n.p;
                 st.curLo = prevLo | eLo;
@@ -414,11 +431,11 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
                     else if (i <= 30) st.curWindTri += n.k;
                     else st.curDragTri += n.k;
                 }
-                st.curFlags = prevFlags & dvdEdgeFlags(i, n.p, n.s, n.k);
+                st.curFlags = prevFlags & dvdEdgeFlags(i, n.p, n.s, n.k, n.s ? i - 2 : i);
 
                 let nextHog = hogDone, nextUsed = usedBeforeI;
-                const lim = n.nxti < sizeUT ? n.nxti : sizeUT;
-                for (let t = i; t < lim; ++t) {
+                const lim = n.nxti >= 0 ? n.nxti : -1;
+                for (let t = i; t > lim; --t) {
                     const c = ota[t] + nqCounts[t];
                     nextUsed += c;
                     nextHog += c >> 2;
@@ -437,7 +454,7 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
                 st.remP += n.p;
                 msze -= n.p + n.s + n.k;
                 ota[i] -= n.p * 2 + n.s + n.k * 3;
-                if (n.s) ((ota[i + 1] -= n.s), (ota[i + 2] -= n.s));
+                if (n.s) ((ota[i - 1] -= n.s), (ota[i - 2] -= n.s));
             }
             ((st.curLo = prevLo), (st.curHi = prevHi), (st.curCat = prevCat), (st.curHead = prevHead), (st.curFlags = prevFlags));
         }
@@ -445,10 +462,10 @@ function MeldsPermutation(aids, tiles = getTiles(aids[0]), full_tcnt = aids[0].l
         function stepSub(k, cLo, cHi, cCat, cFlags, cSeq, cST, cWT, cDT, cNq) {
             syncSubInfo(k, cLo, cHi, cCat, cFlags, cSeq, cST, cWT, cDT, cNq);
             if (k === S) {
-                stepPruned(0, 0, 0, 0);
+                stepPruned(sizeUT - 1, 0, 0, 0);
                 return;
             }
-            st.i = 0;
+            st.i = sizeUT - 1;
             st.msze = 0;
             st.maxHog = totalNQTiles >> 2;
             if (canPrune(st, 0)) {
@@ -2169,7 +2186,7 @@ function predictJPTreeYaku(prof, comp, setting, M5, mq, tsumo, aids, ck, kongs, 
                     const cnt = oTri[hi] + cTri[hi];
                     if (cnt) lockedYh = comp ? lockedYh + cnt * tv : tv > lockedYh ? tv : lockedYh;
                     const bit = 1 << (hi - 27);
-                    if (((rTriHi & bit) && capOTri > 0) || (hi >= pst.i && (mayHi & bit) && capCTri > 0)) {
+                    if (((rTriHi & bit) && capOTri > 0) || (hi <= pst.i && (mayHi & bit) && capCTri > 0)) {
                         if (hi < 31) {
                             if (tv > maxWindYh) maxWindYh = tv;
                         } else if (tv > maxDragYh) maxDragYh = tv;
@@ -2341,14 +2358,14 @@ function buildDvdDoraUB(dvd, du) {
         let best = 0;
         const nxt = node.nxt;
         for (let j = 0; j < nxt.length; ++j) {
-            const n = nxt[j], leaf = n.nxti >= sizeUT;
+            const n = nxt[j], leaf = n.nxti < 0;
             if (!leaf && !vis[n.dpi]) rec(n.nxti, n.dpi);
-            const v = (n.p * 2 + n.k * 3) * du[i] + (n.s ? n.s * (du[i] + du[i + 1] + du[i + 2]) : 0) + (leaf ? 0 : maxD[n.dpi]);
+            const v = (n.p * 2 + n.k * 3) * du[i] + (n.s ? n.s * (du[i] + du[i - 1] + du[i - 2]) : 0) + (leaf ? 0 : maxD[n.dpi]);
             if (v > best) best = v;
         }
         maxD[dpi] = best;
     }
-    if (dvd[0]) rec(0, 0);
+    if (dvd[0]) rec(sizeUT - 1, 0);
     return maxD;
 }
 function predictJPYakuman(stage, M, comp, setting, M5, mq, tsumo, aids, ck, kongs, seqCnt, triCnt, C, head, has46 = false, has45 = false, has44 = false, has39 = false) {
@@ -4524,19 +4541,19 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                 const n = nxt[j];
                 if (onlyAllSeqPairFn && (n.k > 0 || (n.p > 0 && !onlyAllSeqPairFn(i)))) continue;
                 for (let q = 0; q < n.p; ++q) melds[msze++] = pair[i];
-                for (let q = 0; q < n.s; ++q) melds[msze++] = seq[i];
+                for (let q = 0; q < n.s; ++q) melds[msze++] = seq[i - 2];
                 for (let q = 0; q < n.k; ++q) melds[msze++] = tri[i];
                 ta[i] += n.p * 2 + n.s + n.k * 3;
-                if (n.s) ((ta[i + 1] += n.s), (ta[i + 2] += n.s));
+                if (n.s) ((ta[i - 1] += n.s), (ta[i - 2] += n.s));
                 curSeq += n.s;
                 walk(n.nxti, n.dpi);
                 curSeq -= n.s;
                 msze -= n.p + n.s + n.k;
                 ta[i] -= n.p * 2 + n.s + n.k * 3;
-                if (n.s) ((ta[i + 1] -= n.s), (ta[i + 2] -= n.s));
+                if (n.s) ((ta[i - 1] -= n.s), (ta[i - 2] -= n.s));
             }
         }
-        walk(0, 0);
+        walk(sizeUT - 1, 0);
         return found;
     }
 
@@ -4726,8 +4743,8 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                         const mayHi = s.mayHi[dpi], rTriHi = subInfo.remTriMayHi;
                         const cW0 = oTri[27] + curTri[27], cW1 = oTri[28] + curTri[28], cW2 = oTri[29] + curTri[29], cW3 = oTri[30] + curTri[30];
                         const baseVw = cW0 * vwArr[0] + cW1 * vwArr[1] + cW2 * vwArr[2] + cW3 * vwArr[3];
-                        const aW0 = (rTriHi & 1) !== 0 || (27 >= pst.i && (mayHi & 1) !== 0), aW1 = (rTriHi & 2) !== 0 || (28 >= pst.i && (mayHi & 2) !== 0);
-                        const aW2 = (rTriHi & 4) !== 0 || (29 >= pst.i && (mayHi & 4) !== 0), aW3 = (rTriHi & 8) !== 0 || (30 >= pst.i && (mayHi & 8) !== 0);
+                        const aW0 = (rTriHi & 1) !== 0 || (27 <= pst.i && (mayHi & 1) !== 0), aW1 = (rTriHi & 2) !== 0 || (28 <= pst.i && (mayHi & 2) !== 0);
+                        const aW2 = (rTriHi & 4) !== 0 || (29 <= pst.i && (mayHi & 4) !== 0), aW3 = (rTriHi & 8) !== 0 || (30 <= pst.i && (mayHi & 8) !== 0);
                         let maxAddVw = 0;
                         if (aW0 && vwArr[0] > maxAddVw) maxAddVw = vwArr[0];
                         if (aW1 && vwArr[1] > maxAddVw) maxAddVw = vwArr[1];
@@ -4736,7 +4753,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
 
                         const cD0 = oTri[31] + curTri[31], cD1 = oTri[32] + curTri[32], cD2 = oTri[33] + curTri[33];
                         const baseVd = (cD0 + cD1 + cD2) * w11;
-                        const aD0 = (rTriHi & 16) !== 0 || (31 >= pst.i && (mayHi & 16) !== 0), aD1 = (rTriHi & 32) !== 0 || (32 >= pst.i && (mayHi & 32) !== 0), aD2 = (rTriHi & 64) !== 0 || (33 >= pst.i && (mayHi & 64) !== 0);
+                        const aD0 = (rTriHi & 16) !== 0 || (31 <= pst.i && (mayHi & 16) !== 0), aD1 = (rTriHi & 32) !== 0 || (32 <= pst.i && (mayHi & 32) !== 0), aD2 = (rTriHi & 64) !== 0 || (33 <= pst.i && (mayHi & 64) !== 0);
                         const cW = [cW0, cW1, cW2, cW3], aW = [aW0, aW1, aW2, aW3];
                         const cD = [cD0, cD1, cD2], aD = [aD0, aD1, aD2];
 

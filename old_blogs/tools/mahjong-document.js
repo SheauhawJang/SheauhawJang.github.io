@@ -445,6 +445,7 @@ const updateScoreVisiableUI = debounce(function (visiable) {
         if (vid.some((e) => e[0] === scoretab_usr)) switchScoreTab(scoretab_usr, true);
         else switchScoreTab(vid[0][0], true);
     }
+    syncResultViewUI(vid.length > 0);
 }, ui_debounce_delay);
 function updateScoreVisiable(id, visiable = "none", immediate = false) {
     score_enabled[id] = visiable !== "none";
@@ -658,6 +659,14 @@ function tilesInfo(tcnt) {
     return `<span class="hand-meta-count">${countLine}</span><span class="hand-meta-type">${typeLabel}</span><span class="hand-meta-req">${reqLine}</span>`;
 }
 window.tilesInfo = tilesInfo;
+function renderOutputHand() {
+    if (!aids) return;
+    const totalCnt = getHandEquivCount(aids[0], aids[1]);
+    document.getElementById("output-pic").innerHTML = tilesImage(aids[0], undefined, totalCnt) + subtilesImage(aids[1], totalCnt);
+    document.getElementById("output-pic-bonus").innerHTML = tilesImage(aids[2], 1);
+    document.getElementById("output-pic-doras").innerHTML = tilesImage(aids[3], 2);
+    document.getElementById("output-pic-uras").innerHTML = tilesImage(aids[4], 2);
+}
 function prepareInputUI(input = document.getElementById("inputText").value) {
     sessionStorage.setItem("inputText", input);
     const nextSearch = getCalcSearch(input, false);
@@ -688,12 +697,8 @@ function prepareInputUI(input = document.getElementById("inputText").value) {
         });
     }
     const tcnt = tids.length;
-    const totalCnt = getHandEquivCount(tids, aids[1]);
     document.getElementById("output-cnt").innerHTML = tilesInfo(tcnt);
-    document.getElementById("output-pic").innerHTML = tilesImage(tids, undefined, totalCnt) + subtilesImage(aids[1], totalCnt);
-    document.getElementById("output-pic-bonus").innerHTML = tilesImage(bids, 1);
-    document.getElementById("output-pic-doras").innerHTML = tilesImage(aids[3], 2);
-    document.getElementById("output-pic-uras").innerHTML = tilesImage(aids[4], 2);
+    renderOutputHand();
     document.getElementsByClassName("output-box-head")[0].style.display = "block";
     drawInputCards();
     syncStickyHeadHeight();
@@ -722,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612181612");
+    worker = new Worker("mahjong-worker.js?v=202612191842");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -828,6 +833,8 @@ function startWorkerCalculation() {
             default:
                 worker.terminate();
                 worker = null;
+                for (let i = 0; i < 5; ++i) updateScoreVisiableBar[i].immediate(score_enabled[i] ? "block" : "none");
+                updateScoreVisiableUI.immediate();
                 break;
         }
     };
@@ -835,6 +842,7 @@ function startWorkerCalculation() {
     worker.postMessage({ task, aids, tiles, subtiles });
 }
 function processInput() {
+    document.documentElement.dataset.hasResult = "1";
     prepareInputUI();
     startWorkerCalculation();
 }
@@ -870,7 +878,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612181612");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612191842");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1043,7 +1051,8 @@ function loadInput() {
     else if (s !== null) subkey_info = e.value = s;
     else randomInputText();
     drawInputCards();
-    processInput();
+    if (!isMobileLayout() || u !== null) processInput();
+    else document.documentElement.dataset.hasResult = "0";
 }
 function getCardHelperFontSize(width, unit) {
     const bodyWidth = document.body.clientWidth || document.documentElement.clientWidth;
@@ -1067,6 +1076,10 @@ function useRightHelper(id) {
                 return false;
         }
 }
+function useDarkHelper(tile) {
+    if (cardskin !== "dark") return false;
+    return hasJPCard(typeof tile === "object" ? tile : { id: tile });
+}
 function getCardHelperDiv(tile, width, unit = "%", t = "") {
     if (!useHelper()) return "";
     const id = typeof tile === "number" ? tile : (tile && tile.id);
@@ -1074,9 +1087,10 @@ function getCardHelperDiv(tile, width, unit = "%", t = "") {
     const helper = (HelperArray[id] !== undefined) ? HelperArray[id] : "";
     const fontSize = (width !== undefined && !isNaN(width)) ? getCardHelperFontSize(width, unit) : null;
     const rh = useRightHelper(id) ? " card-helper-right" : "";
+    const dk = useDarkHelper(tile) ? " card-helper-dark" : "";
     const styleAttr = fontSize ? ` style="font-size: ${fontSize}px"` : "";
-    if (t === "r") return `<span class="card-helper-r${rh}"${styleAttr}>${helper}</span>`;
-    return `<span class="card-helper${rh}"${styleAttr}>${helper}</span>`;
+    if (t === "r") return `<span class="card-helper-r${rh}${dk}"${styleAttr}>${helper}</span>`;
+    return `<span class="card-helper${rh}${dk}"${styleAttr}>${helper}</span>`;
 }
 let cardskin = "jp";
 function hasGBCard(id) {
@@ -1118,6 +1132,7 @@ function getCardImage(id, t = "", onclick = "") {
     if (cardskin === "saki-zenkoku" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-zenkoku/${name}.png`, t, "card-img-overlay-saki-zenkoku");
     if (cardskin === "saki-ver2.0" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-ver2.0/${name}.png`, t, "card-img-overlay-saki-2");
     if (cardskin === "dm" && hasJPCard(id)) overlay = getOverlay(`./dmcards/${name}.png`, t);
+    if (cardskin === "dark" && hasJPCard(id)) overlay = getOverlay(`./darkcards/${name}.png`, t);
     // prettier-ignore
     if (cardskin === "qq")
         switch (id.id) {
@@ -1147,11 +1162,12 @@ function getCardImage(id, t = "", onclick = "") {
         }
     if (!overlay && id.id === 31 && id.sp) overlay = getOverlay(`./cards/0z.png`, t);
     if (!overlay && id.id > JokerC && id.id <= 50) overlay = getOverlay(`./cards/${name}.png`, t);
-    const mask = `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
+    const isDark = cardskin === "dark" && hasJPCard(id);
+    const mask = isDark ? "" : `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
     const isNikki = overlay?.includes("card-img-overlay-nikki");
     const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki"].filter(Boolean).join(" ");
     const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
-    if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
+    if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : isDark ? `./darkcards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
     const skinDir = isCatMermaid && hasJPCard(id) ? cardskin : "cards";
     return `${mask}<img src="./${skinDir}/${t}${name}.png"${fixedAttr}>`;
 }
@@ -1177,9 +1193,17 @@ function outputCardImageRotated(id, width) {
     }
     return rotCard(Array.isArray(id) ? id[0] : id, containerStyle);
 }
+function getBackCardHtml(onclick = "") {
+    const isDark = cardskin === "dark";
+    const mask = isDark ? "" : `<img src="./cards/fb.png" class="card-tile-mask">`;
+    const src = isDark ? "./darkcards/back.png" : "./cards/b.png";
+    const cls = onclick ? "card-fixed-image clickable" : "card-fixed-image";
+    const clickAttr = onclick ? ` onclick="${onclick}"` : "";
+    return `${mask}<img src="${src}"${clickAttr} class="${cls}">`;
+}
 function outputCardImageBack(width) {
     const styleAttr = (width !== undefined && !isNaN(width)) ? ` style="width: ${width}%;"` : "";
-    return `<div class="card-div"${styleAttr}><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" class="card-fixed-image"></div>`;
+    return `<div class="card-div"${styleAttr}>${getBackCardHtml()}</div>`;
 }
 function outputCardImageEmpty(width) {
     if (width !== undefined && !isNaN(width)) return `<div class="card-div" style="width: ${width / 5}%;"></div>`;
@@ -1232,7 +1256,7 @@ function getHandEquivCount(tids, sids) {
     return total;
 }
 function getHandCardWidth(cnt, bonus) {
-    const isMobile = window.matchMedia("(width <= 512px)").matches;
+    const isMobile = isMobileLayout();
     let width = isMobile ? 7 : 5;
     const max_card = isMobile ? 25.5 : 35;
     if (cnt >= max_card) width = 100 / max_card;
@@ -1302,7 +1326,7 @@ function inputCardImageRotated(ids, i, j, width, unit) {
     return `<div class="card-div rotated-tile" style="width: ${w}${unit};"><div class="card-overlay"></div>${getCardHelperDiv(ids[singleIdx], width, unit, "r")}${getCardImage(ids[singleIdx], "r", `removeInput(${singleIdx}, ${j}, 1)`)}</div>`;
 }
 function inputCardImageBack(i, j, width, unit) {
-    return `<div class="card-div" style="width: ${width}${unit};"><div class="card-overlay"></div><img src="./cards/fb.png" class="card-tile-mask"><img src="./cards/b.png" onclick="removeInput(${i}, ${j}, 0)" class="card-fixed-image clickable"></div>`;
+    return `<div class="card-div" style="width: ${width}${unit};"><div class="card-overlay"></div>${getBackCardHtml(`removeInput(${i}, ${j}, 0)`)}</div>`;
 }
 function inputCardImageEmpty(width, unit) {
     return `<div class="card-div" style="width: ${width / 5}${unit};"></div>`;
@@ -1310,16 +1334,22 @@ function inputCardImageEmpty(width, unit) {
 function drawInputCards() {
     ipids = splitTiles(document.getElementById("inputText").value);
     const div = document.getElementById("input-pic");
+    const bonusd = document.getElementById("input-pic-bonus");
+    const dorap = document.getElementById("input-pic-dorap");
+    const urap = document.getElementById("input-pic-urap");
     let output = "";
     let width = 400 / 14;
+    let slotW = width;
     let height = (400 * CARDSIZEHRR) / 14 / CARDSIZEW;
     let unit = "px";
-    if (window.matchMedia("(width <= 512px)").matches) {
+    if (isMobileLayout()) {
         const cs = getComputedStyle(div);
         const innerW = Math.max(0, div.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
         width = innerW / 20;
         height = (innerW * CARDSIZEHRR) / 20 / CARDSIZEW;
-        unit = "px";
+        const doraCs = getComputedStyle(dorap);
+        const doraInner = Math.max(0, dorap.clientWidth - parseFloat(doraCs.paddingLeft) - parseFloat(doraCs.paddingRight));
+        slotW = doraInner ? Math.min(24, Math.max(16, Math.floor(doraInner / 5))) : width;
     }
     const tids = ipids[0];
     for (let i = 0; i < tids.length; ++i) output += inputCardImage(tids, i, -1, width, unit);
@@ -1345,29 +1375,26 @@ function drawInputCards() {
                         output += inputCardImageRotated(sids[i], [j, j + 1], i, width, unit);
                         j++;
                     } else output += inputCardImageRotated(sids[i], j, i, width, unit);
-                else output += inputCardImage(sids[i], j, i, width, unit, false);
+                else output += inputCardImage(sids[i], j, i, width, unit);
             output += `</div>`;
         }
     }
     div.style.setProperty("--input-pic-h", `${height}${unit}`);
     div.innerHTML = output;
     output = "";
-    const bonusd = document.getElementById("input-pic-bonus");
     const bids = ipids[2];
-    for (let i = 0; i < bids.length; ++i) output += inputCardImage(bids, i, -2, width, unit);
+    for (let i = 0; i < bids.length; ++i) output += inputCardImage(bids, i, -2, slotW, unit);
     bonusd.innerHTML = output;
-    if (bids.length === 0) bonusd.innerHTML = `<div class="card-div" style="width: ${width}${unit};"><img src="./cards/e.png" class="card-fixed-image"></div>`;
+    if (bids.length === 0) bonusd.innerHTML = `<div class="card-div" style="width: ${slotW}${unit};"><img src="./cards/e.png" class="card-fixed-image"></div>`;
     output = "";
-    const dorap = document.getElementById("input-pic-dorap");
     const dorapids = ipids[3];
-    for (let i = 0; i < dorapids.length; ++i) output += inputCardImage(dorapids, i, -3, width, unit);
-    for (let i = dorapids.length; i < 5; ++i) output += inputCardImageBack(i, -3, width, unit);
+    for (let i = 0; i < dorapids.length; ++i) output += inputCardImage(dorapids, i, -3, slotW, unit);
+    for (let i = dorapids.length; i < 5; ++i) output += inputCardImageBack(i, -3, slotW, unit);
     dorap.innerHTML = output;
     output = "";
-    const urap = document.getElementById("input-pic-urap");
     const urapids = ipids[4];
-    for (let i = 0; i < urapids.length; ++i) output += inputCardImage(urapids, i, -4, width, unit);
-    for (let i = urapids.length; i < 5; ++i) output += inputCardImageBack(i, -4, width, unit);
+    for (let i = 0; i < urapids.length; ++i) output += inputCardImage(urapids, i, -4, slotW, unit);
+    for (let i = urapids.length; i < 5; ++i) output += inputCardImageBack(i, -4, slotW, unit);
     urap.innerHTML = output;
     document.getElementById("subkey_chi").disabled = !isSeq(
         tids
@@ -1523,13 +1550,16 @@ function subtileInput(t, k) {
     else remakeInput(lr.right, subkey_info);
     drawInputCards();
 }
+function canHoverPreview() {
+    return window.matchMedia("(hover: hover)").matches;
+}
 function hoverSubtileInput(btn, t, isHover) {
     const allClasses = ["hover-preview-meld", "hover-preview-transfer"];
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.remove(...allClasses);
     });
     document.querySelectorAll("#input-pic .ghost-tile").forEach((g) => g.remove());
-    if (!isHover) return;
+    if (!isHover || !canHoverPreview()) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
     const handTiles = document.querySelectorAll("#input-pic .removable-tile");
     if (handTiles.length === 0) return;
@@ -1579,7 +1609,7 @@ function hoverDeleteInput(btn, isHover) {
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.remove("backspace-hover");
     });
-    if (!isHover) return;
+    if (!isHover || !canHoverPreview()) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
     const handTiles = document.querySelectorAll("#input-pic .removable-tile");
     if (handTiles.length > 0) {
@@ -1591,7 +1621,7 @@ function hoverClearInput(btn, isHover) {
     targets.forEach((tile) => {
         tile.classList.remove("backspace-hover");
     });
-    if (!isHover) return;
+    if (!isHover || !canHoverPreview()) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
     targets.forEach((tile) => {
         tile.classList.add("backspace-hover");
@@ -1601,7 +1631,7 @@ function hoverSortInput(btn, isHover) {
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.remove("hover-preview-sort");
     });
-    if (!isHover) return;
+    if (!isHover || !canHoverPreview()) return;
     if (btn && btn.disabled) return; // 如果按鈕處於禁用狀態，不執行任何效果
     document.querySelectorAll("#input-pic .removable-tile").forEach((tile) => {
         tile.classList.add("hover-preview-sort");
@@ -1667,7 +1697,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612181612"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612191842"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1743,11 +1773,13 @@ function getImageId(img, withtype = false) {
     if (!withtype) return id(filename).id;
     return { idx: id(filename.slice(-2)), type: filename.at(-3) ?? "" }
 }
-function createCardHelperSpan(idx, type = "") {
+function createCardHelperSpan(tile, type = "") {
+    const idx = typeof tile === "object" ? tile.id : tile;
     const displayNumber = HelperArray[idx];
     const numberSpan = document.createElement("span");
     numberSpan.className = type === "r" ? "card-helper-r" : "card-helper";
     if (useRightHelper(idx)) numberSpan.className += " card-helper-right";
+    if (useDarkHelper(tile)) numberSpan.className += " card-helper-dark";
     numberSpan.textContent = displayNumber ?? "";
     return numberSpan;
 }
@@ -1763,36 +1795,36 @@ function syncCardHelpers(root = document) {
         const { idx } = getImageId(img, true);
         if (idx.id === undefined) return;
         const type = div.classList.contains("rotated-tile") ? "r" : "";
-        div.prepend(createCardHelperSpan(idx.id, type));
+        div.prepend(createCardHelperSpan(idx, type));
     });
 }
 function adjustButtonsFontSize() {
     const baseBtn = document.getElementById("subkey_chi");
-    if (!baseBtn) return;
+    if (!baseBtn || !baseBtn.clientHeight) return;
     const targetHeight = baseBtn.clientHeight;
-    const buttons = document.getElementsByClassName("subkey-button");
-    for (let i = 0; i < buttons.length; i++) {
-        let btn = buttons[i];
-        if (btn === baseBtn) continue;
-        let style = window.getComputedStyle(btn);
-        let fontSize = parseFloat(style.fontSize);
+    const mobile = isMobileLayout();
+    const dorap = document.getElementById("input-pic-dorap");
+    const extraMaxH = Math.max(targetHeight, mobile ? dorap.offsetHeight : dorap.offsetHeight - 10);
+    for (const btn of document.getElementsByClassName("subkey-button")) {
+        btn.style.fontSize = "";
+        btn.style.height = "";
+        if (btn === baseBtn || (!mobile && btn.classList.contains("kb-calc-btn"))) continue;
+        const isExtra = btn.classList.contains("kb-extra-btn");
+        const maxH = isExtra ? extraMaxH : targetHeight;
+        let fontSize = parseFloat(window.getComputedStyle(btn).fontSize);
         btn.style.fontSize = fontSize + "px";
-        while (btn.scrollHeight > targetHeight && fontSize > 8) {
-            fontSize--;
-            btn.style.fontSize = fontSize + "px";
+        if (isExtra) btn.style.height = maxH + "px";
+        while ((btn.scrollHeight > maxH || btn.scrollWidth > btn.clientWidth) && fontSize > 8) {
+            btn.style.fontSize = --fontSize + "px";
         }
-        btn.style.height = targetHeight + "px";
+        btn.style.height = isExtra ? "" : targetHeight + "px";
     }
     if (useHelper()) {
-        const divs = document.querySelectorAll(".input-card-button");
-        divs.forEach((div) => {
-            let numberSpan = div.querySelector("span.card-helper");
-            if (!numberSpan) {
-                const idx = getImageId(getNamedImage(div));
-                if (idx === undefined) return;
-                div.appendChild(numberSpan = createCardHelperSpan(idx));
-            }
-            numberSpan.style.fontSize = `${getCardHelperFontSize(div.offsetWidth, "px")}px`;
+        const boardInput = document.getElementById("boardInput");
+        syncCardHelpers(boardInput);
+        boardInput.querySelectorAll(".input-card-button").forEach((div) => {
+            const numberSpan = div.querySelector("span.card-helper");
+            if (numberSpan) numberSpan.style.fontSize = `${getCardHelperFontSize(div.offsetWidth, "px")}px`;
         });
     }
 }
@@ -1936,7 +1968,7 @@ function addReferenceMark() {
     });
     box.innerHTML = notes.join("<br/>");
     const details = box.closest("details");
-    if (details && window.matchMedia("(width <= 512px)").matches) details.open = true;
+    if (details && isMobileLayout()) details.open = true;
 }
 function openRuleComparison() {
     const d = document.getElementById("rule-comparison-title")?.closest("details");
@@ -1961,7 +1993,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612181612`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612191842`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2036,42 +2068,81 @@ function replacei18n(root = document, targetLang = lang) {
         });
     });
 }
+function bindTablistKeys(container, selector, onSelect) {
+    container.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+        const tabs = Array.from(container.querySelectorAll(selector));
+        if (tabs.length < 2) return;
+        e.preventDefault();
+        const cur = tabs.indexOf(document.activeElement);
+        const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (cur + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[next].focus();
+        onSelect(tabs[next], next);
+    });
+}
+function switchKeyboardTab(idx) {
+    const boardInput = document.getElementById("boardInput");
+    boardInput.dataset.kbTab = String(idx);
+    boardInput.querySelectorAll(".kb-tab").forEach((tab) => {
+        const active = Number(tab.dataset.kbTab) === idx;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+    });
+    boardInput.querySelectorAll(".kb-pane").forEach((pane) => {
+        pane.classList.toggle("is-active", Number(pane.dataset.kbPane) === idx);
+    });
+}
 function initKeyboard() {
     const boardInput = document.getElementById("boardInput");
-    if (!boardInput) return;
-    let id = 0, rows = "";
+    boardInput.dataset.kbTab = "0";
+    let id = 0, basicRows = "", extraRows = "";
     const btn = (tile, v) => `<div class="card-div input-card-button">${getCardImage(tile, "", `addInput(${v})`)}</div>`;
-    for (const [len, red] of [[9, 1], [9, 1], [9, 1], [7, 1], [8, 0], [9, 0]]) {
+    [[9, 1], [9, 1], [9, 1], [7, 1], [8, 0], [9, 0]].forEach(([len, red], rowIdx) => {
         let cols = "", base = id;
         for (let i = 1; i <= len; i++, id++) cols += btn({ id }, id);
         if (red) cols += btn({ id: base + 4, sp: 1 }, `{ id: ${base + 4}, sp: 1 }`);
-        rows += `\t\t<div class="input-row"><div></div>${cols}<div></div></div>\n`;
-    }
+        const rowHtml = `\t\t\t\t<div class="input-row"><div></div>${cols}<div></div></div>\n`;
+        if (rowIdx < 4) basicRows += rowHtml;
+        else extraRows += rowHtml;
+    });
     boardInput.innerHTML = `<div class="input-card-box"><div class="card-container" id="input-pic"></div></div>
 <div class="input-keyboard">
-	<div class="input-mainkey">
-${rows}\t\t<div class="input-card-box"><div class="card-container" id="input-pic-bonus"></div></div>
-		<div class="output-grid-div">
-			<span><span data-i18n="JP_YAKUNAME_96"></span><span data-i18n="kb_indicator_suffix">指示牌</span></span>
-			<div class="input-card-box"><div class="card-container" id="input-pic-dorap"></div></div>
-			<span><span data-i18n="JP_YAKUNAME_97"></span><span data-i18n="kb_indicator_suffix">指示牌</span></span>
-			<div class="input-card-box"><div class="card-container" id="input-pic-urap"></div></div>
+	<div class="kb-header">
+		<div class="kb-tabs" role="tablist">
+			<button type="button" class="kb-tab" role="tab" id="kb-tab-0" aria-controls="kb-pane-0" aria-selected="true" tabindex="0" data-kb-tab="0" onclick="switchKeyboardTab(0)" data-i18n="kb_tab_basic">序数牌·字牌</button>
+			<button type="button" class="kb-tab" role="tab" id="kb-tab-1" aria-controls="kb-pane-1" aria-selected="false" tabindex="-1" data-kb-tab="1" onclick="switchKeyboardTab(1)" data-i18n="kb_tab_extra">更多功能</button>
+		</div>
+		<button type="button" class="kb-hide-btn" onclick="toggleInput()" data-i18n-title="toggle_in_close" data-i18n-aria-label="toggle_in_close" data-no-ref title="关闭输入面板" aria-label="关闭输入面板"></button>
+	</div>
+	<div class="kb-panes">
+		<div class="kb-pane is-active" id="kb-pane-0" role="tabpanel" aria-labelledby="kb-tab-0" data-kb-pane="0">
+${basicRows}			<div class="kb-meld-row">
+				<button type="button" onclick="subtileInput(0); hoverSubtileInput(this, 0, true)" onmouseenter="hoverSubtileInput(this, 0, true)" onmouseleave="hoverSubtileInput(this, 0, false)" class="subkey-button" id="subkey_chi" data-i18n="chi">吃</button>
+				<button type="button" onclick="subtileInput(1); hoverSubtileInput(this, 1, true)" onmouseenter="hoverSubtileInput(this, 1, true)" onmouseleave="hoverSubtileInput(this, 1, false)" class="subkey-button enabled-no-flower" data-i18n="pong">碰</button>
+				<button type="button" onclick="subtileInput(2, 1); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_expose_kong">明杠</button>
+				<button type="button" onclick="subtileInput(2, 5); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_extend_kong">加杠</button>
+				<button type="button" onclick="subtileInput(2, 0); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_conceal_kong">暗杠</button>
+			</div>
+		</div>
+		<div class="kb-pane" id="kb-pane-1" role="tabpanel" aria-labelledby="kb-tab-1" data-kb-pane="1">
+${extraRows}			<div class="kb-extra-slots">
+				<button type="button" onclick="subtileInput(3); hoverSubtileInput(this, 3, true)" onmouseenter="hoverSubtileInput(this, 3, true)" onmouseleave="hoverSubtileInput(this, 3, false)" class="subkey-button kb-extra-btn enable-no-empty" data-i18n="kb_bonus">补花</button>
+				<div class="input-card-box"><div class="card-container" id="input-pic-bonus"></div></div>
+				<button type="button" onclick="subtileInput(4); hoverSubtileInput(this, 4, true)" onmouseenter="hoverSubtileInput(this, 4, true)" onmouseleave="hoverSubtileInput(this, 4, false)" class="subkey-button kb-extra-btn enable-no-empty"><span><span data-i18n="JP_YAKUNAME_96"></span><span data-i18n="kb_indicate">指示</span></span></button>
+				<div class="input-card-box"><div class="card-container" id="input-pic-dorap"></div></div>
+				<button type="button" onclick="subtileInput(5); hoverSubtileInput(this, 5, true)" onmouseenter="hoverSubtileInput(this, 5, true)" onmouseleave="hoverSubtileInput(this, 5, false)" class="subkey-button kb-extra-btn enable-no-empty"><span><span data-i18n="JP_YAKUNAME_97"></span><span data-i18n="kb_indicate">指示</span></span></button>
+				<div class="input-card-box"><div class="card-container" id="input-pic-urap"></div></div>
+			</div>
 		</div>
 	</div>
-	<div class="input-subkeys">
-		<button onclick="clearInput(); hoverClearInput(this, true)" onmouseenter="hoverClearInput(this, true)" onmouseleave="hoverClearInput(this, false)" class="subkey-button" data-i18n="kb_clear">清空</button>
-		<button onclick="sortInput(); hoverSortInput(this, true)" onmouseenter="hoverSortInput(this, true)" onmouseleave="hoverSortInput(this, false)" class="subkey-button" data-i18n="kb_sort">理牌</button>
-		<button onclick="removeInput(ipids[0].length - 1, -1); hoverDeleteInput(this, true)" onmouseenter="hoverDeleteInput(this, true)" onmouseleave="hoverDeleteInput(this, false)" class="subkey-button enable-no-empty" data-i18n="kb_delete">退格</button>
-		<button onclick="subtileInput(0); hoverSubtileInput(this, 0, true)" onmouseenter="hoverSubtileInput(this, 0, true)" onmouseleave="hoverSubtileInput(this, 0, false)" class="subkey-button" id="subkey_chi" data-i18n="chi">吃</button>
-		<button onclick="subtileInput(1); hoverSubtileInput(this, 1, true)" onmouseenter="hoverSubtileInput(this, 1, true)" onmouseleave="hoverSubtileInput(this, 1, false)" class="subkey-button enabled-no-flower" data-i18n="pong">碰</button>
-		<button onclick="subtileInput(2, 1); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_expose_kong">明杠</button>
-		<button onclick="subtileInput(2, 5); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_extend_kong">加杠</button>
-		<button onclick="subtileInput(2, 0); hoverSubtileInput(this, 2, true)" onmouseenter="hoverSubtileInput(this, 2, true)" onmouseleave="hoverSubtileInput(this, 2, false)" class="subkey-button enabled-no-flower" data-i18n="kb_conceal_kong">暗杠</button>
-		<button onclick="subtileInput(3); hoverSubtileInput(this, 3, true)" onmouseenter="hoverSubtileInput(this, 3, true)" onmouseleave="hoverSubtileInput(this, 3, false)" class="subkey-button enable-no-empty" data-i18n="kb_bonus">补花</button>
-		<button onclick="subtileInput(4); hoverSubtileInput(this, 4, true)" onmouseenter="hoverSubtileInput(this, 4, true)" onmouseleave="hoverSubtileInput(this, 4, false)" class="subkey-button enable-no-empty"><span data-i18n="JP_YAKUNAME_96"></span><span data-i18n="kb_indicate">指示</span></button>
-		<button onclick="subtileInput(5); hoverSubtileInput(this, 5, true)" onmouseenter="hoverSubtileInput(this, 5, true)" onmouseleave="hoverSubtileInput(this, 5, false)" class="subkey-button enable-no-empty"><span data-i18n="JP_YAKUNAME_97"></span><span data-i18n="kb_indicate">指示</span></button>
+	<div class="kb-edit-row">
+		<button type="button" onclick="clearInput(); hoverClearInput(this, true)" onmouseenter="hoverClearInput(this, true)" onmouseleave="hoverClearInput(this, false)" class="subkey-button" data-i18n="kb_clear">清空</button>
+		<button type="button" onclick="sortInput(); hoverSortInput(this, true)" onmouseenter="hoverSortInput(this, true)" onmouseleave="hoverSortInput(this, false)" class="subkey-button" data-i18n="kb_sort">理牌</button>
+		<button type="button" onclick="removeInput(ipids[0].length - 1, -1); hoverDeleteInput(this, true)" onmouseenter="hoverDeleteInput(this, true)" onmouseleave="hoverDeleteInput(this, false)" class="subkey-button enable-no-empty" data-i18n="kb_delete">退格</button>
+		<button type="button" onclick="processInput(); revealResults()" class="subkey-button kb-calc-btn" data-i18n="kb_calc">计算</button>
 	</div>
 </div>`;
+    bindTablistKeys(boardInput.querySelector(".kb-tabs"), ".kb-tab", (tab) => switchKeyboardTab(Number(tab.dataset.kbTab)));
 }
 const gboverlays = new Set(["card-img-overlay", "card-img-overlay-r", "card-tile-mask"]);
 function syncCustomSelect(select, value) {
@@ -2090,15 +2161,17 @@ function syncCardSkinSelect(skin = cardskin) {
 }
 function updateCardSkin(skin) {
     if (skin) localStorage.setItem("cardskin", (cardskin = skin));
+    document.documentElement.dataset.cardskin = cardskin;
     syncCardSkinSelect(skin);
     const divs = document.querySelectorAll(".card-div");
     divs.forEach((div) => {
-        const i = getNamedImage(div);
-        if (!i) return;
-        let { idx, type } = getImageId(i, true);
-        if (idx.id === undefined) return;
-        if (div.querySelector("img.card-img-overlay-r")) type = "r";
         const fixedImg = getFixedImage(div);
+        if (!fixedImg) return;
+        const i = getNamedImage(div);
+        let { idx, type } = getImageId(i, true);
+        const isBack = idx.id === undefined && /\/(b|back)\.png$/.test(fixedImg.getAttribute("src") || "");
+        if (idx.id === undefined && !isBack) return;
+        if (!isBack && div.querySelector("img.card-img-overlay-r")) type = "r";
         const onclick = fixedImg.getAttribute("onclick");
         const imgs = div.querySelectorAll(":scope > *");
         imgs.forEach((img) => {
@@ -2106,11 +2179,14 @@ function updateCardSkin(skin) {
         });
         div.removeChild(fixedImg);
         const tmpdiv = document.createElement("div");
-        tmpdiv.innerHTML = getCardImage(idx, type, onclick ?? "");
+        tmpdiv.innerHTML = isBack ? getBackCardHtml(onclick ?? "") : getCardImage(idx, type, onclick ?? "");
         while (tmpdiv.firstChild) div.appendChild(tmpdiv.firstChild);
-        div.querySelectorAll("[class*='card-helper']").forEach((span) => {
-            span.classList.toggle("card-helper-right", useRightHelper(idx.id));
-        });
+        if (!isBack) {
+            div.querySelectorAll("[class*='card-helper']").forEach((span) => {
+                span.classList.toggle("card-helper-right", useRightHelper(idx.id));
+                span.classList.toggle("card-helper-dark", useDarkHelper(idx));
+            });
+        }
     });
 }
 function debounce(f, delay = 20, maxdelay = Infinity) {
@@ -2278,6 +2354,8 @@ function loadStorage() {
     loadReferenceTable(lang);
     switchStepTab(Number(localStorage.getItem("steptab")));
     scoretab_usr = Number(localStorage.getItem("scoretab_usr") ?? -1);
+    resultViewUsr = localStorage.getItem("result_view_usr") || "";
+    syncResultViewUI(scoretab !== -1);
     loadGBStorage();
     loadJPStorage();
     loadSCStorage();
@@ -3107,6 +3185,10 @@ function SwitchOption(es, id, rge = [true, false], reverse = false, group = 0) {
         optionMap.set(id, signal);
     });
 }
+function centerActiveTab(group) {
+    const active = document.querySelector(`.tab.active[data-${group}tabid]`);
+    if (active) active.parentElement.scrollLeft = active.offsetLeft - (active.parentElement.clientWidth - active.offsetWidth) / 2;
+}
 function switchTab(group, activeIndex, panelIds) {
     document.querySelectorAll(`.tab[data-${group}tabid]`).forEach((tab) => {
         tab.classList.toggle("active", Number(tab.dataset[`${group}tabid`]) === activeIndex);
@@ -3116,8 +3198,7 @@ function switchTab(group, activeIndex, panelIds) {
         if (el) el.classList.toggle("active", idx === activeIndex);
     });
     // 手機端分頁籤為單列橫向捲動：將作用中分頁捲至可見範圍中央（各語系頁分頁組成不同，可能不存在）
-    const active = document.querySelector(`.tab.active[data-${group}tabid]`);
-    if (active) active.parentElement.scrollLeft = active.offsetLeft - (active.parentElement.clientWidth - active.offsetWidth) / 2;
+    centerActiveTab(group);
 }
 let steptab = -1;
 const document_steps_ids = ["steps-std", "steps-gb", "steps-jp", "steps-tw", "steps-sc"];
@@ -3137,6 +3218,35 @@ function switchScoreTab(i, auto = false) {
     scoretab = i;
     switchTab("score", i, document_scores_ids);
     if (!auto) updateScoreTabUser(i);
+}
+let resultViewUsr = "";
+function applyResultView(view, scoreReady) {
+    const resolved = scoreReady ? view : "step";
+    document.documentElement.dataset.resultView = resolved;
+    document.querySelectorAll("[data-result-view-btn]").forEach((btn) => {
+        const active = btn.dataset.resultViewBtn === resolved;
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        if (btn.dataset.resultViewBtn === "score") btn.disabled = !scoreReady;
+    });
+    centerActiveTab(resolved === "score" ? "score" : "step");
+}
+function syncResultViewUI(scoreReady = scoretab !== -1) {
+    const preferred = resultViewUsr === "step" || resultViewUsr === "score" ? resultViewUsr : "score";
+    applyResultView(preferred, scoreReady);
+}
+function switchResultView(view) {
+    if (view !== "step" && view !== "score") return;
+    const scoreReady = scoretab !== -1;
+    if (view === "score" && !scoreReady) return;
+    resultViewUsr = view;
+    localStorage.setItem("result_view_usr", view);
+    applyResultView(view, scoreReady);
+    const head = document.querySelector(".output-box-head");
+    const area = document.getElementById("result-area");
+    if (isMobileLayout() && head && area && head.classList.contains("is-compact")) {
+        window.scrollTo({ top: area.getBoundingClientRect().top + window.scrollY, behavior: "auto" });
+    }
 }
 let qingqueController = null;
 async function getResultFromQingque(myInput) {
@@ -3247,7 +3357,7 @@ let stickyHeadObserver = null;
 let observedStickyHead = null;
 function syncStickyHeadHeight() {
     const head = document.querySelector(".output-box-head");
-    const h = head ? Math.floor(head.getBoundingClientRect().height) : 0;
+    const h = head ? Math.ceil(head.getBoundingClientRect().height) : 0;
     document.documentElement.style.setProperty("--sticky-head-height", `${h}px`);
     if (head && head !== observedStickyHead && typeof ResizeObserver === "function") {
         if (stickyHeadObserver) stickyHeadObserver.disconnect();
@@ -3263,7 +3373,7 @@ function setHeadCompact(head, on) {
 }
 function updateHeadCompact(force = false) {
     const head = document.querySelector(".output-box-head");
-    if (!head || head.style.display !== "block") return;
+    if (!head || head.style.display !== "block" || head.getClientRects().length === 0) return;
     const was = head.classList.contains("is-compact");
     if (force || !head.dataset.gap) {
         head.classList.add("no-anim");
@@ -3276,9 +3386,15 @@ function updateHeadCompact(force = false) {
         head.classList.remove("no-anim");
     }
     // 單一切點 edge = 手牌台原位 + 收合高度差：scrollY < edge 展開、scrollY ≥ edge 收起，兩區間互斥。
-    // edge 取自上方兄弟節點，scrollY 不受版面影響（已關閉捲動錨定），兩者皆與過渡動畫無關，故不會振盪
-    const prev = head.previousElementSibling;
-    const edge = prev.getBoundingClientRect().bottom + parseFloat(getComputedStyle(prev).marginBottom) + window.scrollY + Number(head.dataset.gap);
+    // edge 取自非黏性的外層容器頂端（或上方兄弟節點），兩者皆與過渡動畫無關，故不會振盪
+    const area = document.getElementById("result-area");
+    const baseTop = area
+        ? area.getBoundingClientRect().top
+        : (() => {
+              const prev = head.previousElementSibling;
+              return prev.getBoundingClientRect().bottom + parseFloat(getComputedStyle(prev).marginBottom);
+          })();
+    const edge = baseTop + window.scrollY + Number(head.dataset.gap);
     const on = window.scrollY >= edge;
     if (!force && on === was) return;
     if (force) head.classList.add("no-anim");
@@ -3286,36 +3402,45 @@ function updateHeadCompact(force = false) {
     if (force) (void head.offsetHeight, head.classList.remove("no-anim"));
 }
 let headCompactBound = false;
+function isMobileLayout() {
+    return window.matchMedia("(width <= 512px)").matches;
+}
+function syncKeyboardOpenState() {
+    const boardInput = document.getElementById("boardInput");
+    const open = boardInput.style.display !== "none";
+    const root = document.documentElement;
+    open ? (root.dataset.kbOpen = "1") : delete root.dataset.kbOpen;
+    root.style.setProperty("--kb-height", open && isMobileLayout() ? `${Math.ceil(boardInput.querySelector(".input-keyboard").getBoundingClientRect().height)}px` : "");
+}
 // 手機端由使用者觸發計算後，收起鍵盤並捲至手牌台，讓結果佔滿畫面
 function revealResults() {
-    if (!window.matchMedia("(width <= 512px)").matches) return;
+    if (!isMobileLayout()) return;
+    if (document.getElementById("boardInput").style.display !== "none") toggleInput();
     const head = document.querySelector(".output-box-head");
     if (head.classList.contains("is-compact")) return;
-    document.activeElement.blur();
-    window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
-}
-// 頁首功能介紹：手機端預設收起，由標題旁的圖示鈕展開
-function initIntroToggle() {
-    const intro = document.querySelector("h1 + .input-note-wrapper");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "toggle-button toggle-button--icon intro-toggle";
-    btn.dataset.noRef = "";
-    btn.addEventListener("click", () => setFoldBtn(btn, intro.classList.toggle("is-open")));
-    setFoldBtn(btn, false);
-    intro.previousElementSibling.appendChild(btn);
+    document.activeElement?.blur();
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.scrollTo({ top: head.getBoundingClientRect().top + window.scrollY, behavior });
 }
 function bindHeadCompact() {
     if (headCompactBound) return;
     headCompactBound = true;
     let ticking = false;
+    let lastMobile = isMobileLayout();
     const onScroll = () => {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => ((ticking = false), updateHeadCompact()));
     };
+    const onResize = debounce(() => {
+        const mobile = isMobileLayout();
+        if (mobile !== lastMobile) (lastMobile = mobile, renderOutputHand());
+        if (document.getElementById("boardInput").style.display !== "none") (drawInputCards(), adjustButtonsFontSize(), syncKeyboardOpenState());
+        syncStickyHeadHeight();
+        updateHeadCompact(true);
+    }, 80);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => updateHeadCompact(true));
+    window.addEventListener("resize", () => (updateHeadCompact(true), onResize()));
 }
 let mainPageRuleSyncBound = false;
 function bindListener() {
@@ -3332,10 +3457,13 @@ function bindListener() {
         inputText.addEventListener("input", () => {
             subkey_info = inputText.value;
         });
-        initIntroToggle();
         initCalculatorSpaRouter();
         initScoreCardCollapsers();
         loadAllQuickStarts(applyMainPagePreset);
+    }
+    const viewSwitch = document.querySelector(".result-view-switch");
+    if (viewSwitch) {
+        bindTablistKeys(viewSwitch, "[data-result-view-btn]:not(:disabled)", (btn) => switchResultView(btn.dataset.resultViewBtn));
     }
     bindCrossRuleSyncListener();
     if (!mainPageRuleSyncBound) {
@@ -3352,29 +3480,36 @@ function bindListener() {
         });
     }
 }
-function toggleBox(boxId, textId, btnId, openKey, closeKey, onOpen) {
+function toggleBox(boxId, textId, btnId, openKey, closeKey, onToggle) {
     const box = document.getElementById(boxId), btn = document.getElementById(btnId);
-    if (!box || !btn) return;
-    const isVis = box.style.display !== "none";
-    box.style.display = isVis ? "none" : "block";
-    if (textId) {
-        const text = document.getElementById(textId);
-        if (text) text.style.display = isVis ? "block" : "none";
-    }
-    setFoldBtn(btn, !isVis, closeKey, openKey);
-    if (!isVis && onOpen) onOpen();
+    const nextOpen = box.style.display === "none";
+    box.style.display = nextOpen ? "block" : "none";
+    if (textId) document.getElementById(textId).style.display = nextOpen ? "none" : "block";
+    setFoldBtn(btn, nextOpen, closeKey, openKey);
+    if (onToggle) onToggle(nextOpen);
 }
-window.toggleInput = () => toggleBox("boardInput", "textInput", "inputButton", "toggle_in_open", "toggle_in_close", () => { drawInputCards(); adjustButtonsFontSize(); });
+window.toggleInput = () => {
+    const wasInside = document.getElementById("boardInput").contains(document.activeElement);
+    toggleBox("boardInput", "textInput", "inputButton", "toggle_in_open", "toggle_in_close", (open) => {
+        if (open) (drawInputCards(), adjustButtonsFontSize());
+        else if (wasInside) document.getElementById("inputButton").focus({ preventScroll: true });
+        syncKeyboardOpenState();
+        updateHeadCompact(true);
+    });
+};
 window.toggleNote = () => toggleBox("inputNote", null, "inputNoteButton", "toggle_nt_show", "toggle_nt_hide");
 function snapshotCalculatorState() {
     const outputCache = {};
     document.querySelectorAll('[id^="output-"], [id^="brief-output-"], [id^="time-"]').forEach((el) => (outputCache[el.id] = el.innerHTML));
+    const boardInput = document.getElementById("boardInput");
     return {
         outputCache,
         dataCache: { ...resultDataCache },
         timeCache: { ...timeStateCache },
         inputText: document.getElementById("inputText").value,
-        isBoardVis: document.getElementById("boardInput").style.display !== "none",
+        isBoardVis: boardInput.style.display !== "none",
+        kbTab: Number(boardInput.dataset.kbTab || 0),
+        hasResult: document.documentElement.dataset.hasResult || "",
     };
 }
 async function fetchAndSwapPageDOM(targetUrl, push) {
@@ -3405,7 +3540,15 @@ function restoreCalculatorState(snapshot, targetLang) {
     optionMap.clear();
     loadStorage();
     bindListener();
-    prepareInputUI(snapshot.inputText);
+    if (snapshot.hasResult) document.documentElement.dataset.hasResult = snapshot.hasResult;
+    else delete document.documentElement.dataset.hasResult;
+    if (snapshot.isBoardVis) {
+        document.getElementById("boardInput").style.display = "block";
+        document.getElementById("textInput").style.display = "none";
+    }
+    if (snapshot.kbTab) switchKeyboardTab(snapshot.kbTab);
+    if (snapshot.hasResult === "1") prepareInputUI(snapshot.inputText);
+    else drawInputCards();
     resultDataCache = { ...(snapshot.dataCache || {}) };
     timeStateCache = { ...(snapshot.timeCache || {}) };
     for (const [id, data] of Object.entries(resultDataCache)) applyResultToElement(id, data);
@@ -3413,24 +3556,23 @@ function restoreCalculatorState(snapshot, targetLang) {
     for (let i = 0; i < document_scores_ids.length; ++i) {
         updateScoreVisiable(i, score_enabled[i] ? "block" : "none", true);
     }
-    if (snapshot.isBoardVis) {
-        document.getElementById("boardInput").style.display = "block";
-        document.getElementById("textInput").style.display = "none";
-    }
-    const inBox = document.getElementById("boardInput");
-    document.getElementById("inputButton").textContent = (inBox.style.display !== "none") ? loc.toggle_in_close : loc.toggle_in_open;
-    const ntBox = document.getElementById("inputNote");
-    document.getElementById("inputNoteButton").textContent = (ntBox.style.display !== "none") ? loc.toggle_nt_hide : loc.toggle_nt_show;
+    syncResultViewUI();
+    setFoldBtn(document.getElementById("inputButton"), snapshot.isBoardVis, "toggle_in_close", "toggle_in_open");
+    setFoldBtn(document.getElementById("inputNoteButton"), document.getElementById("inputNote").style.display !== "none", "toggle_nt_hide", "toggle_nt_show");
     if (!useHelper()) syncCardHelpers();
     document.querySelectorAll(".reference-sup:not([data-static-ref])").forEach((e) => e.remove());
     addReferenceMark();
-    adjustButtonsFontSize();
+    if (snapshot.isBoardVis) adjustButtonsFontSize();
+    syncKeyboardOpenState();
 }
 async function switchLanguage(targetUrl, push = true) {
     const snapshot = snapshotCalculatorState();
     const urlHand = !push ? getUrlHandInput() : null;
     const needRecalc = Boolean(!push && urlHand !== null && urlHand !== snapshot.inputText);
-    if (needRecalc) snapshot.inputText = urlHand;
+    if (needRecalc) {
+        snapshot.inputText = urlHand;
+        snapshot.hasResult = "1";
+    }
     try {
         const targetLang = await fetchAndSwapPageDOM(targetUrl, push);
         if (!targetLang) return;

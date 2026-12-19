@@ -1351,6 +1351,18 @@
                 if (hit) return fn(hit, e);
             }
         });
+        mainBox.addEventListener("keydown", (e) => {
+            if (e.key !== "Tab" || e.ctrlKey || e.altKey || e.metaKey) return;
+            if (!e.target.matches('.fan-score-field input[type="number"]')) return;
+            const table = e.target.closest(".fan-table");
+            const inputs = Array.from(table.querySelectorAll('.fan-score-field input[type="number"]'))
+                .filter((inp) => !inp.disabled && !inp.closest(".fan-row").hidden);
+            const next = inputs[inputs.indexOf(e.target) + (e.shiftKey ? -1 : 1)];
+            if (!next) return;
+            e.preventDefault();
+            next.focus();
+            next.select();
+        });
         mainBox.addEventListener("input", (e) => {
             if (e.target.matches('.fan-score-field input[type="number"]')) {
                 updateFanScoreFromInput(e.target, false);

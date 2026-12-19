@@ -24,6 +24,79 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.5",
+            date: "2026-12-19",
+            items: {
+                cn: [
+                    "微调输入面板功能区与移动端计算结果排版，提升置顶手牌区滑动稳定性并统一英文参考表名称。"
+                ],
+                tw: [
+                    "微調輸入面板功能區與行動端計算結果排版，提升置頂手牌區滑動穩定性並統一英文參考表名稱。"
+                ],
+                hk: [
+                    "微調輸入面板功能區同手機端計算結果排版，提升置頂手牌區滑動穩定性並統一英文參考表名稱。"
+                ],
+                ja: [
+                    "入力パネル機能欄やモバイル結果画面のレイアウトと固定手牌バーの挙動を微調整し、英語版の参考資料表記を統一。"
+                ],
+                en: [
+                    "Polished input panel and mobile result layouts, sticky hand-bar scroll stability, and English reference table naming."
+                ]
+            }
+        },
+        {
+            ver: "v5.2.4",
+            date: "2026-12-19",
+            items: {
+                cn: [
+                    "新增「{skin_dark}」，主计算器、{GB_FANNAME_86}模拟器与规则管理页面均可切换使用。",
+                    "重构移动端输入面板（双页切换与「{kb_calc}」按钮），并新增「{result_view_step}」／「{result_view_score}」视图切换。"
+                ],
+                tw: [
+                    "新增「{skin_dark}」，主計算機、{GB_FANNAME_86}模擬器與規則管理頁面皆可切換使用。",
+                    "重構行動端輸入面板（雙頁切換與「{kb_calc}」按鈕），並新增「{result_view_step}」／「{result_view_score}」檢視切換。"
+                ],
+                hk: [
+                    "新增「{skin_dark}」，主計算機、{GB_FANNAME_86}模擬器同規則管理頁面都可以切換使用。",
+                    "重構手機端輸入面板（雙頁切換同「{kb_calc}」掣），並新增「{result_view_step}」／「{result_view_score}」檢視切換。"
+                ],
+                ja: [
+                    "「{skin_dark}」を追加し、計算ツール・{GB_FANNAME_86}シミュレーター・ルール管理ページで利用可能に。",
+                    "モバイル入力パネルを刷新（2タブ構成と「{kb_calc}」ボタン）し、{result_view_step}・{result_view_score}の切替に対応。"
+                ],
+                en: [
+                    "Added {skin_dark} across the calculator, <span class='fan'>{GB_FANNAME_86}</span> simulator, and rule manager.",
+                    "Redesigned the mobile input panel with two tabs and a \"{kb_calc}\" button, plus a {result_view_step}/{result_view_score} view switch."
+                ]
+            }
+        },
+        {
+            ver: "v5.2.3",
+            date: "2026-12-18",
+            items: {
+                cn: [
+                    "调整牌型搜索顺序以进一步提升复杂手牌算分速度。",
+                    "重绘单选／复选框样式、调整移动端分页换行，并支持规则管理页输入框 Tab 快捷切换。"
+                ],
+                tw: [
+                    "調整牌型搜尋順序以進一步提升複雜手牌算分速度。",
+                    "重繪單選／複選框樣式、調整行動端分頁換行，並支援規則管理頁輸入框 Tab 快捷切換。"
+                ],
+                hk: [
+                    "調整牌型搜尋順序以進一步提升複雜手牌計分速度。",
+                    "重繪單選／複選框樣式、調整手機端分頁換行，並支援規則管理頁輸入框 Tab 快捷切換。"
+                ],
+                ja: [
+                    "手牌探索順序を調整して複雑手牌の計算速度をさらに向上。",
+                    "ラジオ・チェックボックスの表示刷新、モバイルのタブ折り返し、ルール設定欄の Tab 移動に対応。"
+                ],
+                en: [
+                    "Tuned search order to further speed up scoring on complex hands.",
+                    "Refined radio/checkbox styling, mobile tab wrapping, and Tab navigation across rule score inputs."
+                ]
+            }
+        },
+        {
             ver: "v5.2.2",
             date: "2026-12-18",
             items: {

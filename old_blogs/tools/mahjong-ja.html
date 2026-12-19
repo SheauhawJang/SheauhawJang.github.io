@@ -13,7 +13,7 @@
  <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
  <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
  <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
- <link rel="stylesheet" href="mahjong.css?v=202612181612" />
+ <link rel="stylesheet" href="mahjong.css?v=202612191842" />
  <script>
   try {
    const savedTheme = localStorage.getItem("mahjong-theme");
@@ -64,6 +64,7 @@
      <div class="select-option" data-value="dm">FF14牌画</div>
      <div class="select-option" data-value="ms-cat">にゃんこ雀聖牌画</div>
      <div class="select-option" data-value="ms-mermaid">にゃんこマーメイド牌画</div>
+     <div class="select-option" data-value="dark">ダーク牌画</div>
     </div>
    </div>
   </div>
@@ -90,12 +91,12 @@
  <div class="section">
   <div class="title-button-container">
    <label for="inputText">手牌を入力してください</label>
-    <button type="button" class="toggle-button" id="inputButton" aria-expanded="false" onclick="toggleInput()">入力パネルを開く</button>
+    <button type="button" class="toggle-button" id="inputButton" aria-controls="boardInput" aria-expanded="false" onclick="toggleInput()">入力パネルを開く</button>
   </div>
   <div class="input-area" id="textInput">
     <input type="text" id="inputText" placeholder="例: 1112345678999mE" />
     <div class="input-note-wrapper">
-      <button type="button" class="toggle-button" id="inputNoteButton" aria-expanded="false" onclick="toggleNote()">入力説明を表示</button>
+      <button type="button" class="toggle-button" id="inputNoteButton" aria-controls="inputNote" aria-expanded="false" onclick="toggleNote()">入力説明を表示</button>
     <div class="input-note" id="inputNote" style="display: none">
      入力欄は以下の形式を使用でき、以下の形式は混在可能である：
      <ol style="margin-top: 0">
@@ -157,10 +158,16 @@
    <button onclick="randomInput()" class="random-button"><input type="number" id="randomCardCount" value="14" min="1" max="99" /> 枚ランダム配牌</button>
    <button onclick="randomWinning()" class="random-button"><input type="number" id="randomWinningCardCount" value="14" min="1" max="99" /> 枚和了サンプル</button>
   </div>
+  <div class="mobile-empty-hint" id="mobileEmptyHint" data-i18n="mobile_empty_hint">「計算」を押して結果を表示</div>
+  <div id="result-area">
   <div class="output-box-head">
    <div class="output-context" style="text-align: center" id="output-cnt"></div>
    <div class="card-container" id="output-pic"></div>
    <div class="card-container" id="output-pic-bonus" style="text-align: right"></div>
+   <div class="result-view-switch" role="tablist" data-i18n-aria-label="result_view_switch" data-no-ref aria-label="結果表示">
+    <button type="button" class="result-view-btn" role="tab" aria-selected="true" data-result-view-btn="step" onclick="switchResultView('step')" data-i18n="result_view_step">牌理計算</button>
+    <button type="button" class="result-view-btn" role="tab" aria-selected="false" data-result-view-btn="score" onclick="switchResultView('score')" data-i18n="result_view_score">点数計算</button>
+   </div>
   </div>
   <div class="output-box">
    <div class="tabs">
@@ -502,16 +509,17 @@
     <div class="reference-table-wrapper"></div>
    </details>
   </div>
+  </div>
  </div>
  	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.2.2</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.2.5</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
 		<div class="footer-line" data-i18n="main_footer_line2">連絡先：<a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">三倍満自動姫</a></div>
 	</footer>
  <script>var lang = "ja";</script>
- <script src="mahjong.js?v=202612181612"></script>
- <script src="mahjong-generator.js?v=202612181612"></script>
- <script src="mahjong-document.js?v=202612181612"></script>
- <script src="mahjong-worker-lang.js?v=202612181612"></script>
+ <script src="mahjong.js?v=202612191842"></script>
+ <script src="mahjong-generator.js?v=202612191842"></script>
+ <script src="mahjong-document.js?v=202612191842"></script>
+ <script src="mahjong-worker-lang.js?v=202612191842"></script>
  <script>
   window.onload = function () {
    loadStorage();

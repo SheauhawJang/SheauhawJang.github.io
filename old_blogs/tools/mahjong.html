@@ -13,7 +13,7 @@
 	<link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
 	<link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
 	<link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
-	<link rel="stylesheet" href="mahjong.css?v=202612181612" />
+	<link rel="stylesheet" href="mahjong.css?v=202612191842" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -64,6 +64,7 @@
 					<div class="select-option" data-value="dm">最终幻想XIV牌画</div>
 					<div class="select-option" data-value="ms-cat">猫咪雀圣牌画</div>
 					<div class="select-option" data-value="ms-mermaid">飞鸟与鱼牌画</div>
+					<div class="select-option" data-value="dark">暗色牌画</div>
 				</div>
 			</div>
 		</div>
@@ -90,12 +91,12 @@
 	<div class="section">
 		<div class="title-button-container">
 			<label for="inputText">请输入手牌</label>
-			<button type="button" class="toggle-button" id="inputButton" aria-expanded="false" onclick="toggleInput()">打开输入面板</button>
+			<button type="button" class="toggle-button" id="inputButton" aria-controls="boardInput" aria-expanded="false" onclick="toggleInput()">打开输入面板</button>
 		</div>
 		<div class="input-area" id="textInput">
 			<input type="text" id="inputText" placeholder="例如：1112345678999mE" />
 			<div class="input-note-wrapper">
-				<button type="button" class="toggle-button" id="inputNoteButton" aria-expanded="false" onclick="toggleNote()">显示输入说明</button>
+				<button type="button" class="toggle-button" id="inputNoteButton" aria-controls="inputNote" aria-expanded="false" onclick="toggleNote()">显示输入说明</button>
 				<div class="input-note" id="inputNote" style="display: none">
 					输入栏支持以下格式，以下格式可混合使用：
 					<ol style="margin-top: 0">
@@ -157,10 +158,16 @@
 			<button onclick="randomInput()" class="random-button"><input type="number" id="randomCardCount" value="14" min="1" max="99" /> 张随机配牌</button>
 			<button onclick="randomWinning()" class="random-button"><input type="number" id="randomWinningCardCount" value="14" min="1" max="99" /> 张和牌示例</button>
 		</div>
+		<div class="mobile-empty-hint" id="mobileEmptyHint" data-i18n="mobile_empty_hint">点击「计算」查看结果</div>
+		<div id="result-area">
 		<div class="output-box-head">
 			<div class="output-context" style="text-align: center" id="output-cnt"></div>
 			<div class="card-container" id="output-pic"></div>
 			<div class="card-container" id="output-pic-bonus" style="text-align: right"></div>
+			<div class="result-view-switch" role="tablist" data-i18n-aria-label="result_view_switch" data-no-ref aria-label="结果显示">
+				<button type="button" class="result-view-btn" role="tab" aria-selected="true" data-result-view-btn="step" onclick="switchResultView('step')" data-i18n="result_view_step">牌理计算</button>
+				<button type="button" class="result-view-btn" role="tab" aria-selected="false" data-result-view-btn="score" onclick="switchResultView('score')" data-i18n="result_view_score">分数计算</button>
+			</div>
 		</div>
 		<div class="output-box">
 			<div class="tabs">
@@ -256,7 +263,7 @@
 		<div class="output-box" id="score-global" style="display: none;">
 			<div class="tabs">
 				<button class="tab" data-scoretabid="0" onclick="switchScoreTab(0)">国标麻将<span data-i18n="GB_FAN_unit"></span>数计算器</button>
-				<button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span data-i18n-title="rule_jp_classical_note" title="本计算器除现代立直麻将外，也支持同体系的古典麻将计分。">立直麻将</span>点数计算器</button>
+				<button class="tab" data-scoretabid="1" onclick="switchScoreTab(1)"><span data-i18n-title="rule_jp_classical_note" title="本计算器除现代立直麻将外，也支持同体系的古典麻将分数计算。">立直麻将</span>点数计算器</button>
 				<button class="tab" data-scoretabid="3" onclick="switchScoreTab(3)">四川麻将倍数计算器</button>
 				<button class="tab" data-scoretabid="4" onclick="switchScoreTab(4)">台湾麻将<span data-i18n="TW_FAN_unit"></span>数计算器</button>
 				<button class="tab" data-scoretabid="2" onclick="switchScoreTab(2)">青雀计算器代理查询</button>
@@ -327,7 +334,7 @@
 			</div>
 			<div class="tab-panel" id="score-jp">
 				<div class="title-button-container">
-					<div class="output-title"><div><span data-i18n-title="rule_jp_classical_note" title="本计算器除现代立直麻将外，也支持同体系的古典麻将计分。">立直麻将</span>点数计算器</div></div>
+					<div class="output-title"><div><span data-i18n-title="rule_jp_classical_note" title="本计算器除现代立直麻将外，也支持同体系的古典麻将分数计算。">立直麻将</span>点数计算器</div></div>
 					<button type="button" class="toggle-button toggle-button--icon" id="toggle-output-score-jp" aria-expanded="true" data-i18n-title="toggle_fold" data-i18n-aria-label="toggle_fold" data-no-ref title="折叠" aria-label="折叠" onclick="toggleOutput('output-score-jp')"></button>
 				</div>
 				<div id="options-output-score-jp">
@@ -550,16 +557,17 @@
 				<div class="reference-table-wrapper"></div>
 			</details>
 		</div>
+		</div>
 	</div>
 		<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.2.2 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.2.5 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 	<script>var lang = "cn";</script>
-	<script src="mahjong.js?v=202612181612"></script>
-	<script src="mahjong-generator.js?v=202612181612"></script>
-	<script src="mahjong-document.js?v=202612181612"></script>
-	<script src="mahjong-worker-lang.js?v=202612181612"></script>
+	<script src="mahjong.js?v=202612191842"></script>
+	<script src="mahjong-generator.js?v=202612191842"></script>
+	<script src="mahjong-document.js?v=202612191842"></script>
+	<script src="mahjong-worker-lang.js?v=202612191842"></script>
 	<script>
 		window.onload = function () {
 			loadStorage();

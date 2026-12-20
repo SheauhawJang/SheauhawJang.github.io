@@ -1348,7 +1348,10 @@
         mainBox.addEventListener("click", (e) => {
             for (const [sel, fn] of clickRoutes) {
                 const hit = e.target.closest(sel);
-                if (hit) return fn(hit, e);
+                if (hit) {
+                    trackMahjongEngage();
+                    return fn(hit, e);
+                }
             }
         });
         mainBox.addEventListener("keydown", (e) => {
@@ -1389,6 +1392,7 @@
             }
         });
         mainBox.addEventListener("change", (e) => {
+            trackMahjongEngage();
             const target = e.target;
             const scoreFilter = target.closest(".fan-score-filter");
             if (scoreFilter && target.matches('input[type="checkbox"]')) {

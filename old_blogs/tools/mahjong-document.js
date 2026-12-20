@@ -727,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612191842");
+    worker = new Worker("mahjong-worker.js?v=202612201720");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -841,7 +841,8 @@ function startWorkerCalculation() {
     setTimeOutputState("time-" + document_element_ids[task], { type: "calculating" });
     worker.postMessage({ task, aids, tiles, subtiles });
 }
-function processInput() {
+function processInput(auto = false) {
+    if (!auto) trackMahjongEngage();
     document.documentElement.dataset.hasResult = "1";
     prepareInputUI();
     startWorkerCalculation();
@@ -878,7 +879,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612191842");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612201720");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1051,7 +1052,7 @@ function loadInput() {
     else if (s !== null) subkey_info = e.value = s;
     else randomInputText();
     drawInputCards();
-    if (!isMobileLayout() || u !== null) processInput();
+    if (!isMobileLayout() || u !== null) processInput(true);
     else document.documentElement.dataset.hasResult = "0";
 }
 function getCardHelperFontSize(width, unit) {
@@ -1688,11 +1689,12 @@ function resetScoreWorkerUI(mode, stateType) {
     setTimeOutputState(cfg.timeId, { type: stateType });
 }
 function runScoreWorker(mode, tabIdx, payload, onDone) {
+    trackMahjongEngage();
     updateScoreTabUser(tabIdx);
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612191842"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612201720"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1986,7 +1988,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612191842`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612201720`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -3568,6 +3570,7 @@ async function switchLanguage(targetUrl, push = true) {
         const targetLang = await fetchAndSwapPageDOM(targetUrl, push);
         if (!targetLang) return;
         restoreCalculatorState(snapshot, targetLang);
+        if (push) sendMjStats("visit");
         if (needRecalc) {
             subkey_info = urlHand;
             startWorkerCalculation();
@@ -3598,3 +3601,40 @@ function initCalculatorSpaRouter() {
     });
 }
 window.initCalculatorSpaRouter = initCalculatorSpaRouter;
+
+const MJ_STATS_HOST_RE = /(?:^|\.)(?:sanbaiman|sheauhaw)\.com$/i;
+function getMjVisitorId() {
+    let vid = localStorage.getItem("mj-vid");
+    if (!vid) {
+        vid = crypto.randomUUID
+            ? crypto.randomUUID()
+            : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+        localStorage.setItem("mj-vid", vid);
+    }
+    return vid;
+}
+function sendMjStats(type) {
+    if (window.navigator?.webdriver || !MJ_STATS_HOST_RE.test(window.location.hostname || "")) return;
+    fetch("/api/mj-stats/hit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            type,
+            vid: getMjVisitorId(),
+            page: window.location.pathname || "/",
+            lang: normalizeAppLang(window.lang) || "cn",
+            device: isMobileLayout() ? "mobile" : "desktop",
+            ref: type === "visit" ? (document.referrer || "") : ""
+        }),
+        keepalive: true
+    }).catch(() => {});
+}
+let mjStatsEngagedPath = "";
+function trackMahjongEngage() {
+    const key = "mj-eng:" + (window.location.pathname || "/");
+    if (mjStatsEngagedPath === key || sessionStorage.getItem(key)) return;
+    mjStatsEngagedPath = key;
+    sessionStorage.setItem(key, "1");
+    sendMjStats("engage");
+}
+window.addEventListener("load", () => setTimeout(() => sendMjStats("visit"), 0));

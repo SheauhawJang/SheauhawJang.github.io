@@ -412,7 +412,7 @@ const loc_all = {
     skin_qq: { cn: "腾讯牌画", tw: "騰訊牌畫", hk: "騰訊牌畫", ja: "ＱＱ牌画", en: "Tencent Skin" },
     skin_hk: { cn: "开台喇牌画", tw: "開枱喇牌畫", hk: "開枱喇牌畫", ja: "開台ラ牌画", en: "Let's Mahjong Skin" },
     skin_tw: { cn: "神来也牌画", tw: "神來也牌畫", hk: "神來也牌畫", ja: "神来也牌画", en: "GodGame Skin" },
-    skin_op: { cn: "园研牌画", tw: "園研牌畫", hk: "園研牌畫", ja: "その研牌画", en: "Sonoken Skin" },
+    skin_op: { cn: "默认牌画", tw: "預設牌畫", hk: "預設牌畫", ja: "標準牌画", en: "Default Skin" },
     skin_gb: { cn: "雀渣牌画", tw: "雀渣牌畫", hk: "雀渣牌畫", ja: "雀渣牌画", en: "Tziakcha Skin" },
     skin_qqold: { cn: "腾讯大众麻将", tw: "騰訊大眾麻將", hk: "騰訊大眾麻雀", ja: "ＱＱ古典牌画", en: "Tencent Classic" },
     skin_lz: { cn: "联众牌画", tw: "聯眾牌畫", hk: "聯眾牌畫", ja: "Ourgame牌画", en: "Ourgame Skin" },

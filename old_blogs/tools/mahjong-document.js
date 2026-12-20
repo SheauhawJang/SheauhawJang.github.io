@@ -1088,7 +1088,8 @@ function getCardHelperDiv(tile, width, unit = "%", t = "") {
     if (t === "r") return `<span class="card-helper-r${rh}"${styleAttr}>${helper}</span>`;
     return `<span class="card-helper${rh}"${styleAttr}>${helper}</span>`;
 }
-let cardskin = "jp";
+const DEFAULT_CARDSKIN = "op";
+let cardskin = DEFAULT_CARDSKIN;
 function hasGBCard(id) {
     if (id.id > 27 && id.sp) return false;
     if (id.id >= JokerC) return false;
@@ -2156,7 +2157,7 @@ function syncCardSkinSelect(skin = cardskin) {
 }
 function updateCardSkin(skin) {
     if (skin) localStorage.setItem("cardskin", (cardskin = skin));
-    syncCardSkinSelect(skin);
+    syncCardSkinSelect(cardskin);
     const divs = document.querySelectorAll(".card-div");
     divs.forEach((div) => {
         const fixedImg = getFixedImage(div);

@@ -577,6 +577,13 @@ const rule_loc_all = {
         ja: "同一牌の対子重複を認める",
         en: "Allow duplicate pairs"
     },
+    rule_tw_opt_29: {
+        cn: "可复合{TW_FAN_NAME_16}",
+        tw: "可複合{TW_FAN_NAME_16}",
+        hk: "可複合{TW_FAN_NAME_16}",
+        ja: "{TW_FAN_NAME_16}と複合できる",
+        en: "Combine with <span class='fan'>{TW_FAN_NAME_16}</span>"
+    },
     // --- Rule Comparison Table ---
     rule_jp_double_wind_label: {
         cn: "连风牌雀头",

@@ -24,6 +24,32 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.6",
+            date: "2026-12-20",
+            items: {
+                cn: [
+                    "台湾麻将新增「{rule_name_tw_mj888}」预设，并新增{TW_FAN_NAME_14}与{TW_FAN_NAME_16}复合开关。",
+                    "优化桌面端输入面板布局、{skin_dark}显示对比及日语页面文案。"
+                ],
+                tw: [
+                    "台灣麻將新增「{rule_name_tw_mj888}」預設，並新增{TW_FAN_NAME_14}與{TW_FAN_NAME_16}複合開關。",
+                    "優化桌面端輸入面板佈局、{skin_dark}顯示對比及日語頁面文案。"
+                ],
+                hk: [
+                    "台灣麻雀新增「{rule_name_tw_mj888}」預設，並新增{TW_FAN_NAME_14}同{TW_FAN_NAME_16}複合開關。",
+                    "優化桌面端輸入面板佈局、{skin_dark}顯示對比同日語頁面文案。"
+                ],
+                ja: [
+                    "台湾麻雀に「{rule_name_tw_mj888}」プリセットと{TW_FAN_NAME_14}・{TW_FAN_NAME_16}の複合設定を追加。",
+                    "PC 版入力パネルの配置、{skin_dark}の視認性、日本語ページの表記を改善。"
+                ],
+                en: [
+                    "Added the \"{rule_name_tw_mj888}\" preset and a <span class='fan'>{TW_FAN_NAME_14}</span> + <span class='fan'>{TW_FAN_NAME_16}</span> rule toggle for Taiwanese Mahjong.",
+                    "Refined desktop input panel layout, {skin_dark} contrast, and Japanese page wording."
+                ]
+            }
+        },
+        {
             ver: "v5.2.5",
             date: "2026-12-19",
             items: {

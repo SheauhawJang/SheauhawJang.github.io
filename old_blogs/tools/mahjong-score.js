@@ -4493,10 +4493,14 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
             if (!setting[13]) blockBuqiu = true;
         }
     }
-    if (wt && info.includes(14) && updateInfo(14) && !setting[21]) blockZimo = true;
+    let hasRinshan = false;
+    if (wt && info.includes(14) && updateInfo(14)) {
+        hasRinshan = true;
+        if (!setting[21]) blockZimo = true;
+    }
     if (info.includes(16)) {
         if (wt) {
-            if (updateInfo(16) && !setting[22]) blockZimo = true;
+            if ((setting[29] || !hasRinshan) && updateInfo(16) && !setting[22]) blockZimo = true;
         } else updateInfo(15);
     }
     if (!wt && info.includes(10)) updateInfo(10);

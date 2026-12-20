@@ -727,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612201720");
+    worker = new Worker("mahjong-worker.js?v=202612201921");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -879,7 +879,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612201720");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612201921");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1694,7 +1694,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612201720"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612201921"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -1988,7 +1988,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612201720`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612201921`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2490,13 +2490,14 @@ const SC_PRESETS = [
     [[1, 2, 3, 5, 12], [10, 16], [undefined, 0, 2, 5, 5, 0, 1, 13], 8], // Infinity Nikki (6)
 ];
 // prettier-ignore
-const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28];
+const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29];
 const TW_MJLUOHAN_NEG = [0, 2, 4, 5, 8, 9, 12, 15, 17, 23, 24];
 const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8, 39: 8 };
 const TW_PRESETS = [
-    [[1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22], [0, 2, 8, 9, 13, 14, 15, 17, 18, 23], [0]], // ATAWMJ (0)
+    [[19, 22], [8, 9, 13, 14, 15, 17, 18, 23], [undefined]], // ATAWMJ (0)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], TW_MJLUOHAN_FANS], // MJ Luohan (1)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], { ...TW_MJLUOHAN_FANS, 37: 8 }], // MJ Luohan w/ Nico Nico (2)
+    [[2, 3, 19, 21], [0, 8, 9, 14, 15, 17, 18, 23, 29], [undefined], { 13: 0, 18: 1, 19: 1, 21: 8, 26: 0, 33: 24, 34: 0, 39: 8 }], // MJ888 (3)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {
@@ -2559,8 +2560,8 @@ const RULE_MODE_META = {
     },
     tw: {
         defaultMaxCb: Infinity,
-        defaultOnes: [1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22, 25, 26, 27, 28],
-        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+        defaultOnes: [1, 3, 4, 5, 7, 10, 12, 16, 19, 20, 21, 22, 25, 26, 27, 28, 29],
+        cbIndices: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
         inputs: []
     }
 };
@@ -2612,7 +2613,7 @@ function createDefaultRuleData(mode) {
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_SC_FANS.slice() };
     }
     if (mode === "tw") {
-        const setting = Array(29).fill(0);
+        const setting = Array(30).fill(0);
         RULE_MODE_META.tw.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_TW_FANS.slice() };
     }
@@ -2691,7 +2692,7 @@ function getRulePreset(mode, id) {
     if (mode === "tw") {
         const resolvedId = TW_PRESETS[id] ? id : 0;
         const [positive, negative, radio, fansPatch] = TW_PRESETS[resolvedId];
-        const rule = { version: 1, mode, id: resolvedId, setting: Array(29), fans: DEFAULT_TW_FANS.slice() };
+        const rule = { version: 1, mode, id: resolvedId, setting: Array(30), fans: DEFAULT_TW_FANS.slice() };
         for (const n of negative) rule.setting[n] = 0;
         for (const n of positive) rule.setting[n] = 1;
         applyRuleRadios(rule, (i) => radio[i], true);
@@ -2903,7 +2904,8 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fans[37] <= 0 || r.fans[12] <= 0, [25]],
         [(r) => r.fans[37] <= 0 || r.fans[5] <= 0, [26]],
         [(r) => r.fans[37] <= 0 || (r.fans[7] <= 0 && r.fans[8] <= 0 && r.fans[11] <= 0), [27]],
-        [(r) => r.fans[37] <= 0, [28]]
+        [(r) => r.fans[37] <= 0, [28]],
+        [(r) => r.fans[14] <= 0 || r.fans[16] <= 0, [29]]
     ]
 };
 function getInactiveRuleSlots(mode, active) {

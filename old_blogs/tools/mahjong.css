@@ -1155,6 +1155,10 @@ html[data-theme="dark"] .subkey-button:disabled {
     color 0.15s ease;
 }
 
+.select-option[hidden] {
+  display: none;
+}
+
 .select-option:hover {
   background: var(--primary-soft);
   color: var(--primary-strong);

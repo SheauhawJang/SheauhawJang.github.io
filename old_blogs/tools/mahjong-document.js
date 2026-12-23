@@ -1088,7 +1088,7 @@ function getCardHelperDiv(tile, width, unit = "%", t = "") {
     if (t === "r") return `<span class="card-helper-r${rh}"${styleAttr}>${helper}</span>`;
     return `<span class="card-helper${rh}"${styleAttr}>${helper}</span>`;
 }
-const DEFAULT_CARDSKIN = "op";
+const DEFAULT_CARDSKIN = "light";
 let cardskin = DEFAULT_CARDSKIN;
 function hasGBCard(id) {
     if (id.id > 27 && id.sp) return false;
@@ -1123,6 +1123,9 @@ function getCardImage(id, t = "", onclick = "") {
     if (cardskin === "lz" && hasGBCard(id)) overlay = getOverlay(`./lzcards/${name}.png`, t);
     if (cardskin === "gb" && hasGBCard(id)) overlay = getOverlay(`./gbcards/${name}.gif`, t);
     if (cardskin === "hk" && hasGBCard(id)) overlay = getOverlay(`./hkcards/${name}.png`, t);
+    if (cardskin === "light" && hasJPCard(id)) overlay = getOverlay(`./lightcards/${name}.png`, t);
+    if (cardskin === "common" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./commoncards/${name}.png`, t);
+    if (cardskin === "taiwan" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./taiwancards/${name}.png`, t);
     if (cardskin === "op" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
     if (cardskin === "tw" && hasGBCard(id)) overlay = getOverlay(`./twcards/${name}.png`, t);
     if (cardskin === "nn" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./nncards/${name}.png`, t, "card-img-overlay-nikki");
@@ -1130,6 +1133,9 @@ function getCardImage(id, t = "", onclick = "") {
     if (cardskin === "saki-ver2.0" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-ver2.0/${name}.png`, t, "card-img-overlay-saki-2");
     if (cardskin === "dm" && hasJPCard(id)) overlay = getOverlay(`./dmcards/${name}.png`, t);
     if (cardskin === "dark" && hasJPCard(id)) overlay = getOverlay(`./darkcards/${name}.png`, t);
+    if (cardskin === "jj" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./jjcards/${name}.png`, t);
+    if (cardskin === "jj-new" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./jjcards_new/${name}.png`, t);
+    if (cardskin === "wl" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./wlcards/${name}.png`, t);
     // prettier-ignore
     if (cardskin === "qq")
         switch (id.id) {
@@ -1148,7 +1154,7 @@ function getCardImage(id, t = "", onclick = "") {
     // prettier-ignore
     if (cardskin === "jp" || isCatMermaid)
         switch (id.id) {
-            case 42: name = id.sp ? "0j" : "ij"; break;
+            case 42: name = "ij"; break;
             case 43: overlay = getOverlay(`./mscards/im.png`, t); break;
             case 44: overlay = getOverlay(`./mscards/ip.png`, t); break;
             case 45: overlay = getOverlay(`./mscards/is.png`, t); break;
@@ -1158,7 +1164,7 @@ function getCardImage(id, t = "", onclick = "") {
             case 49: overlay = getOverlay(`./mscards/8j.png`, t); break;
         }
     if (!overlay && id.id === 31 && id.sp) overlay = getOverlay(`./cards/0z.png`, t);
-    if (!overlay && id.id > JokerC && id.id <= 50) overlay = getOverlay(`./cards/${name}.png`, t);
+    if (!overlay && id.id >= sizeUT && id.id <= 50 && id.id !== JokerC) overlay = getOverlay(`./cards/${name}.png`, t);
     const isDark = cardskin === "dark" && hasJPCard(id);
     const mask = isDark ? "" : `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
     const isNikki = overlay?.includes("card-img-overlay-nikki");

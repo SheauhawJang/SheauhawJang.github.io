@@ -930,12 +930,17 @@
                 const t = random(27);
                 const suit = t - (t % 9);
                 const seqs = default_seqs.filter((s) => s >= suit && s <= suit + 6 && t >= s && t <= s + 2);
-                if (seqs.length >= 2 && Math.random() < 0.3) {
+                const mode = random(seqs.length >= 2 ? 3 : 2);
+                if (mode === 2) {
                     let picked;
                     do {
                         picked = ArrayMap(4, () => seqs[random(seqs.length)]);
                     } while (new Set(picked).size < 2);
                     return picked.sort((a, b) => a - b).map((s) => [s, s + 1, s + 2]);
+                }
+                if (mode === 1) {
+                    const picked = ArrayMap(2, () => seqs[random(seqs.length)]).sort((a, b) => a - b);
+                    return [...picked.map((s) => [s, s + 1, s + 2]), [t, t]];
                 }
                 const s = seqs[random(seqs.length)];
                 return [[t, t, t], [s, s + 1, s + 2]].sort((a, b) => a[0] - b[0] || a[1] - b[1]);

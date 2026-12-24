@@ -1155,9 +1155,6 @@ html[data-theme="dark"] .subkey-button:disabled {
     color 0.15s ease;
 }
 
-.select-option[hidden] {
-  display: none;
-}
 
 .select-option:hover {
   background: var(--primary-soft);
@@ -1168,6 +1165,21 @@ html[data-theme="dark"] .subkey-button:disabled {
   background: var(--primary);
   color: var(--on-primary);
   font-weight: 600;
+}
+
+.select-option-link {
+  display: block;
+  text-decoration: none;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-normal);
+  border-radius: 0 0 8px 8px;
+  color: var(--primary-strong);
+  font-weight: 600;
+}
+
+.select-option-link:hover {
+  text-decoration: none;
 }
 
 .lang-group {
@@ -1511,7 +1523,7 @@ details > .output-options .output-option-group,
   cursor: not-allowed;
 }
 
-.output-option-group button.active {
+.output-option-group button:not(.toggle-button):not(.switch).active {
   background-color: var(--primary);
   color: var(--on-primary);
   border-color: var(--primary-strong);
@@ -3013,7 +3025,7 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
     background: var(--bg-surface);
     border-top: 1px solid var(--border-soft);
     box-shadow: 0 -3px 12px var(--shadow-soft);
-    padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
     justify-content: space-around;
     align-items: center;
     backdrop-filter: blur(16px);
@@ -3028,7 +3040,7 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 6px 12px;
+    padding: 6px 6px;
     border-radius: 12px;
     text-decoration: none;
     color: var(--text-subtle);

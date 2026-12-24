@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<meta name="description" content="浏览并对比麻将多功能计算器内置的标准与其他牌画，一键切换全站麻将牌面样式。" />
+	<title data-i18n="skin_page_title">牌画管理</title>
+	<link rel="canonical" href="https://mahjong.sanbaiman.com/skin" />
+	<link rel="stylesheet" href="mahjong.css?v=202612201921" />
+	<link rel="stylesheet" href="skin.css?v=202612201921" />
+	<script>
+		try {
+			const savedTheme = localStorage.getItem("mahjong-theme");
+			if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+		} catch (e) {}
+	</script>
+	<link rel="icon" href="head.ico" type="image/x-icon" />
+	<link rel="shortcut icon" href="head.ico" type="image/x-icon" />
+</head>
+
+<body>
+	<aside class="desktop-nav-rail" aria-label="应用导航">
+		<a href="mahjong.html" class="rail-item link-to-calc" data-app="calc">
+			<span class="rail-icon">🧮</span>
+			<span class="rail-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html" class="rail-item link-to-sim" data-app="sim">
+			<span class="rail-icon">🎲</span>
+			<span class="rail-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="rule.html" class="rail-item link-to-rule" data-app="rule">
+			<span class="rail-icon">⚖️</span>
+			<span class="rail-label" data-i18n="nav_rule">规则</span>
+		</a>
+		<a href="javascript:void(0)" class="rail-item active" data-app="skin">
+			<span class="rail-icon">🎨</span>
+			<span class="rail-label" data-i18n="nav_skin">牌画</span>
+		</a>
+		<div class="rail-divider"></div>
+		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
+			<span class="rail-icon">🏠</span>
+			<span class="rail-label" data-i18n="nav_main_site">主站</span>
+		</a>
+	</aside>
+
+	<div class="language-bar">
+		<div>
+			<div class="custom-select">
+				<button class="select-trigger" type="button">日式牌画</button>
+				<div class="select-options">
+					<div class="select-option" data-value="light" data-i18n="skin_light">日式牌画</div>
+					<div class="select-option" data-value="dark" data-i18n="skin_dark">日式暗色牌画</div>
+					<div class="select-option" data-value="common" data-i18n="skin_common">大众牌画</div>
+					<div class="select-option" data-value="taiwan" data-i18n="skin_taiwan">台式牌画</div>
+					<div class="select-option" data-value="tofu" data-i18n="skin_op">麻雀豆腐牌画</div>
+				</div>
+			</div>
+		</div>
+		<div class="theme-group">
+			<button class="theme-dot" data-theme="pink" data-no-ref data-i18n-title="theme_pink" data-i18n-aria-label="theme_pink" title="粉色" aria-label="粉色"></button>
+			<button class="theme-dot" data-theme="green" data-no-ref data-i18n-title="theme_green" data-i18n-aria-label="theme_green" title="绿色" aria-label="绿色"></button>
+			<button class="theme-dot" data-theme="blue" data-no-ref data-i18n-title="theme_blue" data-i18n-aria-label="theme_blue" title="蓝色" aria-label="蓝色"></button>
+			<button class="theme-dot" data-theme="dark" data-no-ref data-i18n-title="theme_dark" data-i18n-aria-label="theme_dark" title="深色" aria-label="深色"></button>
+		</div>
+		<div class="lang-group">
+			<a href="javascript:void(0)" class="lang-btn active" data-lang="cn">简体中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="tw">正體中文</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="hk">粵語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="ja">日本語</a>
+			<a href="javascript:void(0)" class="lang-btn" data-lang="en">English</a>
+		</div>
+	</div>
+
+	<header class="skin-page-header">
+		<h1 data-i18n="skin_page_title">牌画管理</h1>
+		<p class="skin-page-subtitle" data-i18n="skin_page_subtitle">浏览并对比内置标准与其他牌画，一键切换全站牌面样式。</p>
+	</header>
+
+	<main class="output-box" id="skin-main-box">
+		<div class="skin-custom-banner" id="skin-custom-banner" hidden>
+			<p class="skin-custom-banner-text" id="skin-custom-banner-text"></p>
+			<div class="skin-custom-banner-preview" id="skin-custom-banner-preview" data-skin-preview="custom"></div>
+		</div>
+
+		<section class="skin-section" aria-labelledby="skin-heading-standard">
+			<div class="skin-section-head">
+				<h2 id="skin-heading-standard" data-i18n="skin_group_standard">标准牌画</h2>
+				<span class="skin-section-count" id="skin-count-standard">5</span>
+			</div>
+			<div class="skin-grid" id="skin-grid-standard"></div>
+		</section>
+
+		<section class="skin-section" aria-labelledby="skin-heading-featured">
+			<div class="skin-section-head">
+				<h2 id="skin-heading-featured" data-i18n="skin_group_featured">其他牌画</h2>
+				<span class="skin-section-count" id="skin-count-featured">8</span>
+			</div>
+			<div class="skin-grid" id="skin-grid-featured"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.2.6 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
+	</footer>
+
+	<nav class="mobile-bottom-nav" aria-label="移动端应用导航">
+		<a href="mahjong.html" class="mobile-nav-item link-to-calc" data-app="calc">
+			<span class="mobile-nav-icon">🧮</span>
+			<span class="mobile-nav-label" data-i18n="nav_calculator">牌理</span>
+		</a>
+		<a href="tenhou.html" class="mobile-nav-item link-to-sim" data-app="sim">
+			<span class="mobile-nav-icon">🎲</span>
+			<span class="mobile-nav-label" data-i18n="nav_sim">天和</span>
+		</a>
+		<a href="rule.html" class="mobile-nav-item link-to-rule" data-app="rule">
+			<span class="mobile-nav-icon">⚖️</span>
+			<span class="mobile-nav-label" data-i18n="nav_rule">规则</span>
+		</a>
+		<a href="javascript:void(0)" class="mobile-nav-item active" data-app="skin">
+			<span class="mobile-nav-icon">🎨</span>
+			<span class="mobile-nav-label" data-i18n="nav_skin">牌画</span>
+		</a>
+	</nav>
+
+	<script src="mahjong.js?v=202612201921"></script>
+	<script src="mahjong-document.js?v=202612201921"></script>
+	<script src="mahjong-worker-lang.js?v=202612201921"></script>
+	<script src="skin.js?v=202612201921"></script>
+</body>
+
+</html>

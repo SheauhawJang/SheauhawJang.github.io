@@ -1294,7 +1294,7 @@
         }, { rootMargin: "300px 0px" });
         initThemeSwitcher();
         initCustomSelects();
-        updateCardSkin(localStorage.getItem("cardskin") || DEFAULT_CARDSKIN);
+        updateCardSkin(getInitialCardSkin());
         loadAllQuickStarts();
         renderJPComparisonTable();
         renderJPCapEditor();

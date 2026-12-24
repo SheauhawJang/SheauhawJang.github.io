@@ -488,7 +488,7 @@
         initCustomSelects();
 
         // Initialize cardskin
-        updateCardSkin(localStorage.getItem("cardskin") || DEFAULT_CARDSKIN);
+        updateCardSkin(getInitialCardSkin());
 
         applyLanguage(getInitialAppLang(), false);
 

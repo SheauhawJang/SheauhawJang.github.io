@@ -1065,17 +1065,14 @@ function useHelper() {
     return Boolean(loc?.card_helper);
 }
 function useRightHelper(id) {
-    switch (localStorage.getItem("cardskin")) {
-            case "qq":
-                return id >= sizeUT && id < JokerC;
-            case "gb":
-            case "hk":
-            case "tw":
-            default:
-                return id >= 38 && id < JokerC;
-            case "nn":
-                return false;
-        }
+    switch (cardskin) {
+        case "tencent":
+            return id >= sizeUT && id < JokerC;
+        case "nikki":
+            return false;
+        default:
+            return id >= 38 && id < JokerC;
+    }
 }
 function getCardHelperDiv(tile, width, unit = "%", t = "") {
     if (!useHelper()) return "";
@@ -1089,7 +1086,49 @@ function getCardHelperDiv(tile, width, unit = "%", t = "") {
     return `<span class="card-helper${rh}"${styleAttr}>${helper}</span>`;
 }
 const DEFAULT_CARDSKIN = "light";
+const CARDSKIN_ALIASES = {
+    gb: "common",
+    jp: "light",
+    tw: "taiwan",
+    qq: "tencent",
+    op: "tofu",
+    nn: "nikki",
+    dm: "ff14"
+};
+const VALID_CARDSKINS = new Set([
+    "light", "dark", "common", "taiwan", "tofu",
+    "majsoul", "tencent", "hk", "godgame", "tziakcha", "qqold", "lz", "nikki",
+    "saki-zenkoku", "saki-ver2.0", "ff14", "ms-cat", "ms-mermaid",
+    "jj", "jjnew", "weile"
+]);
+const CARDSKIN_I18N_KEYS = {
+    light: "skin_light",
+    dark: "skin_dark",
+    common: "skin_common",
+    taiwan: "skin_taiwan",
+    tofu: "skin_op",
+    "ms-cat": "skin_ms_cat",
+    "ms-mermaid": "skin_ms_mermaid",
+    tencent: "skin_qq",
+    hk: "skin_hk",
+    nikki: "skin_nn",
+    "saki-zenkoku": "skin_saki_zenkoku",
+    "saki-ver2.0": "skin_saki_ver2",
+    ff14: "skin_dm"
+};
 let cardskin = DEFAULT_CARDSKIN;
+function normalizeCardSkin(raw) {
+    if (!raw) return null;
+    const v = String(raw).trim().toLowerCase();
+    const mapped = CARDSKIN_ALIASES[v] || v;
+    return VALID_CARDSKINS.has(mapped) ? mapped : null;
+}
+function getUrlCardSkin() {
+    return normalizeCardSkin(new URLSearchParams(window.location.search).get("skin"));
+}
+function getInitialCardSkin() {
+    return getUrlCardSkin() || normalizeCardSkin(localStorage.getItem("cardskin")) || DEFAULT_CARDSKIN;
+}
 function hasGBCard(id) {
     if (id.id > 27 && id.sp) return false;
     if (id.id >= JokerC) return false;
@@ -1118,33 +1157,33 @@ function getOverlay(path, t, class_suffix = "") {
 }
 function getCardImage(id, t = "", onclick = "") {
     let [name, overlay] = [cardName(id), null];
-    if (cardskin === "qq" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./qqcards/${name}.png`, t);
+    if (cardskin === "tencent" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./qqcards/${name}.png`, t);
     if (cardskin === "qqold" && hasGBCard(id)) overlay = getOverlay(`./qqolds/${name}.gif`, t);
     if (cardskin === "lz" && hasGBCard(id)) overlay = getOverlay(`./lzcards/${name}.png`, t);
-    if (cardskin === "gb" && hasGBCard(id)) overlay = getOverlay(`./gbcards/${name}.gif`, t);
+    if (cardskin === "tziakcha" && hasGBCard(id)) overlay = getOverlay(`./gbcards/${name}.gif`, t);
     if (cardskin === "hk" && hasGBCard(id)) overlay = getOverlay(`./hkcards/${name}.png`, t);
     if (cardskin === "light" && hasJPCard(id)) overlay = getOverlay(`./lightcards/${name}.png`, t);
     if (cardskin === "common" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./commoncards/${name}.png`, t);
     if (cardskin === "taiwan" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./taiwancards/${name}.png`, t);
-    if (cardskin === "op" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
-    if (cardskin === "tw" && hasGBCard(id)) overlay = getOverlay(`./twcards/${name}.png`, t);
-    if (cardskin === "nn" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./nncards/${name}.png`, t, "card-img-overlay-nikki");
+    if (cardskin === "tofu" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
+    if (cardskin === "godgame" && hasGBCard(id)) overlay = getOverlay(`./twcards/${name}.png`, t);
+    if (cardskin === "nikki" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./nncards/${name}.png`, t, "card-img-overlay-nikki");
     if (cardskin === "saki-zenkoku" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-zenkoku/${name}.png`, t, "card-img-overlay-saki-zenkoku");
     if (cardskin === "saki-ver2.0" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-ver2.0/${name}.png`, t, "card-img-overlay-saki-2");
-    if (cardskin === "dm" && hasJPCard(id)) overlay = getOverlay(`./dmcards/${name}.png`, t);
+    if (cardskin === "ff14" && hasJPCard(id)) overlay = getOverlay(`./dmcards/${name}.png`, t);
     if (cardskin === "dark" && hasJPCard(id)) overlay = getOverlay(`./darkcards/${name}.png`, t);
     if (cardskin === "jj" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./jjcards/${name}.png`, t);
-    if (cardskin === "jj-new" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./jjcards_new/${name}.png`, t);
-    if (cardskin === "wl" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./wlcards/${name}.png`, t);
+    if (cardskin === "jjnew" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./jjcards_new/${name}.png`, t);
+    if (cardskin === "weile" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./wlcards/${name}.png`, t);
     // prettier-ignore
-    if (cardskin === "qq")
+    if (cardskin === "tencent")
         switch (id.id) {
             case 46: overlay = getOverlay(`./qqcards/5j.png`, t); break;
             case 47: overlay = getOverlay([`./cards/${name}.png`, `./qqcards/1z.png`, `./qqcards/2z.png`, `./qqcards/3z.png`, `./qqcards/4z.png`], t); break;
             case 48: overlay = getOverlay([`./cards/${name}.png`, `./qqcards/7z.png`, `./qqcards/6z.png`, `./qqcards/5z.png`], t); break;
         }
     // prettier-ignore
-    if (cardskin === "nn")
+    if (cardskin === "nikki")
         switch (id.id) {
             case 46: overlay = getOverlay([`./cards/${name}.png`, `./nncards/0j.png`, `./nncards/2j.png`, `./nncards/3j.png`, `./nncards/4j.png`], t, "card-img-overlay-nikki"); break;
             case 47: overlay = getOverlay([`./cards/${name}.png`, `./nncards/1z.png`, `./nncards/2z.png`, `./nncards/3z.png`, `./nncards/4z.png`], t, "card-img-overlay-nikki"); break;
@@ -1152,7 +1191,7 @@ function getCardImage(id, t = "", onclick = "") {
         }
     const isCatMermaid = cardskin === "ms-cat" || cardskin === "ms-mermaid";
     // prettier-ignore
-    if (cardskin === "jp" || isCatMermaid)
+    if (cardskin === "majsoul" || isCatMermaid)
         switch (id.id) {
             case 42: name = "ij"; break;
             case 43: overlay = getOverlay(`./mscards/im.png`, t); break;
@@ -1165,13 +1204,14 @@ function getCardImage(id, t = "", onclick = "") {
         }
     if (!overlay && id.id === 31 && id.sp) overlay = getOverlay(`./cards/0z.png`, t);
     if (!overlay && id.id >= sizeUT && id.id <= 50 && id.id !== JokerC) overlay = getOverlay(`./cards/${name}.png`, t);
+    if (!overlay && cardskin !== "majsoul" && !isCatMermaid && hasJPCard(id)) overlay = getOverlay(`./lightcards/${name}.png`, t);
     const isDark = cardskin === "dark" && hasJPCard(id);
     const mask = isDark ? "" : `<img src="./cards/${t}ff.png" class="card-tile-mask">`;
     const isNikki = overlay?.includes("card-img-overlay-nikki");
     const cls = ["card-fixed-image", onclick && "clickable", isNikki && "card-tile-mask-nikki", isDark && "card-dark"].filter(Boolean).join(" ");
     const fixedAttr = `${onclick ? ` onclick="${onclick}"` : ""} class="${cls}"`;
     if (overlay) return `${overlay}${mask}<img src="${isNikki ? `./nncards/${t}b.png` : isDark ? `./darkcards/${t}b.png` : `./cards/${t}5z.png`}"${fixedAttr}>`;
-    const skinDir = isCatMermaid && hasJPCard(id) ? cardskin : "cards";
+    const skinDir = isCatMermaid && hasJPCard(id) ? cardskin : (cardskin === "majsoul" || isCatMermaid) && (hasJPCard(id) || name === "ij") ? "jpcards" : "cards";
     return `${mask}<img src="./${skinDir}/${t}${name}.png"${fixedAttr}>`;
 }
 function outputCardImage(tids, i, width, link) {
@@ -1880,6 +1920,11 @@ function getRulePageUrl(curLang = lang, rule = null) {
     const base = isProxyHost() ? "/rule" : "rule.html";
     return `${base}?lang=${norm}${rule ? `&rule=${rule}` : ""}`;
 }
+function getSkinPageUrl(curLang = lang) {
+    const norm = normalizeAppLang(curLang) || "cn";
+    const base = isProxyHost() ? "/skin" : "skin.html";
+    return `${base}?lang=${norm}`;
+}
 function getChangelogPageUrl(curLang = lang) {
     const norm = normalizeAppLang(curLang) || "cn";
     return `changelog.html?lang=${norm}`;
@@ -1897,6 +1942,7 @@ function syncCrossPageLinks(curLang = lang) {
     document.querySelectorAll(".link-to-calc").forEach((el) => el.setAttribute("href", getCalcPageUrl(norm)));
     document.querySelectorAll(".link-to-sim").forEach((el) => el.setAttribute("href", `${simBase}?lang=${norm}`));
     document.querySelectorAll(".link-to-rule").forEach((el) => el.setAttribute("href", getRulePageUrl(norm, el.dataset.rule)));
+    document.querySelectorAll(".link-to-skin").forEach((el) => el.setAttribute("href", getSkinPageUrl(norm)));
     document.querySelectorAll(".link-to-changelog").forEach((el) => el.setAttribute("href", getChangelogPageUrl(norm)));
     const langLinks = document.querySelectorAll(".lang-group a:not(.lang-btn):not(.active)");
     if (langLinks.length) {
@@ -2152,20 +2198,32 @@ function syncCustomSelect(select, value) {
     const valStr = String(value);
     const trigger = select.querySelector(".select-trigger");
     select.dataset.value = valStr;
+    let matched = false;
     select.querySelectorAll(".select-option").forEach((opt) => {
         const isSelected = opt.getAttribute("data-value") === valStr;
         opt.classList.toggle("selected", isSelected);
-        if (isSelected && trigger) trigger.textContent = opt.textContent;
+        if (isSelected) {
+            matched = true;
+            if (trigger) trigger.textContent = opt.textContent;
+        }
     });
+    if (!matched && trigger) trigger.textContent = valStr;
 }
 function syncCardSkinSelect(skin = cardskin) {
-    syncCustomSelect(document.querySelector(".custom-select:not([data-select-role])"), skin);
+    const select = document.querySelector(".custom-select:not([data-select-role])");
+    syncCustomSelect(select, skin);
+    if (!select) return;
+    const key = CARDSKIN_I18N_KEYS[skin];
+    const trigger = select.querySelector(".select-trigger");
+    if (key && trigger && loc?.[key]) trigger.textContent = loc[key];
 }
 function updateCardSkin(skin) {
-    if (skin) localStorage.setItem("cardskin", (cardskin = skin));
+    const norm = normalizeCardSkin(skin);
+    if (norm) localStorage.setItem("cardskin", (cardskin = norm));
     syncCardSkinSelect(cardskin);
     const divs = document.querySelectorAll(".card-div");
     divs.forEach((div) => {
+        if (div.closest("[data-skin-preview]")) return;
         const fixedImg = getFixedImage(div);
         if (!fixedImg) return;
         const i = getNamedImage(div);
@@ -2188,6 +2246,9 @@ function updateCardSkin(skin) {
             });
         }
     });
+    if (typeof document.dispatchEvent === "function") {
+        document.dispatchEvent(new CustomEvent("cardskinchange", { detail: { skin: cardskin } }));
+    }
 }
 function debounce(f, delay = 20, maxdelay = Infinity) {
     let timer = null;
@@ -2297,6 +2358,7 @@ function initCustomSelects() {
             select.classList.toggle("open");
         });
         options.forEach((opt) => {
+            if (!opt.hasAttribute("data-value")) return;
             opt.addEventListener("click", (e) => {
                 e.stopPropagation();
                 const value = opt.getAttribute("data-value");
@@ -2305,6 +2367,7 @@ function initCustomSelects() {
                     select.dispatchEvent(new CustomEvent("change", { detail: { value }, bubbles: true }));
                 } else {
                     updateCardSkin(value);
+                    if (getUrlCardSkin() && getUrlCardSkin() !== value) updateAppUrlParams({ skin: null });
                 }
                 select.classList.remove("open");
             });
@@ -2348,7 +2411,7 @@ function loadStorage() {
     }
     initThemeSwitcher();
     initCustomSelects();
-    updateCardSkin(localStorage.getItem("cardskin"));
+    updateCardSkin(getInitialCardSkin());
     localStorage.setItem("mahjong-lang", lang);
     syncCrossPageLinks(lang);
     loadReferenceTable(lang);

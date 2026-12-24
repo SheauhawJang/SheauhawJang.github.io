@@ -1,0 +1,306 @@
+/* skin.css — skin.html 專屬佈局與牌畫預覽卡片樣式（通用導航 / 頂欄 / 按鈕沿用 mahjong.css） */
+
+.skin-page-header {
+  text-align: center;
+  margin-block: 10px 18px;
+}
+
+.skin-page-header h1 {
+  margin-block: 0 6px;
+}
+
+.skin-page-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.skin-custom-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block-end: 18px;
+  padding-block: 12px;
+  padding-inline: 14px;
+  background-color: var(--warning);
+  border: 1px solid var(--warning-strong);
+  border-radius: 10px;
+  color: var(--warning-strong);
+}
+
+.skin-custom-banner[hidden] {
+  display: none;
+}
+
+.skin-custom-banner-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.skin-custom-banner-text code {
+  padding-block: 1px;
+  padding-inline: 6px;
+  border-radius: 4px;
+  background-color: var(--bg-surface);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.skin-section + .skin-section {
+  margin-block-start: 26px;
+}
+
+.skin-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.skin-section-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.skin-section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  padding-block: 1px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.skin-card {
+  container: skin-card / inline-size;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-inline-size: 0;
+  padding-block: 14px;
+  padding-inline: 16px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--shadow-card);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.skin-card:has(button.skin-apply-btn:hover) {
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px var(--shadow-soft);
+}
+
+.skin-card:has(button.skin-apply-btn:focus-visible) {
+  border-color: var(--primary-strong);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skin-card.is-active {
+  border-color: var(--primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.skin-card button.skin-apply-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.skin-card button.skin-apply-btn:focus-visible {
+  outline: none;
+}
+
+.skin-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-inline-size: 0;
+}
+
+.skin-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.3;
+}
+
+.skin-code-tag {
+  padding-block: 1px;
+  padding-inline: 7px;
+  border-radius: 6px;
+  background-color: var(--bg-strong);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.skin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  padding-block: 2px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.skin-status-pill::before {
+  content: "✓";
+  font-weight: 700;
+}
+
+.skin-status-pill[hidden] {
+  display: none;
+}
+
+.skin-preview {
+  --skin-tile-w: 30px;
+  min-inline-size: 0;
+  padding-block: 10px;
+  padding-inline: 12px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-normal);
+  border-radius: 10px;
+}
+
+.skin-card.is-dark-preview .skin-preview {
+  background-color: #1c2233;
+  border-color: #2f3750;
+}
+
+.skin-tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 2px;
+}
+
+.skin-preview .card-div,
+.skin-custom-banner-preview .card-div {
+  width: var(--skin-tile-w);
+  flex: none;
+}
+
+.skin-preview .card-div .card-helper,
+.skin-custom-banner-preview .card-div .card-helper {
+  font-size: calc(var(--skin-tile-w) * 0.3);
+}
+
+.skin-custom-banner-preview {
+  --skin-tile-w: 30px;
+}
+
+.skin-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-inline-size: 0;
+}
+
+.skin-badges {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 5px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skin-badge {
+  padding-block: 2px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  color: var(--text-normal);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.skin-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.skin-apply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 5px;
+  padding-inline: 14px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  color: var(--on-primary);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.skin-apply-btn:hover {
+  background-color: var(--primary-strong);
+  border-color: var(--primary-strong);
+}
+
+.skin-card.is-active .skin-apply-btn {
+  background-color: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+
+@media (width <= 512px) {
+  .skin-card {
+    padding-block: 12px;
+    padding-inline: 12px;
+  }
+
+  .skin-preview,
+  .skin-custom-banner-preview {
+    container: skin-preview / inline-size;
+    --skin-tile-w: clamp(22px, calc((100cqi - 18px) / 10), 34px);
+    padding-block: 8px;
+    padding-inline: 8px;
+  }
+}

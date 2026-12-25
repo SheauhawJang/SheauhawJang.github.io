@@ -1286,6 +1286,7 @@
             case 31:
                 return genToitoiExample(ArraySeq(27, 34), true, 5);
             case 32:
+                if (ruleData?.setting && !ruleData.setting[36] && !ruleData.setting[37]) return [];
                 return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true };
             case 36:
                 return [[27, 27, 27], [28, 28, 28], [29, 29, 29], [30, 30, 30]];
@@ -1297,6 +1298,16 @@
                 const r = 34 + random(8);
                 return { groups: [ArraySeq(34, 42).filter((t) => t !== r), [r]], sep: "+" };
             }
+            case 41:
+                return genKongsExample(4);
+            case 42:
+                return generateWinningGroups(17, guseSuitsOnly);
+            case 43:
+                return genKongsExample(1, [true]);
+            case 44:
+                return genKongsExample(1, [false]);
+            case 45:
+                return { groups: [[34, 35, 36, 37], [38, 39, 40, 41]], fixed: true, note: "ui_first_turn" };
             default:
                 return [];
         }
@@ -1360,11 +1371,11 @@
         16: () => "~L=3",
         21: () => "!W=e",
         26: () => "!H",
-        32: () => `(${joinHand(ArraySeq(34, 42))})=3`,
         33: () => "~F=E=3",
         34: () => "~F=e=0",
         35: () => "~F=e=3",
-        38: () => "!W!I=e"
+        38: () => "!W!I=e",
+        40: () => "!R"
     };
 
     const TW_COMPLETE17_GUSE = {
@@ -1431,11 +1442,25 @@
             const ex = displayExample?.closedTiles ? displayExample : generateTWDisplayExample(31, ruleData);
             return joinHand(pickWinningTile(ex.closedTiles.slice())) + joinSubtiles(ex.opens);
         }
+        if (id === 32) {
+            const s = ruleData?.setting;
+            if (s && !s[36] && !s[37]) return null;
+            const flStr = `(${joinHand(ArraySeq(34, 42))})=3`;
+            return s && !s[37]
+                ? `147m258p369s1234567z1m${flStr}`
+                : `${joinHand(pickWinningTile(generateWinningGroups(17).flat()))}${flStr}`;
+        }
         if (id === 37) {
             const ex = Array.isArray(displayExample) && displayExample.length === 8 ? displayExample : generateTWDisplayExample(37, ruleData);
             return joinHand(pickWinningTile(ex.flat()));
         }
         if (id === 39) return `147m258p369s1234567z1m(${joinHand(ArraySeq(34, 42))})=0`;
+        if (id === 45) return `147m258p369s1234567z1m(${joinHand(ArraySeq(34, 42))})~F=3`;
+        if (id === 41 || id === 43 || id === 44) return genKongsCalc(displayExample?.kongs ? displayExample : generateTWDisplayExample(id, ruleData), 17);
+        if (id === 42) {
+            const ex = Array.isArray(displayExample) && displayExample.length ? displayExample : generateTWDisplayExample(42, ruleData);
+            return joinHand(pickWinningTile(ex.flat()));
+        }
         if ([11, 23, 24, 28, 29, 30, 36].includes(id)) {
             const ex = (Array.isArray(displayExample) ? displayExample.length : displayExample?.groups?.length)
                 ? displayExample
@@ -1475,7 +1500,7 @@
             (rule === "gb" && (GB_COMPLETE14_IDS.has(id) || [21, 60, 61, 66, 73, 80, 81, 96, 97, 98, 99, 100, 102, 103, 104, 105, 106].includes(id) || Boolean(GB_FLAG_CALC_CMDS[id] || GB_SHIFT_SPECS[id] || GB_GUSE_MAP[id] || GB_KONG_MODES[id] || GB_JP_EXAMPLE_MAP[id]) || GB_JP_REF_MAP[id] !== undefined || GB_JP_FU_REF_MAP[id] !== undefined)) ||
             (rule === "sc" && id >= 1 && id <= 15) ||
             (rule === "sc-combo" && id >= 1 && id <= 13) ||
-            (rule === "tw" && id >= 1 && id <= 39 && id !== 2 && id !== 3) ||
+            (rule === "tw" && id >= 1 && id <= 45 && id !== 2 && id !== 3) ||
             rule === "jp-fu"
         );
     };

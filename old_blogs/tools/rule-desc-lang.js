@@ -1393,6 +1393,20 @@ const rule_desc_loc_all = {
         ja: "{flowers} 8 枚すべてを揃える（揃えた時点で即{win}扱いとなる）。",
         en: "Collecting all 8 flower tiles, which immediately counts as a winning hand."
     },
+    TW_FANDESC_32_PURE: {
+        cn: "集齐全部 8 张{flowers}并直接花和（非花和时不计）。",
+        tw: "集齊全部 8 張{flowers}並直接花胡（非花胡時不計）。",
+        hk: "儲齊全部 8 張{flowers}並直接花糊（非花糊嗰陣唔計）。",
+        ja: "{flowers} 8 枚すべてを揃えてそのまま{win}する（手牌での{win}時は加算しない）。",
+        en: "Collecting all 8 flower tiles as a pure flower win (not scored on hand wins)."
+    },
+    TW_FANDESC_32_NONE: {
+        cn: "未允许花和与非花和，无法成立。",
+        tw: "未允許花胡與非花胡，無法成立。",
+        hk: "未容許花糊同非花糊，無法成立。",
+        ja: "{flowers}のみでの{win}および手牌{win}時の加算がともに認められていないため、成立しない。",
+        en: "Cannot be formed when neither flower win nor non-flower win is allowed."
+    },
     TW_FANDESC_34: {
         cn: "本局无人鸣牌，在{ui_first_turn}内{ui_claim}；或宣布{TW_FAN_NAME_26}后{JP_YAKUNAME_3}{win}。",
         tw: "本局無人鳴牌，在{ui_first_turn}內{ui_claim}；或宣布{TW_FAN_NAME_26}後{JP_YAKUNAME_3}{win}。",
@@ -1413,6 +1427,34 @@ const rule_desc_loc_all = {
         hk: "宣布{TW_FAN_NAME_21}之後，自己未再打出牌而且冇人鳴牌嘅情況下{win}。",
         ja: "{TW_FAN_NAME_21}を宣言した後、自分が打牌しておらず、かつ誰の鳴きもないまま{win}する。",
         en: "Winning after declaring <span class='fan'>{TW_FAN_NAME_21}</span> before making any subsequent discard, with no calls in between."
+    },
+    TW_FANDESC_7_ANY: {
+        cn: "不区分{gb_prevalent_wind}与{gb_seat_wind}，任意风牌刻子或杠子每组计一次。",
+        tw: "不區分{gb_prevalent_wind}與{gb_seat_wind}，任意風牌刻子或槓子每組計一次。",
+        hk: "唔分{gb_prevalent_wind}同{gb_seat_wind}，任何風牌刻子或者槓子每組計一次。",
+        ja: "{gb_prevalent_wind}・{gb_seat_wind}を問わず、任意の風牌の刻子・槓子 1 組ごとに加算される。",
+        en: "Any wind pung or kong regardless of {gb_prevalent_wind:lower} or {gb_seat_wind:lower}; scored per meld."
+    },
+    TW_FANDESC_9_ANY: {
+        cn: "不区分{gb_seat_wind}，每补 1 张{flowers}计一次。",
+        tw: "不區分{gb_seat_wind}，每補 1 張{flowers}計一次。",
+        hk: "唔分{gb_seat_wind}，每補 1 張{flowers}計一次。",
+        ja: "{gb_seat_wind}を問わず、{flowers} 1 枚ごとに加算される。",
+        en: "Collecting any flower tile regardless of {gb_seat_wind:lower}; scored per tile."
+    },
+    TW_FANDESC_42: {
+        cn: "{win}时没有任何{suit_z}和{flowers}。",
+        tw: "{win}時沒有任何{suit_z}和{flowers}。",
+        hk: "{win}嗰陣冇任何{suit_z}同{flowers}。",
+        ja: "{suit_z}と{flowers}を一切含まずに{win}する。",
+        en: "Winning without any {suit_z} or {flowers:lower}."
+    },
+    TW_FANDESC_45: {
+        cn: "起手配牌于{ui_first_turn}内集齐全部 8 张{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花和（取代原花和计分）。",
+        tw: "起手配牌於{ui_first_turn}內集齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花胡（取代原花胡計分）。",
+        hk: "起手配牌喺{ui_first_turn}內儲齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或者{TW_FAN_NAME_39}直接花糊（取代原本花糊計分）。",
+        ja: "配牌から{ui_first_turn}内に{flowers} 8 枚すべてを揃え、{TW_FAN_NAME_32}または{TW_FAN_NAME_39}でそのまま{win}する（通常の{flowers}のみでの{win}に代えて適用）。",
+        en: "Collecting all 8 flower tiles from the initial deal within the {ui_first_turn:lower} for a pure flower win via <span class='fan'>{TW_FAN_NAME_32}</span> or <span class='fan'>{TW_FAN_NAME_39}</span> (replaces the standard flower win score)."
     }
 };
 

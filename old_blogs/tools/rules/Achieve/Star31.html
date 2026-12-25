@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Data/count.aspx -->
+
+
+<!-- 訊息框樣式改版 CSS -->
+<link href="./Star31_files/message.css" rel="stylesheet" type="text/css" />
+<link href="./Star31_files/font-awesome.min.css" rel="stylesheet" type="text/css" />
+
+
+<!-- Google Tag Manager -->
+
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KK4XNC" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager -->
+
+
+
+
+<style type="text/css">
+	.scrolltop {
+		display: none;
+		width: 100%;
+		margin: 0 auto;
+		position: fixed;
+		bottom: 28px;
+		right: 3px;
+		z-index: 99;
+	}
+	.scroll {
+		position: absolute;
+		right: 20px;
+		bottom: 15px;
+		padding: 10px 17px;
+		text-align: center;
+		margin: 0 0 0 0;
+		cursor: pointer;
+		transition: 0.5s;
+		-moz-transition: 0.5s;
+		-webkit-transition: 0.5s;
+		-o-transition: 0.5s;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.65);
+		border: 2px solid rgba(91, 188, 130, 0.65);
+	}
+	/*.scroll:hover {
+		background: rgba(178, 178, 178, 1.0);
+		transition: 0.5s;
+		-moz-transition: 0.5s;
+		-webkit-transition: 0.5s;
+		-o-transition: 0.5s;
+	}
+	.scroll:hover .fa {
+		padding-top: -10px;
+	}*/
+	.scroll .fa {
+		font-size: 38px;
+		margin-top: 0px;
+		margin-left: 0px;
+		transition: 0.5s;
+		-moz-transition: 0.5s;
+		-webkit-transition: 0.5s;
+		-o-transition: 0.5s;
+		color: #5bbc82;
+	}
+
+	/*箭頭動態*/
+	.bounce {
+		-moz-animation: bounce 2s infinite;
+		-webkit-animation: bounce 2s infinite;
+		animation: bounce 2s infinite;
+	}
+
+	@-moz-keyframes bounce {
+		0%, 20%, 50%, 80%, 100% {
+			-moz-transform: translateY(0);
+			transform: translateY(0);
+		}
+		40% {
+			-moz-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+		60% {
+			-moz-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+	}
+	@-webkit-keyframes bounce {
+		0%, 20%, 50%, 80%, 100% {
+			-webkit-transform: translateY(0);
+			transform: translateY(0);
+		}
+		40% {
+			-webkit-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+		60% {
+			-webkit-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+	}
+	@keyframes bounce {
+		0%, 20%, 50%, 80%, 100% {
+			-moz-transform: translateY(0);
+			-ms-transform: translateY(0);
+			-webkit-transform: translateY(0);
+			transform: translateY(0);
+		}
+		40% {
+			-moz-transform: translateY(10px);
+			-ms-transform: translateY(10px);
+			-webkit-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+		60% {
+			-moz-transform: translateY(10px);
+			-ms-transform: translateY(10px);
+			-webkit-transform: translateY(10px);
+			transform: translateY(10px);
+		}
+	}
+		
+</style>
+
+
+
+	
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head> <title>麻將台數計算 - 麻將|明星3缺1麻將遊戲</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="imagetoolbar" content="no" />
+	<meta name="robots" content=" ALL" />
+	<meta name="Keywords" content="麻將, 麻將遊戲, 線上麻將, 線上遊戲, 明星3缺1麻將, 神來也, 宅神爺, 麻將規則, 搓麻將, 競技麻將" />
+	<meta name="Description" content="台灣16張麻將、廣東13張麻將、香港13張麻將，麻將台數計算教學。麻將中門清、自摸原本各一台，為了獎勵當事者，再追加一台 成為三台 。不會再與自摸、門清重複計算。" />
+	<meta property="og:title" content="麻將台數計算 - 麻將|明星3缺1麻將遊戲" />
+	<meta property="og:description" content="台灣16張麻將、廣東13張麻將、香港13張麻將，麻將台數計算教學。麻將中門清、自摸原本各一台，為了獎勵當事者，再追加一台 成為三台 。不會再與自摸、門清重複計算。" />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/index.aspx" />
+	<meta property="og:image" content="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/images/200x200.jpg" />
+    
+    
+<link href="./Star31_files/i_star31_page.css" rel="stylesheet" type="text/css" />
+<link href="./Star31_files/i_navigation.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+	
+
+
+<style type="text/css">
+.GT_WebTop_Member {
+	font-family: "新細明體", "細明體";
+	font-size: 11px;
+	line-height: 29px;
+	color: #ffffff;
+}
+a.GT_WebTop_Member{
+	text-decoration: none;
+}
+a.GT_WebTop_Member:hover {
+	text-decoration: none;
+	color: #3E3520;
+	
+}
+.GT_WebTop_Top_menu {
+	font-family: "新細明體", "細明體";
+	font-size: 12px;
+	line-height: 29px;
+	color: #ffffff;
+}
+a.GT_WebTop_Top_menu {	
+	text-decoration: none;
+}
+a.GT_WebTop_Top_menu:hover {
+	text-decoration: none;
+	color: #3E3520;
+}
+
+#GT_WebTop_nav table td{margin:0;padding:0}
+#GT_WebTop_nav input{margin:0;padding:0}
+#GT_WebTop_nav from{margin:0;padding:0}
+
+/*站內搜尋用*/
+.GT_searchtextarea {border: 1px solid #b6c7b6; font-size: 12px; height: 18px; color: #333333; background-color: #eaeeea;	background-image: url(/Graphics/include/WebTop/Logo_25wht.gif); background-repeat: no-repeat; background-position: left top;}
+
+/*.png  {tmp:expression(setPng(this));} 20110819怡如取消*/
+
+img.block{border:0; display:block;}/*20110819怡如修改屬性*/
+
+/*遊戲選單*/
+#GT_GameMenu { font-size: 12px; height: 18px; scrollbar-DarkShadow-Color:#FFFFFF;scrollbar-Track-Color:#E3E3E3; scrollbar-Face-Color:#CCCCCC; scrollbar-Shadow-Color:#999999; scrollbar-Highlight-Color:#FFFFFF; scrollbar-3dLight-Color:#999999; scrollbar-Arrow-Color:#FFFFFF;}
+/* 類別1的顏色 */
+#GT_GameMenu .CategoryGrp1	{	color: #006633;}
+#GT_GameMenu .Category1		{	color: #006633;}
+/* 類別2的顏色 */
+#GT_GameMenu .CategoryGrp2	{	color: #330099;}
+#GT_GameMenu .Category2		{	color: #330099;}
+/* 類別3的顏色 */
+#GT_GameMenu .CategoryGrp3	{	color: #FF6600;}
+#GT_GameMenu .Category3		{	color: #FF6600;}
+/* 類別4的顏色 */
+#GT_GameMenu .CategoryGrp4	{	color: #0066FF;}
+#GT_GameMenu .Category4		{	color: #0066FF;}
+/* 類別5的顏色 */
+#GT_GameMenu .CategoryGrp5	{	color: #993366;}
+#GT_GameMenu .Category5		{	color: #993366;}
+</style>
+
+
+
+
+<!-- ------------------# Web Top Begin #-------------------- -->
+
+<table width="100%" border="0" cellpadding="0" cellspacing="0" background="/Graphics/include/WebTop/bg.gif">
+  <tr>
+    <td>
+    	<table width="1002" border="0" cellpadding="0" cellspacing="0" background="/Graphics/include/WebTop/bg.gif" height="29">
+			<tr>
+				<td>
+					<table width="100%" border="0" cellpadding="0" cellspacing="0" class="GT_WebTop_Top_menu">
+						<tr>
+							<td width="100" align="center" valign="top"><a href="https://www.gametower.com.tw" target="_self" class="btnmove"><img src="./Star31_files/GTlogo.png" width="83" height="23" alt="明星3缺1麻將遊戲 - https://www.gametower.com.tw" class="block" style="margin-top:2px;"/></a></td>
+
+							<td width="180" class="GT_WebTop_Member" align="center"><a href="https://www.gametower.com.tw/Games/FreePlay/Member/Register.aspx" class="GT_WebTop_Top_menu">加入會員</a> | <a href="https://www.gametower.com.tw/Games/FreePlay/Member/Login.aspx?en=&re=http%3a%2f%2fwww.gametower.com.tw%2fGames%2fFreeplay%2fMJ%2fStar31%2fData%2fcount.aspx" class="GT_WebTop_Top_menu">會員登入</a></td>
+
+							<td align="center" class="skipparser"><a href="https://www.gametower.com.tw/Member/index.aspx" target="_self" class="GT_WebTop_Top_menu">會員特區</a></td>
+							<td width="1"><img src="./Star31_files/beeline.png" width="1" height="15" class="block" /></td>
+
+							<td align="center"><a href="https://www.gametower.com.tw/Bank/index.aspx?pf=1" target="_self" class="GT_WebTop_Top_menu">點數 / 儲值</a></td>
+
+							<td width="1"><img src="./Star31_files/beeline.png" width="1" height="15" class="block" /></td>
+							<td align="center"><a href="https://www.gametower.com.tw/Download/?c=STAR31" target="_self" class="GT_WebTop_Top_menu">下載專區</a></td>
+
+							<td width="1"><img src="./Star31_files/beeline.png" width="1" height="15" class="block" /></td>
+							<td align="center"><a href="https://www.gametower.com.tw/Games/FreePlay/Services/Contact/" target="_self" class="GT_WebTop_Top_menu">客服中心</a></td>
+
+						</tr>
+					</table>
+				</td>
+				<td align="right" id="GT_WebTop_nav">
+					<table border="0" cellpadding="0" cellspacing="0">
+						<tr>
+							<td align="center" valign="top" class="skipparser">
+								<select name="GameMenu" onchange="WebTop_JumpMenu('parent',this,1)" id="GT_GameMenu" style="font-size:11px;height:19px;">
+<option value="#">> 前往各遊戲 >></option>
+<option class="CategoryGrp1" value="https://www.gametower.com.tw/">△gametower遊戲官網首頁</option>
+<option class="Category1" value="https://www.gametower.com.tw/News/">　├最新消息佈告</option>
+<option class="Category1" value="https://www.gametower.com.tw/Games/">　└全部遊戲列表</option>
+<option class="CategoryGrp2" value="https://www.gametower.com.tw/games/?online">△人氣遊戲</option>
+<option class="Category2" value="https://www.gametower.com.tw/games/we5/">　└唯舞獨尊online</option>
+<option class="CategoryGrp3" value="https://www.gametower.com.tw/">△熱門遊戲</option>
+<option class="Category3" value="https://www.gametower.com.tw/games/freeplay/mj/star31/">　├明星3缺1 online</option>
+<option class="Category3" value="https://www.gametower.com.tw/games/freeplay/gold/tmd">　└滿貫大亨</option>
+<option class="CategoryGrp5" value="https://www.gametower.com.tw/games/?mobile">△行動遊戲</option>
+<option class="CategoryGrp5" value="https://www.gametower.com.tw/games/mobile/i371/">　├行動版明星3缺1</option>
+<option class="CategoryGrp5" value="https://www.gametower.com.tw/games/mobile/fish/">　├捕魚大玩咖</option>
+<option class="CategoryGrp5" value="https://www.gametower.com.tw/games/pg/">　└玩星派對</option>
+<option class="" value="https://www.gametower.com.tw/games/cmj2/H5/">△競技麻將2</option>
+</select>
+							</td>
+						</tr>
+					</table>
+				</td>
+				<form action="https://www.google.com.tw/cse" id="cse-search-box" target="google_window" method="get">
+				<input type="hidden" name="cx" value="partner-pub-9995681859459336:uivo0n-vi85" />
+				<input type="hidden" name="ie" value="utf-8" />
+				<td width="75" align="right" valign="top">
+					<label for="sbi" style="display: none">輸入您的搜尋字詞</label>
+					<input type="text" name="q" size="8" maxlength="200" value="" id="sbi" style="height:17px;margin-top:4px; " />
+					<label for="sbb" style="display: none">提交搜尋表單</label>
+				</td>
+				<td valign="top" style="padding-top:4px;padding-left:3px;">
+					<input name="sa" type="image" id="sbb" value="站內搜尋" src="https://www.gametower.com.tw/Graphics/include/WebTop/btn_search.png" width="53" height="19"/>
+				</td>
+				</form>
+			</tr>
+		</table>
+    </td>
+  </tr>
+</table>
+<!-- -------------------# Web Top End #--------------------- -->
+<!--遊戲別-->
+<div id="Star31">
+ <h1 style="display:none;">明星3缺1－麻將、撲克、拉霸機－通通免費玩！</h1>
+ <h2 style="display:none;">《明星3缺1》麻將、撲克、拉霸機，通通都在《明星3缺1》！</h2>
+  <!--上背景-->
+ <div id="section_main">
+   <!--下背景-->
+   <div id="maincontent">
+     <!--所有內容區-->
+    <div id="section_all">
+     <!--選單區-->
+      <div id="section_nav">
+
+<style type="text/css">
+	#nav{
+		margin: 0 auto;
+		display: flex!important;
+		justify-content: center;
+	}
+</style>
+<ul id="nav">
+	<li><a href="javascript:void(0);" class="Activity">遊戲服務</a>
+		<ul>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Activity/index.aspx" target="_blank">活動專區</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/MJ/star31/association/index.aspx" target="_blank">明星天團</a></li>
+
+		</ul>
+	</li>
+	<li><a href="javascript:void(0);" class="Services">會員服務</a>
+		<ul>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Bank/index.aspx?q_strAppID=com.igs.mjstar31official" target="_blank">儲值淘點</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Member/Verify/index.aspx" target="_blank">會員認證</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/Services/Contact/index.aspx">客服連絡方式</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/Services/FAQ/index.aspx">常見問題</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/Services/BugReport/index.aspx">問題回報</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/services/regulations.aspx">遊戲管理規範</a></li>
+					<li><a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/Services/right/index.aspx">停權名單</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/services/myvip/freedisc.aspx">索取免費光碟</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/Services/Intumit/index.aspx">實體領獎教學</a></li>
+		</ul>
+	</li>
+	<li><a href="javascript:void(0);"  class="guide">新手指南</a>
+		<ul>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Guide/index.aspx">系統需求</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/MJ/star31/Guide/installation.aspx">安裝教學</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/FreePlay/Bank/Currency/Exchange_imoney.aspx" target="_blank">幣值說明</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Guide/apk.aspx">APK安裝教學</a></li>
+		</ul>
+	</li>
+	<li class="logo">
+		<a href="https://cmj2.com.tw/" class="cmj2_logo">
+			<img src="./Star31_files/cmj2_logo.png">
+		</a>
+	</li>
+
+	<li> <a href="javascript:void(0);" class="Data">遊戲介紹</a>
+		<ul>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Data/role.aspx">明星介紹</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Data/brokerage.aspx">明星舞台</a></li>
+			<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/Data/mjintro.aspx">麻將簡介</a></li>
+
+		</ul>
+	</li>
+	<li><a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/knowhow/index.aspx" class="knowhow">麻將小學堂</a>
+	</li>
+	<li>
+		<a href="https://www.gametower.com.tw/Games/Freeplay/MJ/Star31/cooperate/index.aspx" class="Data">合作夥伴</a>
+	</li>
+</ul>
+</div>
+      <!--indexflash-->
+      <div id="section_header"></div>
+      <!--allcontents內容-->
+      <div id="allcontents">
+      <!--top選單-->
+      
+<div id="topbtn"></div>
+
+       <div id="section_centercontent">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+         <tr>
+          <td align="left" valign="top" class="section_title"><img src="./Star31_files/title_change.png"/></td>
+         </tr>
+         <tr>
+          <td align="center" style=" padding:10px;" class="rightcontentbg">
+<style type="text/css">
+<!--
+.textsize {
+	FONT-SIZE: 9pt;
+	TEXT-DECORATION: none
+}
+-->
+</style>
+<table width="90%" border="0" cellspacing="0" cellpadding="3">
+	<tr>
+		<td align="center">
+			<table width="95%" border="0" cellspacing="0" cellpadding="5">
+				<tr>
+					<td>
+						<table width="100%" border="0" cellpadding="0" cellspacing="0">
+							<tr align="center">
+								<td align="right" bgcolor="#FFFFFF"><a href="#count01"><img src="./Star31_files/link_count_01.gif" width="114" height="20" border="0" /></a><a href="#count02"><img src="./Star31_files/link_count_02.gif" width="114" height="20" border="0" /></a><a href="#count03"><img src="./Star31_files/link_count_03.gif" width="114" height="20" border="0" /></a></td>
+							</tr>
+							<tr align="center">
+								<td bgcolor="#FFFFFF">
+									<hr size="1" noshade="noshade" style="border-style:dashed" color="CCCCCC" />								</td>
+							</tr>
+						</table>					</td>
+				</tr>
+				<tr>
+					<td><img src="./Star31_files/t_count01.gif" width="245" height="30" /><a name="count01" id="count01"></a></td>
+				</tr>
+				<tr>
+					<td align="right">
+						<table width="95%" border="0" cellpadding="3" cellspacing="1" >
+							<tr align="center" bgcolor="#EBE7DC" class="tabletitle">
+								<td height="25" align="center">台類名稱</td>
+								<td height="25">台數</td>
+								<td height="25">麻將台數說明及實例</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">莊家</td>
+								<td align="center">1</td>
+								<td> 做莊者，無論胡牌或放炮 ( 打出的牌被別人胡 ) 都多算一台。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">連莊</td>
+								<td align="center">1</td>
+								<td> 莊家胡牌即可連莊。 連一拉一為三台，連二拉二 為 五台，餘此類推…… 相對的當莊家被胡牌時， 也要賠償連莊的台數。連莊上限最多僅可連莊10次捏~舉例說明：莊家若是連莊十次，在連十拉十的狀況下，莊家若胡牌，則會順位輪到下一家做為莊家。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三元牌</td>
+								<td align="center">1</td>
+								<td> 拿到任何一副中、發、白的刻子。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三暗刻</td>
+								<td align="center">2</td>
+								<td>有三副自己摸到的刻子。（不是「碰」出來的）<br>
+									<span class="sTitle">舉例說明：<br>
+									</span> <img src="./Star31_files/count16_07.gif" width="400" height="43" /><br>
+									此牌型聽牌方式有兩種： <br>
+									<strong>聽牌方式一：</strong>【345 萬 44 萬 55 筒 222條555條 789條】聽4萬、5筒<br>
+									<strong>聽牌方式二：</strong>【444 萬 35 萬 55 筒 222條555條 789條】聽4萬 <br>
+									根據系統判斷流程的牌型，如果同時聽牌，為碰牌與吃牌的牌型者，胡牌的順序會以碰牌的牌型者優先，故會以碰胡處理而不是以三暗刻牌型處理。<br>								</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">四暗刻</td>
+								<td align="center">5</td>
+								<td> 有四副自己摸到的刻子。（不是「碰」出來的） <br>
+									<span class="point">註：若遇到與三暗刻相同的聽牌情形時，系統判斷方式與三暗刻相同。</span> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">五暗刻</td>
+								<td align="center">8</td>
+								<td> 有五副自己摸到的刻子。（不是「碰」出來的） </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">全求</td>
+								<td align="center">2</td>
+								<td> 胡牌時，手牌裡只剩一張單吊牌，其餘全為 吃、碰或明槓 。 全求不與獨聽重複計台。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">春夏秋冬</td>
+								<td align="center">2</td>
+								<td>花牌湊滿春夏秋冬，就可以算2台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">梅蘭竹菊</td>
+								<td align="center">2</td>
+								<td>花牌湊滿梅蘭竹菊，就可以多算2台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">混一色</td>
+								<td align="center">4</td>
+								<td>整副牌由字牌及另外單一花色
+
+
+									（萬、筒、條）
+
+									組成。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">清一色</td>
+								<td align="center">8</td>
+								<td> 整副牌由同一花色組成 （萬、筒、條） ，或者全部是字牌。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">大三元</td>
+								<td align="center">8</td>
+								<td> 胡牌者完成中、發、白三組刻子，以八台計算。 <br />
+									<span class="sTitle">舉例說明：</span> <br />
+									<img src="./Star31_files/count16_01.gif" width="400" height="40" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">小三元</td>
+								<td align="center">4</td>
+								<td> 胡牌者完成中、發、白其中兩組刻子，一組對子。 <br />
+									<span class="sTitle">舉例說明：</span> <br />
+									<img src="./Star31_files/count16_02.gif" width="400" height="40" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">大四喜</td>
+								<td align="center">16</td>
+								<td>胡牌者完成東、南、西、北四組刻子，以十六台計算。 <br />
+									<span class="sTitle">舉例說明：</span> <br />
+									<img src="./Star31_files/count16_03.gif" width="400" height="40" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">小四喜</td>
+								<td align="center">8</td>
+								<td>胡牌者完成東、南、西、北其中三組刻子，一組對子。<br />
+									<span class="sTitle">舉例說明：</span> <br />
+									<img src="./Star31_files/count16_04.gif" width="400" height="40" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">八仙過海</td>
+								<td align="center">8</td>
+								<td>當某家拿到全部八張花牌，可立即喊胡，稱為「八仙過海」，玩家台數依照基本牌型計算。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">平胡</td>
+								<td align="center">2</td>
+								<td> 全部都是順子而沒有刻子。且對子不能是字牌，不能為獨聽或自摸。 <br />
+									<span class="sTitle">舉例說明：</span>
+									<img src="./Star31_files/count16_05.gif" width="400" height="40" /> <br><span class="point">補充說明：</span><br><ol class="point" style="margin-top:0;"><li>有花牌不算</li>
+<li>必須有五個順子</li>
+<li>獨聽不算</li>
+<li>自摸不算</li>
+<li>胡將(眼/雀頭)不算</li>
+<li>將(眼/雀頭)是字不算</li>
+<li>必須是無字無花</li></ol></td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">碰碰胡</td>
+								<td align="center">4</td>
+								<td>全部是刻子，沒有順子。<br />
+									<span class="sTitle">舉例說明：</span> <br />
+									<img src="./Star31_files/count16_06.gif" width="400" height="40" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">地胡</td>
+								<td align="center">16</td>
+								<td> 只屬於子家的特權， 配牌後第一次自摸就胡牌的 ，稱為「地胡」。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">天胡</td>
+								<td align="center">24</td>
+								<td> 只屬於莊家的特權， 配牌後在莊家尚未打出第一張牌時 ，如果發現手內已完成胡牌型態，稱為「天胡」。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">獨聽</td>
+								<td align="center">1</td>
+								<td>聽牌時只聽一張牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">地聽</td>
+								<td align="center" >4</td>
+								<td>
+									<table cellspacing="1" cellpadding="0">
+										<tr>
+											<td>
+												<p>起牌後海底打進八張牌內，且四家沒有碰牌吃牌時的情況下聽牌，稱為「地聽」。 地聽不與聽牌重複計台。 </p>
+												<p>地聽不得過水</p>
+																							</td>
+										</tr>
+									</table>								</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">天聽</td>
+								<td align="center">8</td>
+								<td><p>莊家取完牌後，打出第一張牌後，已經聽牌，稱為「天聽」。 天聽不與聽牌重複計台。</p>
+								    <p>天聽不得過水</p>
+								</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">自摸</td>
+								<td align="center">1</td>
+								<td>只要自摸胡牌，就加一台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">門清</td>
+								<td align="center">1</td>
+								<td>沒有吃也沒有碰。全部牌都是自己摸到的。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">門清自摸</td>
+								<td align="center">3</td>
+								<td> 門清、自摸原本各一台，為了獎勵當事者，再追加一台 成為三台 。不會再與自摸、門清重複計算。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">風牌</td>
+								<td align="center">1</td>
+								<td>風牌有分「風圈」和「風位」，於東風圈時，四家東風都有台，而開牌的那一家為東風位，逆時針依次為南、西、北。舉例說明：此局為西風圈，且為東風莊家開門，如果胡牌者坐在莊家左方 ( 即胡牌者為西風北的位子 ) ，那麼胡牌者擁有一個北風或西風的刻子可得一台。<br>
+								*明星3缺1遊戲內玩法為見花見字，因此不需對應方位及風位。有1張風牌或是花牌即有1台。
+									</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">花牌</td>
+								<td align="center">1</td>
+								<td>與風牌同樣道理，以開牌位置反時針計算風位，若你的花牌恰巧是自己的方位，則多加一台。東位對春、梅；南位對夏、蘭；西位對秋、竹；北位對冬、菊。<br>
+								*明星3缺1遊戲內玩法為見花見字，因此不需對應方位及風位。有1張風牌或是花牌即有1台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">海底撈月</td>
+								<td align="center">1</td>
+								<td>海底最後一張而自摸，再多加一台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">槓上開花</td>
+								<td align="center">1</td>
+								<td bgcolor="#EFEBE7">因加槓、暗槓、摸到花牌而補牌，補牌後又剛好胡牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 聽牌 </td>
+								<td align="center">1</td>
+								<td bgcolor="#EFEBE7"> 在明星 3 缺 1 聽牌之後不能眼牌，所以額外給宣告聽牌者加一台。要有宣告聽牌才算喔。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 搶槓胡 </td>
+								<td align="center">1</td>
+								<td bgcolor="#EFEBE7"> 當對手加槓時，加槓的那一張牌剛好是胡牌者所要胡的牌，胡牌者可以選擇搶槓胡牌，這視為加槓者放槍，計台時多加 一台。 </td>
+							</tr>
+						</table>					</td>
+				</tr>
+				<tr>
+					<td height="30" align="right">
+						<table width="95%"  border="0" cellspacing="0" cellpadding="0">
+							<tr>
+								<td>●<span class="bTitle">十六張麻將--見花見字特殊規則： </span> </td>
+							</tr>
+							<tr>
+								<td> 開啟見花見字的選項時，風圈、風位、對位花牌則不予計台，並追加以下計台方式。 </td>
+							</tr>
+							<tr>
+								<td align="right">
+									<table width="100%" border="0" cellpadding="3" cellspacing="1" >
+										<tr align="center" bgcolor="#EBE7DC" class="tabletitle">
+											<td height="25">台類名稱</td>
+											<td height="25">台數</td>
+											<td height="25">麻將台數說明及實例</td>
+										</tr>
+										<tr bgcolor="#EFEBE7">
+											<td> 見花見台 </td>
+											<td align="center">1</td>
+											<td> 只要有任何花牌，一張花牌就計一台，不必對位。</td>
+										</tr>
+										<tr bgcolor="#EFEBE7">
+											<td> 見風見台 </td>
+											<td align="center">1</td>
+											<td> 只要東、南、西、北風的刻子，一組風牌刻子就算一台，不必對位。</td>
+										</tr>
+										<tr bgcolor="#EFEBE7">
+											<td> 無字無花 </td>
+											<td align="center">2</td>
+											<td> 胡牌時完全沒有花牌跟字牌，則多加二台。</td>
+										</tr>
+										<tr bgcolor="#EFEBE7">
+											<td> 槓牌 </td>
+											<td align="center">1</td>
+											<td> 有明槓或加槓，每一組槓牌都加一台。 ）</td>
+										</tr>
+										<tr bgcolor="#EFEBE7">
+											<td> 暗槓 </td>
+											<td align="center">2</td>
+											<td> 有暗槓時，每一組暗槓計兩台，不與槓牌的一台重複計算。</td>
+										</tr>
+									</table>								</td>
+							</tr>
+						</table>					</td>
+				</tr>
+				<tr>
+					<td height="30">
+						<hr width="100%" style="border-style=dashed" size="1" color="#990000" />					</td>
+				</tr>
+				<tr>
+					<td><img src="./Star31_files/t_count02.gif" width="245" height="30" /><a name="count02" id="count02"></a></td>
+				</tr>
+				<tr>
+					<td>
+						<p>請注意！ 13 張麻將有『全沖』與『非全沖』的差別，有勾全沖選項的話，放槍的人賠４倍金額給胡牌者；沒勾全沖的話，則為放槍的人賠 2 倍金額給胡牌者，其餘兩家也必須各賠 1 倍。請各位玩家參與比賽時特別注意。<br />
+							另外，於 13 張麻將中如果自摸的話，則其他三家都是賠 2 倍金額。 </p>					</td>
+				</tr>
+				<tr>
+					<td align="right">
+						<table width="95%" border="0" cellpadding="3" cellspacing="1" >
+							<tr align="center" bgcolor="#EBE7DC" class="tabletitle">
+								<td height="25" align="center">名稱</td>
+								<td height="25">番數</td>
+								<td height="25">麻將台數說明及實例</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">一條龍</td>
+								<td align="center">3</td>
+								<td>拿齊一至九同一花色的牌，此一至九的牌不得為吃碰槓所得。<br />
+									<span class="sTitle">舉例說明：<br />
+									<img src="./Star31_files/count13_01.gif" width="400" height="48" /> </span></td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">般高</td>
+								<td align="center">1</td>
+								<td> 有兩副相同的順子。但這兩組順子不得為『吃牌』所得。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_21.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">雙龍抱</td>
+								<td align="center">10</td>
+								<td>拿到兩副般高。但這四組順子不得為『吃牌』所得。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_02.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">兩數</td>
+								<td align="center">20</td>
+								<td> 整副牌由兩個數字組成，且需為刻子或將。（序數一至九各為一數，風牌算一數，三元牌算一數）</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三數</td>
+								<td align="center">10</td>
+								<td> 整副牌由三個數字組成，且需為刻子或將。（序數一至九各為一數，風牌算一數，三元牌算一數） <br />
+									<span class="sTitle">舉例說明：北風刻子或將是同一數，紅中白板刻子或將是同一數，二萬二筒二索刻子或將是同一數。</span>
+
+<br />
+								<img src="./Star31_files/count13_03.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 二槓 </td>
+								<td align="center">1</td>
+								<td> 槓出（明槓或暗槓）二張不同的牌。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三槓</td>
+								<td align="center">10</td>
+								<td>槓出（明槓或暗槓）三張不同的牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">四槓</td>
+								<td align="center">40</td>
+								<td>槓出（明槓或暗槓）四張不同的牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三連刻</td>
+								<td align="center">2</td>
+								<td> 同種類的數字牌，形成連續三組刻子的牌型。 例如：三萬刻 + 四萬刻 + 五萬刻，再加上一組搭子與一組對子，是為三連刻。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">四連刻</td>
+								<td align="center">40</td>
+								<td> 把同種數牌整理成連續四刻的情形。 例如：三萬刻 + 四萬刻 + 五萬刻 + 六萬刻，再加一組對子，是為四連刻。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三暗刻</td>
+								<td align="center">2</td>
+								<td>有三副自己摸到的刻子。（非碰出來的）<br>
+									<span class="sTitle">舉例說明：</span> <br>
+									<img src="./Star31_files/count13_23.gif" width="400" height="52" /><br>
+									此牌型聽牌方式有兩種： <br>
+									<strong>聽牌方式一：</strong>【345 萬 44 萬 55 筒 222條555條】聽4萬、5筒 <br>
+									<strong>聽牌方式二：</strong>【444 萬 35 萬 55 筒 222條555條】聽4萬 <br>
+									根據系統判斷流程的牌型，如果同時聽牌，為碰牌與吃牌的牌型者，胡牌的順序會以碰牌的牌型
+									者優先，故會以碰胡處理而不是以三暗刻牌型處理。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 四暗刻 </td>
+								<td align="center">30</td>
+								<td> 有四副自己摸到的刻子。（非碰出來的）<br>
+									<span class="point">註：若遇到與三暗刻相同的聽牌情形時，系統判斷方式與三暗刻相同。</span> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三色同刻</td>
+								<td align="center">2</td>
+								<td> 萬、筒、索三種同數牌都成刻子，稱為三色同刻。 例如六萬刻、六筒刻、六條刻，再加上一組搭子與一組對子，是為三色同刻。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三相逢</td>
+								<td align="center">3</td>
+								<td>拿到三副同數但不同花的順子或刻子。<br />
+									<span class="sTitle">舉例說明：以下有二三四筒、二三四條、二三四萬，是為三相逢。</span><br />
+									<img src="./Star31_files/count13_04.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">三元牌</td>
+								<td align="center">1</td>
+								<td>拿到任何一副中、發、白的刻子。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">四歸一</td>
+								<td align="center">1</td>
+								<td>同花色的四張同數牌分成一個順子及一個刻子。<br />
+									<span class="sTitle">舉例說明：以下有四張七筒，可分為六七八筒順子跟七筒刻，是為四歸一。</span><br />
+									<img src="./Star31_files/count13_05.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">四歸二</td>
+								<td align="center">2</td>
+								<td>同花色的四張同數牌分成兩個順子及一個將。<br />
+									<span class="sTitle">舉例說明：以下有四張五萬，可分為三四五萬順子、四五六萬順子跟五萬的對子，是為四歸二。</span><br />
+									<img src="./Star31_files/count13_06.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">五門齊</td>
+								<td align="center">5</td>
+								<td>整副牌由筒、條、萬、風牌及三元牌五種花色組成。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_07.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">七對子</td>
+								<td align="center">7</td>
+								<td>整副牌由七個對子組成。（槓不能算2個對子）<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_08.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">九蓮寶燈</td>
+								<td align="center">40</td>
+								<td> 由一種花色組合成 1112345678999 的特定牌型，出現同花色的任何一張就算胡牌。 九蓮寶燈不與清一色重複計台。 <br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_09.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">十三麼</td>
+								<td align="center">40</td>
+								<td> 又稱為國士無雙。 整理成十三種的麼九牌 （一、九及字牌稱之為 &quot; 麼 &quot; ） 各一張，再加上其中任何一張作將頭的牌型。 <br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_10.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">卡五</td>
+								<td align="center">1</td>
+								<td>手中有一張四和一張六，聽五。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">缺五</td>
+								<td align="center">1</td>
+								<td>整副牌中沒有「五」這個數字。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">缺門</td>
+								<td align="center">1</td>
+								<td>整副牌中只有兩個花色，並且沒有字牌。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_11.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7" >
+								<td align="center">全帶</td>
+								<td align="center">10</td>
+								<td>整副牌的順子、刻子及將都帶有同一數字。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">全麼</td>
+								<td align="center">10</td>
+								<td>整副牌全部是一、九或字牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">短麼</td>
+								<td align="center">1</td>
+								<td>整副牌中沒有一、九及字牌。（一、九及字牌稱之為&quot;麼&quot;）</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">全求</td>
+								<td align="center">3</td>
+								<td>全部的牌都是由吃或碰取得，但最後獨聽將必須由他人放炮。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">半求</td>
+								<td align="center">2</td>
+								<td>全部的牌都是由吃或碰取得，但最後獨聽將必須自摸。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">清四碰</td>
+								<td align="center">1</td>
+								<td>碰出四個刻子。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">清麼</td>
+								<td align="center">3</td>
+								<td>所有的順子、刻子及將都至少有一張一、九，但不可有字牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">渾帶麼</td>
+								<td align="center">2</td>
+								<td>所有的順子、刻子及將都至少有一張一、九或字牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">字一色</td>
+								<td align="center">40</td>
+								<td>全部都是字牌的牌型。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_12.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">綠一色</td>
+								<td align="center">40</td>
+								<td>由2.3.4.6.8的索子及綠色的發，整理成四搭子一將頭的牌型。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_13.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">湊一色</td>
+								<td align="center">3</td>
+								<td>整副牌由字牌及另外單一花色（筒、條或萬）組成。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">清一色</td>
+								<td align="center">10</td>
+								<td>整副牌由同一花色組成，也可以全部是字牌。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_14.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">清老頭</td>
+								<td align="center">40</td>
+								<td>全數是麼九的刻子，無字牌。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_15.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">混老頭</td>
+								<td align="center">2</td>
+								<td>全數是麼九的刻子加一字牌刻子。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">小三元</td>
+								<td align="center">5</td>
+								<td>拿齊中、發、白三種三元牌，但其中一種是將。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_16.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">大三元</td>
+								<td align="center">10</td>
+								<td>拿齊中、發、白三種三元牌，但不可是將。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_17.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">小四喜</td>
+								<td align="center">20</td>
+								<td>胡牌者完成東、南、西、北其中三組刻子，及一對將。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_18.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">大四喜</td>
+								<td align="center">40</td>
+								<td>胡牌者完成東、南、西、北四組刻子。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_19.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">平胡</td>
+								<td align="center">1</td>
+								<td>全部都是順子而沒有刻子。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_20.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">對對胡</td>
+								<td align="center">3</td>
+								<td>全部是刻子，沒有順子。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">地胡</td>
+								<td align="center">10</td>
+								<td>任何在第一圈由非莊家所胡的牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">天胡</td>
+								<td align="center">20</td>
+								<td>莊家取完牌後，已經胡牌，稱為天胡。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">獨聽</td>
+								<td align="center">1</td>
+								<td>聽牌時只聽一張牌。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">地聽</td>
+								<td align="center">4</td>
+								<td> 起牌後海底八張牌，且四家不碰牌吃牌以內情況下聽牌，稱為地聽。 地聽不與聽牌重複計台。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">天聽</td>
+								<td align="center">8</td>
+								<td> 莊家取完牌後，打出第一張牌後，已經聽牌，稱為天聽。 天聽不與聽牌重複計台。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">將</td>
+								<td align="center">1</td>
+								<td>將為一對二、五或八。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">全將碰</td>
+								<td align="center">20</td>
+								<td> 整副牌由二、五、八的刻子組成的， 全將碰不與三數重複計台 。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">自摸</td>
+								<td align="center">1</td>
+								<td>只要自摸胡牌，就加一台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">門清</td>
+								<td align="center">1</td>
+								<td>沒有吃也沒有碰。全部牌都是自己摸到的。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 門清自摸 </td>
+								<td align="center">3</td>
+								<td> 門清、自摸原本各一台，為了獎勵當事者，再追加一台 成為三台 。不會再與自摸、門清重複計算。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">風牌</td>
+								<td align="center">1</td>
+								<td> 拿到自己所屬風牌的刻子。每一局麻將開始，每一位玩家都會有兩個所屬的風。莊家為東風，莊家的右手邊為「南風」，對門是「西風」，左手邊是「北風」。另外，如果是第一圈，則為東風圈，第二圈為南風圈 ...... 以此類推。 舉例說明：如果此圈為西風圈，胡牌者坐在莊家右方 （即為西風南） ，那麼一個南風刻或西風刻即可得一台。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">海底撈月</td>
+								<td align="center">1</td>
+								<td>海底最後一張而自摸。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">槓上花 </td>
+								<td align="center">1</td>
+								<td>因明槓或暗槓而補牌，補牌後恰巧胡牌，則加一番。 </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">立直</td>
+								<td align="center">1</td>
+								<td>門清時聽牌，胡牌後可加一台。</td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center">老少</td>
+								<td align="center">1</td>
+								<td>拿到同花色123及789的順子或111及999的刻子。<br />
+									<span class="sTitle">舉例說明：</span><br />
+									<img src="./Star31_files/count13_22.gif" width="400" height="48" /> </td>
+							</tr>
+							<tr bgcolor="#EFEBE7">
+								<td align="center"> 搶槓胡 </td>
+								<td align="center">1</td>
+								<td> 當對手加槓時，加槓的那一張牌剛好是胡牌者所要胡的牌，胡牌者可以選擇搶槓胡牌，這視為加槓者放槍，計台時多加 一台。 </td>
+							</tr>
+						</table>					</td>
+				</tr>
+				<tr>
+					<td><img src="./Star31_files/t_count03.gif" width="245" height="30" /><a name="count03" id="count"></a></td>
+				</tr>
+				<tr>
+					<td><strong>「九張落地」說明：</strong>在」全沖」的特殊規則下，不會有「九張落地」的情形。</td>
+				</tr>
+				<tr>
+					<td style="padding-left:20px;"> 若」沒有全沖的規則」才會出現九張落地，且須為「清一色的牌型」，不論吃碰摃，只要達成九張牌落地，那麼放槍的人，就必需賠四倍的錢，其他二家不需賠錢。 </td>
+				</tr>
+				<tr>
+					<td><strong>「十二張包自摸」說明：</strong>十二張落地包自摸，包先不包後。</td>
+				</tr>
+				<tr>
+					<td style="padding-left:20px;">若玩家A打出一張牌讓其中一名玩家做成十二張落地（即已 碰/吃/明槓 出的牌共有12張），而做成該玩家為單吊一張叫和的情況時，該名打出者A必須承擔包自摸的責任。
+也就是該名玩家在12張落地的情況時自摸和牌，該打出讓該名玩家成立12張落地的玩家A便需要為其餘兩家代付該筆自摸金額。</td>
+				</tr>
+				<tr>
+					<td style="padding-left:30px;"><span class="sTitle">舉例：玩家ＡＢＣＤ打牌，玩家Ｃ已吃碰出9張牌，這時玩家Ａ打出一張牌，造成玩家Ｃ做成十二張落地，隨後玩家Ｃ自摸，則玩家Ａ必須為另外兩家代付此次自摸金額，需付出共6倍的金額。（13張麻將中如果自摸的話，則其他三家都是賠 2 倍金額）</span></td>
+				</tr>
+				<tr>
+					<td align="right">
+						<table  border=0 cellSpacing=1 cellPadding=3 width="95%">
+
+					<tr  class="tabletitle">
+									<td align=middle bgcolor="#EFEBE7">名稱</td>
+									<td align=middle bgcolor="#EFEBE7">番數</td>
+									<td align=middle bgcolor="#EFEBE7">麻將台數說明及實例</td>
+							</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">三元牌</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">拿到任何一副中、發、白的刻子。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">九子連環</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">由一種花色組合成 1112345678999 的特定牌型，出現同花色的任何一張就算胡牌。
+										九子連環不與清一色重複計番。<BR>
+										舉例說明：<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_09.gif" width=400
+                              height=48> </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">十三么</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">又稱為國士無雙。 整理成十三種的麼九牌 （一、九及字牌稱之為 " 麼 " ）
+										各一張，再加上其中任何一張麼九牌就可胡牌。 <BR>
+										舉例說明：<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_10.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">十八羅漢</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">槓出（明槓或暗槓）四張不同的牌。 </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">字一色</td>
+									<td align=middle bgcolor="#EFEBE7">7</td>
+									<td bgcolor="#EFEBE7">全部都是字牌的牌型。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_12.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">混一色</td>
+									<td align=middle bgcolor="#EFEBE7">3</td>
+									<td bgcolor="#EFEBE7">整副牌由字牌及另外單一花色（筒、條或萬）組成。 </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">清一色</td>
+									<td align=middle bgcolor="#EFEBE7">7</td>
+									<td bgcolor="#EFEBE7">整副牌由同一花色組成，也可以全部是字牌。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_14.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">么九</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">全數是麼九的刻子，無字牌。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_15.gif" width=400
+                              height=48></td>
+								</tr>
+								<!--<tr bgcolor="#F1EAE2">
+                            <td width="65"><font color="#660000">花麼</font></td>
+                            <td align="center">2</td>
+                            <td>全數是麼九的刻子加一字牌刻子。 </td>
+                          </tr>-->
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">小三元</td>
+									<td align=middle bgcolor="#EFEBE7">3</td>
+									<td bgcolor="#EFEBE7">拿齊中、發、白三種三元牌，但其中一種是將。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_16.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">大三元</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">拿齊中、發、白三種三元牌，但不可是將。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_17.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">小四喜</td>
+									<td align=middle bgcolor="#EFEBE7">3</td>
+									<td bgcolor="#EFEBE7">胡牌者完成東、南、西、北其中三組刻子，及一對將。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_18.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">大四喜</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">胡牌者完成東、南、西、北全數刻子。<BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_19.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">平糊</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">全部都是順子而沒有刻子。 <BR>
+舉例說明： 										<BR>
+										<IMG hspace=5
+                              src="./Star31_files/count13_20.gif" width=400
+                              height=48></td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">對對糊</td>
+									<td align=middle bgcolor="#EFEBE7">3</td>
+									<td bgcolor="#EFEBE7">全部是刻子，沒有順子。 </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">地糊</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">任何在第一圈由非莊家所胡的牌。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">天糊</td>
+									<td align=middle bgcolor="#EFEBE7">13</td>
+									<td bgcolor="#EFEBE7">莊家取完牌後，已經胡牌，稱為天胡。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">自摸</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">只要自摸胡牌，就加一番。 </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">門前清</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">沒有吃也沒有碰。全部牌都是自己摸到的。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">風牌</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">拿到自己所屬風牌的刻子。每一局麻將開始，每一位玩家都會有兩個所屬的風。莊家為東風，莊家的右手邊為「南風」，對門是「西風」，左手邊是「北風」。另外，如果是第一圈，則為東風圈，第二圈為南風圈
+										...... 以此類推。 舉例說明：如果此圈為西風圈，胡牌者坐在莊家右方 （即為西風南）
+										，那麼一個南風刻或西風刻即可得一番。 </td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">海底撈月</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">海底最後一張而自摸。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">槓上自摸</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">因明槓或暗槓而補牌，補牌後恰巧胡牌，則加一番。</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">花么</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">三張相同的一、九序數牌或風牌組成的刻子(或槓)</td>
+								</tr>
+								<tr bgColor=#f1eae2>
+									<td bgcolor="#EFEBE7">搶槓</td>
+									<td align=middle bgcolor="#EFEBE7">1</td>
+									<td bgcolor="#EFEBE7">當對手加槓時，加槓的那一張牌剛好是胡牌者所要胡的牌，胡牌者可以選擇搶槓胡牌，這視為加槓者放槍，計台時多加
+										一番。</td>
+								</tr>
+						</table>					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+</td>
+         </tr>
+         <tr>
+           <td align="center" style=" padding:10px;"  class="rightcontentbg" >
+			   <div style="width: 84%; text-align:left; padding-left: 5%;">
+			   <p>&nbsp;</p>
+<p><span class="bTitle"><img src="./Star31_files/mtitle_arrow.gif" width="11" height="11" />打麻將首頁：</span><br />
+  <font color="#99CC00">★ </font> <a href="https://www.gametower.com.tw/Games/FreePlay/Mj/star31/" target="_blank" class="ContainLink" >麻將 明星3缺1麻將遊戲</a><br />
+  <span class="bTitle"><img src="./Star31_files/mtitle_arrow.gif" width="11" height="11" />麻將遊戲介紹：</span><br />
+  麻將遊戲『明星3缺1麻將』台灣最多人玩16張麻將，1秒湊桌全真人線上打麻將！ELLA、胡瓜、玖壹壹、吳宗憲、HowHow等知名藝人正版授權，宅神來也只玩明星3缺1 等你來+1。</p>
+<p>&nbsp;</p>
+
+
+				</div>
+			 </td>
+         </tr>
+         <tr>
+          <td align="center" class="rightcontentbg" height="40">
+			   <img src="./Star31_files/b_line.gif" width="550" height="10" /></td>
+         </tr>
+         <tr>
+          <td><img src="./Star31_files/right_content_footer.png" alt="" width="660" height="9" /></td>
+         </tr>
+        </table>
+
+
+       </div>
+      </div>
+    </div>
+   </div>
+ </div>
+ <div id="section_footer">
+<!-- ------------------# Page Botton Begin #-------------------- -->
+<style type="text/css">
+.Ftable {
+	border: 0;
+	font-family: "·s2OcuAe", "2OcuAe";
+	font-size: 10pt;
+	line-height: 14pt;
+	font-weight: normal;
+	color: #333333;
+}
+.Ftable a{
+	color: #333333;
+}
+.Ftable .levelnote p{
+	-webkit-text-size-adjust:none; 
+	font-size:11px; 
+	color:#333;
+}
+</style>
+
+<table width="100%" cellpadding="0" cellspacing="0" class="Ftable">
+	<tr style="background-color:#D9D9D9; height:3px;">
+		<td class="footer_space" style="background-color: #D9D9D9;"></td>
+	</tr>
+	<tr>
+  		<td>
+  			<table width="100%" height="100%" cellpadding="3" cellspacing="0" class="Ftable">
+				<tr>
+					<td style="height: 25px; text-align: center; background-color: #EBEBEB;" class="copyright">&nbsp;&nbsp;&nbsp;&nbsp;
+						<a href="https://www.gametower.com.tw/CROP/about/about_01.aspx">關於我們</a> | 
+						<a href="https://www.gametower.com.tw/Services/Customer/Guide/member/member_contract.aspx">使用者合約</a> | 
+						<a href="https://www.gametower.com.tw/Services/Customer/Guide/member/member_privacy.aspx">隱私權保護</a> | 
+						<a href="https://www.gametower.com.tw/CROP/cooperation.aspx">合作提案</a> | 
+						<a href="https://www.gametower.com.tw/CROP/Sitemap.aspx">網站導覽</a> | 
+						<a href="https://www.gametower.com.tw/CROP/contact.aspx">聯絡我們</a> | 
+						<a href="https://www.gametower.com.tw/Services/Customer/Guide/security/index.aspx">	網頁安全說明</a>
+						 <span style="color:#EBEBEB";>(B)</span>
+					</td>
+				</tr>
+				<tr>
+					<td style="padding-top:3px; text-align: center;  background-color: #D9D9D9;">
+						<table cellspacing="0" cellpadding="0" style="display: inline-block;">
+							<tr>
+								<td style="text-align: center;">
+									
+<table  border="0" cellspacing="0" cellpadding="0">
+	<tr>
+		<td><a href="https://www.gametower.com.tw/index.aspx"><img src="./Star31_files/Footer_GT_logo.png" style="display:block; float:left; border:0;"></a></td>
+		<td><a href="https://www.igs.com.tw" target="_blank"><img src="./Star31_files/IgS.png" class="copyright_IGS_logo" style="padding: 0 6px; width: 280px;"></a></td>
+	</tr>
+</table>
+
+									<a href="https://www.gametower.com.tw/Services/Customer/BugReport/index.aspx" class="member_font_blue" style="font-size:13px; text-decoration:underline;">客戶問題回報</a> | <a href="https://www.gametower.com.tw/mobile/index.aspx" class="member_font_blue" style="font-size:13px; text-decoration:underline;">行動版官網</a>
+									<a id="oldversionielink" style="display:none" href="https://www.gametower.com.tw/common/Alert/IEupgrade.aspx" target="_blbank"><div style="color: #FF0000; font-size: 9pt; line-height: 16px; font-family: Arial; text-decoration: none">您的IE瀏覽器版本已過時，請點我看說明 </div></a>
+									
+									
+								</td>
+								<td style="text-align: left;"><img src="./Star31_files/level_0.jpg" class="level0">
+									<img src="./Star31_files/level_6.jpg"  class="level6">
+									<img src="./Star31_files/level_12.jpg" class="level12">
+									<img src="./Star31_files/level_15.jpg" class="level15">
+									<img src="./Star31_files/level_18.jpg" class="level18" >
+								</td>
+							</tr>
+						</table>
+						<div class="levelnote">
+							<p>※本遊戲為免費使用，遊戲內另提供購買虛擬遊戲幣、物品等付費服務。</p>
+							<p>※本遊戲僅供娛樂，請注意遊戲時間，避免沉迷，不得為賭博、違反法令或類似之行為。</p>
+							<p>※本遊戲提供之機會中獎商品，消費者購買或參加活動不代表即可獲得特定商品。</p>
+							<p>※於平台上尊重包容多元性別及個體差異，避免使用有違社會善良風俗之言詞。</p>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align: center; background-color: #D9D9D9; padding:0; padding-bottom:3px" class="service">
+
+						<span color=#333333>客戶服務專線：02-22996858　客戶服務傳真：02-22996996　客戶服務信箱：<a href="mailto:service@support.gametower.com.tw"><span color="#333333">service@support.gametower.com.tw</span></a></span>
+					</td>
+				</tr>
+				<tr>
+					<td style="text-align: center;  background-color: #D9D9D9;">&nbsp;</td>
+				</tr>
+			</table>
+		</td>
+  	</tr>
+	<tr>
+  		<td></td>
+  	</tr>
+</table>
+
+<!-- -------------------# Page Botton End #--------------------- --></div>
+</div>
+
+</body>
+</html>

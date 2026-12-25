@@ -435,7 +435,6 @@ const loc_all = {
     nav_calculator: { cn: "牌理", tw: "牌理", hk: "牌理", ja: "牌理", en: "Calc" },
     nav_sim: { cn: "{GB_FANNAME_86}", tw: "{GB_FANNAME_86}", hk: "{GB_FANNAME_86}", ja: "{GB_FANNAME_86}", en: "Heaven" },
     nav_rule: { cn: "规则", tw: "規則", hk: "規則", ja: "ルール", en: "Rules" },
-    nav_skin: { cn: "牌画", tw: "牌畫", hk: "牌畫", ja: "牌画", en: "Skins" },
     nav_main_site: { cn: "主站", tw: "主站", hk: "主站", ja: "メイン", en: "Home" },
     skin_manage_more: { cn: "更多牌画…", tw: "更多牌畫…", hk: "更多牌畫…", ja: "牌画一覧…", en: "More Skins…" },
     skin_page_title: { cn: "牌画管理", tw: "牌畫管理", hk: "牌畫管理", ja: "牌画管理", en: "Tile Skins" },
@@ -471,7 +470,7 @@ const loc_all = {
         en: "Tap \"{kb_calc}\" to view results"
     },
 
-    app_version: "v5.2.6",
+    app_version: "v5.2.7",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -629,6 +628,7 @@ const loc_all = {
     rule_name_tw_mjking: { cn: "MJ罗汉规则", tw: "MJ羅漢規則", hk: "MJ羅漢規則", ja: "MJ羅漢ルール", en: "MJ Luohan Rules" },
     rule_name_tw_mjking_nico: { cn: "MJ罗汉选用{TW_FAN_NAME_37}", tw: "MJ羅漢選用{TW_FAN_NAME_37}", hk: "MJ羅漢選用{TW_FAN_NAME_37}", ja: "MJ羅漢・{TW_FAN_NAME_37}", en: "MJ Luohan + {TW_FAN_NAME_37}" },
     rule_name_tw_mj888: { cn: "MJ888", tw: "MJ888", hk: "MJ888", ja: "MJ888", en: "MJ888" },
+    rule_name_tw_star31: { cn: "明星3缺1", tw: "明星3缺1", hk: "明星3缺1", ja: "明星3缺1", en: "Star31" },
 
     TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
     TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Continuance" },
@@ -669,6 +669,12 @@ const loc_all = {
     TW_FAN_NAME_37: { cn: "呖咕呖咕", hk: "嚦咕嚦咕", tw: "嚦咕嚦咕", ja: "ニコニコ", en: "Nico Nico" },
     TW_FAN_NAME_38: { cn: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", hk: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", tw: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", ja: "{TW_FAN_NAME_21}{JP_YAKUNAME_3}", en: "{TW_FAN_NAME_21} {JP_YAKUNAME_3}" },
     TW_FAN_NAME_39: { cn: "七抢一", hk: "七搶一", tw: "七搶一", ja: "七搶一", en: "Seven Robbing One" },
+    TW_FAN_NAME_40: { cn: "报听", hk: "報聽", tw: "報聽", ja: "報聴", en: "Declare Ready" },
+    TW_FAN_NAME_41: { cn: "四杠", hk: "四槓", tw: "四槓", ja: "四槓", en: "Four Kongs" },
+    TW_FAN_NAME_42: { cn: "无字无花", hk: "無字無花", tw: "無字無花", ja: "無字無花", en: "No Honors or Flowers" },
+    TW_FAN_NAME_43: { cn: "明杠", hk: "明槓", tw: "明槓", ja: "明槓", en: "Melded Kong" },
+    TW_FAN_NAME_44: { cn: "暗杠", hk: "暗槓", tw: "暗槓", ja: "暗槓", en: "Concealed Kong" },
+    TW_FAN_NAME_45: { cn: "配牌花和", hk: "配牌花糊", tw: "配牌花胡", ja: "配牌花和", en: "Initial Flower Win" },
 
     // --- Result Display & Status Texts ---
     res_discard_choices: { cn: "切牌选择", tw: "切牌選擇", hk: "打牌選擇", ja: "打牌選択", en: "Discard Options" },

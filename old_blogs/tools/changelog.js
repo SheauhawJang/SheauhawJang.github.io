@@ -24,6 +24,27 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.7",
+            date: "2026-12-26",
+            items: {
+                cn: [
+                    "台湾麻将新增「{rule_name_tw_star31}」预设、{TW_FAN_NAME_40}／{TW_FAN_NAME_45}等 6 项台种及见花见字等规则开关，并补充对应参考资料。"
+                ],
+                tw: [
+                    "台灣麻將新增「{rule_name_tw_star31}」預設、{TW_FAN_NAME_40}／{TW_FAN_NAME_45}等 6 項台種及見花見字等規則開關，並補充對應參考資料。"
+                ],
+                hk: [
+                    "台灣麻雀新增「{rule_name_tw_star31}」預設、{TW_FAN_NAME_40}／{TW_FAN_NAME_45}等 6 項台種同見花見字等規則開關，並補充對應參考資料。"
+                ],
+                ja: [
+                    "台湾麻雀に「{rule_name_tw_star31}」プリセット、{TW_FAN_NAME_40}・{TW_FAN_NAME_45}など 6 種の役、見花見字等の設定項目と参考資料を追加。"
+                ],
+                en: [
+                    "Added the \"{rule_name_tw_star31}\" preset, 6 entries (including <span class='fan'>{TW_FAN_NAME_40}</span> and <span class='fan'>{TW_FAN_NAME_45}</span>), new flower/wind options, and rule links for Taiwanese Mahjong."
+                ]
+            }
+        },
+        {
             ver: "v5.2.6",
             date: "2026-12-20",
             items: {

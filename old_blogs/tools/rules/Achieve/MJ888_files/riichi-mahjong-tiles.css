@@ -1,0 +1,204 @@
+:root {
+  --mj-tile-color: #343a40;
+  --mj-tile-back-color: #017e01;
+  --mj-tile-top-color: #006100;
+  --mj-red-color: #b40c03;
+  --mj-green-color: #0e8148;
+  --mj-dark-color: #000;
+  --mj-gradient: radial-gradient(rgba(255,255,255,0.3),rgba(255,255,255,0));
+  --mj-tile-spacing: 12.5%;
+}
+.tile {
+  --mj-tile-padding: 3px;
+  --mj-tile-width: calc(48px - var(--mj-tile-padding) * 2);
+  --mj-tile-height: calc(var(--mj-tile-width) * 4 / 3);
+  --mj-tile-padding-x: calc(var(--mj-tile-width) * 0.1);
+  --mj-tile-padding-y: calc(var(--mj-tile-height) * 0.1);
+  --mj-tile-margin-x: calc(var(--mj-tile-width) * 0.05);
+  --mj-tile-margin-y: calc(var(--mj-tile-height) * 0.05);
+  --mj-tile-body-width: calc(var(--mj-tile-width) - var(--mj-tile-padding-x) * 2);
+  --mj-tile-body-height: calc(var(--mj-tile-height) - var(--mj-tile-padding-y) * 2);
+  display: inline-block;
+  position: relative;
+  width: var(--mj-tile-width);
+  height: var(--mj-tile-height);
+  padding: var(--mj-tile-padding);
+  overflow: hidden;
+  background-color: #fff;
+  border-color: #ccc;
+  border-style: solid;
+  border-width: 1px;
+  border-top-color: var(--mj-tile-top-color);
+  border-top-style: solid;
+  border-top-width: calc(var(--mj-tile-height) * 0.05);
+  border-radius: calc(var(--mj-tile-width) * 0.1);
+  box-sizing: content-box;
+  color: var(--mj-tile-color);
+  font-family: "Kai";
+  font-weight: 700;
+  margin: var(--mj-tile-margin-y) var(--mj-tile-margin-x);
+}
+.tile.tile-lg {
+  --mj-tile-padding: 4px;
+  --mj-tile-width: calc(64px - var(--mj-tile-padding) * 2);
+}
+.tile.tile-sm {
+  --mj-tile-padding: 2px;
+  --mj-tile-width: calc(32px - var(--mj-tile-padding) * 2);
+}
+.tile.tile-back {
+  background-color: var(--mj-tile-back-color);
+  border-color: var(--mj-tile-back-color);
+  border-top-color: var(--mj-tile-top-color);
+}
+.tile div {
+  display: none;
+}
+.tile div:nth-child(1) {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-size: 400%;
+}
+.tile[data-code="1"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 0;
+}
+.tile[data-code="2"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 1);
+}
+.tile[data-code="3"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 2);
+}
+.tile[data-code="4"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 3);
+}
+.tile[data-code="5"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 4);
+}
+.tile[data-code="6"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 5);
+}
+.tile[data-code="7"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 6);
+}
+.tile[data-code="8"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 7);
+}
+.tile[data-code="9"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 0 calc(var(--mj-tile-spacing) * 8);
+}
+
+.tile[data-code="11"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% 0;
+}
+.tile[data-code="12"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 1);
+}
+.tile[data-code="13"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 2);
+}
+.tile[data-code="14"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 3);
+}
+.tile[data-code="15"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 4);
+}
+.tile[data-code="16"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 5);
+}
+.tile[data-code="17"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 6);
+}
+.tile[data-code="18"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 7);
+}
+.tile[data-code="19"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 33.3% calc(var(--mj-tile-spacing) * 8);
+}
+
+
+.tile[data-code="21"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% 0;
+}
+.tile[data-code="22"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 1);
+}
+.tile[data-code="23"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 2);
+}
+.tile[data-code="24"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 3);
+}
+.tile[data-code="25"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 4);
+}
+.tile[data-code="26"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 5);
+}
+.tile[data-code="27"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 6);
+}
+.tile[data-code="28"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 7);
+}
+.tile[data-code="29"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 66.6% calc(var(--mj-tile-spacing) * 8);
+}
+
+.tile[data-code="31"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% 0;
+}
+.tile[data-code="33"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 1);
+}
+.tile[data-code="35"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 2);
+}
+.tile[data-code="37"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 3);
+}
+.tile[data-code="41"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 4);
+}
+.tile[data-code="43"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 5);
+}
+.tile[data-code="45"] div{
+  background-image: url('./riichi-mahjong-tiles.gif');
+  background-position: 99.9% calc(var(--mj-tile-spacing) * 6);
+}

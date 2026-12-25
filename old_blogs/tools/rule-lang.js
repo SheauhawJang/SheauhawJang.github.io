@@ -423,6 +423,13 @@ const rule_loc_all = {
     rule_sc_opt_13_0: { cn: "{rule_sc_r8_label}不算{ready}", tw: "{rule_sc_r8_label}不算{ready}", hk: "{rule_sc_r8_label}唔算{ready}", ja: "{rule_sc_r8_label}は不聴", en: "{rule_sc_r8_label} as Unready" },
 
     // --- TW Settings ---
+    rule_tw_r4_label: {
+        cn: "{TW_FAN_NAME_4}复合",
+        tw: "{TW_FAN_NAME_4}複合",
+        hk: "{TW_FAN_NAME_4}複合",
+        ja: "{TW_FAN_NAME_4}の複合",
+        en: "<span class='fan'>{TW_FAN_NAME_4}</span> with"
+    },
     rule_tw_r2_label: {
         cn: "{TW_FAN_NAME_5}复合",
         tw: "{TW_FAN_NAME_5}複合",
@@ -459,11 +466,11 @@ const rule_loc_all = {
         en: "Add to <span class='fan'>Big/Small Dragons</span>"
     },
     rule_tw_grp_wind: {
-        cn: "四喜牌",
-        tw: "四喜牌",
-        hk: "四喜牌",
-        ja: "四喜牌",
-        en: "4 Winds"
+        cn: "风牌",
+        tw: "風牌",
+        hk: "風牌",
+        ja: "風牌",
+        en: "Wind Triplets"
     },
     rule_tw_opt_1: {
         cn: "复合{TW_FAN_NAME_29}",
@@ -480,11 +487,18 @@ const rule_loc_all = {
         en: "Add to <span class='fan'>{TW_FAN_NAME_36}</span>"
     },
     rule_tw_opt_2: {
-        cn: "复合该组{TW_FAN_NAME_9}",
-        tw: "複合該組{TW_FAN_NAME_9}",
-        hk: "複合該組{TW_FAN_NAME_9}",
-        ja: "その組の{TW_FAN_NAME_9}を加算する",
-        en: "Add <span class='fan'>{TW_FAN_NAME_9}</span> in the set"
+        cn: "复合{TW_FAN_NAME_19}",
+        tw: "複合{TW_FAN_NAME_19}",
+        hk: "複合{TW_FAN_NAME_19}",
+        ja: "{TW_FAN_NAME_19}にも加算する",
+        en: "Add to <span class='fan'>{TW_FAN_NAME_19}</span>"
+    },
+    rule_tw_opt_38: {
+        cn: "复合{TW_FAN_NAME_32}",
+        tw: "複合{TW_FAN_NAME_32}",
+        hk: "複合{TW_FAN_NAME_32}",
+        ja: "{TW_FAN_NAME_32}にも加算する",
+        en: "Add to <span class='fan'>{TW_FAN_NAME_32}</span>"
     },
     rule_tw_opt_3: {
         cn: "另计{TW_FAN_NAME_12}",
@@ -499,13 +513,6 @@ const rule_loc_all = {
         hk: "另計{TW_FAN_NAME_22}",
         ja: "{TW_FAN_NAME_22}を加算する",
         en: "Add <span class='fan'>{TW_FAN_NAME_22}</span>"
-    },
-    rule_tw_opt_12: {
-        cn: "复合{TW_FAN_NAME_4}",
-        tw: "複合{TW_FAN_NAME_4}",
-        hk: "複合{TW_FAN_NAME_4}",
-        ja: "{TW_FAN_NAME_4}を加算する",
-        en: "Add <span class='fan'>{TW_FAN_NAME_4}</span>"
     },
     rule_tw_r0_label: {
         cn: "假独",
@@ -583,6 +590,41 @@ const rule_loc_all = {
         hk: "可複合{TW_FAN_NAME_16}",
         ja: "{TW_FAN_NAME_16}と複合できる",
         en: "Combine with <span class='fan'>{TW_FAN_NAME_16}</span>"
+    },
+    rule_tw_grp_any: {
+        cn: "见花见字",
+        tw: "見花見字",
+        hk: "見花見字",
+        ja: "見花見字",
+        en: "Any Flower & Wind"
+    },
+    rule_tw_opt_34: {
+        cn: "见花见台",
+        tw: "見花見台",
+        hk: "見花見台",
+        ja: "任意{flowers}を加算",
+        en: "Any flower scores"
+    },
+    rule_tw_opt_35: {
+        cn: "见字见台",
+        tw: "見字見台",
+        hk: "見字見台",
+        ja: "任意風刻を加算",
+        en: "Any wind triplet scores"
+    },
+    rule_tw_opt_36: {
+        cn: "允许花和",
+        tw: "允許花胡",
+        hk: "容許花糊",
+        ja: "{flowers}のみでの{win}を認める",
+        en: "Allow flower win"
+    },
+    rule_tw_opt_37: {
+        cn: "允许非花和",
+        tw: "允許非花胡",
+        hk: "容許非花糊",
+        ja: "手牌{win}時の加算を認める",
+        en: "Allow non-flower win"
     },
     // --- Rule Comparison Table ---
     rule_jp_double_wind_label: {

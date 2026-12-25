@@ -3025,7 +3025,7 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
     background: var(--bg-surface);
     border-top: 1px solid var(--border-soft);
     box-shadow: 0 -3px 12px var(--shadow-soft);
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
     justify-content: space-around;
     align-items: center;
     backdrop-filter: blur(16px);
@@ -3040,7 +3040,7 @@ html[data-theme="dark"] .desktop-nav-rail .rail-divider {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 6px 6px;
+    padding: 6px 12px;
     border-radius: 12px;
     text-decoration: none;
     color: var(--text-subtle);

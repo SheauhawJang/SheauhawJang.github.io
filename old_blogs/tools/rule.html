@@ -6,8 +6,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 	<title data-i18n="rule_page_title">规则管理</title>
 	<link rel="canonical" href="https://mahjong.sanbaiman.com/rule" />
-	<link rel="stylesheet" href="mahjong.css?v=202612201921" />
-	<link rel="stylesheet" href="rule.css?v=202612201921" />
+	<link rel="stylesheet" href="mahjong.css?v=202612260020" />
+	<link rel="stylesheet" href="rule.css?v=202612260020" />
 	<script>
 		try {
 			const savedTheme = localStorage.getItem("mahjong-theme");
@@ -31,10 +31,6 @@
 		<a href="javascript:void(0)" class="rail-item active" data-app="rule">
 			<span class="rail-icon">⚖️</span>
 			<span class="rail-label" data-i18n="nav_rule">规则</span>
-		</a>
-		<a href="skin.html" class="rail-item link-to-skin" data-app="skin">
-			<span class="rail-icon">🎨</span>
-			<span class="rail-label" data-i18n="nav_skin">牌画</span>
 		</a>
 		<div class="rail-divider"></div>
 		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
@@ -490,6 +486,15 @@
 			<details open>
 				<summary data-i18n="rule_settings_summary">规则设置</summary>
 				<div class="output-options">
+					<span data-i18n="rule_tw_r4_label">门清复合</span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="12" checked /><span class="fan" data-i18n="TW_FAN_NAME_27"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="30" /><span class="fan" data-i18n="TW_FAN_NAME_33"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="31" /><span class="fan" data-i18n="TW_FAN_NAME_35"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="32" /><span class="fan" data-i18n="TW_FAN_NAME_34"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="33" /><span data-i18n="rule_tw_grp_tendi"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="24" /><span class="fan" data-i18n="TW_FAN_NAME_37"></span></label>
+					</div>
 					<span data-i18n="rule_tw_r2_label">不求人复合</span>
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-tw-setting" value="16" checked /><span class="fan" data-i18n="TW_FAN_NAME_27"></span></label>
@@ -511,14 +516,25 @@
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-tw-setting" value="0" /><span data-i18n="rule_tw_opt_0"></span></label>
 					</div>
-					<span class="fan" data-i18n="rule_tw_grp_wind"></span>
+					<span data-i18n="rule_tw_grp_wind"></span>
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-tw-setting" value="1" checked /><span data-i18n="rule_tw_opt_1"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="15" /><span data-i18n="rule_tw_opt_15"></span></label>
 					</div>
-					<span class="fan" data-i18n="TW_FAN_NAME_19"></span>
+					<span data-i18n="flowers"></span>
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-tw-setting" value="2" /><span data-i18n="rule_tw_opt_2"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="38" /><span data-i18n="rule_tw_opt_38"></span></label>
+					</div>
+					<span data-i18n="rule_tw_grp_any"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="34" /><span data-i18n="rule_tw_opt_34"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="35" /><span data-i18n="rule_tw_opt_35"></span></label>
+					</div>
+					<span class="fan" data-i18n="TW_FAN_NAME_32"></span>
+					<div class="output-option-group">
+						<label><input type="checkbox" name="score-tw-setting" value="36" checked /><span data-i18n="rule_tw_opt_36"></span></label>
+						<label><input type="checkbox" name="score-tw-setting" value="37" checked /><span data-i18n="rule_tw_opt_37"></span></label>
 					</div>
 					<span data-i18n="rule_tw_grp_melded"></span>
 					<div class="output-option-group">
@@ -531,7 +547,6 @@
 					<span class="fan" data-i18n="TW_FAN_NAME_27"></span>
 					<div class="output-option-group">
 						<label><input type="checkbox" name="score-tw-setting" value="4" checked /><span data-i18n="rule_tw_opt_4"></span></label>
-						<label><input type="checkbox" name="score-tw-setting" value="12" checked /><span data-i18n="rule_tw_opt_12"></span></label>
 					</div>
 					<span class="fan" data-i18n="TW_FAN_NAME_31"></span>
 					<div class="output-option-group">
@@ -552,7 +567,6 @@
 					</div>
 					<span class="fan" data-i18n="TW_FAN_NAME_37"></span>
 					<div class="output-option-group">
-						<label><input type="checkbox" name="score-tw-setting" value="24" /><span data-i18n="rule_tw_opt_12"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="25" checked /><span data-i18n="rule_tw_opt_3"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="27" checked /><span data-i18n="rule_tw_opt_27"></span></label>
 						<label><input type="checkbox" name="score-tw-setting" value="28" checked /><span data-i18n="rule_tw_opt_28"></span></label>
@@ -592,7 +606,7 @@
 	</div>
 
 	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.2.6 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=cn" class="link-to-changelog" style="color: inherit;">v5.2.7 Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器</div>
 		<div class="footer-line" data-i18n="main_footer_line2">功能建议/Bug反馈/交流QQ群 1021644248</div>
 	</footer>
 
@@ -609,21 +623,17 @@
 			<span class="mobile-nav-icon">⚖️</span>
 			<span class="mobile-nav-label" data-i18n="nav_rule">规则</span>
 		</a>
-		<a href="skin.html" class="mobile-nav-item link-to-skin" data-app="skin">
-			<span class="mobile-nav-icon">🎨</span>
-			<span class="mobile-nav-label" data-i18n="nav_skin">牌画</span>
-		</a>
 	</nav>
 
-	<script src="mahjong.js?v=202612201921"></script>
-	<script src="mahjong-generator.js?v=202612201921"></script>
-	<script src="mahjong-document.js?v=202612201921"></script>
-	<script src="mahjong-worker-lang.js?v=202612201921"></script>
-	<script src="rule-lang.js?v=202612201921"></script>
-	<script src="rule-desc-lang.js?v=202612201921"></script>
-	<script src="rule-reading-lang.js?v=202612201921"></script>
-	<script src="rule-example-generator.js?v=202612201921"></script>
-	<script src="rule.js?v=202612201921"></script>
+	<script src="mahjong.js?v=202612260020"></script>
+	<script src="mahjong-generator.js?v=202612260020"></script>
+	<script src="mahjong-document.js?v=202612260020"></script>
+	<script src="mahjong-worker-lang.js?v=202612260020"></script>
+	<script src="rule-lang.js?v=202612260020"></script>
+	<script src="rule-desc-lang.js?v=202612260020"></script>
+	<script src="rule-reading-lang.js?v=202612260020"></script>
+	<script src="rule-example-generator.js?v=202612260020"></script>
+	<script src="rule.js?v=202612260020"></script>
 </body>
 
 </html>

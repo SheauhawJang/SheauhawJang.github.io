@@ -13,7 +13,7 @@
  <link rel="alternate" hreflang="ja" href="https://mahjong.sanbaiman.com/jp" />
  <link rel="alternate" hreflang="en" href="https://mahjong.sanbaiman.com/en" />
  <link rel="alternate" hreflang="x-default" href="https://mahjong.sanbaiman.com/" />
- <link rel="stylesheet" href="mahjong.css?v=202612201921" />
+ <link rel="stylesheet" href="mahjong.css?v=202612260020" />
  <script>
   try {
    const savedTheme = localStorage.getItem("mahjong-theme");
@@ -38,10 +38,6 @@
 		<a href="rule.html?lang=ja" class="rail-item link-to-rule" data-app="rule">
 			<span class="rail-icon">⚖️</span>
 			<span class="rail-label" data-i18n="nav_rule">ルール</span>
-		</a>
-		<a href="skin.html?lang=ja" class="rail-item link-to-skin" data-app="skin">
-			<span class="rail-icon">🎨</span>
-			<span class="rail-label" data-i18n="nav_skin">牌画</span>
 		</a>
 		<div class="rail-divider"></div>
 		<a href="https://sanbaiman.com/" target="_blank" rel="noopener noreferrer" class="rail-item link-to-main">
@@ -478,6 +474,7 @@
         <label id="tw-tianting"><input type="checkbox" name="score-tw-wininfo" value="26" /><span data-i18n="TW_FAN_NAME_26"></span></label>
         <label id="tw-diting"><input type="checkbox" name="score-tw-wininfo" value="21" /><span data-i18n="TW_FAN_NAME_21"></span></label>
         <label id="tw-ippatsu"><input type="checkbox" name="score-tw-wininfo" value="38" /><span data-i18n="JP_YAKUNAME_3"></span></label>
+        <label id="tw-baoting" style="display: none;"><input type="checkbox" name="score-tw-wininfo" value="40" /><span data-i18n="TW_FAN_NAME_40"></span></label>
        </div>
        <button id="score-tw-button" onclick="processTWScore()" class="score-button">計算</button>
        <div class="output-option-group"><button type="button" onclick="resetScoreState()" data-i18n="ui_reset">リセット</button><a href="rule.html?lang=ja&amp;rule=tw" class="link-to-rule" data-rule="tw">ルール設定</a></div>
@@ -508,14 +505,14 @@
   </div>
  </div>
  	<footer class="site-footer">
-		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.2.6</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
+		<div class="footer-line" data-i18n="main_footer_line1"><a href="changelog.html?lang=ja" class="link-to-changelog" style="color: inherit;">v5.2.7</a> · © 2026 Sheauhaw Jang · 麻雀牌理・点数計算ツール</div>
 		<div class="footer-line" data-i18n="main_footer_line2">連絡先：<a href="https://x.com/akiko36000" target="_blank" rel="noopener noreferrer" style="color: inherit;">三倍満自動姫</a></div>
 	</footer>
  <script>var lang = "ja";</script>
- <script src="mahjong.js?v=202612201921"></script>
- <script src="mahjong-generator.js?v=202612201921"></script>
- <script src="mahjong-document.js?v=202612201921"></script>
- <script src="mahjong-worker-lang.js?v=202612201921"></script>
+ <script src="mahjong.js?v=202612260020"></script>
+ <script src="mahjong-generator.js?v=202612260020"></script>
+ <script src="mahjong-document.js?v=202612260020"></script>
+ <script src="mahjong-worker-lang.js?v=202612260020"></script>
  <script>
   window.onload = function () {
    loadStorage();
@@ -539,10 +536,6 @@
 		<a href="rule.html?lang=ja" class="mobile-nav-item link-to-rule" data-app="rule">
 			<span class="mobile-nav-icon">⚖️</span>
 			<span class="mobile-nav-label" data-i18n="nav_rule">ルール</span>
-		</a>
-		<a href="skin.html?lang=ja" class="mobile-nav-item link-to-skin" data-app="skin">
-			<span class="mobile-nav-icon">🎨</span>
-			<span class="mobile-nav-label" data-i18n="nav_skin">牌画</span>
 		</a>
 	</nav>
 </body>

@@ -485,23 +485,33 @@
         33: "JP_YAKUDESC_32",
         35: "JP_YAKUDESC_33",
         36: "JP_YAKUDESC_41",
-        39: "GB_FANDESC_101"
+        39: "GB_FANDESC_101",
+        40: "GB_FANDESC_84",
+        41: "GB_FANDESC_5",
+        43: "GB_FANDESC_74",
+        44: "GB_FANDESC_67"
     };
 
     const TW_DYNAMIC_ROW_SPECS = {
-        17: { sig: (s) => String(s[7] ? 1 : 0), refreshExample: true }
+        7: { sig: (s) => String(s[35] ? 1 : 0), descKey: (s) => (s[35] ? "TW_FANDESC_7_ANY" : "GB_FANDESC_61") },
+        9: { sig: (s) => String(s[34] ? 1 : 0), descKey: (s) => (s[34] ? "TW_FANDESC_9_ANY" : "TW_FANDESC_9") },
+        17: { sig: (s) => String(s[7] ? 1 : 0), refreshExample: true },
+        32: {
+            sig: (s) => `${s[36] ? 1 : 0}${s[37] ? 1 : 0}`,
+            descKey: (s) => (s[36] && s[37] ? "TW_FANDESC_32" : s[36] ? "TW_FANDESC_32_PURE" : s[37] ? "GB_FANDESC_100" : "TW_FANDESC_32_NONE")
+        }
     };
 
     function renderTWFanTable() {
         const setting = activeRules.tw.setting;
-        const order = [1, 2, 3, 6, 4, 5, 13, 18, 12, 9, 7, 8, 11, 10, 14, 16, 15, 17, 22, 20, 25, 27, 24, 30, 31, 23, 28, 29, 36, 19, 32, 39, 26, 21, 33, 35, 34, 38, 37];
+        const order = [1, 2, 3, 6, 4, 5, 13, 18, 12, 9, 7, 8, 11, 10, 14, 16, 15, 43, 44, 41, 42, 17, 22, 20, 25, 27, 24, 30, 31, 23, 28, 29, 36, 19, 32, 39, 45, 40, 26, 21, 33, 35, 34, 38, 37];
         const items = order.map((i, idx) => {
             const spec = TW_DYNAMIC_ROW_SPECS[i];
             return {
                 index: i,
                 displayIndex: idx + 1,
                 nameKey: "TW_FAN_NAME_" + i,
-                descKey: TW_REF_DESC_KEYS[i] ?? ("TW_FANDESC_" + i),
+                descKey: (spec?.descKey ? spec.descKey(setting) : null) ?? TW_REF_DESC_KEYS[i] ?? ("TW_FANDESC_" + i),
                 ...(spec ? { ruleSig: spec.sig(setting) } : {}),
                 value: activeRules.tw.fans[i]
             };

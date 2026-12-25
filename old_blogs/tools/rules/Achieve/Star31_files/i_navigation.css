@@ -1,4 +1,4 @@
-﻿/* 各遊戲自己右上方選單 */
+/* 各遊戲自己右上方選單 */
 
 #nav{ font-family:Verdana, Arial, Helvetica, sans-serif;font-size:13px; margin:0; padding:0;}
 
@@ -19,9 +19,9 @@
 #nav ul{ display:none; margin:0; padding:0; width:110px; position:absolute; /*按鈕與下方選單間距*/top:36px;  left:0;}
 
 /* level 2 list */
-#nav ul li{ float:none; margin:0; padding:0; height:25px; _height:18px; background:url(/Graphics/Games/FreePlay/MJ/Star31/index/navigation/subBg.png) no-repeat 0 0; margin-top:-1px;}
+#nav ul li{ float:none; margin:0; padding:0; height:25px; _height:18px; background:url(./subBg.png) no-repeat 0 0; margin-top:-1px;}
 
-#nav ul li:hover{ color:#FFF; float:none;	margin:0;	padding:0; background:url(/Graphics/Games/FreePlay/MJ/Star31/index/navigation/subBg.png) no-repeat 0 -24px; margin-top:-1px;}
+#nav ul li:hover{ color:#FFF; float:none;	margin:0;	padding:0; background:url(./subBg.png) no-repeat 0 -24px; margin-top:-1px;}
 
 #nav ul a{ font-weight:normal;}
 

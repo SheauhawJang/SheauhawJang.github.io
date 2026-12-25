@@ -887,7 +887,7 @@
         });
         panel.querySelectorAll(`input[name="score-${mode}-setting"]`).forEach((cb) => {
             const [a, b] = parseRuleSettingPair(cb.value);
-            cb.checked = a === 38 ? setting[38] >= 0 : setting[a] === (b || 1);
+            cb.checked = mode === "gb" && a === 38 ? setting[38] >= 0 : setting[a] === (b || 1);
         });
         RULE_RADIO_MAP[mode].forEach(([rIdx, slot]) => {
             panel.querySelectorAll(`input[name="score-${mode}-setting-${rIdx}"]`).forEach((r) => {

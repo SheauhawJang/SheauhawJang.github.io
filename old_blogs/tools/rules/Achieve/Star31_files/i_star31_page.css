@@ -1,7 +1,7 @@
-﻿@charset "utf-8";
+@charset "utf-8";
 /* CSS Document 明星3缺1改版官網*/
-@import url("/Include/i_reset.css");
-@import url("/include/i_style.css");
+@import url("./i_reset.css");
+@import url("./i_style.css");
 
 /* CSS Document */
 body {
@@ -25,7 +25,7 @@ ol li{
 }
 /*上背景圖*/
 #section_main {
-	background: url(/Games/FreePlay/Mj/star31/images/bg_top_page.jpg?20261113) no-repeat center top;
+	background: url(./bg_top_page.jpg) no-repeat center top;
 	width:100%;
 	text-align:center;
 }
@@ -76,7 +76,7 @@ ol li{
 	height:67px;
 	cursor:pointer;
 	z-index:9999;
-	background:url(/Graphics/Games/Mobile/MWe5/images/top.png) no-repeat;
+	background:none no-repeat;
 }
 /* 左MENU 及 右內容區 */
 #allcontents {
@@ -118,7 +118,7 @@ ol li{
     width: 1em;
     height: 1em;
     display: inline-block;
-    background-image: url(/Graphics/Games/FreePlay/MJ/Star31/images/mtitle_arrow.gif);
+    background-image: url(./mtitle_arrow.gif);
     background-size: 100%;
     position: absolute;
     margin: 5px 5px 0px 0px;
@@ -147,13 +147,13 @@ ol li{
     background: #ffeebc;
 }
 .rightcontentbg {
-	background: url(/Graphics/Games/FreePlay/MJ/Star31/page/right_content_center.png) repeat-y;
+	background: url(./right_content_center.png) repeat-y;
 }
 /*右內容title*/
 .section_title {
 	width:660px;
 	height:72px;
-	background:url(/Graphics/Games/FreePlay/MJ/Star31/page/right_content_top.png) no-repeat;
+	background:url(./right_content_top.png) no-repeat;
 }
 .section_title img {
 	margin:20px 0 0 20px;

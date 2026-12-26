@@ -727,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612260020");
+    worker = new Worker("mahjong-worker.js?v=202612260340");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -790,7 +790,7 @@ function startWorkerCalculation() {
             case 3: {
                 const twRule = loadActiveRule("tw");
                 const twNicoStep = twRule.fans[37] > 0 && aids[1].length === 0 && full_tcnt === 17 ? NiconicoStep(tiles, undefined, !twRule.setting[28]) : Infinity;
-                const twFull8 = ((twRule.fans[32] > 0 && twRule.setting[36] > 0) || twRule.fans[39] > 0 || twRule.fans[45] > 0) && hasFull8Flowers(aids[2]);
+                const twFull8 = ((twRule.fans[32] > 0 && twRule.setting[36] > 0) || twRule.fans[39] > 0) && hasFull8Flowers(aids[2]);
                 if ((Math.min(worker_substeps[3][0], twNicoStep) <= needStep || twFull8) && opencheck(aids[1])) {
                     resetScoreWorkerUI("tw", "ready");
                     updateScoreVisiable(4, "block");
@@ -879,7 +879,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612260020");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612260340");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1099,7 +1099,7 @@ const VALID_CARDSKINS = new Set([
     "light", "dark", "common", "taiwan", "tofu",
     "majsoul", "tencent", "hk", "godgame", "tziakcha", "qqold", "lz", "nikki",
     "saki-zenkoku", "saki-ver2.0", "ff14", "ms-cat", "ms-mermaid",
-    "jj", "jjnew", "weile"
+    "jj", "jjnew", "weile", "star31"
 ]);
 const CARDSKIN_I18N_KEYS = {
     light: "skin_light",
@@ -1167,6 +1167,7 @@ function getCardImage(id, t = "", onclick = "") {
     if (cardskin === "taiwan" && hasGBCard(id) && !id.sp) overlay = getOverlay(`./taiwancards/${name}.png`, t);
     if (cardskin === "tofu" && hasJPCard(id)) overlay = getOverlay(`./opcards/${name}.png`, t);
     if (cardskin === "godgame" && hasGBCard(id)) overlay = getOverlay(`./twcards/${name}.png`, t);
+    if (cardskin === "star31" && hasGBCard(id)) overlay = getOverlay(`./star31cards/${name}.png`, t);
     if (cardskin === "nikki" && (hasQQCard(id) || (id.sp && id.id < 27))) overlay = getOverlay(`./nncards/${name}.png`, t, "card-img-overlay-nikki");
     if (cardskin === "saki-zenkoku" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-zenkoku/${name}.png`, t, "card-img-overlay-saki-zenkoku");
     if (cardskin === "saki-ver2.0" && (hasJPCard(id) || (id.id >= 34 && id.id < 38))) overlay = getOverlay(`./saki-ver2.0/${name}.png`, t, "card-img-overlay-saki-2");
@@ -1741,7 +1742,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612260020"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612260340"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -2041,7 +2042,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612260020`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612260340`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2562,13 +2563,14 @@ const SC_PRESETS = [
 // prettier-ignore
 const TW_MJLUOHAN_POS = [1, 3, 7, 10, 13, 14, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 29, 36, 37];
 const TW_MJLUOHAN_NEG = [0, 2, 4, 5, 8, 9, 12, 15, 17, 23, 24, 30, 31, 32, 33, 34, 35, 38];
-const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8, 39: 8, 45: 12 };
+const TW_MJLUOHAN_FANS = { 15: 0, 25: 6, 27: 16, 30: 12, 31: 12, 38: 8, 39: 8, 45: 4 };
 const TW_PRESETS = [
     [[19, 22, 36, 37], [8, 9, 13, 14, 15, 17, 18, 23, 30, 31, 32, 33, 34, 35, 38], [undefined]], // ATAWMJ (0)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], TW_MJLUOHAN_FANS], // MJ Luohan (1)
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], { ...TW_MJLUOHAN_FANS, 37: 8 }], // MJ Luohan w/ Nico Nico (2)
     [[2, 3, 19, 21, 36], [0, 8, 9, 14, 15, 17, 18, 23, 29, 30, 31, 33, 34, 35], [undefined], { 13: 0, 18: 1, 19: 1, 21: 8, 26: 0, 33: 24, 34: 0, 39: 8 }], // MJ888 (3)
     [[1, 2, 4, 5, 7, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30, 31, 33, 34, 35, 36], [0, 3, 8, 9, 37, 38], [0], { 8: 0, 13: 2, 15: 0, 33: 24, 34: 0, 39: 8, 40: 1, 41: 8, 42: 2, 43: 1, 44: 2 }], // Star31 (4)
+    [[1, 4, 7, 13, 19, 20, 21, 22, 23, 29, 36, 37], [0, 2, 3, 5, 8, 9, 10, 14, 15, 18, 31, 33, 34, 35, 38], [0], { 15: 0, 26: 0, 33: 24, 34: 8, 39: 8, 40: 1, 45: 4 }], // GodGame (5)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {
@@ -2985,7 +2987,8 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => r.fans[37] <= 0, [28]],
         [(r) => r.fans[14] <= 0 || r.fans[16] <= 0, [29]],
         [(r) => r.fans[32] <= 0, [36, 37]],
-        [(r) => r.fans[32] <= 0 || r.fans[9] <= 0 || !r.setting[37], [38]]
+        [(r) => r.fans[32] <= 0 || r.fans[9] <= 0 || !r.setting[37], [38]],
+        [(r) => (r.fans[32] <= 0 || !r.setting[36]) && r.fans[39] <= 0, [], [45]]
     ]
 };
 function getInactiveRuleSlots(mode, active) {

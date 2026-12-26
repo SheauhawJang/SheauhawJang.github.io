@@ -1450,11 +1450,11 @@ const rule_desc_loc_all = {
         en: "Winning without any {suit_z} or {flowers:lower}."
     },
     TW_FANDESC_45: {
-        cn: "起手配牌于{ui_first_turn}内集齐全部 8 张{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花和（取代原花和计分）。",
-        tw: "起手配牌於{ui_first_turn}內集齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花胡（取代原花胡計分）。",
-        hk: "起手配牌喺{ui_first_turn}內儲齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或者{TW_FAN_NAME_39}直接花糊（取代原本花糊計分）。",
-        ja: "配牌から{ui_first_turn}内に{flowers} 8 枚すべてを揃え、{TW_FAN_NAME_32}または{TW_FAN_NAME_39}でそのまま{win}する（通常の{flowers}のみでの{win}に代えて適用）。",
-        en: "Collecting all 8 flower tiles from the initial deal within the {ui_first_turn:lower} for a pure flower win via <span class='fan'>{TW_FAN_NAME_32}</span> or <span class='fan'>{TW_FAN_NAME_39}</span> (replaces the standard flower win score)."
+        cn: "起手配牌于{ui_first_turn}内集齐全部 8 张{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花和时额外加计。",
+        tw: "起手配牌於{ui_first_turn}內集齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或{TW_FAN_NAME_39}直接花胡時額外加計。",
+        hk: "起手配牌喺{ui_first_turn}內儲齊全部 8 張{flowers}，以{TW_FAN_NAME_32}或者{TW_FAN_NAME_39}直接花糊嗰陣額外加計。",
+        ja: "配牌から{ui_first_turn}内に{flowers} 8 枚すべてを揃え、{TW_FAN_NAME_32}または{TW_FAN_NAME_39}でそのまま{win}した場合に追加加算される。",
+        en: "Additional bonus awarded when collecting all 8 flower tiles from the initial deal within the {ui_first_turn:lower} for a pure flower win via <span class='fan'>{TW_FAN_NAME_32}</span> or <span class='fan'>{TW_FAN_NAME_39}</span>."
     }
 };
 

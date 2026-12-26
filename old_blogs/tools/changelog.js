@@ -24,6 +24,27 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.8",
+            date: "2026-12-26",
+            items: {
+                cn: [
+                    "台湾麻将新增「{rule_name_tw_godgame}」预设与对应参考资料，并将「{TW_FAN_NAME_45}」调整为花和额外加计台种。"
+                ],
+                tw: [
+                    "台灣麻將新增「{rule_name_tw_godgame}」預設與對應參考資料，並將「{TW_FAN_NAME_45}」調整為花胡額外加計台種。"
+                ],
+                hk: [
+                    "台灣麻雀新增「{rule_name_tw_godgame}」預設同對應參考資料，並將「{TW_FAN_NAME_45}」調整做花糊額外加計台種。"
+                ],
+                ja: [
+                    "台湾麻雀に「{rule_name_tw_godgame}」プリセットと参考資料を追加し、「{TW_FAN_NAME_45}」を{TW_FAN_NAME_32}・{TW_FAN_NAME_39}への追加加算へ変更。"
+                ],
+                en: [
+                    "Added the \"{rule_name_tw_godgame}\" preset and rule reference for Taiwanese Mahjong, and updated <span class='fan'>{TW_FAN_NAME_45}</span> to score as an extra flower-win bonus."
+                ]
+            }
+        },
+        {
             ver: "v5.2.7",
             date: "2026-12-26",
             items: {

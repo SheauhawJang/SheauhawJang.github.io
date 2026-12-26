@@ -470,7 +470,7 @@ const loc_all = {
         en: "Tap \"{kb_calc}\" to view results"
     },
 
-    app_version: "v5.2.7",
+    app_version: "v5.2.8",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -629,6 +629,7 @@ const loc_all = {
     rule_name_tw_mjking_nico: { cn: "MJ罗汉选用{TW_FAN_NAME_37}", tw: "MJ羅漢選用{TW_FAN_NAME_37}", hk: "MJ羅漢選用{TW_FAN_NAME_37}", ja: "MJ羅漢・{TW_FAN_NAME_37}", en: "MJ Luohan + {TW_FAN_NAME_37}" },
     rule_name_tw_mj888: { cn: "MJ888", tw: "MJ888", hk: "MJ888", ja: "MJ888", en: "MJ888" },
     rule_name_tw_star31: { cn: "明星3缺1", tw: "明星3缺1", hk: "明星3缺1", ja: "明星3缺1", en: "Star31" },
+    rule_name_tw_godgame: { cn: "神来也麻将", tw: "神來也麻將", hk: "神來也麻將", ja: "神来也麻雀", en: "GodGame Mahjong" },
 
     TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
     TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Continuance" },

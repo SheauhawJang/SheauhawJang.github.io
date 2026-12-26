@@ -1455,7 +1455,12 @@
             return joinHand(pickWinningTile(ex.flat()));
         }
         if (id === 39) return `147m258p369s1234567z1m(${joinHand(ArraySeq(34, 42))})=0`;
-        if (id === 45) return `147m258p369s1234567z1m(${joinHand(ArraySeq(34, 42))})~F=3`;
+        if (id === 45) {
+            const can32 = !ruleData?.fans || (ruleData.fans[32] > 0 && ruleData.setting?.[36] > 0);
+            const can39 = !ruleData?.fans || ruleData.fans[39] > 0;
+            if (!can32 && !can39) return null;
+            return `147m258p369s1234567z1m(${joinHand(ArraySeq(34, 42))})~F=${can32 ? 3 : 0}`;
+        }
         if (id === 41 || id === 43 || id === 44) return genKongsCalc(displayExample?.kongs ? displayExample : generateTWDisplayExample(id, ruleData), 17);
         if (id === 42) {
             const ex = Array.isArray(displayExample) && displayExample.length ? displayExample : generateTWDisplayExample(42, ruleData);

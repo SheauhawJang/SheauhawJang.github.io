@@ -4465,10 +4465,11 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
     const canNico = nicoOts.length > 0;
     if (!canNormal && !canNico) {
         const allowPure32 = Boolean(setting[36]);
-        const leadId = info.includes(33) && TWScoreArray[45] > 0 ? 45 : wt ? 0 : 39;
+        const leadId = wt ? 0 : 39;
         const canPureFull8 = leadId ? TWScoreArray[leadId] > 0 : allowPure32 && TWScoreArray[32] > 0;
         if (canPureFull8 && maxFlowerSets(flStats.cnt, flStats.jokers, 0, 8) >= 1) {
             const pureFl = solveTWFlowers(flStats.cnt, flStats.jokers, leadId, 1, allowPure32);
+            if (info.includes(33)) TWUpdateFan(pureFl, 45);
             return { data: { kind: "tw-score", isPreview: false, noHand: true, total: pureFl.val + dealerFixed.val, rows: TWFanRows([...pureFl.fan, ...dealerFixed.fan]) } };
         }
         return { data: { kind: "tw-score", isPreview: false, wrongWin: true, noHand: true, total: 0, rows: [] } };

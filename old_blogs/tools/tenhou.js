@@ -673,7 +673,7 @@
 
     function startSimulation() {
         if (isRunning) return;
-        trackMahjongEngage();
+        trackMahjongEngage(`tenhou:${currentMode}`);
 
         isRunning = true;
         totalAttempts = 0;
@@ -695,7 +695,7 @@
 
         try {
             if (worker) worker.terminate();
-            worker = new Worker("tenhou-worker.js?v=202612260340");
+            worker = new Worker("tenhou-worker.js?v=202612280205");
             worker.onmessage = function (e) {
                 const data = e.data;
                 if (data.type === "progress") {

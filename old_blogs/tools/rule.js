@@ -1359,7 +1359,7 @@
             for (const [sel, fn] of clickRoutes) {
                 const hit = e.target.closest(sel);
                 if (hit) {
-                    trackMahjongEngage();
+                    trackMahjongEngage(`rule:${activeRuleMode}`);
                     return fn(hit, e);
                 }
             }
@@ -1402,7 +1402,7 @@
             }
         });
         mainBox.addEventListener("change", (e) => {
-            trackMahjongEngage();
+            trackMahjongEngage(`rule:${activeRuleMode}`);
             const target = e.target;
             const scoreFilter = target.closest(".fan-score-filter");
             if (scoreFilter && target.matches('input[type="checkbox"]')) {

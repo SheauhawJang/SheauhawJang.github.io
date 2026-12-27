@@ -2867,7 +2867,10 @@ const JP_WHEEL_DEFS = [
 function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
     if (setting[49] && PairStep(getTiles(tids), true, guse3p) !== -1) return eans_jp;
     const ot = PairOutput(getTiles(tids)).map((x) => x[0]);
-    let gans = ansCopy(infoans);
+    const noCompound = Boolean(setting[65]);
+    const doraBase = infoans.doraBase ?? 0;
+    const doraDel = setting[12] ? 0 : doraBase;
+    let gans = noCompound ? { fan: [], valfan: doraBase, yakuman: 0, realyakuman: 0, delete: doraDel } : ansCopy(infoans);
     let [valfus, realfus, fus] = [JPFuArray[10], JPFuArray[10], [10]];
     let tsuiso = true;
     for (let i = 0; tsuiso && i < 7; ++i)
@@ -2879,7 +2882,7 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
         : [];
     const { c5ot, c5cnt } = PairFiveColorArray(ot);
     let c5check = !setting[41] && !setting[42] && !setting[43] && c5cnt.every(Boolean);
-    if (tsumo) JPUpdateFan(gans, setting, 2);
+    if (tsumo && !noCompound) JPUpdateFan(gans, setting, 2);
     let tan19 = true;
     for (let i = 0; tan19 && i < 7; ++i)
         if (ot[i] < sizeUT && OrphanArray[ot[i]]) tan19 = false;
@@ -2890,8 +2893,10 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
     const hun19 = arr19 && arr19[0] <= 2 && arr19[1] <= 2 && arr19[2] <= 2 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 6;
     const hunhun = arr19 && arr19[0] + arr19[1] + arr19[2] + arr19[3] <= 2;
     c5check &&= JPGetActiveFan(67, 0, setting, true) !== 0;
-    const infoDel = infoans.delete ?? 0;
-    let [bestAns, bestYaku] = [null, false];
+    const infoDel = noCompound ? doraDel : (infoans.delete ?? 0);
+    let [bestAns, bestYaku] = noCompound && infoans.yakuman > 0
+        ? [getJPAnsUnion(setting, ansCopy(infoans), fus, valfus, realfus), true]
+        : [null, false];
     let selected = Array(7).fill(0);
     const doraf = [
         { id: 43, range: [0, 9], joker: [0, 9], fid: (i) => i },
@@ -2931,6 +2936,7 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
                 const cvalfus = valfus + (hasChinitsuFu ? JPFuArray[22] : 0);
                 const crealfus = realfus + (hasChinitsuFu ? JPFuArray[22] : 0);
                 const res = cand.yakuman ? getJPAnsUnion(setting, cand, cfus, cvalfus, crealfus) : getJPAnsUnion(setting, cand, cfus, cvalfus, crealfus, ad, au);
+                if (noCompound && !res.yakuman) res.infoDel = doraDel;
                 const yakuAri = Boolean(res.yakuman) || res.valfan - (setting[12] ? 0 : res.dora) - res.ura - infoDel >= limit;
                 const better =
                     !bestAns ||
@@ -2945,17 +2951,18 @@ function JP7Pairs(tids, infoans, tsumo, doras, uras, nuki, setting) {
             }
             if (tsuiso) {
                 const hdu = PairSelect(ot, doras, uras, HonorArray);
-                if (JPGetActiveFan(40, 0, setting, true) !== 0) update([17, 40], ...hdu);
-                if (JPGetActiveFan(39, 0, setting, true) !== 0) update([17, 39], ...hdu);
+                if (JPGetActiveFan(40, 0, setting, true) !== 0) update(noCompound ? [40] : [17, 40], ...hdu);
+                else if (!noCompound && JPGetActiveFan(39, 0, setting, true) !== 0) update([17, 39], ...hdu);
             }
             for (const [id, c, large] of wheels) {
-                if (sp.large) update([id, 4], ...PairSelect(ot, doras, uras, SameColorNoOrphanArray[c]));
+                if (sp.large) update(noCompound ? [id] : [id, 4], ...PairSelect(ot, doras, uras, SameColorNoOrphanArray[c]));
                 if (!large) {
                     if (sp.maxp <= 6) update([id], ...PairSelect(ot, doras, uras, Shift17Array[c]));
                     if (sp.minp >= 2) update([id], ...PairSelect(ot, doras, uras, Shift39Array[c]));
                 }
             }
             update([17], ...PairSelect(ot, doras, uras));
+            if (noCompound) return;
             if (tan19) update([17, 4], ...PairSelect(ot, doras, uras, NoOrphanArray));
             if (sc !== null) {
                 const [l, r] = sc !== -1 ? [sc, sc + 1] : [0, 3];
@@ -3782,8 +3789,9 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
         if (JPGetFanValue(60, init_mq) && info.includes(60) && !tsumo) infoupdate(60);
         if (JPGetFanValue(61, init_mq) && info.includes(61) && !tsumo) infoupdate(61);
         if (!base_infoans.yakuman) {
-            base_infoans.valfan += aka + north + nukicnt;
-            base_infoans.delete += setting[12] ? 0 : aka + north + nukicnt;
+            base_infoans.doraBase = aka + north + nukicnt;
+            base_infoans.valfan += base_infoans.doraBase;
+            base_infoans.delete += setting[12] ? 0 : base_infoans.doraBase;
         }
     }
     // 和牌張候選：0 = 取最右側(最後一張)，3 = 取最左側(第一張)，1 = 遍歷取最大值，2 = 遍歷取最小值(防止選手迷惑和牌張犯規)
@@ -3843,7 +3851,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
             if (cyHan <= 0) return false;
             limit = Math.max(limit, cyHan);
         }
-        return ans.yakuman || ans.valfan - (ans.fix ? 0 : (setting[12] ? 0 : ans.dora) + ans.ura + base_infoans.delete) >= limit;
+        return ans.yakuman || ans.valfan - (ans.fix ? 0 : (setting[12] ? 0 : ans.dora) + ans.ura + (ans.infoDel ?? base_infoans.delete)) >= limit;
     }
     function compareJPAns(a, b, mode) {
         if (!b) return true;

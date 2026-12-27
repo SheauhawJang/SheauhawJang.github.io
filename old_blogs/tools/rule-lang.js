@@ -365,6 +365,14 @@ const rule_loc_all = {
     },
     rule_jp_opt_renhou_indep: { cn: "不与通常役复合", tw: "不與通常役複合", hk: "唔同通常役複合", ja: "通常役と複合しない", en: "Calculate Independently" },
     rule_jp_opt_renhou_indep_title: { cn: "联盟规则、EMA规则采用。", tw: "聯盟規則、EMA規則採用。", hk: "聯盟規則、EMA規則採用。", ja: "連盟ルール・EMAルールでは適用される。", en: "Used in JPML Rules and EMA Rules." },
+    rule_jp_opt_chiitoi_indep: { cn: "不与其他役复合", tw: "不與其他役複合", hk: "唔同其他役複合", ja: "他の役と複合しない", en: "Does Not Combine with Other Yaku" },
+    rule_jp_opt_chiitoi_indep_title: {
+        cn: "{rule_name_jp_jmf_1948}采用。开启后，{JP_YAKUNAME_17}不与其他通常役及状况役复合（专属{JP_YAKUNAME_17}役与{yakuman}状况役除外）。",
+        tw: "{rule_name_jp_jmf_1948}採用。開啟後，{JP_YAKUNAME_17}不與其他通常役及狀況役複合（專屬{JP_YAKUNAME_17}役與{yakuman}狀況役除外）。",
+        hk: "{rule_name_jp_jmf_1948}採用。開啟後，{JP_YAKUNAME_17}唔同其他通常役同埋狀況役複合（專屬{JP_YAKUNAME_17}役同{yakuman}狀況役除外）。",
+        ja: "{rule_name_jp_jmf_1948}で採用。有効時は{JP_YAKUNAME_17}に他の通常役・状況役が複合しません（{JP_YAKUNAME_17}専用役・{yakuman}状況役を除く）。",
+        en: "Used in {rule_name_jp_jmf_1948}. When enabled, <span class='fan'>{JP_YAKUNAME_17}</span> does not combine with other regular or situational yaku (excluding dedicated <span class='fan'>{JP_YAKUNAME_17}</span> yaku and situational {yakuman})."
+    },
 
     rule_jp_opt_seat_wind_ban: { cn: "{jp_seat_wind}刻禁止", tw: "{jp_seat_wind}刻禁止", hk: "{jp_seat_wind}刻禁止", ja: "{jp_seat_wind}刻不可", en: "<span class='fan'>{JP_YAKUNAME_6}</span> Disallowed" },
     rule_jp_opt_seat_wind_ban_title: { cn: "显示为{JP_YAKUNAME_70_EX}。", tw: "顯示為「{JP_YAKUNAME_70_EX}」。", hk: "顯示做「{JP_YAKUNAME_70_EX}」。", ja: "{JP_YAKUNAME_70_EX}として表示されます。", en: "Regarded as <span class='fan'>{JP_YAKUNAME_70_EX}</span>." },

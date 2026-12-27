@@ -727,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612260340");
+    worker = new Worker("mahjong-worker.js?v=202612280205");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -842,7 +842,7 @@ function startWorkerCalculation() {
     worker.postMessage({ task, aids, tiles, subtiles });
 }
 function processInput(auto = false) {
-    if (!auto) trackMahjongEngage();
+    if (!auto) trackMahjongEngage(`step:${STEP_TAB_RULES[steptab] || "std"}`);
     document.documentElement.dataset.hasResult = "1";
     prepareInputUI();
     startWorkerCalculation();
@@ -879,7 +879,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612260340");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202612280205");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1737,12 +1737,12 @@ function resetScoreWorkerUI(mode, stateType) {
     setTimeOutputState(cfg.timeId, { type: stateType });
 }
 function runScoreWorker(mode, tabIdx, payload, onDone) {
-    trackMahjongEngage();
+    trackMahjongEngage(`score:${mode === "jp" && payload.setting?.[49] ? "jp3" : mode}`);
     updateScoreTabUser(tabIdx);
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612260340"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612280205"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -2042,7 +2042,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612260340`);
+        const res = await fetch(`reference-table-${norm}.html?v=202612280205`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2416,7 +2416,7 @@ function loadStorage() {
     localStorage.setItem("mahjong-lang", lang);
     syncCrossPageLinks(lang);
     loadReferenceTable(lang);
-    switchStepTab(Number(localStorage.getItem("steptab")));
+    switchStepTab(Number(localStorage.getItem("steptab")), true);
     scoretab_usr = Number(localStorage.getItem("scoretab_usr") ?? -1);
     resultViewUsr = localStorage.getItem("result_view_usr") || "";
     syncResultViewUI(scoretab !== -1);
@@ -2521,34 +2521,39 @@ const JP_LOCAL_YAKU0 = Array(9).fill(0);
 const JP_SINGLE_YAKUMAN = { 35: 0, 37: 0, 41: -1, 47: 0 };
 // prettier-ignore
 const JP_PRESETS = [
-    [[2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // XJTU (0)
-    [[3, 46], [2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // XJTU 7 Stars (1)
-    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // JPML (2)
-    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JPML WRC (3)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikouisen (4)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Saikouisen Classic (5)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // ClubNPM (6=4)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // M.League (7=4)
-    [[39, 46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // EMA (8)
-    [[2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // Mahjong Soul (9)
-    [[2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0], { 0: 5 }], // Mahjong Soul Local Yaku (10)
-    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // Tenhou (11)
-    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Shinhouchi (12)
-    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Mu (13=12)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // RMU (14=4)
-    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Zendanshin (15)
-    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // FF14 (16)
-    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Kenko Mahjong (17)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // GakuJanren (18=7)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikyosen (19=4)
-    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // WRC (20=3)
-    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JMF / Nihon Majan (21=17)
-    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // MONDO TV (22=4)
-    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 58], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, "45,2", 0, "48,1", undefined, 0, 0], { 0: 0, 3: 0, 13: 0, 14: 0, 16: 0, 28: 2, 29: 2, 31: 5, 32: 0, 33: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 2, yakumanHan: 0, tiers: [[5, 1920, 2000], [6, 0, 3000], [8, 0, 4000], [0, 0, 0], [0, 0, 0]], yakumanBase: 8000 }], // 101 (23)
-    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
-    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1954 Standard Rules (25)
-    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 0, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // HKMA (26)
-    [[1, 2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // MahJongo (27)
+    [[2, 3, 46], [39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // XJTU (0)
+    [[3, 46], [2, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, "9,1", 10, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // XJTU 7 Stars (1)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // JPML (2)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JPML WRC (3)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikouisen (4)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Saikouisen Classic (5)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // ClubNPM (6=4)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // M.League (7=4)
+    [[39, 46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 0, 6, 0, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // EMA (8)
+    [[2, 3, 13, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5 }], // Mahjong Soul (9)
+    [[2, 3, 13, 26, 27, 28, 32, 33, 34, 35, 38, 46], [11, 12, 25, 29, 30, 31, 36, 37, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, "9,2", 10, undefined, 14, 15, 0, 0, 0, 19, 0, "21,3", 0, "40,2", "44", 0, 0, 0, undefined, 0, 0], { 0: 5 }], // Mahjong Soul Local Yaku (10)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58, 65], [undefined, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // Tenhou (11)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Shinhouchi (12)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Mu (13=12)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // RMU (14=4)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], { 3: 0, ...JP_SINGLE_YAKUMAN }], // Zendanshin (15)
+    [[2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], { 0: 5, ...JP_SINGLE_YAKUMAN }], // FF14 (16)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Kenko Mahjong (17)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // GakuJanren (18=7)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // Saikyosen (19=4)
+    [[2, 3, 39, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, "9,1", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // WRC (20=3)
+    [[46], [2, 3, 39, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // JMF / Nihon Majan (21=17)
+    [[2, 46], [3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, undefined, 0, 0], JP_SINGLE_YAKUMAN], // MONDO TV (22=4)
+    [[46], [2, 3, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 58, 65], [4, 5, 6, 7, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, "45,2", 0, "48,1", undefined, 0, 0], { 0: 0, 3: 0, 13: 0, 14: 0, 16: 0, 28: 2, 29: 2, 31: 5, 32: 0, 33: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 2, yakumanHan: 0, tiers: [[5, 1920, 2000], [6, 0, 3000], [8, 0, 4000], [0, 0, 0], [0, 0, 0]], yakumanBase: 8000 }], // 101 (23)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 14, 0, ...JP_LOCAL_YAKU0, 0, "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 22 Rules / Alsyal (24)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 1, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1954 Standard Rules (25)
+    [[2, 3, 46], [1, 11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 0, 6, 0, 0, "9,3", 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0], JP_SINGLE_YAKUMAN], // HKMA (26)
+    [[1, 2, 3, 46], [11, 12, 25, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 6, 0, 0, 0, 0, undefined, 14, 15, ...JP_LOCAL_YAKU0, 0, 0, 0, 0, 0, 0]], // MahJongo (27)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1952 Standard Rules (28)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN, 46: 0, 47: -1 }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1950 Standard Rules (29)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1951 Standard Rules (30)
+    [[25, 46, 65], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", "9,2", 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 3: 0, 10: 2, 11: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 1, 24: 1, 25: 2, 26: 1, 27: 0, 28: 2, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 22: 0 }], // JMF 1948 Standard Rules (31)
+    [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [0, 5, 0, 0, "8,2", "9,2", 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 4: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 0, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1950 Dan Rules (32)
 ];
 // prettier-ignore
 const SC_PRESETS = [
@@ -2623,7 +2628,7 @@ const RULE_MODE_META = {
     jp: {
         defaultMaxCb: 60,
         defaultOnes: [0, 1, 2, 3, 6, 13, 14, 15, 46, 59, 60, 64],
-        cbIndices: [2, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 63, 64],
+        cbIndices: [2, 11, 12, 13, 25, 39, 41, 42, 43, 46, 49, 51, 52, 53, 55, 56, 57, 58, 60, 61, 62, 63, 64, 65],
         inputs: [[0, "fan"]]
     },
     sc: {
@@ -2676,7 +2681,7 @@ function createDefaultRuleData(mode) {
         return { version: 1, mode, id: "custom", setting, fans: DEFAULT_GB_FANS.slice() };
     }
     if (mode === "jp") {
-        const setting = Array(65).fill(0);
+        const setting = Array(66).fill(0);
         RULE_MODE_META.jp.defaultOnes.forEach((i) => (setting[i] = 1));
         return { version: 2, mode, id: "custom", setting, fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice(), cap: cloneJPCap() };
     }
@@ -2716,7 +2721,7 @@ function getRulePreset(mode, id) {
     }
     if (mode === "jp") {
         const [positive, negative, radio, fansPatch, capPatch, fusPatch] = JP_PRESETS[id];
-        const rule = { version: 2, mode, id, setting: Array(65), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
+        const rule = { version: 2, mode, id, setting: Array(66), fan0: DEFAULT_JP_FAN0.slice(), fan1: DEFAULT_JP_FAN1.slice(), fus: DEFAULT_JP_FUS.slice() };
         rule.setting[0] = 1;
         for (let i = 26; i <= 38; ++i) {
             const fid = i + 28;
@@ -2941,7 +2946,8 @@ const INACTIVE_RULE_GUARDS = {
         [(r) => !r.fan0[70] && !r.fan1[70], [55, 56, 57]],
         [(r) => r.fan0[71] <= 0, [59]],
         [(r) => r.fan0[3] <= 0 && r.fan1[3] <= 0, [13]],
-        [(r) => !r.fan0[72] && !r.fan1[72], [60, 61, 62, 63, 64]]
+        [(r) => !r.fan0[72] && !r.fan1[72], [60, 61, 62, 63, 64]],
+        [(r) => !(r.fus[10] > 0), [65]]
     ],
     sc: [
         [(r) => r.fans[2] <= 0, [1, 2, 3, 10]],
@@ -3281,11 +3287,15 @@ function switchTab(group, activeIndex, panelIds) {
 }
 let steptab = -1;
 const document_steps_ids = ["steps-std", "steps-gb", "steps-jp", "steps-tw", "steps-sc"];
-function switchStepTab(i) {
+const STEP_TAB_RULES = ["std", "gb", "jp", "tw", "sc"];
+function switchStepTab(i, auto = false) {
     if (i < 0 || i >= document_steps_ids.length) return;
     steptab = i;
     switchTab("step", i, document_steps_ids);
     localStorage.setItem("steptab", i);
+    if (!auto && document.documentElement.dataset.hasResult === "1") {
+        trackMahjongEngage(`step:${STEP_TAB_RULES[i]}`);
+    }
 }
 let scoretab = -1;
 let scoretab_usr = -1;
@@ -3362,6 +3372,7 @@ async function getResultFromQingque(myInput) {
     }
 }
 async function convertQingque() {
+    trackMahjongEngage("score:qingque");
     updateScoreTabUser(2);
     document.getElementById("output-score-qingque").textContent = "";
     document.getElementById("brief-output-score-qingque").textContent = "";
@@ -3689,6 +3700,23 @@ function initCalculatorSpaRouter() {
 window.initCalculatorSpaRouter = initCalculatorSpaRouter;
 
 const MJ_STATS_HOST_RE = /(?:^|\.)(?:sanbaiman|sheauhaw)\.com$/i;
+const MJ_STATS_IGNORE_KEY = "mj-stats-ignore";
+function syncMjStatsIgnoreFromUrl() {
+    if (!window.location?.search) return;
+    const params = new URLSearchParams(window.location.search);
+    const flag = params.get("mj_ignore");
+    if (flag !== "1" && flag !== "0") return;
+    if (flag === "1") localStorage.setItem(MJ_STATS_IGNORE_KEY, "1");
+    else localStorage.removeItem(MJ_STATS_IGNORE_KEY);
+    params.delete("mj_ignore");
+    const qs = params.toString();
+    history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+}
+function isMjStatsIgnored() {
+    return window.navigator?.webdriver
+        || !MJ_STATS_HOST_RE.test(window.location.hostname || "")
+        || localStorage.getItem(MJ_STATS_IGNORE_KEY) === "1";
+}
 function getMjVisitorId() {
     let vid = localStorage.getItem("mj-vid");
     if (!vid) {
@@ -3699,28 +3727,32 @@ function getMjVisitorId() {
     }
     return vid;
 }
-function sendMjStats(type) {
-    if (window.navigator?.webdriver || !MJ_STATS_HOST_RE.test(window.location.hostname || "")) return;
+function sendMjStats(type, event = "") {
+    if (isMjStatsIgnored()) return;
+    const payload = {
+        type,
+        vid: getMjVisitorId(),
+        page: window.location.pathname || "/",
+        lang: normalizeAppLang(window.lang) || "cn",
+        device: isMobileLayout() ? "mobile" : "desktop",
+        ref: type === "visit" ? (document.referrer || "") : ""
+    };
+    if (event) payload.event = event;
     fetch("/api/mj-stats/hit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            type,
-            vid: getMjVisitorId(),
-            page: window.location.pathname || "/",
-            lang: normalizeAppLang(window.lang) || "cn",
-            device: isMobileLayout() ? "mobile" : "desktop",
-            ref: type === "visit" ? (document.referrer || "") : ""
-        }),
+        body: JSON.stringify(payload),
         keepalive: true
     }).catch(() => {});
 }
-let mjStatsEngagedPath = "";
-function trackMahjongEngage() {
-    const key = "mj-eng:" + (window.location.pathname || "/");
-    if (mjStatsEngagedPath === key || sessionStorage.getItem(key)) return;
-    mjStatsEngagedPath = key;
+const mjStatsSentEvents = new Set();
+function trackMahjongEngage(event = "") {
+    const scope = event ? "ev:" + event : (window.location.pathname || "/");
+    const key = "mj-eng:" + scope;
+    if (mjStatsSentEvents.has(key) || sessionStorage.getItem(key)) return;
+    mjStatsSentEvents.add(key);
     sessionStorage.setItem(key, "1");
-    sendMjStats("engage");
+    sendMjStats("engage", event);
 }
-window.addEventListener("load", () => setTimeout(() => sendMjStats("visit"), 0));
+syncMjStatsIgnoreFromUrl();
+window.addEventListener?.("load", () => setTimeout(() => sendMjStats("visit"), 0));

@@ -24,6 +24,27 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.9",
+            date: "2026-12-28",
+            items: {
+                cn: [
+                    "立直与古典麻将新增「{rule_name_jp_jmf_1948}」至「{rule_name_jp_jmf_1952}」等 5 套历史规则预设与参考资料，并新增{JP_YAKUNAME_17}不与其他役复合开关。"
+                ],
+                tw: [
+                    "立直與古典麻將新增「{rule_name_jp_jmf_1948}」至「{rule_name_jp_jmf_1952}」等 5 套歷史規則預設與參考資料，並新增{JP_YAKUNAME_17}不與其他役複合開關。"
+                ],
+                hk: [
+                    "立直同古典麻雀新增「{rule_name_jp_jmf_1948}」至「{rule_name_jp_jmf_1952}」等 5 套歷史規則預設同參考資料，並新增{JP_YAKUNAME_17}唔同其他役複合開關。"
+                ],
+                ja: [
+                    "立直・古典麻雀に「{rule_name_jp_jmf_1948}」〜「{rule_name_jp_jmf_1952}」の 5 種のルールと参考資料、{JP_YAKUNAME_17}が他の役と複合しない設定を追加。"
+                ],
+                en: [
+                    "Added 5 historical {rule_jp_group_jmf} presets ({rule_name_jp_jmf_1948}–{rule_name_jp_jmf_1952}) with rule references, plus an option preventing <span class='fan'>{JP_YAKUNAME_17}</span> from combining with other yaku."
+                ]
+            }
+        },
+        {
             ver: "v5.2.8",
             date: "2026-12-26",
             items: {

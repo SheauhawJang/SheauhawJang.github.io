@@ -1,0 +1,804 @@
+﻿<!DOCTYPE html>
+<!-- saved from url=(0050)https://mahjongstar.waningames.com/Games/Game_Rule -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://mahjongstar.waningames.com/Games/Game_Rule">
+
+    <meta name="title" id="title" content="麻將規則 | 麻將之星">
+    <meta name="description" id="description"  content="最強麻將競技手遊登場！全台首創牌技機制！透過獨家計分方式，展現真正麻將實力！牌咖就缺你一個！">
+    <meta name="keywords" id="keywords" content="麻將之星, 麻將, 手遊, 博弈, 休閒, 娛樂" />
+
+    <meta property="og:title" name="title" id="OgTitle" content="麻將規則|麻將之星">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mahjongstar.waningames.com/Games/Game_Rule">
+    <meta property="og:site_name" content="麻將之星">
+    <meta property="og:description" name="description" content="最強麻將競技手遊登場！全台首創牌技機制！透過獨家計分方式，展現真正麻將實力！牌咖就缺你一個！">
+    <meta property="og:image" content="https://mahjongstar.waningames.com/img/og-image1227.png?v=1228">
+    <meta property="og:image:width" content="970">
+    <meta property="og:image:height" content="500">
+    <link rel="icon" href="./MahjongStar_files/favicon.png">
+    <title>麻將規則 | 麻將之星</title>
+
+    <script type="application/ld&#x2B;json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "麻將之星",
+          "alternateName": ["麻將之星 Mahjong Star", "Mahjong Star"],
+          "url": "https://mahjongstar.waningames.com"
+        }
+    </script>
+
+    <link rel="stylesheet" href="./MahjongStar_files/icomoon.css" />
+    <link rel="stylesheet" href="./MahjongStar_files/global.css" />
+
+    
+    <link rel="stylesheet" href="./MahjongStar_files/page.css" />
+
+
+    <script src="./MahjongStar_files/jquery-3.6.0.min.js"></script>
+    <script src="./MahjongStar_files/jquery.easing.min.js"></script>
+    <script src="./MahjongStar_files/main.js"></script>
+    
+
+</head>
+<body>
+    
+
+    
+
+<header id="header">
+    <div class="container h100 z3 row align-items-center">
+        <h1 class="header-title d-inline-flex h100">
+            <a class="flex w100 align-items-center" href="https://mahjongstar.waningames.com/" target="_blank">
+                <picture>
+                    <source srcset="./MahjongStar_files/logo.avif" type="image/avif" />
+                    <img class="flex w100" src="./MahjongStar_files/logo.png" alt="麻將之星" draggable="false" width="850" height="320">
+                </picture>
+            </a>
+        </h1>
+
+        <div class="js-headerToggle menu-btn d-none flex-lg">
+            <div class="hamburger-box"><div class="hamburger-inner"></div></div>
+        </div>
+
+        <nav id="header-menu" class="h100 flex justify-content-center">
+            <ul id="header-menuNav"
+                class="no-listyStyle h100 h-auto-lg flex justify-content-center flex-lg-wrap">
+                <li >
+                    <a href="https://mahjongstar.waningames.com/News" target="_blank" rel="noopener">
+                        <span>最新消息</span>
+                        <i></i>
+                    </a>
+                    <ul class="no-listyStyle">
+                        <li ><a href="https://mahjongstar.waningames.com/News" target="_blank" rel="noopener">全部公告</a></li>
+                        <li ><a href="https://mahjongstar.waningames.com/News/News_Active" target="_blank" rel="noopener">活動公告</a></li>
+                        <li ><a href="https://mahjongstar.waningames.com/News/News_System" target="_blank" rel="noopener">系統公告</a></li>
+                    </ul>
+                </li>
+                <li class= is-active>
+                    <a href="https://mahjongstar.waningames.com/Games" target="_blank" rel="noopener">
+                        <span>遊戲介紹</span>
+                        <i></i>
+                    </a>
+                    <ul class="no-listyStyle">
+                        <li ><a href="https://mahjongstar.waningames.com/Games" target="_blank" rel="noopener">遊戲特色</a></li>
+                        <li class= is-active><a href="https://mahjongstar.waningames.com/Games/Game_Teach" target="_blank" rel="noopener">遊戲教學</a></li>
+                        <li ><a href="https://mahjongstar.waningames.com/Games/Hardware" target="_blank" rel="noopener">硬體需求</a></li>
+                    </ul>
+                </li>
+                <li >
+                    <a href="https://mahjongstar.waningames.com/Service/" target="_blank" rel="noopener">
+                        <span>客服中心</span>
+                        <i></i>
+                    </a>
+                    <ul class="no-listyStyle">
+                        <li ><a href="https://mahjongstar.waningames.com/Service/" target="_blank" rel="noopener">常見問題</a></li>
+                        <li ><a href="https://mahjongstar.waningames.com/Service/Contact" target="_blank" rel="noopener">聯繫我們</a></li>
+                        <li ><a href="https://mahjongstar.waningames.com/Service/Cooperation" target="_blank" rel="noopener">合作提案</a></li>
+                    </ul>
+                </li>
+                <li id="memberCenter">
+                    <a class="login" onclick="loginClick()"><span>會員登入</span></a>
+                    <a rel="noopener" class="loginName">
+                        <span class="name"></span>
+                        <i></i>
+                    </a>
+                    <ul class="no-listyStyle">
+                        <li><a class="Tbox" onclick="openClick()">保險箱移轉</a></li>
+                        <li><a class="logout" onclick="logoutClick()">會員登出</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <ul id="header-donwloadNav" class="d-none d-lg-inline-flex">
+                <li id="header-donwloadLi"
+                    class=" justify-content-center">
+                    <span class="c-btnWrapper relative z4">
+                        <a href="https://mjstar.pse.is/mjsgp" target="_blank" rel="noopener"
+                           class="btn c-donwloadBtn btn-google">
+                            <span class="sr-only">Google Play立即下載</span>
+                        </a>
+                        <a href="https://mjstar.pse.is/mjsios" target="_blank" rel="noopener"
+                           class="btn c-donwloadBtn btn-ios">
+                            <span class="sr-only">App Store立即下載</span>
+                        </a>
+                    </span>
+                </li>
+            </ul>
+
+            <ul id="header-socialNav" class="h100">
+                <li class="no-listyStyle icon-yt">
+                    <a class="nav-link" title="麻將之星YouTube看更多精選影片" href="https://www.youtube.com/@mahjongstarAPP" target="_blank" rel="noopener">
+                        <span class="sr-only">麻將之星YouTube頻道-麻將之星</span>
+                        <svg class="nav-icon nav-yt" width="70" height="70" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path fill="currentColor" style="transform:scale(.667); transform-origin:center" d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    <div class="header-mask js-headerToggle d-none flex-lg"></div>
+</header>
+
+<!-- is-active -->
+<div id="modal-custom" class="modal">
+    <div class="mask" onclick="closeModal(this)"></div>
+    <div class="modal-overflow">
+        <div class="modal-window border">
+            <div class="close-btn btn-close" onclick="closeModal(this)">
+                <span class="icon-close"></span>
+            </div>
+            <div class="modal-content row justify-content-center">
+                <p class="js-modalMessage mb-0">test</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- is-active -->
+<div id="modal-loading" class="modal">
+    <div class="mask" style="background-color:rgba(0,0,20,.8)"></div>
+    <div class="modal-overflow">
+        <div class="modal-window" style="background:none; border:none">
+            <div class="modal-content">
+                <img src="./MahjongStar_files/loading.png" width="288" height="280" alt="" loading="lazy" draggable="false" style="max-height:5em; margin-bottom:-1.25em" />
+                <div class="loading-text">
+                    <b>L</b><b>O</b><b>A</b><b>D</b><b>I</b><b>N</b><b>G</b><b>.</b><b>.</b><b>.</b>
+                </div>
+                <style>
+                    #modal-loading{  font-size: clamp(12px, 8vmin, 60px); }
+                    #modal-loading.is-active{ transition-delay: .2s }
+                    .loading-text > *{
+                        display: inline-block;
+                        font-family: 'Noto Sans TC', sans-serif;
+                        letter-spacing: .1em;
+                        color: #fff;
+                        text-shadow: 0 0 1px #000, 0 0 .2em #cef;
+                        animation: loading 2s infinite linear;
+                    }
+                    .loading-text > :nth-child(10n+0){ animation-delay: 0.0s }
+                    .loading-text > :nth-child(10n+1){ animation-delay: 0.2s }
+                    .loading-text > :nth-child(10n+2){ animation-delay: 0.4s }
+                    .loading-text > :nth-child(10n+3){ animation-delay: 0.6s }
+                    .loading-text > :nth-child(10n+4){ animation-delay: 0.8s }
+                    .loading-text > :nth-child(10n+5){ animation-delay: 1.0s }
+                    .loading-text > :nth-child(10n+6){ animation-delay: 1.2s }
+                    .loading-text > :nth-child(10n+7){ animation-delay: 1.4s }
+                    .loading-text > :nth-child(10n+8){ animation-delay: 1.6s }
+                    .loading-text > :nth-child(10n+9){ animation-delay: 1.8s }
+                    @keyframes loading{
+                        0% { transform:translateY(0) }
+                        10% { transform:translateY(-.25em) }
+                        20% { transform:translateY(0) }
+                    }
+                </style>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+        
+let vueData;
+let waitingResponse;
+function asyncCallAPI(url,arg,useLoading=true) {
+  return new Promise((resolve, reject) => {
+    callAPI(url,arg, function(res){            
+        resolve(res);
+    },useLoading);
+  });
+}
+let apiQueue = [];
+    function getSDKErrMsgMsg(data){
+        let code = (data && data.code) ? data.code : '';
+        let msg = `系統維護中，請稍後再試(SDK${code})`;
+        switch (code) {
+            case 4:`系統維護中，請稍後再試(SDK${code})`;break;
+            case -101:
+                msg=`建議使用Chrome瀏覽器操作(SDK${code})`;break;
+            case -102:
+                msg=`請稍候再試(SDK${code})`;break;
+            case -103:
+                msg=`您尚未登入遊戲內，保險箱功能需要先登入遊戲才能使用，請登入遊戲後再嘗試！(SDK${code})`;break;
+            default:
+                break;
+        }
+        return msg;
+    }
+    (async function () {
+        /*
+        const data = await loadAsync(async () => await ExchangeSDK.initialize({
+            callback(data) {
+                // console.log("callback-data", data);
+            },
+            loginWays: [103, 11]
+        }));
+        //console.error("data",data)//除-101需通知user，其它狀況，RD要自行處理
+        if(data && data.code && data.code==-101){
+            alertMsg(getSDKErrMsgMsg(data))
+        }
+        callAPI("/api/Login/IsSignIn", {}, function(res){     
+            //   console.log(res);
+            if(res.status == "1"){
+                // console.log("access ok");
+                $("#memberCenter").addClass("login");
+                $("#memberCenter .name").html(res.result.nickName);
+            }         
+        });
+        */
+    })();
+    const loginClick = async function() {
+        window.location.href='https://openxin.wanin.tw/exchange/mahjongstar';
+        // if(! (ExchangeSDK && ExchangeSDK.MJLogin)){
+        //     alertMsg("維護中，請稍候再試");
+        //     return;
+        // }
+        // const data = await ExchangeSDK.login(true);
+        // loadAsync(async ()=>{
+        //     if(data.success){
+        //         if(data && data.data && data.data === "iframe-close"){
+        //             //user取消所導致，不理會
+        //             return;
+        //         }
+        //     }else{            
+        //         alertMsg(getSDKErrMsgMsg(data));
+        //         return;
+        //     }
+        //     const statusRes = await asyncCallAPI("/api/Login/CheckPlayerStatus", {
+        //         "nickName": data.data
+        //     },false);
+        //     if(statusRes.status == "1"){
+
+        //     }else{
+        //         alertMsg(statusRes.message);
+        //         return;
+        //     }
+        //     const MJLoginData = await ExchangeSDK.MJLogin();
+        //     if(!MJLoginData.success){
+        //         alertMsg(getSDKErrMsgMsg(MJLoginData));
+        //         return;
+        //     }
+        //     const res = await asyncCallAPI("/api/Login/SignInPlayer", {
+        //         "token": MJLoginData.data.token
+        //     },false);
+
+        //     if(res.status == "1"){
+        //         alertMsg('已成功登入');
+        //         $("#memberCenter").addClass("login");
+        //         $("#memberCenter .name").html(res.result.nickName);
+        //     }else{
+        //         alertMsg(res.message);
+        //     }
+
+        // });
+    }
+    async function openClick() {
+        let data = await loadAsync(async () => await ExchangeSDK.open());
+        if(data.success){
+            //
+        }else{
+            alertMsg(getSDKErrMsgMsg(data));
+        }
+    }
+    async function logoutClick() {
+        let data = await loadAsync(async () => await ExchangeSDK.logout());
+        if(data.success){
+            //
+        }else{
+            // alert("SDK開啟失敗");
+        }
+
+        callAPI("/api/Login/SignOut", {
+        }, function(res){            
+            if(res.status == "1"){
+                // console.log("logout");
+                 alertMsg('已成功登出');
+                $("#memberCenter").removeClass("login");
+                $("#memberCenter .name").html(null);
+            }else{
+                alertMsg(res.message);
+            }  
+        });
+    }
+
+function callAPI(url, data, callback,useLoading=true) {
+    if (waitingResponse) {
+        apiQueue.push(arguments);
+        return;
+    }
+    waitingResponse = true;
+
+    useLoading && showLoading();
+
+    let xhr = new XMLHttpRequest();
+    xhr.open("POST", url, true);
+    xhr.setRequestHeader('Content-type', 'application/json; charset=UTF-8');
+    xhr.onload = function(){
+        waitingResponse = false;
+        if (xhr.status >= 200 && xhr.status < 300){
+            let response = JSON.parse(xhr.responseText);
+            callback.call(vueData, response);
+
+             useLoading && hideLoading();
+
+            if (apiQueue.length > 0) {
+                callAPI.apply(this, apiQueue.shift())
+            }
+        }
+    }
+    xhr.send(JSON.stringify(data));
+}
+
+    async function loadAsync(asyncFunction) {
+        showLoading();
+        let response = await asyncFunction();
+        hideLoading();
+        return response;
+    }
+    function showLoading() {
+        let loadModal = document.querySelector("#modal-loading");
+        if (loadModal) loadModal.classList.add("is-active");
+        console.time("LOADING");
+    }
+    function hideLoading() {
+        console.timeEnd("LOADING");
+        let loadModal = document.querySelector("#modal-loading");
+        if (loadModal) loadModal.classList.remove("is-active");
+    }
+</script>
+
+        <section class="c-page-mainBanner row">
+            
+    <div class="c-article-head w100 ani fade-up">
+        <div class="home c-head-container container">
+            <h2 class="c-pageTitle m-0 d-inline-flex d-lg-none">
+                <span class="sr-only">麻將規則</span>
+                <img class="title block" src="./MahjongStar_files/rule-title.png" draggable="false">
+            </h2>
+            <ol  class="c-breadcrumb no-listyStyle d-inline-flex justify-content-end align-content-center">
+                <li><a href="https://mahjongstar.waningames.com/" target="_blank"><span class="icon-home" title="返回首頁"></span></a></li>
+                <li><a href="https://mahjongstar.waningames.com/Games/" target="_blank">遊戲介紹</a></li>
+                <li class="is-active"><a href="https://mahjongstar.waningames.com/Games/Game_Rule" target="_blank">麻將規則</a></li>
+            </ol>
+        </div>
+    </div>
+
+        </section>
+
+
+    <main id="main">
+        
+<!-- c-page-bg -->
+<article id="game-rule" class="c-article row pb-0"  data-type="teach">
+    <div class="c-bg"> </div>
+    <div id="news" class="container flex justify-content-center">
+        <div class="bg">
+            
+
+<nav class=" c-threeNav flex justify-content-center ani fade-up">
+    <ul class="no-listyStyle w100 row text-center flex-direction-column">
+        <li><a href="https://mahjongstar.waningames.com/Games/Game_Teach" target="_blank" rel="noopener">新手教學</a></li>
+        <li><a href="https://mahjongstar.waningames.com/Games/Game_Table" target="_blank" rel="noopener">牌桌介紹</a></li>
+        <li><a href="https://mahjongstar.waningames.com/Games/Game_Rule" target="_blank" rel="noopener">麻將規則</a></li>
+        <li><a href="https://mahjongstar.waningames.com/Games/Game_Casual" target="_blank" rel="noopener">休閒模式</a></li>
+    </ul>
+</nav>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        let $type =  $('.c-article').attr("data-type");
+        const $threeNav = $('.c-threeNav');
+        console.log($type);
+
+        $('#gameNav li[data-type="' + $type + '"]').addClass('is-active');
+        $type == 'teach'? $threeNav.show() : $threeNav.hide()
+
+
+
+        /*-- c-secondNav --*/
+        $('.c-secondNav li.has-sub').on('click',function(){
+            let id = $(this).attr("data-type");
+            $(this).addClass('is-active').siblings().removeClass('is-active');
+
+        });
+
+        //c-page-third-nav addClass('is-active');
+        let $pathName = location.pathname.match(/([^\/]*)\/*$/)[1];  //last path name
+        $('.c-threeNav li ').each(function () {
+            let $this = $(this);
+            let $href = $this.find('a').attr("href")
+            let $hrefLastPath = $href.match(/([^\/]*)\/*$/)[1];
+            // console.log($hrefLastPath)
+            if ($pathName === $hrefLastPath || $hrefLastPath === "Game_Rule") {
+                $this.addClass('is-active');
+                return false;
+            }
+        });
+
+    });
+</script>
+
+            <section class="game-news ani fade-up row justify-content-center mt-4 pb-md-4 align-content-flex-start">
+                <h3 class="rule d-none d-lg-block c-game-title mt-0 w100 ani fade-up">台數計算</h3>
+
+                <nav class="c-fourNav mx-auto flex-imprtant justify-content-center ">
+                    <ul class="no-listyStyle js-fourTabs w100 row justify-content-center justify-content-lg-between text-center">
+                        <li tab-id="set-1" class="is-active"><a href="javascript:;" rel="noopener">一台</a></li>
+                        <li tab-id="set-2"><a href="javascript:;" rel="noopener">二台</a></li>
+                        <li tab-id="set-3"><a href="javascript:;" rel="noopener">三台</a></li>
+                        <li tab-id="set-4"><a href="javascript:;" rel="noopener">四台</a></li>
+                        <li tab-id="set-5"><a href="javascript:;" rel="noopener">五台</a></li>
+                        <li tab-id="set-8"><a href="javascript:;" rel="noopener">八台</a></li>
+                        <li tab-id="set-16"><a href="javascript:;" rel="noopener">十六台</a></li>
+                        <li tab-id="set-n"><a href="javascript:;" rel="noopener">行牌禁制</a></li>
+                    </ul>
+                </nav>
+
+                <div class="w100 c-page-bg c-game-wrapper mt-sm-3">
+                    <div id="set-1" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                宣告聽牌：<br>宣告聽牌後不能再改變手牌牌型 (可以加槓、不能暗槓)。
+                            </li>
+                            <li>
+                                自摸：<br>自己摸到可以胡牌的牌。
+                            </li>
+                            <li>
+                                門清：<br>胡牌前沒有吃、碰、明槓，但可暗槓。
+                            </li>
+                            <li>
+                                三元台：<br>有中、發、白任何一刻或一槓。
+                            </li>
+                            <li>
+                                圈風台：<br>有東、南、西、北任何一刻或一槓，且與當局圈風相符。
+                            </li>
+                            <li>
+                                門風台：<br>有東、南、西、北任何一刻或一槓，且與當局自家門風相符。
+                            </li>
+                            <li>
+                                花牌：<br>
+                                有春、夏、秋、冬、梅、蘭、菊、竹任何一張與當局自家門風相符的花牌，最多二台。<br>
+                            <small class="text-small">
+                                ※門風東為一花(春、梅)、門風南為二花(夏、蘭)、門風西為三花(秋、菊)、門風北為四花(冬、竹)。
+                            </small>
+                            </li>
+                            <li>
+                                獨聽：<br>
+                                只聽一個洞，包含中洞、邊張、單吊。<br>
+                                例：只聽三條中洞，可計獨聽。<br>
+                                <img src="./MahjongStar_files/role1-1.jpg" alt="獨聼牌型範例：只聼三條中洞" draggable="false"><br>
+                                例：只聽七條邊張，可計獨聽<br>
+                                <img src="./MahjongStar_files/role1-2.jpg" alt="獨聼牌型範例：只聽七條邊張" draggable="false"><br>
+                                例：只聽南風單吊，可計獨聽<br>
+                                <img src="./MahjongStar_files/role1-3.jpg" alt="獨聼牌型範例：只聽南風單吊" draggable="false">
+                            </li>
+                            <li>
+                                搶槓：<br>其他家加槓的牌，為自己能胡的牌，則可搶槓胡牌。
+                            </li>
+                            <li>
+                                槓上開花：<br>暗槓、加槓、補花後補進的牌剛好能自摸胡牌可多加一台。<br>
+                                (明槓後補牌不能自摸)
+                            </li>
+                            <li>
+                                海底撈月：<br>牌牆摸序最後1張牌剛好自摸胡牌，可加計槓上開花。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-2" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                花槓：<br>
+                                拿齊花牌中的四君子(梅、蘭、菊、竹)4張或是四季(春、夏、秋、冬)4張，不另計花牌，未湊齊可單獨計花牌。
+                            </li>
+                            <li>
+                                全求人：<br>
+                                手牌皆已吃、碰、明槓或加槓(暗槓不算)，只剩1張手牌，且胡牌由其他家放槍，可加計單吊。
+                            </li>
+                            <li>
+                                平胡：<br>
+                                需同時符合無字(沒有東南西北中發白)、無花(沒有花牌)、無刻(沒有碰槓)、
+                                不是獨聽(邊張、中洞、單吊)，胡牌時由其他家放槍，可加計門清。<br>
+                                例：胡三萬，可計平胡，因可聽2洞三六萬<br>
+                                <img src="./MahjongStar_files/role2-1.jpg" alt="平胡牌型範例：胡三萬" draggable="false" loading="lazy"><br>
+                                例：胡一四萬，可計平胡，因可聽2洞一四萬<br>
+                                <img src="./MahjongStar_files/role2-2.jpg" alt="平胡牌型範例：胡一四萬" draggable="false" loading="lazy"><br>
+                                例：胡二萬，可計平胡，因可聽2洞一二萬<br>
+                                <img src="./MahjongStar_files/role2-3.jpg" alt="平胡牌型範例：胡二萬" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                三暗刻：<br> 手牌中有3刻或暗槓。
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div id="set-3" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                門清一摸三：<br>
+                                門清的情況下自摸。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-4" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                碰碰胡：<br>
+                                除了將牌(眼睛)以外，全部都是刻或槓。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role4-1.jpg" alt="碰碰胡牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                混一色：<br>
+                                由同一種花色(萬筒條)的牌以及字牌(東南西北中發白)所組成的牌型。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role4-2.jpg" alt="混一色牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                小三元：<br>
+                                有中、發、白組成的2刻或槓及將牌(眼睛)，不另計三元台。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role4-3.jpg" alt="小三元牌型範例" draggable="false" loading="lazy">
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-5" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                四暗刻：<br>
+                                胡牌時，手牌中有4刻或暗槓，不另計三暗刻。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role5-1.jpg" alt="四暗刻牌型範例" draggable="false" loading="lazy">
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-8" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                五暗刻：<br>胡牌時，手牌中有5刻或暗槓，不另計四暗刻、三暗刻。
+                                <br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-1-new.jpg" alt="五暗刻牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                清一色：<br>
+                                由同一種花色(萬筒條)的牌所組成。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-2-new.jpg" alt="清一色牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                小四喜：<br>
+                                東、南、西、北皆有，組成3刻或槓+ 將牌(眼睛)，不另計圈風台、門風台。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-3-new.jpg" alt="小四喜牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                大三元：<br>
+                                中、發、白皆有，組成3刻或槓，不另計小三元、三元台。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-4-new.jpg" alt="大三元牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                七搶一：<br>
+                                持有7張花牌，可搶入其他家1張花牌並完成補牌至手牌滿17張可胡牌(未完成補牌手牌只有16張不可胡)，
+                                被搶花者賠付，可計莊家連莊，不另計花牌、花槓。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-5-1-new.jpg" alt="七搶一牌型範例" draggable="false" loading="lazy"><br>
+                                若補牌使手牌自摸胡牌，可額外加計手牌台數，三家皆須賠付。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-5-2-new.jpg" alt="七搶一牌型範例：自摸胡牌" draggable="false" loading="lazy"><br>
+                                補充說明：<br>
+                                <ul>
+                                    <li>七搶一須補完花手牌滿17張才能胡，若最後1張牌摸到花不能完成補牌則不能胡七搶一。</li>
+                                    <li>因為明槓後補牌不能自摸，所以明槓後補到花，達成七搶一，當下不能胡，要等下一次輪到自己摸牌時才能胡牌。
+                                        <br>如果是被七搶一，當下就會被胡牌。</li>
+                                    <li>起手配牌就有7張花和其他家的1張花達成七搶一，需要先完成補花，輪到自家摸牌時才能胡牌，摸牌前其他家可優先天胡、地胡、人胡…。</li>
+                                    <li>在手牌未解過水的情況下，還是可以胡七搶一，但手牌不能胡。</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                八仙過海：<br>
+                                取得全部8張花牌並完成補牌至手牌滿17張可胡牌(未完成補牌手牌只有16張不可胡)，
+                                三家皆須賠付，可計莊家連莊，不另計花牌、花槓。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-6-new.jpg" alt="八仙過海牌型範例" draggable="false" loading="lazy"><br>
+                                若補牌使手牌自摸胡牌，可額外加計手牌台數，三家皆須賠付。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role8-7-new.jpg" alt="八仙過海牌型範例：自摸胡牌" draggable="false" loading="lazy"><br>
+                                補充說明：<br>
+                                <ul>
+                                    <li>八仙過海須補完花手牌滿17張才能胡，若最後1張牌摸到花不能完成補牌則不能胡八仙過海。</li>
+                                    <li>因為明槓後補牌不能自摸，所以明槓後補到花，達成八仙過海，當下不能胡，要等下一次輪到自己摸牌時才能胡牌。</li>
+                                    <li>起手配牌就有8張花，需要先完成補花，輪到自家摸牌時才能胡牌，摸牌前其他家可優先天胡、地胡、人胡…。</li>
+                                    <li>在手牌未解過水的情況下，還是可以胡八仙過海，但手牌不能胡。</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                地聽：<br>
+                                牌局開始後海底打進8張牌內，無發生吃、碰、槓的情況下宣告聽牌，不另計宣告聽牌、門清。
+                            </li>
+                            <li>
+                                天聽：<br>
+                                莊家專屬。牌局開始打出第1張牌即宣告聽牌，不另計宣告聽牌、地聽、門清。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-16" class="c-fourTab-content row">
+                        <ul class="mahjong-list w100 mahjong-rule">
+                            <li>
+                                字一色：<br>
+                                由字牌的刻或槓及將牌(眼睛)所組成的牌型，不另計碰碰胡，可另計大四喜、小四喜、大三元、小三元、圈風台、門風台、三元台。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role16-1-new1.jpg" alt="字一色牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                大四喜：<br>
+                                東、南、西、北皆有，組成4刻或槓，不另計小四喜、圈風台、門風台。<br>
+                                例：<br>
+                                <img src="./MahjongStar_files/role16-2-new1.jpg" alt="大四喜牌型範例" draggable="false" loading="lazy">
+                            </li>
+                            <li>
+                                人胡：<br>
+                                閒家專屬。牌局開始第一巡內未摸牌前，無發生吃、碰、槓之情況，胡他人牌，不另計門清。
+                            </li>
+                            <li>
+                                地胡：<br>
+                                閒家專屬。牌局開始第一巡內，無發生吃、碰、槓之情況，閒家第一次摸牌即自摸胡牌，不另計門清一摸三。
+                            </li>
+                            <li>
+                                天胡：<br>
+                                莊家專屬。莊家配牌補花後17張自摸，不可暗槓，不另計門清一摸三、獨聽、槓上開花。
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="set-n" class="c-fourTab-content row text-left">
+                        <h3 class="c-game-title w100 mb-1">行牌禁制</h3>
+                        <p class="mahjong-intro">
+                            行牌包含摸牌、吃牌、碰牌。<br>從進牌到出牌中間過程稱為打序，一個打序限執行一種行為。
+                        </p>
+                        <ul class="mahjong-list w100 mahjong-rule mb-md-0">
+                            <li>上家打出的牌不能明槓。</li>
+                            <li>吃牌或碰牌之後不能接著槓牌。</li>
+                            <li>吃牌時不能打出吃牌的同絡牌(例如34吃2，不可打出2或5)；碰牌時不能打出同一張牌。</li>
+                            <li>打出去的牌不能在同一巡吃或碰進來，須等自己打過不同張牌後才可以再吃或碰進來。</li>
+                            <li>過水碰時，同一巡不能再碰。</li>
+                            <li>胡牌過水，同一巡不能再胡或自摸(包含搶槓胡)，需打出一張非胡的牌才可以解過水(加槓可以解過水、暗槓不可以解過水)</li>
+                            <li>明槓後補的牌不能自摸。</li>
+                            <li>牌牆摸序剩3張內不得吃、碰、明槓，但可以暗槓或加槓。</li>
+                            <li>牌牆需留16張，最後1張牌摸到花牌或暗槓也是不能再補牌。</li>
+                            <li>四槓不流局、四風連打不流局、無一炮雙響/三響，若多人可胡牌，則離放槍玩家逆時鐘順序近者胡牌。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+
+        </div>
+    </div> 
+
+    
+</article>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.js-fourTabs li:first-child').addClass('is-active');
+        $('.c-fourTab-content:first-child').fadeIn().siblings().hide();
+
+
+        $('.js-fourTabs li').on('click', function (event) {
+            let id = $(this).attr("tab-id");
+
+            $('.js-fourTabs li[tab-id="' + id + '"]').addClass('is-active').siblings().removeClass('is-active');
+            $("#" + id).stop().fadeIn().siblings(".c-fourTab-content").hide();
+        });
+    });
+</script>
+
+        <hr class="footer-hr">
+    </main>
+
+    <footer id="footer">
+
+    <div class="fixed-tools js-sidefixed">
+        <div id="btn-top" class="btn js-top">
+            <span class="sr-only">TOP</span>
+        </div>
+    </div>
+
+    <div class="container row ">
+        <div class="community d-none d-lg-flex">
+
+            <a class="nav-link" title="麻將之星YouTube看更多精選影片" href="https://www.youtube.com/@mahjongstarAPP" target="_blank"
+                rel="noopener">
+                <span class="sr-only">麻將之星YouTube頻道-麻將之星</span>
+                <svg class="nav-icon nav-yt" width="120" height="120" viewBox="0 0 576 512"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path fill="white" style="transform:scale(.667); transform-origin:center"
+                        d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
+                </svg>
+            </a>
+
+        </div>
+
+        <div id="footerData" class="row">
+            <div id="footer-company" class="row"> 
+                <a href="https://www.wanin.tw/" target="_blank" rel="noopener" class="footer-wainLogo inline-block">
+                    <img src="./MahjongStar_files/wain-logo.png" alt="WANIN網銀國際" title="網銀國際全心投入數位娛樂專業領域，打造完整遊戲生態圈"
+                        draggable="false" loading="lazy" width="300" height="117">
+                </a>
+            </div>
+
+            <div id="company-connection" class="row">
+                <nav id="footer-links">
+                    <ul class="no-listyStyle d-inline-flex">
+                        <li><a href="https://mahjongstar.waningames.com/Policy/TermsOfService" target="_blank" target="_blank" rel="noopener">遊戲管理規章</a></li>
+                        <li><a href="https://mahjongstar.waningames.com/Policy/PrivacyPolicy" target="_blank" target="_blank" rel="noopener">隱私權政策</a></li>
+                        <li><a href="https://www.wanin.tw/privacy" target="_blank" rel="noopener">使用者條款</a></li>
+                    </ul>
+                </nav>
+
+                <p class="footer-contact mt-0 mb-0">
+                    專線：<a href="tel:0427085191">04-2708-5191(24H)</a><span class="contact-phone"></span>
+                    傳真：<a href="tel:0422593887">04-2259-3887</a><br>
+                    信箱：<a href="mailto:service@cs.wanin.tw">service@cs.wanin.tw</a>
+                </p>
+            </div>
+
+            <div id="footer-legal" class="flex justify-content-center my-4 my-lg-3">
+                <span class="r15 inline-block">
+                    <img width="100" src="./MahjongStar_files/r15.jpg" alt="R15" draggable="false" loading="lazy" width="200"
+                        height="200">
+                </span>
+                <ul class="no-listyStyle">
+                    <li>長時間連續進行遊戲，可能影響身心健康。</li>
+                    <li>內建遊戲儲值，須另外支付遊戲幣方能使用，遊戲幣使用後無法以任何理由退換現金。</li>
+                    <li>此為機會中獎商品，消費者購買或參與活動不代表即可獲得特定商品。</li>
+                    <li>本遊戲情節涉及棋牌益智及娛樂，非現金交易賭博，使用者請勿進行非法遊戲幣交易。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div id="footer-copyright" class="text-center row">
+        © 2027 Wanin International Co., Ltd. 及其關係企業。版權所有。
+    </div>
+</footer>
+
+    
+</body>
+</html>

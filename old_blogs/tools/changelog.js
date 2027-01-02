@@ -24,6 +24,32 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.13",
+            date: "2027-01-02",
+            items: {
+                cn: [
+                    "立直麻将新增「{rule_name_jp_mil_cn}」预设与参考资料。",
+                    "台湾麻将新增「{rule_name_tw_mjstar}」预设与参考资料，并细化{TW_FAN_NAME_17}假独判定选项。"
+                ],
+                tw: [
+                    "立直麻將新增「{rule_name_jp_mil_cn}」預設與參考資料。",
+                    "台灣麻將新增「{rule_name_tw_mjstar}」預設與參考資料，並細化{TW_FAN_NAME_17}假獨判定選項。"
+                ],
+                hk: [
+                    "立直麻雀新增「{rule_name_jp_mil_cn}」預設同參考資料。",
+                    "台灣麻雀新增「{rule_name_tw_mjstar}」預設同參考資料，並細化{TW_FAN_NAME_17}假獨判定選項。"
+                ],
+                ja: [
+                    "立直麻雀に「{rule_name_jp_mil_cn}」の規定設定と参考資料を追加。",
+                    "台湾麻雀に「{rule_name_tw_mjstar}」の規定設定と参考資料を追加し、{TW_FAN_NAME_17}の仮独判定設定を拡張。"
+                ],
+                en: [
+                    "Added the \"{rule_name_jp_mil_cn}\" Riichi preset and rule reference.",
+                    "Added the \"{rule_name_tw_mjstar}\" Taiwanese preset and rule reference, and expanded Fake Single Gate options for <span class='fan'>{TW_FAN_NAME_17}</span>."
+                ]
+            }
+        },
+        {
             ver: "v5.2.12",
             date: "2027-01-02",
             items: {

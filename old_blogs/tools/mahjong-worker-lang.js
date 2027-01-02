@@ -471,7 +471,7 @@ const loc_all = {
         en: "Tap \"{kb_calc}\" to view results"
     },
 
-    app_version: "v5.2.12",
+    app_version: "v5.2.13",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -596,6 +596,7 @@ const loc_all = {
     },
     rule_name_jp_101: { cn: "101规则", tw: "101規則", hk: "101規則", ja: "101ルール", en: "101 Rules" },
     rule_name_jp_ema: { cn: "EMA立直", tw: "EMA立直", hk: "EMA立直", ja: "EMA立直", en: "EMA RCR" },
+    rule_name_jp_mil_cn: { cn: "MIL中国", tw: "MIL中國", hk: "MIL中國", ja: "MIL中国", en: "MIL China" },
     rule_name_jp_wrc: { cn: "WRC规则", tw: "WRC規則", hk: "WRC規則", ja: "WRCルール", en: "WRC Rules" },
     rule_name_jp_hkma: { cn: "港雀协规则", tw: "港雀協規則", hk: "港雀協規則", ja: "香港雀協ルール", en: "HKMA Rules" },
     rule_name_jp_mjsoul: { cn: "雀魂", tw: "雀魂", hk: "雀魂", ja: "雀魂", en: "MahjongSoul" },
@@ -638,6 +639,7 @@ const loc_all = {
     rule_name_tw_star31: { cn: "明星3缺1", tw: "明星3缺1", hk: "明星3缺1", ja: "明星3缺1", en: "Star31" },
     rule_name_tw_godgame: { cn: "神来也麻将", tw: "神來也麻將", hk: "神來也麻將", ja: "神来也麻雀", en: "GodGame Mahjong" },
     rule_name_tw_mm: { cn: "麻将大师", tw: "麻將大師", hk: "麻將大師", ja: "麻将大師", en: "Mahjong Masters" },
+    rule_name_tw_mjstar: { cn: "麻将之星", tw: "麻將之星", hk: "麻將之星", ja: "麻将之星", en: "Mahjong Star" },
 
     TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
     TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Continuance" },

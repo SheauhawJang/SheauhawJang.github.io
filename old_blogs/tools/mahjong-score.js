@@ -3163,7 +3163,7 @@ function TWUpdateFan(ans, id, n = 1) {
 }
 function TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, waitInfo, ctx) {
     const { infov, infof, blockMenqing, blockBuqiu, blockZimo, hasAnyFlower, hasScoringFlower, allowPair } = ctx;
-    const { cp, head, isSingleWait, canTwoSided, strictAllTwoSided } = waitInfo;
+    const { cp, head, isSingleWait, canTwoSided, strictAllTwoSided, listen_cnt } = waitInfo;
     const ans = { val: infov, fan: infof.slice() };
     const update = (id, n = 1) => TWUpdateFan(ans, id, n);
     const concealedTri = cp + ck;
@@ -3235,7 +3235,7 @@ function TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, waitInfo, ctx) {
         if (isMenqing && !must_buqiu && !blockBuqiu && update(5) && !setting[19]) suppressZimo = true;
         if (!suppressZimo) update(6);
     }
-    if (M6 && !wt && !isSingleWait && canTwoSided && (setting[10] || strictAllTwoSided) && (setting[7] || !isMenqing) && (setting[9] ? !hasScoringFlower : !hasAnyFlower) && isAllSeq(melds, allowPair)) {
+    if (M6 && !wt && !isSingleWait && (setting[10] === 2 ? listen_cnt >= 2 : canTwoSided && (setting[10] || strictAllTwoSided)) && (setting[7] || !isMenqing) && (setting[9] ? !hasScoringFlower : !hasAnyFlower) && isAllSeq(melds, allowPair)) {
         update(17);
     }
     return ans;
@@ -4745,7 +4745,7 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                 M6 &&
                 !wt &&
                 twW(17) > 0 &&
-                (Boolean(setting[10]) || strictAllTwoSided) &&
+                (setting[10] === 2 ? listen_cnt >= 2 : Boolean(setting[10]) || strictAllTwoSided) &&
                 (Boolean(setting[7]) || !isMenqing) &&
                 (setting[9] ? flVariants.some((v) => !v.hasScoringFlower) : !ctx.hasAnyFlower);
             const vwArr = setting[35]
@@ -4863,13 +4863,13 @@ function TWScore(aids, tiles, substeps, gw, mw, wt, info, setting, wintMode, opt
                     if (!wt && wint !== undefined && !scan.canPair && !scan.canEdge && !scan.canMid && !scan.canTwoSided) --cp;
                     const hasSingleShape = !isTenhou && (scan.canPair || scan.canEdge || scan.canMid);
                     const singleWaitModes = setting[6]
-                        ? (hasSingleShape && scan.canTwoSided ? [false, true] : [hasSingleShape])
+                        ? (hasSingleShape && (scan.canTwoSided || (setting[10] === 2 && listen_cnt >= 2)) ? [false, true] : [hasSingleShape])
                         : [hasSingleShape && listen_cnt === 1];
                     const melds = [...ots, ...subots];
                     for (const isSingleWait of singleWaitModes) {
                         for (const fv of flVariants) {
                             ctx.hasScoringFlower = fv.hasScoringFlower;
-                            const ans = TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided }, ctx);
+                            const ans = TaiwanKernel(melds, aids, ck, gw, mw, wt, setting, { cp, head: scan.head, isSingleWait, canTwoSided: scan.canTwoSided, strictAllTwoSided, listen_cnt }, ctx);
                             if (ans.val + fv.val > gans.val) gans = { val: ans.val + fv.val, fan: [...ans.fan, ...fv.fan] };
                         }
                     }

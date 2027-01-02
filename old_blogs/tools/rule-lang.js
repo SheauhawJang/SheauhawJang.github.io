@@ -571,7 +571,21 @@ const rule_loc_all = {
         ja: "役なし{flowers}を認める",
         en: "Allow non-scoring {flowers:lower}"
     },
-    rule_tw_opt_10: {
+    rule_tw_opt_10_0: {
+        cn: "禁止{rule_tw_r0_label}",
+        tw: "禁止{rule_tw_r0_label}",
+        hk: "禁止{rule_tw_r0_label}",
+        ja: "{rule_tw_r0_label}禁止",
+        en: "Disallow {rule_tw_r0_label}"
+    },
+    rule_tw_opt_10_1: {
+        cn: "两面听时允许{rule_tw_r0_label}",
+        tw: "兩面聽時允許{rule_tw_r0_label}",
+        hk: "兩面叫嗰陣容許{rule_tw_r0_label}",
+        ja: "両面待ち時は{rule_tw_r0_label}を認める",
+        en: "Allow {rule_tw_r0_label} on two-sided wait"
+    },
+    rule_tw_opt_10_2: {
         cn: "允许{rule_tw_r0_label}",
         tw: "允許{rule_tw_r0_label}",
         hk: "容許{rule_tw_r0_label}",

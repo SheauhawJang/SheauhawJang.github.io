@@ -47,6 +47,7 @@
         [21, "rule_name_jp_jmf"],
         [23, "rule_name_jp_101"],
         [8, "rule_name_jp_ema"],
+        [33, "rule_name_jp_mil_cn"],
         [20, "rule_name_jp_wrc"],
         [26, "rule_name_jp_hkma"],
         [9, "rule_name_jp_mjsoul"],

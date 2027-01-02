@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - 麻將之星</title>
+  <link rel="icon" href="/img/favicon.png?v=1228">
+  <style>
+    @font-face {
+        font-family: 'arial_rounded_mt_boldregular';
+        src: url(/font/arlrdbd.woff2) format('woff2');
+        font-weight: bold;
+        font-style: normal;
+        font-display: swap;
+    }
+    * { box-sizing: border-box }
+    html{
+        font: 700 30px/1.5 "arial_rounded_mt_boldregular", sans-serif;
+        margin: 0;
+        min-height: 100%;
+        color: #fff;
+        background-color: #89d7e3;
+        background-image: url(/img/error/bg.jpg);
+        background-size: cover;
+        background-position: center;
+    }
+    @media (max-width:499px) { html { font-size: 4.8vw } }
+    @media (max-height:499px) { html { font-size: 5.5vmin } }
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+        
+    }
+    h1{ margin: 0 0 .5em; line-height:1; font-size:1.65em; }
+
+    p { color: #efefef; 
+        margin: 1em auto 0.5em auto; 
+        font-size:larger;
+        font-weight: bold;
+        text-shadow: 0 0 5px #0f2e89;
+     }
+    img{
+        display: block;
+        height: auto;
+        margin: auto;
+        max-width: 80%;
+        user-select: none;
+        width: 16em;
+    }
+
+    .btn {
+        outline: none;
+        box-shadow: none;
+        box-shadow: none;
+        background-image: url(/img/error/back-1.png);
+        background-size: cover;
+        background-position: center;
+
+        width: 328px;
+        height: 120px;
+        margin: auto;
+        display: block;
+        transition: all 0.3s;
+    }
+
+    .btn:hover {
+        filter: brightness(1.1);
+    }
+    
+  </style>
+  <script>
+    setTimeout(function() {
+        // window.location = 'https://mahjongstar.waningames.com/';
+    }, 3000);
+  </script>
+</head>
+<body>
+    <main>
+        <img width="480" src="/img/error/404.png?v=1228" alt="404" draggable="false">
+        <p>抱歉，我們找不到您要查找的頁面 <br>
+            三秒後，自動導轉至首頁</p>
+
+        <a href="https://mahjongstar.waningames.com/" title="返回首頁" class="btn">
+           
+        </a>
+    </main>
+</body>
+</html>

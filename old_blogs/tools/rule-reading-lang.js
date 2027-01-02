@@ -73,7 +73,8 @@ const RULE_READING_DATA = {
         JP_YAKUNAME_70: { ruby: "三[サン]風[プー]刻[コー]", romaji: "Sanpūkō" },
         JP_YAKUNAME_70_EX: { ruby: "客[オタ]風[カゼ]三[サン]刻[コー]", romaji: "Otakaze Sankō" },
         JP_YAKUNAME_71: { ruby: "オープン立直[リーチ]", romaji: "Open Reach" },
-        JP_YAKUNAME_72: { ruby: "百[ひゃく]万[まん]石[ごく]", romaji: "Hyakumangoku" }
+        JP_YAKUNAME_72: { ruby: "百[ひゃく]万[まん]石[ごく]", romaji: "Hyakumangoku" },
+        JP_YAKUNAME_73: { ruby: "清[チン]盃[ペー]口[コー]", romaji: "Chinpēkō" }
     },
     gb: {
         GB_FANNAME_1: "Dà Sìxǐ",

@@ -727,7 +727,7 @@ function startWorkerCalculation() {
     const tids = aids[0];
     const tcnt = tids.length;
     const full_tcnt = tcnt + (tcnt % 3 === 1 ? 1 : 0);
-    worker = new Worker("mahjong-worker.js?v=202612280428");
+    worker = new Worker("mahjong-worker.js?v=202701021852");
     let task = 0;
     save_normal = undefined;
     worker_substeps = Array(TASK_NUM);
@@ -879,7 +879,7 @@ function restartInput(i, force = false) {
     updateTaskOutput[i]("");
     updateTaskBrief[i]("");
     setTimeOutputState("time-" + document_element_ids[i], { type: "recalculating" });
-    reworkers[i] = new Worker("mahjong-worker.js?v=202612280428");
+    reworkers[i] = new Worker("mahjong-worker.js?v=202701021852");
     reworkers[i].onmessage = function (e) {
         if (putWorkerResult(e, i)) return;
         const result = e.data.result;
@@ -1742,7 +1742,7 @@ function runScoreWorker(mode, tabIdx, payload, onDone) {
     resetScoreWorkerUI(mode, "calculating");
     const cfg = SCORE_WORKER_CONFIGS[mode];
     const upd = scoreUpdaters[mode];
-    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202612280428"));
+    const w = (scoreWorkers[mode] = new Worker("mahjong-worker.js?v=202701021852"));
     w.onmessage = function (e) {
         if (handleScoreWorkerMessage(cfg.timeId, upd.out, upd.brief, e, onDone)) {
             w.terminate();
@@ -2042,7 +2042,7 @@ async function loadReferenceTable(targetLang = lang) {
         return;
     }
     try {
-        const res = await fetch(`reference-table-${norm}.html?v=202612280428`);
+        const res = await fetch(`reference-table-${norm}.html?v=202701021852`);
         if (!res.ok) return;
         const html = await res.text();
         referenceTableCache.set(norm, html);
@@ -2450,9 +2450,9 @@ const RULE_DATA_KEYS = {
 // prettier-ignore
 const DEFAULT_GB_FANS = [undefined, 88, 88, 88, 88, 88, 88, 88, 64, 64, 64, 64, 64, 64, 48, 48, 32, 32, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 16, 16, 16, 12, 12, 12, 12, 12, 8, 8, 8, 8, 8, 8, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.01, 5, undefined, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 // prettier-ignore
-const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
+const DEFAULT_JP_FAN0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
 // prettier-ignore
-const DEFAULT_JP_FAN1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
+const DEFAULT_JP_FAN1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
 // 判定与和牌逻辑上强制门前清的立直麻将役种（副露番数恒为 0）
 const JP_CONCEALED_ONLY_YAKUS = [2, 17, 36, 37, 40, 46, 47, 54, 55, 56, 57, 58, 59];
 const JP_CONCEALED_ONLY_SET = new Set(JP_CONCEALED_ONLY_YAKUS);
@@ -2491,13 +2491,17 @@ const JP_ANCIENT_SCORES = [-1, -1, -1, -1, -1, -1, 1, 1, 5, 5, 5, 5, -1];
 const DEFAULT_SC_FANS = [0, 2, 2, 0, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1];
 // prettier-ignore
 const DEFAULT_TW_FANS = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 5, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
-const GB_NIKKI_TWOSUIT_PATCH = { 43: 1 };
-for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
-    if (DEFAULT_GB_FANS[i] !== undefined && !GB_NIKKI_TWOSUIT_KEEP.has(i) && GB_NIKKI_TWOSUIT_PATCH[i] === undefined) {
-        GB_NIKKI_TWOSUIT_PATCH[i] = 0;
+function buildGBKeepPatch(keep, overrides = {}) {
+    const patch = { ...overrides };
+    for (let i = 1; i < DEFAULT_GB_FANS.length; ++i) {
+        if (DEFAULT_GB_FANS[i] !== undefined && !keep.has(i) && patch[i] === undefined) patch[i] = 0;
     }
+    return patch;
 }
+const GB_NIKKI_TWOSUIT_KEEP = new Set([4, 5, 6, 8, 12, 17, 19, 22, 44, 45, 46, 47, 48, 63, 67, 74, 80, 81, 82, 86, 87, 88, 89]);
+const GB_NIKKI_TWOSUIT_PATCH = buildGBKeepPatch(GB_NIKKI_TWOSUIT_KEEP, { 43: 1 });
+const GB_WMO_PRIMARY_KEEP = new Set([19, 22, 28, 30, 31, 34, 36, 37, 38, 39, 41, 46, 47, 48, 49, 50, 51, 54, 56, 58, 59, 62, 64, 65, 66, 67, 74, 75, 76, 81]);
+const GB_WMO_PRIMARY_PATCH = buildGBKeepPatch(GB_WMO_PRIMARY_KEEP);
 const GB_DUP_DEFAULT_POS = [79, 82, 84, 85];
 const GB_DUP_DEFAULT_NEG = [77, 78, 80, 81, 83];
 // prettier-ignore
@@ -2515,6 +2519,7 @@ const GB_PRESETS = [
     [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // Ourgame Competitive / Old PC MCR 20031 (10)
     [[1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 29, 32, 44, 45, 59, ...ArraySeq(65, 70), 79, 82, 84], [8, 12, 18, 19, 22, 28, "31,1", "31,2", 33, 34, 35, 38, 39, 40, 41, 42, 43, 47, 48, 49, 51, 53, 56, 57, 58, 76, ...GB_DUP_DEFAULT_NEG, 85], [undefined, 0, "24,2", 0, "26,2", 27, 0, 0, 46, "50,4", 52, 54, 55, 60, 61, "62,2"], [0, 0, undefined], { 84: 2, 86: 168, 87: 108, 88: 108, 89: 158, 92: 168, 93: 32, 94: 6, 95: 4, 96: 4, 97: 2, 98: 2, 99: 1, 100: 88, 101: 32, 102: 1, 103: 1, 104: 1, 105: 88, 106: 2 }], // Ourgame Classic / MajiangZS PC (11)
     [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 20, 21, 32, 40, 44, 45, ...ArraySeq(65, 70), ...GB_DUP_DEFAULT_POS], [12, 18, 19, 22, 28, 29, "31,1", "31,2", 33, 34, 35, 38, 39, 41, 42, 43, 59, ...GB_DUP_DEFAULT_NEG], [undefined, 0, 0, 0, 0, 0, 0, 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [8, 8, undefined]], // MahJongo (12)
+    [[19, 41, 42, 43, 5, 10, 1, 6, 7, 9, 11, 32, 13, 14, 15, 16, 44, 17, 20, 21, 22, 28, 29, 65, 66, 68, ...GB_DUP_DEFAULT_POS], [3, 2, 4, 40, 8, 12, "31,1", "31,2", 33, 34, 35, 18, 38, 39, 45, 59, 67, 69, ...GB_DUP_DEFAULT_NEG], [undefined, 0, "24,2", 25, 0, 0, "30,1", 0, 0, undefined, 0, 0, undefined, 0, 0, 0], [6, 0, undefined], GB_WMO_PRIMARY_PATCH], // WMO Primary / 国际麻将初级竞赛规则 (13)
 ];
 const JP_ANCIENT_SLOTS = ArraySeq(26, 39);
 const JP_LOCAL_YAKU0 = Array(9).fill(0);
@@ -2552,7 +2557,7 @@ const JP_PRESETS = [
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 3, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 10 }], // JMF 1952 Standard Rules (28)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN, 46: 0, 47: -1 }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1950 Standard Rules (29)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [4, 5, 0, 0, "8,2", 0, 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1951 Standard Rules (30)
-    [[25, 46, 65], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", "9,2", 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 3: 0, 10: 2, 11: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 1, 24: 1, 25: 2, 26: 1, 27: 0, 28: 2, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 22: 0 }], // JMF 1948 Standard Rules (31)
+    [[25, 46, 65], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58], [4, 5, 0, 0, "8,2", "9,2", 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 10: 2, 11: 0, 16: 1, 18: 1, 19: 0, 20: 0, 21: 1, 22: 1, 23: 1, 24: 1, 25: 2, 26: 1, 27: 0, 28: 2, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 22: 0 }], // JMF 1948 Standard Rules (31)
     [[25, 46], [0, 2, 3, 11, 12, 13, ...JP_ANCIENT_SLOTS, 39, 41, 42, 43, 51, 52, 53, 58, 65], [0, 5, 0, 0, "8,2", "9,2", 0, undefined, 0, 0, ...JP_LOCAL_YAKU0, "45,1", "47,2", "48,1", 0, 0, 0], { 1: 0, 3: 0, 4: 0, 10: 1, 11: 0, 14: 0, 16: 0, 18: 1, 19: 0, 20: 0, 21: 0, 22: 1, 23: 0, 24: 0, 25: 1, 26: 1, 27: 0, 28: 1, 31: 4, 43: 0, 44: 0, ...JP_SINGLE_YAKUMAN }, { baseHan: 0, yakumanHan: 0, tiers: [[0, 500, 500], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]], yakumanBase: 500 }, { 10: 0, 22: 0 }], // JMF 1950 Dan Rules (32)
 ];
 // prettier-ignore
@@ -2575,7 +2580,8 @@ const TW_PRESETS = [
     [TW_MJLUOHAN_POS, TW_MJLUOHAN_NEG, [0], { ...TW_MJLUOHAN_FANS, 37: 8 }], // MJ Luohan w/ Nico Nico (2)
     [[2, 3, 19, 21, 36], [0, 8, 9, 14, 15, 17, 18, 23, 29, 30, 31, 33, 34, 35], [undefined], { 13: 0, 18: 1, 19: 1, 21: 8, 26: 0, 33: 24, 34: 0, 39: 8 }], // MJ888 (3)
     [[1, 2, 4, 5, 7, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30, 31, 33, 34, 35, 36], [0, 3, 8, 9, 37, 38], [0], { 8: 0, 13: 2, 15: 0, 33: 24, 34: 0, 39: 8, 40: 1, 41: 8, 42: 2, 43: 1, 44: 2 }], // Star31 (4)
-    [[1, 4, 7, 13, 19, 20, 21, 22, 23, 29, 36, 37], [0, 2, 3, 5, 8, 9, 10, 14, 15, 18, 31, 33, 34, 35, 38], [0], { 15: 0, 26: 0, 33: 24, 34: 8, 39: 8, 40: 1, 45: 4 }], // GodGame (5)
+    [[1, 4, 7, 12, 13, 16, 19, 20, 21, 22, 29, 32, 36, 37], [0, 2, 3, 5, 8, 9, 10, 14, 15, 17, 18, 23, 30, 31, 33, 34, 35, 38], [0], { 15: 0, 26: 0, 33: 24, 34: 8, 39: 8, 40: 1, 45: 4 }], // GodGame (5)
+    [[1, 3, 4, 5, 7, 12, 15, 16, 19, 20, 21, 22, 36, 37], [0, 2, 8, 9, 13, 18, 29, 31, 32, 33, 34, 35], [0], { 31: 16 }], // Mahjong Masters (6)
 ];
 // prettier-ignore
 const RULE_RADIO_MAP = {

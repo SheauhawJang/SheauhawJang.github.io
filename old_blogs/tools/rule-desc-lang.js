@@ -1128,6 +1128,13 @@ const rule_desc_loc_all = {
         ja: "数の合計が 100 以上である。",
         en: ", and their ranks sum to at least 100."
     },
+    JP_YAKUDESC_73: {
+        cn: "2 对互不相交且序数组合相同的顺子，每对由 2 个相同的顺子组成。",
+        tw: "2 對互不相交且序數組合相同的順子，每對由 2 個相同的順子組成。",
+        hk: "2 對互不相交而且序數組合相同嘅順子，每對由 2 個相同嘅順子組成。",
+        ja: "互いに重複せず数が同じ 2 対の順子で、各対が同じ順子 2 組からなる。",
+        en: "2 disjoint pairs of identical chows sharing the same ranks."
+    },
 
     // --- JP Fu Definitions (JP_FUDESC_0..19) ---
     JP_FUDESC_0: {

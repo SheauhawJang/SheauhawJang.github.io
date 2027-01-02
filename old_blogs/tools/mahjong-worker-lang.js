@@ -288,6 +288,7 @@ const loc_all = {
     JP_YAKUNAME_70_EX: { cn: "客风三刻", hk: "客風三刻", tw: "客風三刻", ja: "客風三刻", en: "Guest Wind Pungs" },
     JP_YAKUNAME_71: { cn: "开立直", hk: "開立直", tw: "開立直", ja: "オープン立直", en: "Open Riichi" },
     JP_YAKUNAME_72: { cn: "百万石", hk: "百萬石", tw: "百萬石", ja: "百万石", en: "Million Koku" },
+    JP_YAKUNAME_73: { cn: "清杯口", hk: "清盃口", tw: "清盃口", ja: "清盃口", en: "Same-Rank Twice Pure Double Chow" },
     JP_YAKUNAME_96: { cn: "宝牌", hk: "懸賞牌", tw: "加分牌", ja: "ドラ", en: "Dora" },
     JP_YAKUNAME_97: { cn: "里宝牌", hk: "裏懸賞牌", tw: "暗蓋加分牌", ja: "裏ドラ", en: "Ura Dora" },
     JP_YAKUNAME_98: { cn: "红宝牌", hk: "赤懸賞牌", tw: "紅色加分牌", ja: "赤ドラ", en: "Red Dora" },
@@ -470,7 +471,7 @@ const loc_all = {
         en: "Tap \"{kb_calc}\" to view results"
     },
 
-    app_version: "v5.2.9",
+    app_version: "v5.2.12",
     main_footer_line1: {
         cn: "<a href=\"changelog.html?lang=cn\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version} Ex</a> · © 2026 Sheauhaw Jang · 麻将多功能计算器",
         tw: "<a href=\"changelog.html?lang=tw\" class=\"link-to-changelog\" style=\"color: inherit;\">{app_version}</a> · © 2026 Sheauhaw Jang · 麻將多功能計算機",
@@ -604,6 +605,7 @@ const loc_all = {
     rule_name_jp_mahjongo: { cn: "麻将国", tw: "麻將國", hk: "麻將國", ja: "麻雀國", en: "MahJongo" },
     rule_name_gb_mil: { cn: "MIL规则", tw: "MIL規則", hk: "MIL規則", ja: "MILルール", en: "MIL Rules" },
     rule_name_gb_wmo: { cn: "世麻规则", tw: "世麻規則", hk: "世麻規則", ja: "WMOルール", en: "WMO Rules" },
+    rule_name_gb_wmo_primary: { cn: "世麻初级规则", tw: "世麻初級規則", hk: "世麻初級規則", ja: "WMO初級ルール", en: "WMO Primary Rules" },
     rule_name_gb_jmsa: { cn: "JMSA规则", tw: "JMSA規則", hk: "JMSA規則", ja: "JMSAルール", en: "JMSA Rules" },
     rule_name_gb_ema: { cn: "EMA国标", tw: "EMA國標", hk: "EMA國標", ja: "EMA国標", en: "EMA MCR" },
     rule_name_gb_tziakcha: { cn: "雀渣", tw: "雀渣", hk: "雀渣", ja: "雀渣", en: "Tziakcha" },
@@ -635,6 +637,7 @@ const loc_all = {
     rule_name_tw_mj888: { cn: "MJ888", tw: "MJ888", hk: "MJ888", ja: "MJ888", en: "MJ888" },
     rule_name_tw_star31: { cn: "明星3缺1", tw: "明星3缺1", hk: "明星3缺1", ja: "明星3缺1", en: "Star31" },
     rule_name_tw_godgame: { cn: "神来也麻将", tw: "神來也麻將", hk: "神來也麻將", ja: "神来也麻雀", en: "GodGame Mahjong" },
+    rule_name_tw_mm: { cn: "麻将大师", tw: "麻將大師", hk: "麻將大師", ja: "麻将大師", en: "Mahjong Masters" },
 
     TW_FAN_NAME_1: { cn: "庄家", hk: "莊家", tw: "莊家", ja: "親", en: "Dealer" },
     TW_FAN_NAME_2: { cn: "连庄", hk: "連莊", tw: "連莊", ja: "連荘", en: "Continuance" },

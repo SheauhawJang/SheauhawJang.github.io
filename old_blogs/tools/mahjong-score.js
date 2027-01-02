@@ -2059,9 +2059,9 @@ function makeJPYakuProfile(y) {
         y,
         yYakuhai: y[5] + Math.max(y[6], y[7], y[8], y[9]),
         yYakuhaiMax: Math.max(y[5], y[6], y[7], y[8], y[9]),
-        ySeq4: Math.max(y[53], y[29]),
+        ySeq4: Math.max(y[53], y[29], y[73]),
         ySeq3: Math.max(y[52], y[21], y[19], y[48]),
-        hasSeqY: !!(y[53] || y[29] || y[52] || y[21] || y[19] || y[48] || y[11]),
+        hasSeqY: !!(y[53] || y[29] || y[73] || y[52] || y[21] || y[19] || y[48] || y[11]),
         hasStage4: !!(y[31] || y[28] || y[25] || y[27] || y[24] || y[4] || y[2] || y[68] || y[10]),
     };
 }
@@ -2087,7 +2087,7 @@ function jpSameSeqMax(n, prof, comp) {
     if (n === 2) return y[11];
     if (n === 3) return Math.max(y[52], y[11]);
     if (n === 4) return Math.max(prof.ySeq4, y[52] + y[11], 2 * y[11]);
-    return jpKnap43(n, y[53], y[52], true) + Math.max((n >> 2) * y[29] + ((n >> 1) & 1) * y[11], (n >> 1) * y[11]);
+    return jpKnap43(n, y[53], y[52], true) + Math.max((n >> 2) * Math.max(y[29], y[73]) + ((n >> 1) & 1) * y[11], (n >> 1) * y[11]);
 }
 const JP_HONOR_UB = new Int32Array(32);
 const JP_SUIT_UB = new Int32Array(32);
@@ -2687,47 +2687,72 @@ function JPKernel(melds, infoans, gans, aids, ck, ek, wind5, wind6, tsumo, tiles
     let pruned;
     if ((pruned = checkPrune(1)) !== null) return pruned;
 
-    // Stage 2: sequence-based yakus (#53, #52, #29, #11, #21, #19, #48)
+    // Stage 2: sequence-based yakus (#53, #52, #73, #29, #11, #21, #19, #48)
     if (seqCnt >= 2 && (ans.yakuman === 0 || M.hasSeqY)) {
         const seq = Array(25).fill(0);
         for (let i = 0; i < melds.length; ++i) if (melds[i].length === 3) ++seq[melds[i][0]];
-        const [v4, v3, v29, v11] = [JPGetActiveFan(53, ans.yakuman, setting, mq), JPGetActiveFan(52, ans.yakuman, setting, mq), JPGetActiveFan(29, ans.yakuman, setting, mq), JPGetActiveFan(11, ans.yakuman, setting, mq)];
-        if (v4 || v3 || v29 || v11) {
-            const scoreSame = (c) => jpTuple([[v4, c[0]], [v3, c[1]], [v29, c[2]], [v11, c[3]]], setting, ans.yakuman, ans.realyakuman);
-            const use29 = cmpJPTuple(scoreSame([0, 0, 1, 0]), scoreSame([0, 0, 0, 2])) > 0;
-            let dp = [[0, 0, 0, 0], null];
-            for (let i = 0; i < 25; ++i) {
-                const n = seq[i];
-                if (n < 2) continue;
-                const opts = [[0, 0, n >> 1]];
-                if (v3 && n >= 3) opts.push([0, Math.floor(n / 3), Math.min(n >> 1, n - 3)]);
-                if (v4 && n >= 4) {
-                    let [bj4, bj3, bsc] = [1, v3 ? Math.floor((n - 4) / 3) : 0, null];
-                    bsc = jpTuple([[v4, bj4], [v3, bj3]], setting, ans.yakuman, ans.realyakuman);
-                    for (let j4 = 2; j4 <= Math.floor(n / 4); ++j4) {
-                        const j3 = v3 ? Math.floor((n - 4 * j4) / 3) : 0;
-                        const sc = jpTuple([[v4, j4], [v3, j3]], setting, ans.yakuman, ans.realyakuman);
-                        if (cmpJPTuple(sc, bsc) > 0) [bj4, bj3, bsc] = [j4, j3, sc];
+        const [v4, v3, v73, v29, v11] = [
+            JPGetActiveFan(53, ans.yakuman, setting, mq),
+            JPGetActiveFan(52, ans.yakuman, setting, mq),
+            JPGetActiveFan(73, ans.yakuman, setting, mq),
+            JPGetActiveFan(29, ans.yakuman, setting, mq),
+            JPGetActiveFan(11, ans.yakuman, setting, mq),
+        ];
+        if (v4 || v3 || v73 || v29 || v11) {
+            const scoreSame = (c) => jpTuple([[v4, c[0]], [v3, c[1]], [v73, c[2]], [v29, c[3]], [v11, c[4]]], setting, ans.yakuman, ans.realyakuman);
+            const sc29 = scoreSame([0, 0, 0, 1, 0]), sc11x2 = scoreSame([0, 0, 0, 0, 2]);
+            const use29 = Boolean(v29) && cmpJPTuple(sc29, sc11x2) >= 0;
+            const use73 = Boolean(v73) && cmpJPTuple(scoreSame([0, 0, 1, 0, 0]), use29 ? sc29 : sc11x2) >= 0;
+            const putDp = (arr, idx, cand) => {
+                if (!arr[idx] || cmpJPTuple(scoreSame(cand), scoreSame(arr[idx])) > 0) arr[idx] = cand;
+            };
+            const putGlobal = (arr, pg, cur, j4, j3, s) => {
+                const tg = pg + s, npg = use29 ? tg & 1 : 0;
+                putDp(arr, npg << 1, [cur[0] + j4, cur[1] + j3, cur[2], cur[3] + (use29 ? tg >> 1 : 0), use29 ? cur[4] : cur[4] + s]);
+            };
+            let dp = [[0, 0, 0, 0, 0], null, null, null];
+            for (let p = 0; p < 7; ++p) {
+                for (let c = 0; c < 3; ++c) {
+                    const n = seq[c * 9 + p];
+                    if (n < 2) continue;
+                    const opts = [];
+                    if (v4 && n >= 4) {
+                        let [bj4, bj3, bsc] = [1, v3 ? Math.floor((n - 4) / 3) : 0, null];
+                        bsc = jpTuple([[v4, bj4], [v3, bj3]], setting, ans.yakuman, ans.realyakuman);
+                        for (let j4 = 2; j4 <= Math.floor(n / 4); ++j4) {
+                            const j3 = v3 ? Math.floor((n - 4 * j4) / 3) : 0;
+                            const sc = jpTuple([[v4, j4], [v3, j3]], setting, ans.yakuman, ans.realyakuman);
+                            if (cmpJPTuple(sc, bsc) > 0) [bj4, bj3, bsc] = [j4, j3, sc];
+                        }
+                        opts.push([bj4, bj3, Math.min(n >> 1, n - 4)]);
                     }
-                    opts.push([bj4, bj3, Math.min(n >> 1, n - 4)]);
+                    if (v3 && n >= 3) opts.push([0, Math.floor(n / 3), Math.min(n >> 1, n - 3)]);
+                    opts.push([0, 0, n >> 1]);
+                    const ndp = [null, null, null, null];
+                    for (const [j4, j3, s] of opts)
+                        for (let idx = 0; idx < 4; ++idx) {
+                            const cur = dp[idx];
+                            if (!cur) continue;
+                            const pg = idx >> 1;
+                            if (use73) {
+                                const tp = (idx & 1) + s;
+                                putDp(ndp, (pg << 1) | (tp & 1), [cur[0] + j4, cur[1] + j3, cur[2] + (tp >> 1), cur[3], cur[4]]);
+                            } else putGlobal(ndp, pg, cur, j4, j3, s);
+                        }
+                    dp = ndp;
                 }
-                let ndp = [null, null];
-                for (const [j4, j3, s] of opts)
-                    for (let par = 0; par < 2; ++par) {
-                        const cur = dp[par];
-                        if (!cur) continue;
-                        const tot = par + s, npar = use29 ? tot & 1 : 0;
-                        const cand = [cur[0] + j4, cur[1] + j3, cur[2] + (use29 ? tot >> 1 : 0), use29 ? cur[3] : cur[3] + s];
-                        if (!ndp[npar] || cmpJPTuple(scoreSame(cand), scoreSame(ndp[npar])) > 0) ndp[npar] = cand;
-                    }
-                dp = ndp;
+                if (dp[1] || dp[3]) {
+                    const ndp = [dp[0], null, dp[2], null];
+                    for (let pg = 0; pg < 2; ++pg) if (dp[(pg << 1) | 1]) putGlobal(ndp, pg, dp[(pg << 1) | 1], 0, 0, 1);
+                    dp = ndp;
+                }
             }
             let best = dp[0];
-            if (dp[1]) {
-                const fin1 = [dp[1][0], dp[1][1], dp[1][2], dp[1][3] + 1];
+            if (dp[2]) {
+                const fin1 = [dp[2][0], dp[2][1], dp[2][2], dp[2][3], dp[2][4] + 1];
                 if (!best || cmpJPTuple(scoreSame(fin1), scoreSame(best)) > 0) best = fin1;
             }
-            (update(53, best[0]), update(52, best[1]), update(29, best[2]), update(11, best[3]));
+            (update(53, best[0]), update(52, best[1]), update(73, best[2]), update(29, best[3]), update(11, best[4]));
         }
         if (seqCnt >= 3) {
             let itsu = 0;
@@ -3068,9 +3093,9 @@ function getJPAns(setting, fan, valfan, dora, ura, fus, valfus, realfus, yakuman
     }
     return { val: pt, ...ans };
 }
-const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 17, 7, 8, 9, 6, 5, 69, 4, 24, 52, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 72, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
-const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
-const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0];
+const JPPrintSeq = [1, 16, 71, 60, 61, 68, 3, 15, 65, 12, 64, 13, 62, 14, 63, 2, 10, 11, 29, 73, 17, 7, 8, 9, 6, 5, 69, 4, 24, 52, 21, 48, 19, 20, 50, 70, 23, 18, 22, 26, 25, 67, 27, 28, 31, 32, 33, 30, 66, 53, 38, 51, 34, 39, 44, 45, 36, 42, 43, 46, 54, 55, 56, 57, 58, 59, 72, 35, 40, 49, 37, 41, 47, 96, 98, 100, 99, 97];
+const JPScoreArray0 = [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 5, 6, -1, -1, -1, -2, -1, -2, -1, -1, -2, -2, -1, -1, -1, -1, -1, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
+const JPScoreArray1 = [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 2, 0, 2, 1, 2, 1, 2, 2, 1, 2, 2, 2, 2, 0, 5, 5, -1, -1, -1, -2, 0, 0, -1, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0];
 const JPFuArray = [2, 4, 4, 8, 8, 16, 16, 32, 20, 30, 25, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20, 0];
 rebuildJPMaxYakuman();
 function SichuanZeroAns() {
@@ -4204,6 +4229,7 @@ function JPScore(aids, tiles, substeps, gw, mw, tsumo, info, setting, wintMode, 
                     else audio.push(`JP_71.mp3`);
                     break;
                 case 72:
+                case 73:
                     break;
                 default:
                     audio.push(`JP_${JPPrintSeq[i]}.mp3`);

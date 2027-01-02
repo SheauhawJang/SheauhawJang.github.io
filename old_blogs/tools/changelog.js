@@ -24,6 +24,69 @@
 
     const CHANGELOG_ENTRIES = [
         {
+            ver: "v5.2.12",
+            date: "2027-01-02",
+            items: {
+                cn: [
+                    "立直麻将新增地方役「{JP_YAKUNAME_73}」。"
+                ],
+                tw: [
+                    "立直麻將新增地方役「{JP_YAKUNAME_73}」。"
+                ],
+                hk: [
+                    "立直麻雀新增地方役「{JP_YAKUNAME_73}」。"
+                ],
+                ja: [
+                    "立直麻雀に地方役「{JP_YAKUNAME_73}」を追加。"
+                ],
+                en: [
+                    "Added the Riichi local yaku <span class='fan'>{JP_YAKUNAME_73}</span>."
+                ]
+            }
+        },
+        {
+            ver: "v5.2.11",
+            date: "2026-12-31",
+            items: {
+                cn: [
+                    "台湾麻将新增「{rule_name_tw_mm}」预设与参考资料，并修正「{rule_name_tw_godgame}」部分默认规则开关。"
+                ],
+                tw: [
+                    "台灣麻將新增「{rule_name_tw_mm}」預設與參考資料，並修正「{rule_name_tw_godgame}」部分預設規則開關。"
+                ],
+                hk: [
+                    "台灣麻雀新增「{rule_name_tw_mm}」預設同參考資料，並修正「{rule_name_tw_godgame}」部分預設規則開關。"
+                ],
+                ja: [
+                    "台湾麻雀に「{rule_name_tw_mm}」の規定設定と参考資料を追加し、「{rule_name_tw_godgame}」の既定設定項目を修正。"
+                ],
+                en: [
+                    "Added the \"{rule_name_tw_mm}\" Taiwanese Mahjong preset and rule reference, and refined default rule toggles for \"{rule_name_tw_godgame}\"."
+                ]
+            }
+        },
+        {
+            ver: "v5.2.10",
+            date: "2026-12-29",
+            items: {
+                cn: [
+                    "国标麻将新增「{rule_name_gb_wmo_primary}」预设，并微调「{rule_name_jp_jmf_1948}」部分役种设定。"
+                ],
+                tw: [
+                    "國標麻將新增「{rule_name_gb_wmo_primary}」預設，並微調「{rule_name_jp_jmf_1948}」部分役種設定。"
+                ],
+                hk: [
+                    "國標麻雀新增「{rule_name_gb_wmo_primary}」預設，並微調「{rule_name_jp_jmf_1948}」部分役種設定。"
+                ],
+                ja: [
+                    "国標麻雀に「{rule_name_gb_wmo_primary}」の規定設定を追加し、「{rule_name_jp_jmf_1948}」の役設定を微調整。"
+                ],
+                en: [
+                    "Added the \"{rule_name_gb_wmo_primary}\" MCR preset and adjusted minor yaku settings for \"{rule_name_jp_jmf_1948}\"."
+                ]
+            }
+        },
+        {
             ver: "v5.2.9",
             date: "2026-12-28",
             items: {

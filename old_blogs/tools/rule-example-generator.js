@@ -533,6 +533,8 @@
                     if (groups.flat().reduce((acc, t) => acc + (t % 9) + 1, 0) >= 100) return groups;
                 }
             }
+            case 73: // 清杯口
+                return genShiftSeq(2, 0, false).flatMap((g) => [g, g.slice()]);
             default:
                 return [];
         }
@@ -640,6 +642,7 @@
             case 57: // 小车轮
             case 58: // 小竹林
             case 59: // 小数邻
+            case 73: // 清杯口
                 return completeCalcHand(displayGroups?.length ? displayExample : generateJPDisplayExample(id, ruleData, allowPairs));
             case 60: // 燕返
                 return `${joinHand(pickWinningTile(genWinHand(pairsRate)))}~C=0`;
